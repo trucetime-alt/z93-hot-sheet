@@ -1,8 +1,8 @@
 {
  "version": 1,
- "updated": "2026-11-28T08:57:29-05:00",
+ "updated": "2026-11-29T18:25:29-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 355,
+ "artistsWatched": 368,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -73,11 +73,11 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 142
+   "count": 202
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 142
+   "count": 201
   }
  },
  "shows": [
@@ -92,7 +92,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-06",
    "time": "19:30",
-   "daysOut": 8,
+   "daysOut": 7,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -102,6 +102,20 @@
    "why": "big local venue"
   }
  ],
- "announcements": [],
- "tookSec": 31.9
+ "announcements": [
+  {
+   "title": "STELLA LEFTY opens Long Way Home Tour in Detroit on January 9 - ad-hoc-news.de",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQTEyanBwOEZuSzctVmxuQ2txaVBhdUNMYnhwUzFoUlp1NXluZXdFT2t4d2xtVHVBSGl0cllvSFY5eE5kRlkya0p6S2JHdjBzMVgzOFNHbENLMjRKelJqZGprb19ReUp5NDZEZ0oxbUFCeWx2ZXNqb1hRcmR0WkxnT0M3Tk9Td1ZqWGs2NTZZWXBJbU1sdmJJOGVGWktFM2dkaEhGUTR5REpSY19IX3FHejgtUVp4NUU?oc=5",
+   "at": "2026-11-29T08:52:26+00:00",
+   "src": "ad-hoc-news.de",
+   "artists": [
+    "Stella Lefty"
+   ],
+   "priority": 60,
+   "ageDays": 0.6,
+   "pub": "2026-11-29",
+   "old": false
+  }
+ ],
+ "tookSec": 27.7
 }
