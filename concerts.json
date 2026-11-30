@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-11-30T18:54:21-05:00",
+ "updated": "2026-11-30T18:57:53-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 391,
  "sources": {
@@ -50,9 +50,8 @@
     "count": 20
    },
    "The Alluvion": {
-    "status": "failed",
-    "error": "HTTP 429",
-    "count": 0
+    "status": "ok",
+    "count": 10
    },
    "Little River Casino": {
     "status": "ok",
@@ -93,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 166
+   "count": 167
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -102,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 164
+   "count": 162
   }
  },
  "shows": [
@@ -358,6 +357,34 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-alluvion-presents-chris-bathgate-trio-2026-12-05-the-alluvion",
+   "artist": "Alluvion Presents: Chris Bathgate Trio & The Antivillains",
+   "title": "Alluvion Presents: Chris Bathgate Trio & The Antivillains",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-05",
+   "time": "19:30",
+   "daysOut": 5,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-presents-chris-bathgate-antivillains",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-a-christmas-carol-2026-12-05-great-lakes-ce",
    "artist": "A Christmas Carol",
    "title": "A Christmas Carol",
@@ -450,6 +477,34 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
+   "artist": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
+   "title": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-12",
+   "time": "19:30",
+   "daysOut": 12,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-marcus-elliot-africa-brass-coltrane",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-an-afternoon-with-jeff-daniels-2026-12-13-city-opera-hou",
    "artist": "An Afternoon with Jeff Daniels",
    "title": "An Afternoon with Jeff Daniels",
@@ -473,6 +528,34 @@
    ],
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=495549~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=12/13/2026&",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-alluvion-presents-claudia-schmidt-alb-2026-12-13-the-alluvion",
+   "artist": "Alluvion Presents: Claudia Schmidt - Album Release Celebration - Matinee Show",
+   "title": "Alluvion Presents: Claudia Schmidt - Album Release Celebration - Matinee Show",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-13",
+   "time": "15:00",
+   "daysOut": 13,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-presents-claudia-schmidt-album-release",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -506,6 +589,34 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-alluvion-presents-bob-james-disimone-2026-12-19-the-alluvion",
+   "artist": "Alluvion Presents: Bob James & DiSimone Family Holiday Show",
+   "title": "Alluvion Presents: Bob James & DiSimone Family Holiday Show",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-19",
+   "time": "19:30",
+   "daysOut": 19,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-presents-bob-james-disimone-family-holiday-show-2026",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-kristin-key-the-chosen-family-christmas-2026-12-20-city-opera-hou",
    "artist": "Kristin Key: The Chosen Family Christmas featuring The Carlile Family Band",
    "title": "Kristin Key: The Chosen Family Christmas featuring The Carlile Family Band",
@@ -529,6 +640,118 @@
    ],
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=621227~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-alluvion-presents-breathe-owl-breathe-w-2026-12-22-the-alluvion",
+   "artist": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
+   "title": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-22",
+   "time": "19:30",
+   "daysOut": 22,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-presents-breathe-owl-breathe",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-the-alluvion-jazz-series-presents-the-b-2027-01-09-the-alluvion",
+   "artist": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
+   "title": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-09",
+   "time": "19:30",
+   "daysOut": 40,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-bill-sears-quintet-2027",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-alluvion-presents-around-townes-a-tri-2027-01-16-the-alluvion",
+   "artist": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
+   "title": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-16",
+   "time": "19:30",
+   "daysOut": 47,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/around-townes-townes-van-zandt-tribute-alluvion",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-alluvion-presents-tae-the-neighborly-2027-01-22-the-alluvion",
+   "artist": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
+   "title": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-22",
+   "time": "19:30",
+   "daysOut": 53,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/tae-and-the-neighborly-jan-22-2027-alluvion",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -564,6 +787,34 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
+   "artist": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
+   "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-27",
+   "time": "19:30",
+   "daysOut": 58,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-endea-owens-and-the-cookout",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-gunhild-carling-2027-02-07-city-opera-hou",
    "artist": "Gunhild Carling",
    "title": "Gunhild Carling",
@@ -587,6 +838,34 @@
    ],
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=621516~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-the-alluvion-jazz-series-presents-peter-2027-02-13-the-alluvion",
+   "artist": "The Alluvion Jazz Series Presents: Peter Erskine Trio featuring Bob Mintzer",
+   "title": "The Alluvion Jazz Series Presents: Peter Erskine Trio featuring Bob Mintzer",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-02-13",
+   "time": "19:30",
+   "daysOut": 75,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-peter-erskine-trio-bob-mintzer",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2346,18 +2625,19 @@
    "old": false
   },
   {
-   "title": "Katseye announces Detroit makeup concert after called-off concert - The Derrick",
-   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOcFRBNHU5dy1xbk9kVW9zODd3VUpFWHhiTzI3S2lJSkdTUUFzRWNQdGZZZmNjeDFNek9zQl9IQ0FZbjFJbXYzdW1uREo5MFJkSzVGa1l5dHEyTFk2Tlo4cDlCYUhHd2hHcHN5ek41Q25MYUVERF9nV3d0UjJLMWJZODMzRFNkSHg2SjQ5R2t1MXN6SV9oaVBGRG9MQWFxQ2lOMzZsRXlHOTFnLTZFUmkxWk82YmhydzFnelJOTjZfdTdfSXNLOGVrVTZFeDRfdjJROUh5VXg2QlFONVJHOW54dE1lSzRSQV9CS3hlODljVFhUbk0?oc=5",
-   "at": "2026-11-24T20:55:00+00:00",
-   "src": "The Derrick",
+   "title": "KATSEYE reschedules postponed 'THE WILDWORLD TOUR' shows: Chicago on January 6, Detroit on January 8 and Minneapolis on January 10. - Complex",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RMG9aYnIxWGlTdkVUS1pWSWh0MEY3VDNCVVNiV1V4TjhDaDhneURtcEZTLWxianBtTWgzOE1CTlNnR3pVSTVTbVRJYjRSMEtjSE1vcExNelROZXQ5dVBKWVY0Z2RSMEtEOEE?oc=5",
+   "at": "2026-11-25T02:10:02+00:00",
+   "src": "Complex",
    "artists": [
     "KATSEYE"
    ],
    "priority": 60,
-   "ageDays": 6.1,
+   "ageDays": 5.9,
    "pub": "2026-11-24",
-   "old": true
+   "old": true,
+   "alsoCovered": 2
   }
  ],
- "tookSec": 31.9
+ "tookSec": 29.6
 }

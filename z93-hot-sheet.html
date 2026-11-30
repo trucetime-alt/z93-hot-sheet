@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1397,6 +1397,24 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .evr .evempty{color:var(--dim,#9aa7bd);font-style:italic;padding:8px 0}
 @media (max-width:520px){.evr{padding:10px 8px}.evr .evf{font-size:.84em}}
 </style>
+<style id="weekcal-css">
+/* v59p-weekcal: tiny inline flags next to times; featured Saturday dance party; compact Jonas row */
+.flagbtn.flagmini{min-height:22px;min-width:22px;height:22px;padding:0 2px;font-size:.78em;border-width:1px;border-radius:6px;line-height:1.15;flex:0 0 auto}
+.wcitw .flagbtn.flagmini,#weekCalDays .flagbtn.flagmini{min-height:22px;min-width:22px;padding:0 2px;font-size:.78em}
+.flagbtn.flagmini.on{border-color:#ff7a59;background:#3a1510;color:#ffc4b4;box-shadow:0 0 0 1px #ff7a59}
+.wcitw{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;max-width:100%}
+.wcit .wcmeta,.wcjtimes{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wcslot{display:inline-flex;align-items:center;gap:1px;margin-right:6px}
+.wcit .wcmeta .tm,.wcit .wcslot .tm,.wcjtimes .tm{display:inline;font-size:.92em}
+.wcit.wcfeat{border-left-width:6px;border-left-color:#f5c542;background:color-mix(in srgb,#f5c542 22%,var(--panel2));box-shadow:0 0 0 1px color-mix(in srgb,#f5c542 60%,transparent)}
+.wcit.wcfeat .wct{font-size:1.06em;font-weight:900}
+#weekCalDays.wcstubs .wcit.wcfeat{min-height:64px}
+#weekCalDays.wcwide .wcit.wcfeat{background:color-mix(in srgb,#f5c542 24%,var(--panel2));border-color:color-mix(in srgb,#f5c542 70%,transparent);border-left-color:#f5c542}
+.wcjrow .wcjtimes{margin-top:2px}
+.wcjmore{background:none;border:0;color:var(--accent);font-weight:800;font-size:.78em;padding:0 2px;min-height:auto;align-self:flex-start;cursor:pointer}
+.wcjextra{font-size:.78em;color:var(--dim);padding:0 6px 4px}
+.wcjsub{margin:1px 0}
+</style>
 </head>
 <body>
 <button id="swBanner" type="button">Update available — tap to reload</button>
@@ -2735,7 +2753,9 @@ function flagRefresh(){
 function flagBtn(spec){
   const rec=flagSpecOf(spec);
   const on=flagIs(rec.id);
-  return h('button',{type:'button', className:'flagbtn'+(on?' on':''), 'data-flag-id':rec.id, 'aria-pressed':String(on), 'aria-label':on?'Unflag '+(rec.title||rec.kind):'Flag '+(rec.title||rec.kind)+' for Vibe Check', title:on?'Unflag — remove from What we\'re working on':'Flag for What we\'re working on (Vibe Check)', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); flagToggle(rec); }}}, on?'🚩 Flagged':'🚩 Flag');
+  const mini=!!(spec&&spec.mini);   /* v59p-weekcal: icon-only flag next to a calendar time */
+  const label=on?'Unflag '+(rec.title||rec.kind):'Flag '+(rec.title||rec.kind)+' for Vibe Check';
+  return h('button',{type:'button', className:'flagbtn'+(mini?' flagmini':'')+(on?' on':''), 'data-flag-id':rec.id, 'aria-pressed':String(on), 'aria-label':label, title:on?'Unflag — remove from What we\'re working on':'Flag for What we\'re working on (Vibe Check)', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); flagToggle(rec); }}}, mini?'🚩':(on?'🚩 Flagged':'🚩 Flag'));
 }
 function flagRevealTop(){
   try{
@@ -4073,6 +4093,91 @@ function weekCalVisible(it, profile){ if(weekCalAll()) return true;   // Everyon
 var weekEvents=lsGet('hs:weekEvents', []);
 async function b59LoadEvents(){ if(!isHttp) return; try{ const j=await fetchJson('events.json'); if(j && Array.isArray(j.events)){ weekEvents=j.events; try{ LS.setItem('hs:weekEvents', JSON.stringify(weekEvents)); }catch(e){} if(typeof renderWeekCal==='function') renderWeekCal(); } }catch(e){} }
 function weekCalRange(it){ if(!it||!it.time) return ''; const a=weekCalLabelTime(it.time); return it.endTime?a+'–'+weekCalLabelTime(it.endTime):a; }
+/* v59p-weekcal-js:start */
+function weekCalShortTime(tm){   /* v59p-weekcal: compact 7a / 11a / 4p / 9:30a */
+  if(!tm) return '';
+  const [H,M]=String(tm).split(':').map(Number);
+  if(!Number.isFinite(H)) return (typeof weekCalLabelTime==='function'?weekCalLabelTime(tm):String(tm));
+  return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H>=12?'p':'a');
+}
+function weekCalShortRange(it){ if(!it||!it.time) return ''; const a=weekCalShortTime(it.time); return it.endTime?a+'–'+weekCalShortTime(it.endTime):a; }
+function weekCalCrossTalkAt(){   /* v59p-weekcal */
+  try{
+    const clock=(typeof r1Clock==='function'?r1Clock('truce'):[])||[];
+    const hit=clock.find(x=>x && /cross\s*talk/i.test(x.title||'') && x.at);
+    if(hit&&/^\d{2}:\d{2}$/.test(hit.at)) return hit.at;
+  }catch(e){}
+  try{
+    const raw=((((typeof r1Station==='function'?r1Station():null)||{}).clocks)||{}).truce||[];
+    const hit=raw.find(x=>x && /cross\s*talk/i.test(x.title||'') && x.at);
+    if(hit){ const t=String(hit.at).slice(0,5); if(/^\d{2}:\d{2}$/.test(t)) return t; }
+  }catch(e){}
+  return '09:30';
+}
+function weekCalDowOf(d){ try{ if(typeof dowFromDate==='function') return dowFromDate(d); }catch(e){} return new Date(d+'T12:00:00').getDay(); }
+function weekCalIsWeekday(d){ const dow=weekCalDowOf(d); return dow>=1 && dow<=5; }
+function weekCalSantaWindow(){
+  let start='2026-11-30', end='2026-12-08';
+  try{
+    const g=(typeof allGiveaways==='function'?allGiveaways():[]).find(x=>x&&x.id==='gv-secret-santa');
+    if(g){ if(g.start) start=ymdOrEmpty(g.start)||start; if(g.end) end=ymdOrEmpty(g.end)||end; }
+  }catch(e){}
+  return {start,end};
+}
+function weekCalSantaPrize(d){
+  try{
+    const g=(typeof allGiveaways==='function'?allGiveaways():[]).find(x=>x&&x.id==='gv-secret-santa');
+    if(!g) return '';
+    const map=g.dailyPrizes||g.prizesByDay||{};
+    if(map && map[d]) return String(map[d]);
+    if(Array.isArray(g.schedule)){ const hit=g.schedule.find(x=>x && x.date===d); if(hit) return String(hit.prize||hit.title||''); }
+  }catch(e){}
+  return '';
+}
+function weekCalSantaNote(d, g){
+  const prize=weekCalSantaPrize(d);
+  if(prize) return 'During Cross Talk with Courtney. Today\'s prize: '+prize;
+  return (g && (g.mention||g.notes)) || 'During Cross Talk with Courtney. Announce Secret Santa and call today\'s daily winner.';
+}
+function weekCalDanceRead(){
+  try{
+    const reads=(typeof allStReads==='function'?allStReads():[])||[];
+    return reads.find(r=>r && (r.id==='st-dance-party' || /90s,\s*2[kK].*dance party/i.test(r.name||'') || /dance party/i.test(r.short||r.name||'')))||null;
+  }catch(e){}
+  return null;
+}
+function weekCalStationItems(){   /* v59p-weekcal: Secret Santa announcements + Saturday Dance Party */
+  const days=(typeof weekCalDates==='function'?weekCalDates(etParts()):[]);
+  const out=[];
+  let g=null; try{ g=(typeof allGiveaways==='function'?allGiveaways():[]).find(x=>x&&x.id==='gv-secret-santa'); }catch(e){}
+  if(!g || g.active!==false){
+    const win=weekCalSantaWindow();
+    const tm=weekCalCrossTalkAt();
+    for(const d of days){
+      if(!weekCalIsWeekday(d)) continue;
+      if(d<win.start || d>win.end) continue;
+      out.push({id:'ssa:'+d, src:'secretsanta', type:'event', title:'Secret Santa announcement', date:d, time:tm, onlyShift:'', icon:'🎅', note:weekCalSantaNote(d,g), url:(g&&g.url)||'', raw:g||{id:'gv-secret-santa'}, featured:false});
+    }
+  }
+  const dance=weekCalDanceRead();
+  const danceActive=!dance || dance.active!==false;
+  const danceKill=(dance && dance.kill && dance.kill!=='TFN' && /^\d{4}-\d{2}-\d{2}$/.test(String(dance.kill)))?String(dance.kill):'';
+  if(danceActive){
+    const note=(dance&&dance.text)||'Z93, Good Vibes 107.5, and KLT. North Bar and The Pub, downtown Traverse City. One cover gets you into both. DJ Vi does 90s at The Pub; AJ does Y2K Till Today at North Bar. Saturday night, downtown TC.';
+    for(const d of days){
+      if(weekCalDowOf(d)!==6) continue;
+      if(danceKill && d>danceKill) continue;
+      out.push({id:'st:dance-party:'+d, src:'station', type:'event', title:'90s, 2K & Today Dance Party', date:d, time:'', onlyShift:'', icon:'🎉', note, url:'', raw:dance||{id:'st-dance-party'}, featured:true});
+    }
+  }
+  return out;
+}
+function weekCalIsJonas(it){
+  if(!it||it.src!=='giveaway') return false;
+  const blob=((it.raw&&it.raw.id)||'')+' '+(it.title||'')+' '+((it.raw&&(it.raw.name||it.raw.short))||'');
+  return /jonas/i.test(blob);
+}
+/* v59p-weekcal-js:end */
 function weekCalCollect(p=etParts()){
   const days=new Set(weekCalDates(p));
   const out=[];
@@ -4080,6 +4185,7 @@ function weekCalCollect(p=etParts()){
   if(typeof allGiveaways==='function'){
     for(const g of allGiveaways()){
       if(!g||g.active===false) continue;
+      if(g.id==='gv-secret-santa') continue;   /* v59p-weekcal: shown as a 9:30 announcement, not a giveaway row */
       const start=ymdOrEmpty(g.start), end=ymdOrEmpty(g.end), ev=ymdOrEmpty(g.event), an=ymdOrEmpty(g.announce);
       const dates=new Set();
       if(start){
@@ -4126,6 +4232,7 @@ function weekCalCollect(p=etParts()){
       d=dateAdd(d,1);
     }
   }
+  if(typeof weekCalStationItems==='function'){ for(const it of weekCalStationItems()) push(it); }   /* v59p-weekcal */
   out.sort((a,b)=> (a.date+(a.time||'99:99')+(a.title||'')).localeCompare(b.date+(b.time||'99:99')+(b.title||'')));
   return out;
 }
@@ -4162,16 +4269,53 @@ function renderWeekCal(){
     const colT=t=>({giveaway:'gold',guest:'purple',remote:'blue',event:'green',community:'green',contest:'pink'}[t]||'green');
     const nowHm=p.hm;
     const isPast=(it)=>it.date<p.date || (it.date===p.date && (it.endTime||it.time) && (it.endTime||it.time)<nowHm);
-    const mkItem=(it)=>{ const ownTag=(all && it.src==='custom')?' · '+(typeof showTabLabel==='function'?showTabLabel(weekCalOwner(it.raw||it)):''):'';
-      const lab=(it.icon?it.icon+' ':'')+(it.time?weekCalRange(it)+' · ':'')+(it.title||'');
-      const btn=h('button',{type:'button', className:'wcit wc-'+colT(it.type)+(isPast(it)?' past':''), 'data-wcid':it.id, 'data-type':it.type||'', title:lab, on:{click:()=>openWeekCalDetail(it)}},
-        h('span',{className:'wct'}, (it.icon?it.icon+' ':'')+(it.title||'')+ownTag), it.time?h('span',{className:'tm'}, weekCalRange(it)):null);
+    const miniFlag=(it)=>{
       const kind=(it.type==='contest'||it.type==='giveaway')?(it.type==='contest'?'contest':'giveaway'):'event';
       const fid='fl:wc:'+String(it.id||'');
-      const wrap=h('span',{className:'wcitw', 'data-flag-id':fid, 'data-wcid':it.id});
+      try{ if(typeof flagBtn==='function') return flagBtn({id:fid, kind, title:it.title||'Event', tab:'_weekcal', mini:true, jump:{sel:'[data-flag-id="'+fid+'"]', tab:'_weekcal', wcid:it.id}}); }catch(e){}
+      return null;
+    };   /* v59p-weekcal */
+    const mkItem=(it)=>{ const ownTag=(all && it.src==='custom')?' · '+(typeof showTabLabel==='function'?showTabLabel(weekCalOwner(it.raw||it)):''):'';
+      const lab=(it.icon?it.icon+' ':'')+(it.time?weekCalRange(it)+' · ':'')+(it.title||'');
+      const feat=!!it.featured;
+      const meta=h('span',{className:'wcmeta'});
+      if(it.time){ const slot=h('span',{className:'wcslot'}); slot.append(h('span',{className:'tm'}, weekCalShortRange(it))); const fl=miniFlag(it); if(fl) slot.append(fl); meta.append(slot); }
+      else { const fl=miniFlag(it); if(fl) meta.append(fl); }
+      const btn=h('button',{type:'button', className:'wcit wc-'+colT(it.type)+(isPast(it)?' past':'')+(feat?' wcfeat':''), 'data-wcid':it.id, 'data-type':it.type||'', title:lab, on:{click:()=>openWeekCalDetail(it)}},
+        h('span',{className:'wct'}, (it.icon?it.icon+' ':'')+(it.title||'')+ownTag), meta);
+      const fid='fl:wc:'+String(it.id||'');
+      const wrap=h('span',{className:'wcitw'+(feat?' wcfeatw':''), 'data-flag-id':fid, 'data-wcid':it.id});
       wrap.append(btn);
-      try{ if(typeof flagBtn==='function') wrap.append(flagBtn({id:fid, kind, title:it.title||'Event', tab:'_weekcal', jump:{sel:'[data-flag-id="'+fid+'"]', tab:'_weekcal', wcid:it.id}})); }catch(e){}
       return wrap; };
+    const mkJonasGroup=(slots)=>{
+      const first=slots[0];
+      const title='Jonas Bros qualifiers';
+      const wrap=h('span',{className:'wcitw wcjgroup', 'data-wcid':'gv:'+(((first.raw&&first.raw.id)||'gv-jonas-brothers')+':'+first.date)});
+      const times=h('span',{className:'wcjtimes wcmeta'});
+      for(const it of slots){ const slot=h('span',{className:'wcslot', 'data-wcid':it.id}); slot.append(h('span',{className:'tm'}, weekCalShortTime(it.time))); const fl=miniFlag(it); if(fl) slot.append(fl); times.append(slot); }
+      const extra=h('div',{className:'wcjextra', hidden:true});
+      for(const it of slots){ const host=it.onlyShift||(typeof weekCalShiftOf==='function'?weekCalShiftOf(it):''); const hostLab=host&&typeof showTabLabel==='function'?showTabLabel(host):host; extra.append(h('div',{className:'wcjsub'}, (it.time?weekCalShortTime(it.time)+' · ':'')+(hostLab||''))); }
+      let open=false;
+      const tog=h('button',{type:'button', className:'wcjmore', 'aria-expanded':'false', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); open=!open; extra.hidden=!open; tog.setAttribute('aria-expanded', String(open)); tog.textContent=open?'Hide times':'Details'; }}}, 'Details');
+      const btn=h('button',{type:'button', className:'wcit wc-gold wcjrow'+(slots.every(isPast)?' past':''), 'data-wcid':wrap.getAttribute('data-wcid'), 'data-type':'giveaway', title:'🎟 '+title, on:{click:()=>openWeekCalDetail(Object.assign({}, first, {title, time:slots[0].time, endTime:'', note:slots.map(s=>weekCalLabelTime(s.time)).join(' · ')+(first.note?'\n'+first.note:''), raw:first.raw}))}},
+        h('span',{className:'wct'}, '🎟 '+title), times);
+      wrap.append(btn, tog, extra);
+      return wrap;
+    };
+    const addDayItems=(container, list)=>{
+      const dayItems=list.slice().sort((a,b)=> (!!b.featured)-(!!a.featured) || (a.time||'99:99').localeCompare(b.time||'99:99') || (a.title||'').localeCompare(b.title||''));
+      const used=new Set();
+      for(const it of dayItems){
+        if(used.has(it.id)) continue;
+        const gid=(it.raw&&it.raw.id)||'';
+        if(typeof weekCalIsJonas==='function' && weekCalIsJonas(it) && it.time){
+          const slots=dayItems.filter(x=>!used.has(x.id) && weekCalIsJonas(x) && ((x.raw&&x.raw.id)||'')===gid && x.time);
+          if(slots.length>1){ slots.forEach(x=>used.add(x.id)); container.append(mkJonasGroup(slots)); continue; }
+        }
+        used.add(it.id);
+        container.append(mkItem(it));
+      }
+    };
     for(let i=0;i<days.length;i++){
       const d=days[i];
       const dow=typeof dowFromDate==='function'?dowFromDate(d):(new Date(d+'T12:00:00').getDay());
@@ -4181,7 +4325,7 @@ function renderWeekCal(){
         const col=h('div',{className:'wcday'+(d===p.date?' today':'')+(d<p.date?' past':''), 'data-date':d});
         col.append(h('div',{className:'wcdow'}, (i===0?'Today · ':'')+(names[dow]||'')+' '+md));
         if(!dayItems.length) col.append(h('div',{className:'wcempty'}, '—'));
-        for(const it of dayItems) col.append(mkItem(it));
+        addDayItems(col, dayItems);
         daysEl.append(col);
       } else {
         if(!dayItems.length && d!==p.date) continue;       // phone: only days that have something (plus today)
@@ -4189,7 +4333,7 @@ function renderWeekCal(){
         const badge=h('div',{className:'wcbadge'}, h('b',{}, (i===0?'TODAY':(names[dow]||'').toUpperCase())), h('span',{}, dn));
         const rows=h('div',{className:'wcrows'});
         if(!dayItems.length) rows.append(h('div',{className:'wcempty'}, 'Nothing scheduled'));
-        for(const it of dayItems) rows.append(mkItem(it));
+        addDayItems(rows, dayItems);
         grp.append(badge, rows); daysEl.append(grp);
       }
     }

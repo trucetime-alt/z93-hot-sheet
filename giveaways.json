@@ -38,8 +38,8 @@
    "short": "Secret Santa",
    "icon": "🎅",
    "prize": "",
-   "start": "2026-12-07",
-   "end": "",
+   "start": "2026-11-30",
+   "end": "2026-12-08",
    "activationTimes": [],
    "keywords": {},
    "announce": "",
@@ -48,10 +48,14 @@
    "eventName": "",
    "pairs": null,
    "studioLine": false,
-   "mention": "🎅 Secret Santa (cross talk w/ Courtney): announce + call today's daily winner",
+   "mention": "🎅 Secret Santa announcement (Cross Talk with Courtney at 9:30): announce + call today's daily winner",
    "tagSection": "cross",
-   "notes": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
-   "active": true
+   "notes": "From Courtney Rehmer, Nov 16, and AJ's full sheet. AJ and Courtney use the Cross Talk segment at 9:30 to announce it and maybe call the daily winner. Runs weekdays Monday Nov 30 through Tuesday Dec 8. Tuesday Dec 8 prize: Shanty Creek Resort, One Night Stay. Other daily prizes TBD — add them under dailyPrizes when you know.",
+   "active": true,
+   "weekdaysOnly": true,
+   "dailyPrizes": {
+    "2026-12-08": "Shanty Creek Resort, One Night Stay"
+   }
   },
   {
    "id": "gv-shop-sip",
