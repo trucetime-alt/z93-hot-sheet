@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1327,6 +1327,12 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .mvsheet{margin:8px 0 12px}
 .mvstats{display:flex;flex-wrap:wrap;gap:4px 6px;margin:4px 0 6px}
 .mvstat{font-size:.78em;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--dim)}
+
+/* v59p-audiocard: one On air/Aired button (no checkbox); per-host pin chip */
+.clc > .airedbox, .sclipw > .airedbox{display:none!important}
+.clc .ctags .ctk{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+.clc .apin{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--dim);font-weight:900;font-size:.78em;cursor:pointer}
+.clc .apin.on{border-color:#ffd23f;background:#3a3206;color:#ffe27a}
 </style>
 </head>
 <body>
@@ -2007,7 +2013,7 @@ const fmtStamp=iso=>new Date(iso).toLocaleString([], {weekday:'short',month:'sho
 const uid=()=>Math.random().toString(36).slice(2,9);
 const clone=o=>JSON.parse(JSON.stringify(o));
 function lsGet(k,def){ try{ const v=JSON.parse(LS.getItem(k)); return v==null?def:v; }catch(e){ return def; } }
-/* never add hs:gvWins or hs:jonasQual — listener names/phones stay on this device and must never sync */
+/* never add hs:gvWins or hs:jonasQual or hs:audioPins:<profileId> — those stay on this device and must never sync */
 const SYNC_KEYS=new Set(['hs:flags','hs:manualPlays','hs:caliQueue','hs:calSong','hs:bricks','hs:gotit','hs:readlog','hs:chase','hs:songLocks','hs:r1Skip','hs:spLocal','hs:cdLocal','hs:reads','hs:clipState','hs:stLocal','hs:linerUsed','hs:air','hs:saved','hs:holds','hs:gvLocal','hs:guLocal','hs:guMentions','hs:weekCal','hs:songPicks','hs:buzzRemix','hs:storyRemix','hs:moviePicks','hs:remix','hs:storyKeep','hs:tabByProfile','hs:openerDraft']);
 function lsSet(k,v){ try{ LS.setItem(k,JSON.stringify(v)); }catch(e){} if(SYNC_KEYS.has(k) && window.__hsSyncSoon) window.__hsSyncSoon(); }
 function h(tag, attrs={}, ...kids){ const e=document.createElement(tag);
@@ -5595,16 +5601,16 @@ let current=null;
 
 /* ================= seamless on-air clip player: one Audio outside #view, full-file blob preload ================= */
 const HS_AUDIO_CACHE='z93-hot-sheet-audio-v1';
-let hsAudio=null, hsAudioCur=null, hsAudioLock=null;
+let hsAudio=null, hsAudioCur=null, hsAudioLock=null, hsPlayGen=0; /* v59p-soundbar */
 const hsAudioMap=Object.create(null);
 
 function hsAbs(url){ try{ return new URL(url, location.href).href; }catch(e){ return String(url||''); } }
 function hsPlayer(){
   if(hsAudio) return hsAudio;
   const a=new Audio(); a.preload='auto'; a.setAttribute('playsinline',''); a.setAttribute('webkit-playsinline','');
-  a.addEventListener('play',()=>{ hsWake(); if(hsAudioCur && typeof markPlayed==='function'){ if(hsAudioCur.id) markPlayed(hsAudioCur.id); else { const pk=audioPickByUrl(hsAudioCur.raw||hsAudioCur.url); if(pk) markPlayed(pk.id); } } hsPaintAudio(); });
+  a.addEventListener('play',()=>{ if(hsAudioCur) hsAudioCur.pending=false; hsWake(); if(hsAudioCur && typeof markPlayed==='function'){ if(hsAudioCur.id) markPlayed(hsAudioCur.id); else { const pk=audioPickByUrl(hsAudioCur.raw||hsAudioCur.url); if(pk) markPlayed(pk.id); } } hsPaintAudio(); });
   a.addEventListener('pause',()=>{ if(a.ended) return; hsPaintAudio(); });
-  a.addEventListener('ended',()=>{ try{ a.currentTime=0; }catch(e){} hsWakeOff(); hsPaintAudio(); });
+  a.addEventListener('ended',()=>{ try{ a.currentTime=0; }catch(e){} if(hsAudioCur) hsAudioCur.pending=false; hsWakeOff(); hsPaintAudio(); });
   a.addEventListener('timeupdate',()=>hsPaintAudio(true));
   a.addEventListener('loadedmetadata',()=>hsPaintAudio(true));
   a.addEventListener('error',()=>hsPaintAudio());
@@ -5679,26 +5685,32 @@ async function hsEnsure(url){
 }
 function hsPlay(url, meta){
   const abs=hsAbs(url); const a=hsPlayer();
-  hsAudioCur={url:abs, raw:url, id:meta&&meta.id, title:meta&&(meta.title||'')};
+  const gen=++hsPlayGen; /* v59p-soundbar: cancel stale start() on stop or switch */
+  if(a && hsAudioCur && hsAudioCur.url!==abs && !a.paused){ a.pause(); try{ a.currentTime=0; }catch(e){} }
+  hsAudioCur={url:abs, raw:url, id:meta&&meta.id, title:meta&&(meta.title||''), pending:true};
   const start=rec=>{
+    if(gen!==hsPlayGen) return;
+    if(!rec || !rec.objectUrl) return;
     if(a.src!==rec.objectUrl){ a.src=rec.objectUrl; }
     const p=a.play();
-    if(p && p.catch) p.catch(err=>{ hsPaintAudio(); console.warn('clip play', err); });
+    if(p && p.catch) p.catch(err=>{ if(gen!==hsPlayGen) return; if(hsAudioCur && hsAudioCur.url===abs) hsAudioCur.pending=false; hsPaintAudio(); console.warn('clip play', err); });
     hsPaintAudio();
   };
   const have=hsAudioMap[abs];
   if(have && have.ready && have.objectUrl){ start(have); return; }
   hsPaintAudio();
-  hsEnsure(url).then(start).catch(err=>{ hsPaintAudio(); console.warn('clip load', err); });
+  hsEnsure(url).then(rec=>{ if(gen!==hsPlayGen) return; start(rec); }).catch(err=>{ if(gen!==hsPlayGen) return; if(hsAudioCur && hsAudioCur.url===abs) hsAudioCur.pending=false; hsPaintAudio(); console.warn('clip load', err); });
 }
 function hsToggle(url, meta){
   const abs=hsAbs(url); const a=hsPlayer();
-  if(hsAudioCur && hsAudioCur.url===abs && !a.paused && !a.ended){ a.pause(); hsPaintAudio(); return; }
+  if(hsAudioCur && hsAudioCur.url===abs && (hsAudioCur.pending || (a && !a.paused && !a.ended))){ hsStopIf(url); return; }
   hsPlay(url, meta);
 }
 function hsStopIf(url){
   const abs=hsAbs(url); const a=hsPlayer();
   if(!hsAudioCur || hsAudioCur.url!==abs) return;
+  hsPlayGen++;
+  hsAudioCur.pending=false;
   a.pause(); try{ a.currentTime=0; }catch(e){} hsWakeOff(); hsPaintAudio();
 }
 function hsSeek(url, frac){
@@ -5723,7 +5735,7 @@ function hsPaintAudio(timesOnly){
     if(ic) ic.textContent=on?'❚❚':'▶';
     const lab=el.querySelector('.hsclipst, .scl');
     if(lab){
-      if(st==='loading') lab.textContent=on||abs===cur?'Loading… then play':'Loading…';
+      if(st==='loading') lab.textContent=(on||(abs===cur && hsAudioCur && hsAudioCur.pending))?'Loading… then play':'Loading…';
       else if(el.classList.contains('sclip') && lab.classList.contains('scl')) lab.textContent=on?'Playing':'Clip';
       else if(lab.classList.contains('hsclipst')) lab.textContent=st==='ready'?'Ready':'';
     }
@@ -6133,6 +6145,35 @@ function audioTagBits(ref){ const dn=audioDone(ref), sm=audioSampled(ref), o=aud
   for(const r of o) bits.push(h('span',{className:'cother', title:(typeof showTabLabel==='function'?showTabLabel(r.prof):r.prof)+' aired this'}, (typeof showTabLabel==='function'?showTabLabel(r.prof):r.prof)+' aired '+clipTm(r.at)));
   return bits; }
 function airedLast(list, get){ const key=x=>{ try{ return audioDone(get?get(x):x)?1:0; }catch(e){ return 0; } }; return list.map((x,i)=>[x,i]).sort((a,b)=>(key(a[0])-key(b[0]))||(a[1]-b[1])).map(x=>x[0]); }
+/* v59p-audiocard: pins are raw device localStorage only, keyed per viewed host. Never lsSet, never SYNC_KEYS, never a who/when stamp in the shared bin. */
+function audioPinProf(){ return (typeof viewProfile==='function'&&viewProfile())||'truce'; }
+function audioPinKey(prof){ return 'hs:audioPins:'+(prof||audioPinProf()); }
+function audioPinList(prof){ try{ const v=JSON.parse(localStorage.getItem(audioPinKey(prof))||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function audioPinSave(list, prof){ try{ localStorage.setItem(audioPinKey(prof), JSON.stringify(list)); }catch(e){} }
+function audioPinned(ref, prof){ try{ const f=audioFamily(ref); const list=audioPinList(prof); return list.some(x=>x===String((f.pick&&f.pick.id)||'')||x===f.key||(f.ids&&f.ids.has(String(x)))); }catch(e){ return false; } }
+function audioPinSet(ref, on, prof){ prof=prof||audioPinProf(); const f=audioFamily(ref); const id=String((f.pick&&f.pick.id)||f.key||'');
+  let list=audioPinList(prof).filter(x=>x!==id && x!==f.key && !(f.ids&&f.ids.has(String(x))));
+  if(on && id) list.unshift(id);
+  audioPinSave(list, prof); return !!on; }
+function audioPinBtn(p){ const on=audioPinned(p);
+  const b=h('button',{type:'button', className:'apin'+(on?' on':''), 'aria-pressed':String(!!on), title:on?'Unpin this clip':'Pin this clip to the top of Trending audio', 'aria-label':on?'Unpin clip':'Pin clip'}, on?'📌 Pinned':'📌 Pin');
+  b.onclick=e=>{ e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); audioPinSet(p, !audioPinned(p)); if(typeof rerender==='function') rerender(); };
+  return b; }
+function audioPinSort(list){ return list.slice().sort((a,b)=>{
+  const aa=(()=>{ try{ return audioDone(a)?1:0; }catch(e){ return 0; } })();
+  const ba=(()=>{ try{ return audioDone(b)?1:0; }catch(e){ return 0; } })();
+  const ap=audioPinned(a)?0:1, bp=audioPinned(b)?0:1;
+  return (aa-ba)||(ap-bp);
+}); }
+function clipAirBtn(p){ const dn=audioDone(p);
+  const b=h('button',{className:'airbtn sm'+(dn?' on':''), type:'button', title:dn?'Undo aired':'Mark this clip as aired', 'aria-pressed':String(!!dn)},
+    h('span',{className:'ab','aria-hidden':'true'}, dn?'✓':''), h('span',{className:'at'}, dn?('Aired '+clipTm(dn.at)):'On air'));
+  b.dataset.air='clip:'+p.id; b.dataset.small='1';
+  b.onclick=e=>{ e.stopPropagation(); e.preventDefault(); if(typeof tapHaptic==='function') tapHaptic();
+    if(audioDone(p)){ audioReset(p); if(typeof rerender==='function') rerender(); }
+    else { audioUse(p); if(typeof rerender==='function') rerender(); toast('Aired: '+p.title, ()=>{ audioReset(p); if(typeof rerender==='function') rerender(); }); } };
+  return b; }
+
 function airedBox(p, onChange){ const dn=audioDone(p); const id='aired-'+String(p.id).replace(/[^\w-]/g,'_')+'-'+Math.random().toString(36).slice(2,6);
   const cb=h('input',{type:'checkbox', id, checked:!!dn, 'aria-label':'Aired: '+(p.title||'clip')});
   cb.onchange=()=>{ tapHaptic(); onChange(cb.checked); };
@@ -6196,7 +6237,7 @@ function renderClipTracker(view, opts){ opts=opts||{};
   wrap.append(h('div',{className:'cltop'}, h('span',{className:'n'}, String(left)), h('span',{}, ' of '+allG.length+' left'), h('span',{className:'d'}, ' · '+nice(clipDate()))));
   const card=(p, used)=>{ const s=cst(p.id); const dn=audioDone(p); used=!!dn;
     const c=h('article',{className:'clc'+((s.s||s.p)?' sampled':'')+(dn?' played aired':'')+(used?' used':''), 'data-id':p.id, 'data-akey':audioKey(p), 'data-arch':isArch(p)?'1':'', 'data-saved':p.heldFrom||''});
-    const tags=h('div',{className:'ctags'}, p.slot?h('span',{className:'cslot'}, p.slot):null, p.heldFrom?h('span',{className:'cheld'}, 'Saved from '+nice(p.heldFrom)):null, p.ready?h('span',{className:'cready'},'READY'):null, ...audioTagBits(p), h('span',{className:'ctk'}, airBtn('clip:'+p.id, readable(p.title), 'clips', true, p.body), holdBtn(p)));
+    const tags=h('div',{className:'ctags'}, p.slot?h('span',{className:'cslot'}, p.slot):null, p.heldFrom?h('span',{className:'cheld'}, 'Saved from '+nice(p.heldFrom)):null, p.ready?h('span',{className:'cready'},'READY'):null, ...audioTagBits(p), audioPinBtn(p), h('span',{className:'ctk'}, clipAirBtn(p), holdBtn(p)));
     const main=h('div',{className:'cmain'}, tags, h('div',{className:'ctitle'}, ...clipTitleParts(p)));
     if(p.body) main.append(h('div',{className:'cbody'}, p.body));
     const url=(p.heldFrom && typeof heldAudioUrl==='function' && heldAudioUrl(p)) || clipAudioUrl(p.audio);
@@ -6204,9 +6245,8 @@ function renderClipTracker(view, opts){ opts=opts||{};
     else if(p.src) main.append(h('a',{className:'csrc', href:p.src, target:'_blank', rel:'noopener'}, 'Source ↗'));
     else if(p.ready && p.file) main.append(h('div',{className:'cfile'}, '🎧 '+p.file+' · not online yet'));
     clipFillDur(c, p, url);
-    const btn=airedBox(p, on=>{ if(on){ audioUse(p); rerender(); toast('Aired: '+p.title, ()=>{ audioReset(p); rerender(); }); } else { audioReset(p); rerender(); } });
-    c.append(main, btn); return c; };
-  for(const g of groups){ if(!g.picks.length) continue; const gl=g.picks.filter(p=>!clipUsed(p)); const ordered=airedLast(g.picks);
+    c.append(main); return c; };
+  for(const g of groups){ if(!g.picks.length) continue; const gl=g.picks.filter(p=>!clipUsed(p)); const ordered=audioPinSort(g.picks);
     wrap.append(h('div',{className:'clgh'}, g.label, h('span',{className:'cc'}, gl.length+' of '+g.picks.length+' left')));
     if(!gl.length) wrap.append(h('div',{className:'cldone'}, '✓ All aired'));
     ordered.forEach(p=>wrap.append(card(p,clipUsed(p)))); }
@@ -6357,6 +6397,7 @@ function syncSnap(){ const m={};
   for(const [id,o] of Object.entries((typeof gvOv!=='undefined'&&gvOv&&gvOv.items)||{})) m['gv:'+id]=o;
   /* giveaway winners (names + phone numbers) stay on this device: never put in the shared bin */
   /* Jonas qualifier names + phones (hs:jonasQual) stay on this device: never put in the shared bin */
+  /* Trending audio pins (hs:audioPins:<profileId>) stay on this device, per host: never put in the shared bin, no who/when */
   for(const [id,o] of Object.entries(b59Chase||{})) m['ch:'+id]=o;
   for(const [pf,r] of Object.entries((typeof b59MP!=='undefined'&&b59MP)||{})) for(const [id,o] of Object.entries(r||{})) m['mpl:'+pf+':'+id]=o;
   for(const [id,o] of Object.entries((typeof b59CQ!=='undefined'&&b59CQ)||{})) m['cq:'+id]=o;
@@ -6455,8 +6496,8 @@ async function syncNow(){
   try{
     syncMark(); const local=syncLocalDoc(); const remote=((await syncReq('GET'))||{}).items||{};
     const merged={}; let pushNeeded=false, pulled=0; const pulledWriters=[];
-    for(const k of Object.keys(remote)) if(k.indexOf('gw:')===0 || k.indexOf('jq:')===0 || k==='hs:jonasQual' || k.indexOf('jonasQual')>=0){ delete remote[k]; pushNeeded=true; }   // scrub winner/qualifier phones from the bin if an older build left any
-    for(const k of Object.keys(local)) if(k.indexOf('gw:')===0 || k.indexOf('jq:')===0 || k==='hs:jonasQual' || k.indexOf('jonasQual')>=0) delete local[k];
+    for(const k of Object.keys(remote)) if(k.indexOf('gw:')===0 || k.indexOf('jq:')===0 || k==='hs:jonasQual' || k.indexOf('jonasQual')>=0 || k==='hs:audioPins' || k.indexOf('hs:audioPins:')===0 || k.indexOf('audioPins')>=0 || k.indexOf('ap:')===0){ delete remote[k]; pushNeeded=true; }   // scrub winner/qualifier phones from the bin if an older build left any
+    for(const k of Object.keys(local)) if(k.indexOf('gw:')===0 || k.indexOf('jq:')===0 || k==='hs:jonasQual' || k.indexOf('jonasQual')>=0 || k==='hs:audioPins' || k.indexOf('hs:audioPins:')===0 || k.indexOf('audioPins')>=0 || k.indexOf('ap:')===0) delete local[k];
     for(const k of new Set([...Object.keys(local), ...Object.keys(remote)])){ const L=local[k], R=remote[k];
       if(R && (!L || R.t>=L.t)){ merged[k]=R; if(!L || JSON.stringify(L.v)!==JSON.stringify(R.v)){ syncApply(k, R.v); pulled++; if(R.w||R.d) pulledWriters.push({k,t:R.t,w:R.w,d:R.d}); } }
       else { merged[k]=L; pushNeeded=true; } }
@@ -6734,9 +6775,8 @@ function inlineClipBtn(c){
   const b=h('button',{className:'sclip'+(dn?' aired':''), type:'button', title:'Play clip: '+c.title, 'aria-label':'Play clip: '+c.title}, h('span',{className:'sci','aria-hidden':'true'},'▶'), h('span',{className:'scl'}, lab));
   b.dataset.clip=c.id; b.dataset.hsAudio=c.url; if(audioSampled(c)) b.classList.add('played');
   b.onclick=e=>{ e.stopPropagation(); tapHaptic(); hsToggle(c.url, {title:c.title, id:c.id}); };
-  const box=airedBox(c, on=>{ if(on){ audioUse(c); toast('Aired: '+c.title, ()=>{ audioReset(c); rerender(); }); } else audioReset(c); rerender(); });
   const line=h('div',{className:'sclipintro'+(intro.missing?' missing':''), 'data-clip-intro':intro.missing?'missing':'ok'}, intro.missing?('no clip intro · '+intro.text):("What's in the clip: "+intro.text));
-  const w=h('span',{className:'sclipw'+(dn?' aired':''), 'data-akey':audioKey(c), 'data-id':c.id}, line, b, box, ...audioTagBits(c)); hsPaintAudio(); return w; }
+  const w=h('span',{className:'sclipw'+(dn?' aired':''), 'data-akey':audioKey(c), 'data-id':c.id}, line, b, clipAirBtn(c), ...audioTagBits(c)); hsPaintAudio(); return w; }
 
 /* ================= station read sheet: once-per-shift reads + liners (station-reads.json + local overlay, synced) ================= */
 /* v59j: 90s, 2K & Today Dance Party is a once-per-shift station read (st-dance-party), same strip and checkoff as Teacher of the Month, every host. Promo Read card on the daily sheet is unchanged. */
@@ -8788,7 +8828,8 @@ function b59CompactRow(){ const row=$('#daysRow'); if(!row) return; const p=etPa
 window.__hsChunk2={calFindPtr:(p,x)=>calFindPtr(p,x||{}), flagListAll:()=>flagListAll(), savedList:()=>savedList(), storyBench:k=>storyBench(k), mvSheetBoxOffice:()=>mvSheetBoxOffice(), moviesData:()=>moviesData, setMovies:j=>{ moviesData=j; }, defaultShifts:()=>defaultShifts(), flagToggle:(s,on)=>flagToggle(s,on), setSaved:(m)=>{ savedMap=m; }};
 window.__hs = state; // for debugging
 window.__b59={clip:{markPlayed:(id)=>markPlayed(id), cst:(id)=>cst(id), wrapEntries:()=>wrapEntries(), air:()=>air}, weekCal:()=>weekCal, brkPoll:b59BrkPoll, brkPush:b59BrkPush, brkPaint:b59BrkPaint, tease:b59PaintTease, autoBuzz:b59AutoBuzz, caliAdd:b59CaliAdd, caliOpen:b59CaliOpen, Bricks:()=>b59Bricks, Got:()=>b59Got, Log:()=>b59Log, lock:b59Lock, gotIt:b59GotIt, undo:b59Undo, icons:b59Icons, battleTitle:b59BattleTitle, rels:b59Rels, tabsSet:b59TabsSet, boost:b59Boost, newsItems:newsItemsWithKeep, newsData:newsData, cur:()=>b59Cur, ctx:()=>scoresCtx, events:()=>weekEvents, viewProfile, setViewProfile, curNews, loadTicker:()=>loadTicker(true), syncSnap, syncApply, ticker:()=>tickerCur};
-window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
+window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
+if(window.__hsTest) Object.assign(window.__hsTest, {audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
 })();
 </script>
 </body>
