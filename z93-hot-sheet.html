@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -7271,8 +7271,9 @@ function jqPickLabel(L,R){ const le=jqLabelEmpty(L&&L.v), re=jqLabelEmpty(R&&R.v
 function jqPickItem(k,L,R){ return (k.indexOf('jn:')===0 && k.indexOf('jnd:')!==0 && k.indexOf('jns:')!==0 && k.indexOf('jnw:')!==0)?jqPickSlot(L,R):jqPickLabel(L,R); }
 function jqSyncSnap(m){ const data=jqLoad();
   for(const [k,s] of Object.entries((data&&data.slots)||{})){ if(!s||typeof s!=='object'||jqSlotEmpty(s)) continue; m['jn:'+k]={name:String(s.name||''), phone:String(s.phone||''), locked:!!s.locked, lockedAt:s.lockedAt||null, edits:Array.isArray(s.edits)?s.edits.filter(Boolean):[]}; }
-  for(const [d,lab] of Object.entries((data&&data.dayLabels)||{})) if(lab!=null && String(lab).trim()) m['jnd:'+d]=String(lab);
-  for(const [sl,lab] of Object.entries((data&&data.slotLabels)||{})) if(lab!=null && String(lab).trim()) m['jns:'+sl]=String(lab);
+  /* v59p-syncfix: do not push stock day/slot labels — they forced a PUT on every device after the Jonas update */
+  for(const [d,lab] of Object.entries((data&&data.dayLabels)||{})){ const s=String(lab==null?'':lab).trim(); if(!s || s===(typeof jqDefaultDayLabel==='function'?jqDefaultDayLabel(d):'')) continue; m['jnd:'+d]=s; }
+  for(const [sl,lab] of Object.entries((data&&data.slotLabels)||{})){ const s=String(lab==null?'':lab).trim(); if(!s) continue; const plain=(typeof fmt12==='function')?fmt12(sl):sl; const def=(typeof jqDefaultSlotLabel==='function')?jqDefaultSlotLabel(sl):plain; if(s===plain || s===sl || s===def) continue; m['jns:'+sl]=s; }
   const wins=(typeof gvWins!=='undefined'&&gvWins&&gvWins['gv-jonas-brothers'])||{};
   for(const [id,o] of Object.entries(wins)) if(o&&typeof o==='object') m['jnw:'+id]={id:o.id||id, name:String(o.name||''), phone:String(o.phone||''), at:o.at||null}; }
 function jqSyncApply(kind, rest, val, del){

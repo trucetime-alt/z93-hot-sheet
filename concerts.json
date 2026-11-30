@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-11-30T16:59:11-05:00",
+ "updated": "2026-11-30T18:00:48-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 391,
  "sources": {
@@ -51,15 +51,16 @@
    },
    "The Alluvion": {
     "status": "ok",
-    "count": 5
+    "count": 10
    },
    "Little River Casino": {
     "status": "ok",
     "count": 3
    },
    "Odawa Casino": {
-    "status": "ok",
-    "count": 8
+    "status": "failed",
+    "error": "RuntimeError",
+    "count": 0
    },
    "Great Lakes Center for the Arts": {
     "status": "ok",
@@ -67,7 +68,7 @@
    },
    "Northern Express live music": {
     "status": "ok",
-    "count": 57
+    "count": 55
    },
    "Soaring Eagle": {
     "status": "no-events-in-static-page",
@@ -92,7 +93,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 197
+   "count": 156
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +102,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 194
+   "count": 152
   }
  },
  "shows": [
@@ -450,33 +451,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
-   "artist": "Yankee Station Band at Victories",
-   "title": "Yankee Station Band at Victories",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Odawa Casino · Victories Sports & Entertainment",
-   "city": "Petoskey",
-   "region": "Northern Michigan",
-   "date": "2026-12-11",
-   "time": "21:00",
-   "daysOut": 11,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/",
-   "source": "odawa",
-   "priority": 13.0,
-   "why": "local concert room",
-   "sources": [
-    "odawa"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
    "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
    "artist": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
    "title": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
@@ -557,33 +531,6 @@
    ],
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
-   "artist": "Deckhand at Victories",
-   "title": "Deckhand at Victories",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Odawa Casino · Victories Sports & Entertainment",
-   "city": "Petoskey",
-   "region": "Northern Michigan",
-   "date": "2026-12-18",
-   "time": "21:00",
-   "daysOut": 18,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
-   "source": "odawa",
-   "priority": 13.0,
-   "why": "local concert room",
-   "sources": [
-    "odawa"
-   ],
-   "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
@@ -674,6 +621,90 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-the-alluvion-jazz-series-presents-the-b-2027-01-09-the-alluvion",
+   "artist": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
+   "title": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-09",
+   "time": "19:30",
+   "daysOut": 40,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-bill-sears-quintet-2027",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-alluvion-presents-around-townes-a-tri-2027-01-16-the-alluvion",
+   "artist": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
+   "title": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-16",
+   "time": "19:30",
+   "daysOut": 47,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/around-townes-townes-van-zandt-tribute-alluvion",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-alluvion-presents-tae-the-neighborly-2027-01-22-the-alluvion",
+   "artist": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
+   "title": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-22",
+   "time": "19:30",
+   "daysOut": 53,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/tae-and-the-neighborly-jan-22-2027-alluvion",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-jesse-valenzuela-miles-zuniga-2027-01-23-city-opera-hou",
    "artist": "Jesse Valenzuela & Miles Zuniga",
    "title": "Jesse Valenzuela & Miles Zuniga",
@@ -703,6 +734,34 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
+   "artist": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
+   "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-27",
+   "time": "19:30",
+   "daysOut": 58,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-endea-owens-and-the-cookout",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-gunhild-carling-2027-02-07-city-opera-hou",
    "artist": "Gunhild Carling",
    "title": "Gunhild Carling",
@@ -726,6 +785,34 @@
    ],
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=621516~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-the-alluvion-jazz-series-presents-peter-2027-02-13-the-alluvion",
+   "artist": "The Alluvion Jazz Series Presents: Peter Erskine Trio featuring Bob Mintzer",
+   "title": "The Alluvion Jazz Series Presents: Peter Erskine Trio featuring Bob Mintzer",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-02-13",
+   "time": "19:30",
+   "daysOut": 75,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-peter-erskine-trio-bob-mintzer",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -872,33 +959,6 @@
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=666619~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=6/25/2027&",
    "onSaleStatus": "on sale now",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-tc-celtic-2026-11-30-nocturnal-bloo",
-   "artist": "TC Celtic",
-   "title": "TC Celtic",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Nocturnal Bloom Brewing",
-   "city": "Traverse City",
-   "region": "Northern Michigan",
-   "date": "2026-11-30",
-   "time": "17:30",
-   "daysOut": 0,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/tc-celtic-52/",
-   "source": "northern-express",
-   "priority": 5.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
@@ -2507,7 +2567,7 @@
     "Stella Lefty"
    ],
    "priority": 60,
-   "ageDays": 1.5,
+   "ageDays": 1.6,
    "pub": "2026-11-29",
    "old": false
   },
@@ -2520,11 +2580,11 @@
     "KATSEYE"
    ],
    "priority": 60,
-   "ageDays": 5.8,
+   "ageDays": 5.9,
    "pub": "2026-11-24",
    "old": true,
-   "alsoCovered": 1
+   "alsoCovered": 2
   }
  ],
- "tookSec": 34.2
+ "tookSec": 31.0
 }

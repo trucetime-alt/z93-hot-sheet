@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-11-30T16:59:15-05:00",
+ "updated": "2026-11-30T18:00:56-05:00",
  "today": "2026-11-30",
  "horizonDays": 60,
  "horizonEnd": "2027-01-28",
@@ -14,27 +14,26 @@
   "Community"
  ],
  "counts": {
-  "items": 183,
+  "items": 187,
   "bySource": {
    "z93-giveaways": 18,
-   "northern-express": 145,
+   "northern-express": 147,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
-   "alluvion": 5,
+   "alluvion": 9,
    "interlochen": 2,
-   "odawa": 2,
    "city-opera-house": 3
   },
   "byType": {
    "Giveaway": 6,
-   "Community": 81,
-   "Concert": 84,
+   "Community": 84,
+   "Concert": 85,
    "Contest": 12
   },
   "news": 20,
-  "flagged": 55,
-  "newSinceYesterday": 2
+  "flagged": 56,
+  "newSinceYesterday": 5
  },
  "sources": {
   "ticketmaster": {
@@ -43,9 +42,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 55,
+   "count": 56,
    "file": "concerts.json",
-   "updated": "2026-11-30T16:59:11-05:00"
+   "updated": "2026-11-30T18:00:48-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -86,7 +85,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 709,
+    "count": 712,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-11-30/2027-01-28/"
    },
    "news": {
@@ -95,11 +94,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 1,
-    "cached": 115,
+    "fetchedThisRun": 3,
+    "cached": 118,
     "max": 40
    },
-   "calendarSeries": 117
+   "calendarSeries": 120
   }
  },
  "items": [
@@ -685,37 +684,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-tc-celtic-2026-11-30-nocturnal-bloo",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "TC Celtic",
-   "date": "2026-11-30",
-   "time": "17:30",
-   "where": "Nocturnal Bloom Brewing, Traverse City",
-   "who": "TC Celtic",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/tc-celtic-52/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "cw-poets-meet-musicians-2026-11-30-middlecoast-br",
@@ -3466,6 +3434,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-gaylord-holiday-after-hours",
+   "type": "Community",
+   "tag": "giving",
+   "group": "community",
+   "title": "Gaylord Holiday After Hours",
+   "date": "2026-12-09",
+   "time": "17:00",
+   "where": "Gaylord Eagles Hall",
+   "who": "Listed by Northern Express",
+   "why": "Community giving: easy feel-good mention.",
+   "desc": "Please bring a new/unwrapped toy to donate to the Toys for Tots toy drive for additional chances to win prizes!",
+   "category": "Business/networking",
+   "price": "$5-$10",
+   "url": "https://www.northernexpress.com/calendar/2026/12/09/gaylord-holiday-after-hours-2/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-11-30T18:00:56-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T18:00:56-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-cheboygan-area-schools-holiday-choir-concert",
    "type": "Concert",
    "tag": "music",
@@ -3554,6 +3549,33 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-benzonia-academy-lecture-series-northern-michigan-christmas-",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Benzonia Academy Lecture Series: \"Northern Michigan Christmas Memories",
+   "date": "2026-12-10",
+   "time": "16:00",
+   "where": "Mills Community House, Benzonia",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "Presented by Jane Purkis. Featuring holiday reminiscences from the Benzie Area Historical Museum's collection.",
+   "category": "Other",
+   "price": "Free; donations welcome",
+   "url": "https://www.northernexpress.com/calendar/2026/12/10/benzonia-academy-lecture-series-northern-michigan-christmas-memories/",
+   "moreUrl": "https://benziemuseum.org/2026/11/17/december-10-2026-benzonia-academy-lecture-series-northern-michigan-christmas-memories/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-11-30T18:00:56-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T18:00:56-05:00",
    "onSaleSoon": false
   },
   {
@@ -3840,37 +3862,6 @@
    "ticketUrl": "",
    "sources": [
     "interlochen"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Yankee Station Band at Victories",
-   "date": "2026-12-11",
-   "time": "21:00",
-   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
-   "who": "Yankee Station Band at Victories",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/",
-   "ticketUrl": "",
-   "sources": [
-    "odawa"
    ],
    "shifts": [
     "all"
@@ -4255,6 +4246,33 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-ausable-movement-presents-holiday-showcase",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "AuSable Movement Presents: Holiday Showcase",
+   "date": "2026-12-12",
+   "time": "17:30",
+   "where": "AuSable Artisan Village Performing Arts Center, Grayling",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "A performance of all ages & dance styles.",
+   "category": "Entertainment",
+   "price": "$10",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/ausable-movement-presents-holiday-showcase/",
+   "moreUrl": "https://www.artisanvillage.org/events/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-11-30T18:00:56-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T18:00:56-05:00",
    "onSaleSoon": false
   },
   {
@@ -4899,37 +4917,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Deckhand at Victories",
-   "date": "2026-12-18",
-   "time": "21:00",
-   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
-   "who": "Deckhand at Victories",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
-   "ticketUrl": "",
-   "sources": [
-    "odawa"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-i-want-a-hippopotamus-for-christmas",
    "type": "Community",
    "tag": "holiday",
@@ -5377,6 +5364,37 @@
    "newSinceYesterday": false
   },
   {
+   "id": "cw-the-alluvion-jazz-series-presents-the-b-2027-01-09-the-alluvion",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
+   "date": "2027-01-09",
+   "time": "19:30",
+   "where": "The Alluvion, Traverse City",
+   "who": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-bill-sears-quintet-2027",
+   "ticketUrl": "",
+   "sources": [
+    "alluvion"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
+  },
+  {
    "id": "nx-winter-trails-day",
    "type": "Community",
    "tag": "holiday",
@@ -5402,6 +5420,37 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-alluvion-presents-around-townes-a-tri-2027-01-16-the-alluvion",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
+   "date": "2027-01-16",
+   "time": "19:30",
+   "where": "The Alluvion, Traverse City",
+   "who": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.thealluvion.org/tickets/around-townes-townes-van-zandt-tribute-alluvion",
+   "ticketUrl": "",
+   "sources": [
+    "alluvion"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
   },
   {
    "id": "nx-dr-martin-luther-king-jr-day-performance",
@@ -5450,6 +5499,37 @@
     "all"
    ],
    "region": "Detroit",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
+  },
+  {
+   "id": "cw-alluvion-presents-tae-the-neighborly-2027-01-22-the-alluvion",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
+   "date": "2027-01-22",
+   "time": "19:30",
+   "where": "The Alluvion, Traverse City",
+   "who": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.thealluvion.org/tickets/tae-and-the-neighborly-jan-22-2027-alluvion",
+   "ticketUrl": "",
+   "sources": [
+    "alluvion"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
    "onSale": "",
    "onSaleSoon": false,
    "announcedAt": "",
@@ -5550,6 +5630,37 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
+   "date": "2027-01-27",
+   "time": "19:30",
+   "where": "The Alluvion, Traverse City",
+   "who": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-endea-owens-and-the-cookout",
+   "ticketUrl": "",
+   "sources": [
+    "alluvion"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
   }
  ],
  "news": [
@@ -5755,15 +5866,6 @@
   }
  ],
  "flagged": [
-  {
-   "id": "cw-tc-celtic-2026-11-30-nocturnal-bloo",
-   "title": "TC Celtic",
-   "date": "2026-11-30",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/tc-celtic-52/"
-  },
   {
    "id": "cw-poets-meet-musicians-2026-11-30-middlecoast-br",
    "title": "Poets Meet Musicians",
@@ -6098,15 +6200,6 @@
    "url": "https://www.interlochen.org/events/nutcracker-2026-12-11"
   },
   {
-   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
-   "title": "Yankee Station Band at Victories",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/"
-  },
-  {
    "id": "nx-blessing-of-the-skis-snowboards",
    "title": "Blessing of The Skis & Snowboards",
    "date": "2026-12-12",
@@ -6159,15 +6252,6 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/2026/12/14/bishop-baraga-catholic-school-christmas-program/"
-  },
-  {
-   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
-   "title": "Deckhand at Victories",
-   "date": "2026-12-18",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/"
   },
   {
    "id": "cw-alluvion-presents-bob-james-disimone-2026-12-19-the-alluvion",
@@ -6233,6 +6317,24 @@
    "url": "https://www.livenation.com/event/vv1AFZkfKGkeSu99T/stella-lefty-long-way-home-tour"
   },
   {
+   "id": "cw-the-alluvion-jazz-series-presents-the-b-2027-01-09-the-alluvion",
+   "title": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
+   "date": "2027-01-09",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-bill-sears-quintet-2027"
+  },
+  {
+   "id": "cw-alluvion-presents-around-townes-a-tri-2027-01-16-the-alluvion",
+   "title": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
+   "date": "2027-01-16",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.thealluvion.org/tickets/around-townes-townes-van-zandt-tribute-alluvion"
+  },
+  {
    "id": "cw-dylan-scott-2027-01-21-the-fillmore-d",
    "title": "Dylan Scott",
    "date": "2027-01-21",
@@ -6242,6 +6344,15 @@
    "url": "https://www.livenation.com/event/vv1AFZkfIGkddZ4Or/dylan-scott"
   },
   {
+   "id": "cw-alluvion-presents-tae-the-neighborly-2027-01-22-the-alluvion",
+   "title": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
+   "date": "2027-01-22",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.thealluvion.org/tickets/tae-and-the-neighborly-jan-22-2027-alluvion"
+  },
+  {
    "id": "cw-alexandra-kay-the-one-woman-show-2027-01-23-the-fillmore-d",
    "title": "ALEXANDRA KAY - THE ONE WOMAN SHOW",
    "date": "2027-01-23",
@@ -6249,8 +6360,17 @@
     "no-description"
    ],
    "url": "https://www.livenation.com/event/vv17OZ_4GknK9x2w/alexandra-kay-the-one-woman-show"
+  },
+  {
+   "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
+   "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
+   "date": "2027-01-27",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-endea-owens-and-the-cookout"
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 3.6
+ "tookSec": 8.2
 }
