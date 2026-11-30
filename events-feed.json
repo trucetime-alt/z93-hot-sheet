@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-11-30T14:58:58-05:00",
+ "updated": "2026-11-30T16:48:11-05:00",
  "today": "2026-11-30",
  "horizonDays": 60,
  "horizonEnd": "2027-01-28",
@@ -14,27 +14,27 @@
   "Community"
  ],
  "counts": {
-  "items": 185,
+  "items": 182,
   "bySource": {
    "z93-giveaways": 18,
-   "northern-express": 143,
+   "northern-express": 144,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
-   "alluvion": 9,
+   "alluvion": 5,
    "interlochen": 2,
    "odawa": 2,
    "city-opera-house": 3
   },
   "byType": {
    "Giveaway": 6,
-   "Community": 80,
-   "Concert": 87,
+   "Community": 81,
+   "Concert": 83,
    "Contest": 12
   },
   "news": 20,
-  "flagged": 58,
-  "newSinceYesterday": 0
+  "flagged": 55,
+  "newSinceYesterday": 1
  },
  "sources": {
   "ticketmaster": {
@@ -43,9 +43,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 59,
+   "count": 55,
    "file": "concerts.json",
-   "updated": "2026-11-30T14:58:56-05:00"
+   "updated": "2026-11-30T16:48:09-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -86,7 +86,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 707,
+    "count": 708,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-11-30/2027-01-28/"
    },
    "news": {
@@ -96,10 +96,10 @@
    },
    "detailPages": {
     "fetchedThisRun": 0,
-    "cached": 113,
+    "cached": 114,
     "max": 40
    },
-   "calendarSeries": 115
+   "calendarSeries": 116
   }
  },
  "items": [
@@ -117,7 +117,7 @@
    ],
    "how": "Text the keyword given on air",
    "where": "On air · Z93 studio line",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney + Cali",
    "why": "3 pairs up for grabs; winners Mon Dec 7.",
    "desc": "Three pairs of tickets to the Jonas Brothers show, Tuesday Dec 15",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
@@ -125,9 +125,11 @@
     "z93-giveaways"
    ],
    "shifts": [
-    "all"
+    "truce",
+    "courtney",
+    "callie"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney + Cali",
    "ownerEditable": true,
    "seriesId": "gv-jonas-brothers",
    "eventDate": "2026-12-15",
@@ -756,9 +758,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -767,7 +769,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -794,7 +796,7 @@
    ],
    "how": "Text the keyword given on air",
    "where": "On air · Z93 studio line",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney + Cali",
    "why": "3 pairs up for grabs; winners Mon Dec 7.",
    "desc": "Three pairs of tickets to the Jonas Brothers show, Tuesday Dec 15",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
@@ -802,9 +804,11 @@
     "z93-giveaways"
    ],
    "shifts": [
-    "all"
+    "truce",
+    "courtney",
+    "callie"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney + Cali",
    "ownerEditable": true,
    "seriesId": "gv-jonas-brothers",
    "eventDate": "2026-12-15",
@@ -989,9 +993,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -1000,7 +1004,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -1027,7 +1031,7 @@
    ],
    "how": "Text the keyword given on air",
    "where": "On air · Z93 studio line",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney + Cali",
    "why": "3 pairs up for grabs; winners Mon Dec 7.",
    "desc": "Three pairs of tickets to the Jonas Brothers show, Tuesday Dec 15",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
@@ -1035,9 +1039,11 @@
     "z93-giveaways"
    ],
    "shifts": [
-    "all"
+    "truce",
+    "courtney",
+    "callie"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney + Cali",
    "ownerEditable": true,
    "seriesId": "gv-jonas-brothers",
    "eventDate": "2026-12-15",
@@ -1137,9 +1143,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -1148,7 +1154,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -1175,7 +1181,7 @@
    ],
    "how": "Text the keyword given on air",
    "where": "On air · Z93 studio line",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney + Cali",
    "why": "3 pairs up for grabs; winners Mon Dec 7.",
    "desc": "Three pairs of tickets to the Jonas Brothers show, Tuesday Dec 15",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
@@ -1183,9 +1189,11 @@
     "z93-giveaways"
    ],
    "shifts": [
-    "all"
+    "truce",
+    "courtney",
+    "callie"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney + Cali",
    "ownerEditable": true,
    "seriesId": "gv-jonas-brothers",
    "eventDate": "2026-12-15",
@@ -1472,9 +1480,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -1483,7 +1491,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -1510,7 +1518,7 @@
    ],
    "how": "Text the keyword given on air",
    "where": "On air · Z93 studio line",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney + Cali",
    "why": "3 pairs up for grabs; winners Mon Dec 7.",
    "desc": "Three pairs of tickets to the Jonas Brothers show, Tuesday Dec 15",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
@@ -1518,9 +1526,11 @@
     "z93-giveaways"
    ],
    "shifts": [
-    "all"
+    "truce",
+    "courtney",
+    "callie"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney + Cali",
    "ownerEditable": true,
    "seriesId": "gv-jonas-brothers",
    "eventDate": "2026-12-15",
@@ -2200,9 +2210,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -2211,7 +2221,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -3313,7 +3323,7 @@
    "activations": [],
    "how": "",
    "where": "On air · Z93",
-   "who": "Truce",
+   "who": "AJ + Courtney + Cali",
    "why": "Pick and announce the 3 Jonas Brothers winners.",
    "desc": "Pick and announce the 3 Jonas Brothers winners.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
@@ -3321,9 +3331,11 @@
     "z93-giveaways"
    ],
    "shifts": [
-    "all"
+    "truce",
+    "courtney",
+    "callie"
    ],
-   "owner": "Truce",
+   "owner": "AJ + Courtney + Cali",
    "ownerEditable": true,
    "seriesId": "gv-jonas-brothers",
    "firstSeen": "2026-11-30T14:58:58-05:00",
@@ -3341,9 +3353,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -3352,7 +3364,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -3375,9 +3387,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -3386,7 +3398,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -3520,9 +3532,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -3531,7 +3543,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -3708,9 +3720,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -3719,7 +3731,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -3858,9 +3870,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -3869,7 +3881,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -3961,6 +3973,36 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-blessing-of-the-skis-snowboards",
+   "type": "Community",
+   "tag": "local",
+   "group": "community",
+   "title": "Blessing of The Skis & Snowboards",
+   "date": "2026-12-12",
+   "time": "11:00",
+   "where": "The Highlands, Main Lodge Back Lawn, Harbor Springs",
+   "who": "Listed by Northern Express",
+   "why": "Community happening up north.",
+   "desc": "",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/blessing-of-the-skis-snowboards/",
+   "moreUrl": "https://www.highlandsharborsprings.com/events/holidays-at-the-highlands",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T16:40:50-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T16:40:50-05:00",
    "onSaleSoon": false
   },
   {
@@ -4577,9 +4619,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -4588,7 +4630,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -4611,9 +4653,9 @@
    "activations": [],
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Crosstalk",
-   "who": "Truce + Courtney",
+   "who": "AJ + Courtney",
    "why": "Announce it and call today's daily winner.",
-   "desc": "From Courtney Rehmer, Nov 16. Chris wants Truce and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
+   "desc": "From Courtney Rehmer, Nov 16. Chris wants AJ and Courtney to use the Cross Talk segment to announce it and maybe call the daily winner. End date, prize, keyword and mechanics are TBD — set them here when you know.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -4622,7 +4664,7 @@
     "truce",
     "courtney"
    ],
-   "owner": "Truce + Courtney",
+   "owner": "AJ + Courtney",
    "ownerEditable": true,
    "seriesId": "gv-secret-santa",
    "series": {
@@ -5308,37 +5350,6 @@
    "newSinceYesterday": false
   },
   {
-   "id": "cw-the-alluvion-jazz-series-presents-the-b-2027-01-09-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
-   "date": "2027-01-09",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-bill-sears-quintet-2027",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-winter-trails-day",
    "type": "Community",
    "tag": "holiday",
@@ -5364,37 +5375,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-alluvion-presents-around-townes-a-tri-2027-01-16-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
-   "date": "2027-01-16",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/around-townes-townes-van-zandt-tribute-alluvion",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "nx-dr-martin-luther-king-jr-day-performance",
@@ -5443,37 +5423,6 @@
     "all"
    ],
    "region": "Detroit",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-alluvion-presents-tae-the-neighborly-2027-01-22-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
-   "date": "2027-01-22",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/tae-and-the-neighborly-jan-22-2027-alluvion",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
    "onSale": "",
    "onSaleSoon": false,
    "announcedAt": "",
@@ -5574,37 +5523,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
-   "date": "2027-01-27",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-endea-owens-and-the-cookout",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   }
  ],
  "news": [
@@ -6162,6 +6080,15 @@
    "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/"
   },
   {
+   "id": "nx-blessing-of-the-skis-snowboards",
+   "title": "Blessing of The Skis & Snowboards",
+   "date": "2026-12-12",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/blessing-of-the-skis-snowboards/"
+  },
+  {
    "id": "cw-grand-rapids-caroling-company-2026-12-12-little-river-c",
    "title": "Grand Rapids Caroling Company",
    "date": "2026-12-12",
@@ -6279,24 +6206,6 @@
    "url": "https://www.livenation.com/event/vv1AFZkfKGkeSu99T/stella-lefty-long-way-home-tour"
   },
   {
-   "id": "cw-the-alluvion-jazz-series-presents-the-b-2027-01-09-the-alluvion",
-   "title": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
-   "date": "2027-01-09",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-bill-sears-quintet-2027"
-  },
-  {
-   "id": "cw-alluvion-presents-around-townes-a-tri-2027-01-16-the-alluvion",
-   "title": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
-   "date": "2027-01-16",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/around-townes-townes-van-zandt-tribute-alluvion"
-  },
-  {
    "id": "cw-dylan-scott-2027-01-21-the-fillmore-d",
    "title": "Dylan Scott",
    "date": "2027-01-21",
@@ -6306,15 +6215,6 @@
    "url": "https://www.livenation.com/event/vv1AFZkfIGkddZ4Or/dylan-scott"
   },
   {
-   "id": "cw-alluvion-presents-tae-the-neighborly-2027-01-22-the-alluvion",
-   "title": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
-   "date": "2027-01-22",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/tae-and-the-neighborly-jan-22-2027-alluvion"
-  },
-  {
    "id": "cw-alexandra-kay-the-one-woman-show-2027-01-23-the-fillmore-d",
    "title": "ALEXANDRA KAY - THE ONE WOMAN SHOW",
    "date": "2027-01-23",
@@ -6322,17 +6222,8 @@
     "no-description"
    ],
    "url": "https://www.livenation.com/event/vv17OZ_4GknK9x2w/alexandra-kay-the-one-woman-show"
-  },
-  {
-   "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
-   "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
-   "date": "2027-01-27",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-endea-owens-and-the-cookout"
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.7
+ "tookSec": 1.9
 }

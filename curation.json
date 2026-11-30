@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Editable curation config for the Hot Sheet news rows. 'icons' is the at-a-glance icon map (lowest priority number wins; at most 'max' icons per row). 'rules' are case-insensitive regexes tested against a story's title and summary. 'tagMap' maps the curator's own tags (ticker.json tag/tags) to an icon key. 'hot' = how many sources make a story trending. 'new' = shown when the story wasn't on this device at your last visit and is at most newHours old. Change icons, wording or rules here; no code change needed. 'pinTopics' = stories matching 'match' get the 'boost' and a label chip and sit at the top (e.g. Stags day). 'suppressTopics' = stories matching 'match' are dropped from the feed (e.g. don't rehash Truce's own Ironman story). Both are regexes, case-insensitive.",
+ "note": "Editable curation config for the Hot Sheet news rows. 'icons' is the at-a-glance icon map (lowest priority number wins; at most 'max' icons per row). 'rules' are case-insensitive regexes tested against a story's title and summary. 'tagMap' maps the curator's own tags (ticker.json tag/tags) to an icon key. 'hot' = how many sources make a story trending. 'new' = shown when the story wasn't on this device at your last visit and is at most newHours old. Change icons, wording or rules here; no code change needed. 'pinTopics' = stories matching 'match' get the 'boost' and a label chip and sit at the top (e.g. Stags day). 'suppressTopics' = stories matching 'match' are dropped from the feed (e.g. don't rehash AJ's own Ironman story). Both are regexes, case-insensitive.",
  "max": 2,
  "newHours": 12,
  "hot": {
@@ -103,7 +103,7 @@
  "suppressTopics": [
   {
    "id": "ironman",
-   "label": "Ironman (Truce's own story; don't rehash)",
+   "label": "Ironman (AJ's own story; don't rehash)",
    "match": "\\b(ironman|iron man (?:triathlon|race|finisher|world championship|competitor))\\b"
   }
  ],

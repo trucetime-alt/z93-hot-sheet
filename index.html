@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -2076,7 +2076,7 @@ const fmtStamp=iso=>new Date(iso).toLocaleString([], {weekday:'short',month:'sho
 const uid=()=>Math.random().toString(36).slice(2,9);
 const clone=o=>JSON.parse(JSON.stringify(o));
 function lsGet(k,def){ try{ const v=JSON.parse(LS.getItem(k)); return v==null?def:v; }catch(e){ return def; } }
-/* never add hs:gvWins or hs:jonasQual or hs:audioPins:<profileId> — those stay on this device and must never sync */
+/* v59p-jonassync: never put the hs:gvWins blob, the hs:jonasQual blob, or hs:audioPins:<profileId> in the shared bin. Jonas qualifier slots/labels (names, phones, locks) and Jonas winners sync as jn:/jnd:/jns:/jnw: keys. Other giveaway winners stay on this device. */
 const SYNC_KEYS=new Set(['hs:flags','hs:manualPlays','hs:caliQueue','hs:calSong','hs:bricks','hs:gotit','hs:readlog','hs:chase','hs:songLocks','hs:r1Skip','hs:spLocal','hs:cdLocal','hs:reads','hs:clipState','hs:stLocal','hs:linerUsed','hs:air','hs:saved','hs:holds','hs:gvLocal','hs:guLocal','hs:guMentions','hs:weekCal','hs:songPicks','hs:buzzRemix','hs:storyRemix','hs:moviePicks','hs:remix','hs:storyKeep','hs:tabByProfile','hs:openerDraft','hs:studioqRemix','hs:studioqPins','hs:studioqHits','hs:evState']);
 function lsSet(k,v){ try{ LS.setItem(k,JSON.stringify(v)); }catch(e){} if(SYNC_KEYS.has(k) && window.__hsSyncSoon) window.__hsSyncSoon(); }
 function h(tag, attrs={}, ...kids){ const e=document.createElement(tag);
@@ -2120,7 +2120,17 @@ function studioRe(){ const d=String(spSettings().studioLine||'').replace(/\D/g,'
   return new RegExp('\\(?'+d.slice(0,3)+'\\)?[-.\\s]?'+d.slice(3,6)+'[-.\\s]?'+d.slice(6)+'(?!\\d)','g'); }
 const WEATHER_RE=/\b(weather|forecast|snow\w*|rain\w*|temps?|temperature|advisory|wind ?chill|sleet|storms?|sunny|cloudy)\b/i;
 function logSp(what, note){ spLog.unshift({at:new Date().toISOString(), what, note:note||''}); spLog=spLog.slice(0,400); lsSet('hs:spLog', spLog); }
-const SHIFT_DEFAULTS=[{id:'truce',name:'Truce',start:'00:00',end:'10:00'},{id:'courtney',name:'Courtney',start:'10:00',end:'14:00'},{id:'callie',name:'Cali',start:'14:00',end:'19:00'}];
+function ajVisible(s){ s=String(s==null?'':s); if(!s) return s;
+  s=s.replace(/Truce\s*\+\s*Courtney\s*\+\s*Cali/g,'AJ + Courtney + Cali');
+  s=s.replace(/Truce\s+and\s+Courtney\s+and\s+Cali/gi,'AJ, Courtney and Cali');
+  s=s.replace(/Truce\s*\+\s*Courtney/g,'AJ + Courtney');
+  s=s.replace(/Truce\s+and\s+Courtney/gi,'AJ and Courtney');
+  s=s.replace(/\bTruce's\b/g,"AJ's");
+  s=s.replace(/\bTruce\b/g,'AJ');
+  return s; }   /* v59p-ajname: visible "Truce" always renders as AJ; ids stay truce */
+function evIsJonas(it){ const id=String((it&&(it.seriesId||it.id))||''); return id.indexOf('gv-jonas-brothers')===0; }
+function evAjOwner(raw, it){ const mapped=ajVisible(raw||''); if(evIsJonas(it)){ const n=mapped.replace(/\s+/g,' ').trim(); if(!n || n==='AJ + Courtney' || /^Truce/.test(String(raw||'').trim())) return 'AJ + Courtney + Cali'; } return mapped; }
+const SHIFT_DEFAULTS=[{id:'truce',name:'AJ',start:'00:00',end:'10:00'},{id:'courtney',name:'Courtney',start:'10:00',end:'14:00'},{id:'callie',name:'Cali',start:'14:00',end:'19:00'}];
 function normHm(v, fb){ const m=String(v==null||v===''?(fb||''):v).trim().match(/^(\d{1,2}):(\d{2})/); if(!m) return fb||'00:00';
   return String(Math.min(23,Math.max(0,+m[1]))).padStart(2,'0')+':'+m[2]; }
 function hmMin(hm){ const [H,M]=normHm(hm,'00:00').split(':').map(Number); return H*60+M; }
@@ -2130,7 +2140,7 @@ function defaultShifts(){
   const ov=(typeof stOv!=='undefined' && stOv && stOv.settings && Array.isArray(stOv.settings.shifts) && stOv.settings.shifts.length)?stOv.settings.shifts:null;
   const src=ov||pub;
   return src.map((s,i)=>({id:String(s.id||('shift-'+i)).replace(/[^a-z0-9_-]/gi,'')||('shift-'+i),
-    name:(n=>(String(s.id||'')==='callie' && /^callie$/i.test(n))?'Cali':n)(String(s.name||'Shift '+(i+1)).trim()||('Shift '+(i+1))),   // v59p-chunk2: display Cali; id stays callie
+    name:(n=>{ n=String(n||'').trim(); if(String(s.id||'')==='callie' && /^callie$/i.test(n)) return 'Cali'; if(String(s.id||'')==='truce' && /^truce$/i.test(n)) return 'AJ'; return (typeof ajVisible==='function'?ajVisible(n):n); })(String(s.name||'Shift '+(i+1)).trim()||('Shift '+(i+1))),   // v59p-chunk2: display Cali; id stays callie. v59p-ajname: display AJ; id stays truce
     start:normHm(s.start, i?'': '00:00'), end:normHm(s.end, i?'19:00':'10:00')}))
     .map((s,i,a)=>{ if(!s.start) s.start=i?a[i-1].end:'00:00'; return s; })
     .sort((a,b)=>hmMin(a.start)-hmMin(b.start));
@@ -3681,7 +3691,7 @@ function openSpEditor(){
     for(const sp of activeSponsors()) box.append(h('div',{className:'ed'}, h('div',{style:'font-weight:900'}, (sp.icon||'')+' '+sp.name), tickButton(sp, ()=>draw())));
     box.append(h('label',{},'Reads grow bigger at (ET, first shift)'),
       h('input',{type:'time', value:set.earlyAt||'07:00', on:{input:e=>set.earlyAt=e.target.value}}),
-      h('div',{className:'hint'},'For the first weekday shift (Truce, ending 10 AM by default). Later shifts use the same pattern counting back from their end — with these defaults, bigger 3 hours before the end and a banner 1 hour before.'),
+      h('div',{className:'hint'},'For the first weekday shift (AJ, ending 10 AM by default). Later shifts use the same pattern counting back from their end — with these defaults, bigger 3 hours before the end and a banner 1 hour before.'),
       h('label',{},'Full flashing banner from (ET, first shift)'),
       h('input',{type:'time', value:set.deadline||'09:00', on:{input:e=>set.deadline=e.target.value}}),
       h('label',{},'Off days: no nagging (one per line: YYYY-MM-DD name). Weekends are always off.'),
@@ -4193,7 +4203,7 @@ function openWeekCalDetail(it){
   body.append(h('div',{className:'wctype'}, it.type||'event'));
   body.append(h('h3',{}, (it.icon?it.icon+' ':'')+(it.title||'')));
   const when=(typeof nice==='function'?nice(it.date):it.date)+(it.time?' · '+weekCalRange(it):'');
-  body.append(h('div',{}, when+(it.onlyShift?' · '+it.onlyShift+' shift':'')));
+  body.append(h('div',{}, when+(it.onlyShift?' · '+(typeof showTabLabel==='function'?showTabLabel(it.onlyShift):it.onlyShift)+' shift':'')));
   if(it.note) body.append(h('p',{}, it.note.replace(/\{line\}/g,'231-929-4487')));
   if(it.url) body.append(h('p',{}, h('a',{href:it.url, target:'_blank', rel:'noopener'}, 'Open link ↗')));
   body.append(h('div',{className:'rowb'}, h('button',{type:'button', on:{click:()=>box.classList.remove('on')}}, 'Close')));
@@ -4222,7 +4232,7 @@ function openWeekCalEditor(){
       const typeSel=h('select',{on:{input:e=>it.type=e.target.value}});
       types.forEach(t=>{ const o=document.createElement('option'); o.value=t; o.textContent=t; o.selected=(it.type||'event')===t; typeSel.append(o); });
       const shiftSel=h('select',{on:{input:e=>it.onlyShift=e.target.value}});
-      [['','Any / all-day'],['truce','AJ / Truce'],['courtney','Courtney'],['callie','Cali']].forEach(([v,lab])=>{ const o=document.createElement('option'); o.value=v; o.textContent=lab; o.selected=(it.onlyShift||'')===v; shiftSel.append(o); });
+      [['','Any / all-day'],['truce','AJ'],['courtney','Courtney'],['callie','Cali']].forEach(([v,lab])=>{ const o=document.createElement('option'); o.value=v; o.textContent=lab; o.selected=(it.onlyShift||'')===v; shiftSel.append(o); });
       ed.append(h('div',{className:'ed', 'data-wc':it.id},
         h('label',{},'Whose entry'), ownSel,
         h('label',{},'Type'), typeSel,
@@ -6456,6 +6466,8 @@ handleShareLaunch();
 const SYNC_API='https://extendsclass.com/api/json-storage/bin';
 var syncRetryN=0, syncRetryT=null;
 var syncCfg=lsGet('hs:sync', null); var syncMeta=lsGet('hs:syncMeta', {stamps:{}, last:{}}); var syncBusy=false, syncAgain=false, syncT=null;
+function syncAllowPhoneKey(k){ return typeof k==='string' && (k.indexOf('jn:')===0 || k.indexOf('jnw:')===0); }   /* v59p-jonassync */
+function syncStringify(body){ function walk(v, allow){ if(v==null || typeof v!=='object') return v; if(Array.isArray(v)) return v.map(x=>walk(x, allow)); const out={}; for(const [k,val] of Object.entries(v)){ if(k==='phone' && !allow) continue; out[k]=walk(val, allow || syncAllowPhoneKey(k)); } return out; } return JSON.stringify(walk(body, false)); }
 function syncSnap(){ const m={};
   for(const [id,o] of Object.entries(spOv.items||{})) m['sp:'+id]=o;
   for(const [k,v] of Object.entries(spOv.settings||{})) if(v!=null) m['ss:'+k]=v;
@@ -6470,9 +6482,10 @@ function syncSnap(){ const m={};
   for(const [id,o] of Object.entries((typeof savedMap!=='undefined'&&savedMap)||{})) m['sv:'+id]=o;
   for(const [d,r] of Object.entries((typeof holds!=='undefined'&&holds)||{})) for(const [id,o] of Object.entries(r||{})) m['hd:'+d+':'+id]=o;
   for(const [id,o] of Object.entries((typeof gvOv!=='undefined'&&gvOv&&gvOv.items)||{})) m['gv:'+id]=o;
-  /* giveaway winners (names + phone numbers) stay on this device: never put in the shared bin */
-  /* Jonas qualifier names + phones (hs:jonasQual) stay on this device: never put in the shared bin */
+  /* v59p-jonassync: other giveaway winners (hs:gvWins / gw:) stay on this device: never put in the shared bin */
+  /* Jonas qualifier names+phones+locks+labels and Jonas winners flatten to jn:/jnd:/jns:/jnw: below; never the hs:jonasQual blob */
   /* Trending audio pins (hs:audioPins:<profileId>) stay on this device, per host: never put in the shared bin, no who/when */
+  if(typeof jqSyncSnap==='function') jqSyncSnap(m);   /* v59p-jonassync */
   for(const [id,o] of Object.entries(b59Chase||{})) m['ch:'+id]=o;
   for(const [pf,r] of Object.entries((typeof b59MP!=='undefined'&&b59MP)||{})) for(const [id,o] of Object.entries(r||{})) m['mpl:'+pf+':'+id]=o;
   for(const [id,o] of Object.entries((typeof b59CQ!=='undefined'&&b59CQ)||{})) m['cq:'+id]=o;
@@ -6508,6 +6521,7 @@ function syncSnap(){ const m={};
 function syncApply(key, val){ const del=(val==='~'||val===undefined); const i=key.indexOf(':'); const kind=key.slice(0,i), rest=key.slice(i+1);
   const two=()=>{ const j=rest.indexOf(':'); return [rest.slice(0,j), rest.slice(j+1)]; };
   if((kind==='evp'||kind==='evh'||kind==='evo') && typeof evSyncApply==='function'){ evSyncApply(kind, rest, val, del); return; }   /* evRebuild */
+  if((kind==='jn'||kind==='jnd'||kind==='jns'||kind==='jnw') && typeof jqSyncApply==='function'){ jqSyncApply(kind, rest, val, del); return; }   /* v59p-jonassync */
   if(kind==='sp'){ spOv.items=spOv.items||{}; if(del) delete spOv.items[rest]; else spOv.items[rest]=val; }
   else if(kind==='ss'){ spOv.settings=spOv.settings||{}; if(del) delete spOv.settings[rest]; else spOv.settings[rest]=val; }
   else if(kind==='cd'){ cdOv.items=cdOv.items||{}; if(del) delete cdOv.items[rest]; else cdOv.items[rest]=val; }
@@ -6526,7 +6540,7 @@ function syncApply(key, val){ const del=(val==='~'||val===undefined); const i=ke
   else if(kind==='cq'){ b59CQ=b59CQ||{}; if(del) delete b59CQ[rest]; else b59CQ[rest]=val; try{ LS.setItem('hs:caliQueue', JSON.stringify(b59CQ)); }catch(e){} if(typeof renderView==='function' && /^cal_/.test(state.tab||'')) setTimeout(renderView,0); }
   else if(kind==='csg'){ b59CSong=b59CSong||{}; if(del) delete b59CSong[rest]; else b59CSong[rest]=val; try{ LS.setItem('hs:calSong', JSON.stringify(b59CSong)); }catch(e){} }
   else if(kind==='pair'){ /* informational: other devices only read it */ }
-  else if(kind==='gw'){ /* winners are device-local: ignore anything a bin may still carry */ }
+  else if(kind==='gw'){ /* other giveaway winners stay device-local: ignore leftover gw: keys */ }
   else if(kind==='gu'){ guOv=guOv||{items:{}}; guOv.items=guOv.items||{}; if(del) delete guOv.items[rest]; else guOv.items[rest]=val; }
   else if(kind==='sk'){ const [d,id]=two(); songPicks=songPicks||{}; songPicks[d]=songPicks[d]||{}; if(del) delete songPicks[d][id]; else songPicks[d][id]=val; if(!Object.keys(songPicks[d]).length) delete songPicks[d]; }
   else if(kind==='bx'){ const [d,id]=two(); buzzRemix=buzzRemix||{}; buzzRemix[d]=buzzRemix[d]||{}; if(del) delete buzzRemix[d][id]; else buzzRemix[d][id]=val; if(!Object.keys(buzzRemix[d]).length) delete buzzRemix[d]; }
@@ -6569,7 +6583,7 @@ var __hsSyncReqHook=null;
 async function syncReq(method, body){ if(typeof __hsSyncReqHook==='function') return __hsSyncReqHook(method, body);
   const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),15000);
   try{ const r=await fetch(SYNC_API+(method==='POST'?'':'/'+syncCfg.id), {method, signal:ctl.signal, cache:'no-store',
-      headers:Object.assign({'Security-key':syncCfg.key}, body?{'Content-Type':'application/json'}:{}, method==='POST'?{'Private':'true'}:{}), body:body?JSON.stringify(body, (k,v)=>k==='phone'?undefined:v):undefined});   // last line of defense: no 'phone' field ever leaves the device
+      headers:Object.assign({'Security-key':syncCfg.key}, body?{'Content-Type':'application/json'}:{}, method==='POST'?{'Private':'true'}:{}), body:body?syncStringify(body):undefined});   // v59p-jonassync: strip phone everywhere except jn:/jnw: Jonas records
     const txt=await r.text(); if(!r.ok) throw new Error('HTTP '+r.status); return txt?parseLoose(txt):null; } finally{ clearTimeout(tm); } }
 function syncPrune(items){ const cut=new Date(Date.now()-21*864e5).toISOString().slice(0,10);
   for(const k of Object.keys(items)){ const m=k.match(/^(rd|cl|lu|ai|hd|sk|bx|sx|mp|gm|rx|od|bk|gi|rl):(\d{4}-\d{2}-\d{2})(?:#[^:]+)?(?::|$)/); if(m && m[2]<cut) delete items[k]; } return items; }
@@ -6579,13 +6593,18 @@ async function syncNow(){
   try{
     syncMark(); const local=syncLocalDoc(); const remote=((await syncReq('GET'))||{}).items||{};
     const merged={}; let pushNeeded=false, pulled=0; const pulledWriters=[];
-    for(const k of Object.keys(remote)) if(k.indexOf('gw:')===0 || k.indexOf('jq:')===0 || k==='hs:jonasQual' || k.indexOf('jonasQual')>=0 || k==='hs:audioPins' || k.indexOf('hs:audioPins:')===0 || k.indexOf('audioPins')>=0 || k.indexOf('ap:')===0){ delete remote[k]; pushNeeded=true; }   // scrub winner/qualifier phones from the bin if an older build left any
+    for(const k of Object.keys(remote)) if(k.indexOf('gw:')===0 || k.indexOf('jq:')===0 || k==='hs:jonasQual' || k.indexOf('jonasQual')>=0 || k==='hs:audioPins' || k.indexOf('hs:audioPins:')===0 || k.indexOf('audioPins')>=0 || k.indexOf('ap:')===0){ delete remote[k]; pushNeeded=true; }   // scrub leftover gw:/jq:/hs:jonasQual/audioPins from older builds; do not scrub jn:/jnd:/jns:/jnw:
     for(const k of Object.keys(local)) if(k.indexOf('gw:')===0 || k.indexOf('jq:')===0 || k==='hs:jonasQual' || k.indexOf('jonasQual')>=0 || k==='hs:audioPins' || k.indexOf('hs:audioPins:')===0 || k.indexOf('audioPins')>=0 || k.indexOf('ap:')===0) delete local[k];
     for(const k of new Set([...Object.keys(local), ...Object.keys(remote)])){ const L=local[k], R=remote[k];
+      if((k.indexOf('jn:')===0 || k.indexOf('jnd:')===0 || k.indexOf('jns:')===0) && typeof jqPickItem==='function'){
+        const pick=jqPickItem(k,L,R); if(!pick) continue; merged[k]=pick;
+        const fromRemote=!!(R && pick===R);
+        if(fromRemote && (!L || JSON.stringify(L.v)!==JSON.stringify(pick.v))){ syncApply(k, pick.v); pulled++; if(pick.w||pick.d) pulledWriters.push({k,t:pick.t,w:pick.w,d:pick.d}); }
+        if(!fromRemote && R!==pick) pushNeeded=true; continue; }
       if(R && (!L || R.t>=L.t)){ merged[k]=R; if(!L || JSON.stringify(L.v)!==JSON.stringify(R.v)){ syncApply(k, R.v); pulled++; if(R.w||R.d) pulledWriters.push({k,t:R.t,w:R.w,d:R.d}); } }
       else { merged[k]=L; pushNeeded=true; } }
     syncPrune(merged);
-    if(pulled){ if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); LS.setItem('hs:spLocal', JSON.stringify(spOv)); LS.setItem('hs:cdLocal', JSON.stringify(cdOv)); LS.setItem('hs:reads', JSON.stringify(reads)); LS.setItem('hs:clipState', JSON.stringify(clipState)); LS.setItem('hs:stLocal', JSON.stringify(stOv)); LS.setItem('hs:linerUsed', JSON.stringify(linerUsed)); LS.setItem('hs:air', JSON.stringify(air)); LS.setItem('hs:saved', JSON.stringify(savedMap)); LS.setItem('hs:holds', JSON.stringify(holds)); LS.setItem('hs:gvLocal', JSON.stringify(gvOv)); LS.setItem('hs:guLocal', JSON.stringify(guOv||{items:{}})); LS.setItem('hs:songPicks', JSON.stringify(songPicks)); LS.setItem('hs:buzzRemix', JSON.stringify(buzzRemix)); LS.setItem('hs:storyRemix', JSON.stringify(storyRemix||{})); LS.setItem('hs:moviePicks', JSON.stringify(moviePicks||{})); LS.setItem('hs:guMentions', JSON.stringify(guMentions||{})); LS.setItem('hs:weekCal', JSON.stringify(weekCal||{items:{},hidden:{}})); LS.setItem('hs:remix', JSON.stringify(remixSt||{})); LS.setItem('hs:storyKeep', JSON.stringify(storyKeep||{pins:{},saves:{}})); LS.setItem('hs:flags', JSON.stringify(hsFlags||{})); LS.setItem('hs:studioqRemix', JSON.stringify(studioqRemix||{})); LS.setItem('hs:studioqPins', JSON.stringify(studioqPins||{})); LS.setItem('hs:studioqHits', JSON.stringify(studioqHits||{events:[]})); }
+    if(pulled){ if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); LS.setItem('hs:spLocal', JSON.stringify(spOv)); LS.setItem('hs:cdLocal', JSON.stringify(cdOv)); LS.setItem('hs:reads', JSON.stringify(reads)); LS.setItem('hs:clipState', JSON.stringify(clipState)); LS.setItem('hs:stLocal', JSON.stringify(stOv)); LS.setItem('hs:linerUsed', JSON.stringify(linerUsed)); LS.setItem('hs:air', JSON.stringify(air)); LS.setItem('hs:saved', JSON.stringify(savedMap)); LS.setItem('hs:holds', JSON.stringify(holds)); LS.setItem('hs:gvLocal', JSON.stringify(gvOv)); LS.setItem('hs:guLocal', JSON.stringify(guOv||{items:{}})); LS.setItem('hs:songPicks', JSON.stringify(songPicks)); LS.setItem('hs:buzzRemix', JSON.stringify(buzzRemix)); LS.setItem('hs:storyRemix', JSON.stringify(storyRemix||{})); LS.setItem('hs:moviePicks', JSON.stringify(moviePicks||{})); LS.setItem('hs:guMentions', JSON.stringify(guMentions||{})); LS.setItem('hs:weekCal', JSON.stringify(weekCal||{items:{},hidden:{}})); LS.setItem('hs:remix', JSON.stringify(remixSt||{})); LS.setItem('hs:storyKeep', JSON.stringify(storyKeep||{pins:{},saves:{}})); LS.setItem('hs:flags', JSON.stringify(hsFlags||{})); LS.setItem('hs:studioqRemix', JSON.stringify(studioqRemix||{})); LS.setItem('hs:studioqPins', JSON.stringify(studioqPins||{})); LS.setItem('hs:studioqHits', JSON.stringify(studioqHits||{events:[]})); if(typeof jqLoad==='function'){ try{ LS.setItem('hs:jonasQual', JSON.stringify(jqLoad())); }catch(e){} } try{ LS.setItem('hs:gvWins', JSON.stringify(gvWins||{})); }catch(e){} }
     if(pulled){ try{ b59ClipMigrate(); }catch(e){} }
     syncMeta.stamps=Object.fromEntries(Object.entries(merged).map(([k,x])=>[k,x.t]));
     syncMeta.writers=syncMeta.writers||{};
@@ -6594,7 +6613,7 @@ async function syncNow(){
     if(pulledWriters.length && typeof hsAjNoteFromPulled==='function') hsAjNoteFromPulled(pulledWriters);
     if(pushNeeded) await syncReq('PUT', {app:'z93-hot-sheet', v:1, at:new Date().toISOString(), items:merged});
     syncCfg.lastOk=Date.now(); syncCfg.err=''; lsSet('hs:sync', syncCfg); syncRetryN=0; clearTimeout(syncRetryT);
-    if(pulled){ refreshSponsorUI(true); renderCountdowns(); if(state.tab==='liners'||state.tab==='wrap'||state.tab==='saved'||state.tab==='clips'||state.tab==='cross'||state.tab==='vibe'||state.tab==='mood'||state.tab==='flash'||state.tab==='buzz'||state.tab==='lifestyle'||state.tab==='battle'||state.tab==='movies'||state.tab==='news') rerender(); }
+    if(pulled){ refreshSponsorUI(true); renderCountdowns(); if(typeof jqOpen!=='undefined'&&jqOpen&&typeof renderJonasQual==='function') renderJonasQual(); if(state.tab==='liners'||state.tab==='wrap'||state.tab==='saved'||state.tab==='clips'||state.tab==='cross'||state.tab==='vibe'||state.tab==='mood'||state.tab==='flash'||state.tab==='buzz'||state.tab==='lifestyle'||state.tab==='battle'||state.tab==='movies'||state.tab==='news') rerender(); }
   }catch(e){ syncCfg.err=String(e.message||e); lsSet('hs:sync', syncCfg); syncRetryN=Math.min(syncRetryN+1,6); clearTimeout(syncRetryT); syncRetryT=setTimeout(syncNow, Math.min(5000*Math.pow(2,syncRetryN-1), 60000)); }   // auto-retry with backoff
   syncBusy=false; renderSyncState(); if(syncAgain){ syncAgain=false; syncNow(); } }
 window.__hsSyncSoon=()=>{ if(!syncCfg) return; syncMark(); clearTimeout(syncT); syncT=setTimeout(syncNow, 1500); };
@@ -6720,7 +6739,7 @@ function openSync(){ const b=$('#syncBody'); b.innerHTML='';
       h('div',{className:'rowb'}, h('button',{type:'button', on:{click:async()=>{ try{ await navigator.clipboard.writeText(syncCode()); toast('Sync code copied'); }catch(e){ code.select(); } }}}, '📋 Copy code'),
         h('button',{type:'button', on:{click:()=>syncNow()}}, '⟳ Sync now')),
       h('div',{className:'hint', id:'syncStatus'}),
-      h('p',{className:'hint'}, 'Easiest: use your station links (one tap, no typing). Backup: ☰ Menu → Sync devices → paste this code → Join. Treat it like a password: anyone with it can change these lists. Giveaway winner names and phone numbers never sync.'),
+      h('p',{className:'hint'}, 'Easiest: use your station links (one tap, no typing). Backup: ☰ Menu → Sync devices → paste this code → Join. Treat it like a password: anyone with it can change these lists. Jonas qualifier names and phone numbers sync across your devices. Other giveaway winners stay on this device.'),
       h('div',{className:'rowb'}, h('button',{type:'button', className:'danger', on:{click:syncOff}}, 'Turn off on this device')));
   } else {
     const inp=h('input',{type:'text', placeholder:'HS1-… or paste the link', 'aria-label':'Sync code or link from your other device', autocapitalize:'off', autocomplete:'off', spellcheck:false});
@@ -6881,7 +6900,7 @@ function inlineClipBtn(c){
 /* ================= station read sheet: once-per-shift reads + liners (station-reads.json + local overlay, synced) ================= */
 /* v59j: 90s, 2K & Today Dance Party is a once-per-shift station read (st-dance-party), same strip and checkoff as Teacher of the Month, every host. Promo Read card on the daily sheet is unchanged. */
 /* v59k: Secret Santa (st-secret-santa, kill 2026-12-10) and Kurtz playlist (st-kurtz-playlist, kill 2026-12-31) are once-per-shift station reads for every host. Dance Party stays kill TFN. */
-/* v59l: daily ad/sponsor/promo reads never appear as Show Wrap items; one compact “Sponsored by:” line of unique sponsor names instead. Giveaways still list in the wrap as before. Jonas qualifier form is device-local only (hs:jonasQual, never synced). */
+/* v59l: daily ad/sponsor/promo reads never appear as Show Wrap items; one compact “Sponsored by:” line of unique sponsor names instead. Giveaways still list in the wrap as before. Jonas qualifier names, phones, locks and labels sync across devices (jn:/jnd:/jns: keys). Other giveaway winners (hs:gvWins) stay on this device; Jonas winners sync as jnw: keys. */
 /* v59m: station/promo reads (Dance Party, Secret Santa, Kurtz Car Stereo, Teacher of the Month, and any other promo- key or category-Promo card) stay in #readStrip only — never as swipe-slider tabs. GTA Watch is also out of the slider. Filter is by key/id/category/title at render, so a later curate JSON cannot put them back.
    Got it grays a headline and sinks it to the bottom of its list (reversible, never deleted, never added to the Show Wrap). Only On Air adds a wrap row, once, deduped by item id. Daily ad/sponsor reads stay out of the wrap body; one “Sponsored by:” line sits at the top.
    storyClipFor matches on clip titles only (not SET UP text), strips SUPER-CLIP/CLIP/SUPERCUT prefixes, and needs 2 distinctive tokens or one rare 6+ headline token. Explicit clip ids win. Attached clips show a short intro from the sheet setup, or title + seconds + comedian, flagged “no clip intro” when the setup is missing. Stories with a real clip sort to the top of News / Local / National / Music / Gossip. Stale user pins older than 3 ET days are dropped; unpin and Got it work on every headline, including pins. */
@@ -7038,7 +7057,7 @@ async function loadGiveaways(){
 function allGiveaways(){ return mergeList((gvDefaults||{}).giveaways, gvOv); }
 function gvWinBucket(id){ const k=typeof id==='string'?id:(id&&id.id)||''; gvWins=gvWins||{}; gvWins[k]=gvWins[k]||{}; return gvWins[k]; }
 function gvWinList(id){ return Object.values(gvWinBucket(id)).sort((a,b)=>String(a.at||'').localeCompare(String(b.at||''))||String(a.id||'').localeCompare(String(b.id||''))); }
-function gvWinPersist(){ lsSet('hs:gvWins', gvWins); }
+function gvWinPersist(){ lsSet('hs:gvWins', gvWins); if(window.__hsSyncSoon) window.__hsSyncSoon(); }   // v59p-jonassync: Jonas winners flatten to jnw:; other giveaways stay out of the snap
 function gvWinAdd(id, name, phone){
   const g=allGiveaways().find(x=>x.id===id);
   const cap=+((g&&g.pairs)||0);
@@ -7160,7 +7179,7 @@ function gvWeekdays(g){ const start=ymdOrEmpty(g.start)||etParts().date; const e
 function openGvEditor(){
   let work=clone(allGiveaways()); const box=$('#gvEditor');
   const draw=()=>{ box.innerHTML='';
-    box.append(h('div',{className:'hint'},'One mention a day on show days, from the start date through the end date (leave the end blank to keep it up until you set one or delete it). You can limit a giveaway to Truce\'s morning shift only. A winners date shows a separate tick on that show day. Keywords start blank and show as “TBD” until you fill them in. Winner names and phones stay on this device and in sync — they are never exported or published.'));
+    box.append(h('div',{className:'hint'},'One mention a day on show days, from the start date through the end date (leave the end blank to keep it up until you set one or delete it). You can limit a giveaway to AJ\'s morning shift only. A winners date shows a separate tick on that show day. Keywords start blank and show as “TBD” until you fill them in. Winner names and phones stay on this device and in sync — they are never exported or published.'));
     const todayTicks=liveGiveawayTicks();
     if(todayTicks.length){ box.append(h('label',{},'Today\'s giveaway ticks ('+etParts().date+')'));
       for(const sp of todayTicks) box.append(h('div',{className:'ed'}, h('div',{style:'font-weight:900'}, (sp.icon||'🎟')+' '+(sp.short||sp.name)), tickButton(sp, ()=>draw()))); }
@@ -7183,7 +7202,7 @@ function openGvEditor(){
           h('input',{type:'date', value:g.event||'', on:{input:e=>g.event=e.target.value}}),
           h('input',{type:'text', value:g.eventName||'', placeholder:'Show name', on:{input:e=>g.eventName=e.target.value}})),
         h('label',{},'Custom daily mention (optional; use {keyword}, {times}, {line})'), h('textarea',{value:g.mention||'', rows:3, placeholder:'Leave blank for the listening-appointment wording', on:{input:e=>g.mention=e.target.value}}),
-        h('label',{},'Show this mention on'), (function(){ const sel=h('select',{on:{change:e=>{ g.onlyShift=e.target.value; }}}); sel.append(h('option',{value:''},'Every weekday shift'), h('option',{value:'truce'},"Truce's morning shift only")); sel.value=g.onlyShift||''; return sel; })(),
+        h('label',{},'Show this mention on'), (function(){ const sel=h('select',{on:{change:e=>{ g.onlyShift=e.target.value; }}}); sel.append(h('option',{value:''},'Every weekday shift'), h('option',{value:'truce'},"AJ's morning shift only")); sel.value=g.onlyShift||''; return sel; })(),
         h('label',{className:'chk'}, h('input',{type:'checkbox', checked:!!g.logWinners || !!(+g.pairs), on:{change:e=>g.logWinners=e.target.checked}}), 'Log winner names and phones (device + sync only, never published)'),
         h('label',{},'Tag a sheet section (e.g. cross for Cross Talk)'), h('input',{type:'text', value:g.tagSection||'', placeholder:'cross', on:{input:e=>g.tagSection=e.target.value.trim()}}),
         h('label',{className:'chk'}, h('input',{type:'checkbox', checked:g.studioLine!==false, on:{change:e=>g.studioLine=e.target.checked}}), 'Mention the studio line (links the TVC Airport read)'),
@@ -7226,19 +7245,38 @@ $('#gvEditBtn').onclick=openGvEditor;
 $('#gvModal').addEventListener('click',e=>{ if(e.target.id==='gvModal') $('#gvModal').classList.remove('on'); });
 
 
-/* ================= Jonas Brothers qualifier form (hs:jonasQual: device localStorage only, never synced) ================= */
+/* ================= Jonas Brothers qualifier form (v59p-jonassync: hs:jonasQual local store; names+phones+locks+labels sync as jn:/jnd:/jns:; Jonas winners as jnw:) ================= */
 const JQ_KEY='hs:jonasQual';
 const JQ_DAYS=['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04'];
 const JQ_SLOTS=['07:00','11:00','16:00'];
 function jqDefaultDayLabel(d){ const dt=new Date(d+'T12:00:00-05:00'); return dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:TZ}); }
-function jqDefaultSlotLabel(hm){ return (typeof fmt12==='function')?fmt12(hm):hm; }
+const JQ_SLOT_HOSTS={'07:00':'AJ','11:00':'Courtney','16:00':'Cali'};   /* v59p-ajname: one daily Jonas slot per host */
+function jqDefaultSlotLabel(hm){ const t=(typeof fmt12==='function')?fmt12(hm):hm; const who=JQ_SLOT_HOSTS[hm]; return who?(t+' · '+who):t; }
+function jqSlotLabelOf(data, sl){ const cur=String((data&&data.slotLabels&&data.slotLabels[sl])||'').trim(); const plain=(typeof fmt12==='function')?fmt12(sl):sl; if(!cur || cur===plain || cur===sl || cur===(typeof ajVisible==='function'?ajVisible(plain):plain)) return jqDefaultSlotLabel(sl); return (typeof ajVisible==='function'?ajVisible(cur):cur); }
 function jqEmpty(){ return {v:1, dayLabels:Object.fromEntries(JQ_DAYS.map(d=>[d,jqDefaultDayLabel(d)])), slotLabels:Object.fromEntries(JQ_SLOTS.map(s=>[s,jqDefaultSlotLabel(s)])), slots:{}}; }
 function jqLoad(){ let o=null; try{ o=JSON.parse(localStorage.getItem(JQ_KEY)); }catch(e){ o=null; } const base=jqEmpty(); if(!o || typeof o!=='object') return base;
   base.dayLabels=Object.assign(base.dayLabels, o.dayLabels||{}); base.slotLabels=Object.assign(base.slotLabels, o.slotLabels||{});
   const slots=(o.slots&&typeof o.slots==='object')?o.slots:{}; for(const [k,v] of Object.entries(slots)){ if(!v||typeof v!=='object') continue;
     base.slots[k]={name:String(v.name||''), phone:String(v.phone||''), locked:!!v.locked, lockedAt:v.lockedAt||null, edits:Array.isArray(v.edits)?v.edits.filter(Boolean):[]}; }
   return base; }
-function jqSave(data){ try{ localStorage.setItem(JQ_KEY, JSON.stringify(data||jqLoad())); }catch(e){} }   // raw localStorage only — never lsSet / SYNC_KEYS
+function jqSaveQuiet(data){ try{ localStorage.setItem(JQ_KEY, JSON.stringify(data||jqLoad())); }catch(e){} }
+function jqSave(data){ jqSaveQuiet(data); if(window.__hsSyncSoon) window.__hsSyncSoon(); }   // v59p-jonassync: local blob + flattened jn: keys; never the blob itself in the bin
+function jqSlotEmpty(s){ if(s==null || s==='~' || typeof s!=='object') return true; return !String(s.name||'').trim() && !String(s.phone||s.tel||'').trim() && !s.locked && !s.lockedAt && !(Array.isArray(s.edits)&&s.edits.length); }
+function jqLockTime(s){ if(!s || typeof s!=='object') return 0; let t=Date.parse(s.lockedAt||'')||0; if(Array.isArray(s.edits)) for(const e of s.edits) t=Math.max(t, Date.parse(e)||0); return t; }
+function jqLabelEmpty(v){ return v==null || v==='~' || !String(v).trim(); }
+function jqPickSlot(L,R){ const lv=L&&L.v, rv=R&&R.v, le=jqSlotEmpty(lv), re=jqSlotEmpty(rv); if(le && !re) return R; if(!le && re) return L; if(le && re) return (R && (!L || (R.t||0)>=(L.t||0)))?(R||L):L; const lt=jqLockTime(lv), rt=jqLockTime(rv); if(rt>lt) return R; if(lt>rt) return L; return (R && (!L || (R.t||0)>=(L.t||0)))?(R||L):L; }
+function jqPickLabel(L,R){ const le=jqLabelEmpty(L&&L.v), re=jqLabelEmpty(R&&R.v); if(le && !re) return R; if(!le && re) return L; return (R && (!L || (R.t||0)>=(L.t||0)))?(R||L):L; }
+function jqPickItem(k,L,R){ return (k.indexOf('jn:')===0 && k.indexOf('jnd:')!==0 && k.indexOf('jns:')!==0 && k.indexOf('jnw:')!==0)?jqPickSlot(L,R):jqPickLabel(L,R); }
+function jqSyncSnap(m){ const data=jqLoad();
+  for(const [k,s] of Object.entries((data&&data.slots)||{})){ if(!s||typeof s!=='object'||jqSlotEmpty(s)) continue; m['jn:'+k]={name:String(s.name||''), phone:String(s.phone||''), locked:!!s.locked, lockedAt:s.lockedAt||null, edits:Array.isArray(s.edits)?s.edits.filter(Boolean):[]}; }
+  for(const [d,lab] of Object.entries((data&&data.dayLabels)||{})) if(lab!=null && String(lab).trim()) m['jnd:'+d]=String(lab);
+  for(const [sl,lab] of Object.entries((data&&data.slotLabels)||{})) if(lab!=null && String(lab).trim()) m['jns:'+sl]=String(lab);
+  const wins=(typeof gvWins!=='undefined'&&gvWins&&gvWins['gv-jonas-brothers'])||{};
+  for(const [id,o] of Object.entries(wins)) if(o&&typeof o==='object') m['jnw:'+id]={id:o.id||id, name:String(o.name||''), phone:String(o.phone||''), at:o.at||null}; }
+function jqSyncApply(kind, rest, val, del){
+  if(kind==='jnd'||kind==='jns'){ const data=jqLoad(); const bag=kind==='jnd'?data.dayLabels:data.slotLabels; if(del || jqLabelEmpty(val)) return; bag[rest]=String(val); jqSaveQuiet(data); if(typeof jqOpen!=='undefined'&&jqOpen&&typeof renderJonasQual==='function') renderJonasQual(); return; }
+  if(kind==='jnw'){ gvWins=gvWins||{}; gvWins['gv-jonas-brothers']=gvWins['gv-jonas-brothers']||{}; if(del) delete gvWins['gv-jonas-brothers'][rest]; else { const o=(val&&typeof val==='object')?val:{}; gvWins['gv-jonas-brothers'][rest]={id:o.id||rest, name:String(o.name||''), phone:String(o.phone||o.tel||''), at:o.at||null}; } if(!Object.keys(gvWins['gv-jonas-brothers']).length) delete gvWins['gv-jonas-brothers']; try{ LS.setItem('hs:gvWins', JSON.stringify(gvWins)); }catch(e){} return; }
+  if(kind==='jn'){ const data=jqLoad(); if(del || jqSlotEmpty(val)){ if(data.slots[rest] && !jqSlotEmpty(data.slots[rest])) return; return; } const incoming={name:String(val.name||''), phone:String(val.phone||val.tel||''), locked:!!val.locked, lockedAt:val.lockedAt||null, edits:Array.isArray(val.edits)?val.edits.filter(Boolean):[]}; const cur=data.slots[rest]; if(cur && !jqSlotEmpty(cur)){ const pick=jqPickSlot({v:cur,t:0},{v:incoming,t:1}); data.slots[rest]=(pick&&pick.v)||incoming; } else data.slots[rest]=incoming; jqSaveQuiet(data); if(typeof jqOpen!=='undefined'&&jqOpen&&typeof renderJonasQual==='function') renderJonasQual(); } }
 function jqSlotKey(day, slot){ return day+'|'+slot; }
 function jqGiveaway(){ return (typeof allGiveaways==='function'?allGiveaways():[]).find(g=>g && g.id==='gv-jonas-brothers' && g.active!==false); }
 function jqInSeason(p=etParts()){ const g=jqGiveaway(); if(!g) return false;
@@ -7258,7 +7296,7 @@ function jqUnlock(day, slot){ const data=jqLoad(); const s=jqSlotOf(data,day,slo
 function jqSetLabel(kind, key, val){ const data=jqLoad(); const bag=kind==='day'?data.dayLabels:data.slotLabels; bag[key]=String(val||'').trim()||bag[key]; jqSave(data); return data; }
 function jqCsvEscape(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 function jqCsvText(data){ data=data||jqLoad(); const lines=[['Day','Slot','Name','Phone','Locked at','Edit times'].join(',')];
-  for(const d of JQ_DAYS){ for(const sl of JQ_SLOTS){ const s=data.slots[jqSlotKey(d,sl)]||{}; lines.push([jqCsvEscape(data.dayLabels[d]||d), jqCsvEscape(data.slotLabels[sl]||sl), jqCsvEscape(s.name||''), jqCsvEscape(s.phone||''), jqCsvEscape(s.lockedAt||''), jqCsvEscape((s.edits||[]).join('; '))].join(',')); } }
+  for(const d of JQ_DAYS){ for(const sl of JQ_SLOTS){ const s=data.slots[jqSlotKey(d,sl)]||{}; lines.push([jqCsvEscape(data.dayLabels[d]||d), jqCsvEscape(jqSlotLabelOf(data,sl)), jqCsvEscape(s.name||''), jqCsvEscape(s.phone||''), jqCsvEscape(s.lockedAt||''), jqCsvEscape((s.edits||[]).join('; '))].join(',')); } }
   return lines.join('\n')+'\n'; }
 function jqDownloadCsv(){ const csv=jqCsvText(); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='jonas-qualifiers.csv'; document.body.append(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000); }
 function jqFmtTs(iso){ if(!iso) return ''; try{ return (typeof fmtStamp==='function')?fmtStamp(iso):iso; }catch(e){ return iso; } }
@@ -7278,7 +7316,7 @@ function renderJonasQual(){ const body=$('#jqBody'); if(!body) return; const dat
       phone.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); if(!locked) lock(); } });
       const meta=[]; if(s.lockedAt) meta.push('Locked '+jqFmtTs(s.lockedAt)); if(s.edits&&s.edits.length) meta.push('Edited '+(s.edits.map(jqFmtTs).join(', ')));
       dayBox.append(h('div',{className:'jqslot'+(locked?' locked':''),'data-slot':jqSlotKey(d,sl)},
-        h('input',{type:'text', className:'jqslotlab', value:data.slotLabels[sl]||jqDefaultSlotLabel(sl), 'aria-label':'Slot label '+sl, on:{change:e=>{ jqSetLabel('slot',sl,e.target.value); renderJonasQual(); }}}),
+        h('input',{type:'text', className:'jqslotlab', value:jqSlotLabelOf(data,sl), 'aria-label':'Slot label '+sl, on:{change:e=>{ jqSetLabel('slot',sl,e.target.value); renderJonasQual(); }}}),
         name, phone,
         locked ? h('button',{type:'button', className:'jqunlock', on:{click:()=>{ tapHaptic(); jqUnlock(d,sl); renderJonasQual(); }}}, 'Unlock & edit')
                : h('button',{type:'button', className:'jqlock', on:{click:()=>{ tapHaptic(); lock(); }}}, 'Lock'),
@@ -9065,7 +9103,7 @@ window.__b59={clip:{markPlayed:(id)=>markPlayed(id), cst:(id)=>cst(id), wrapEntr
 var evFeed=lsGet('hs:evFeed', null);
 var evState=lsGet('hs:evState', {pin:{}, hide:{}, owner:{}});
 var evUi={filter:'all', all:false, days:7, showHidden:false};
-var EV_OWNERS=['Truce + Courtney','Truce','Courtney','Cali','Station'];
+var EV_OWNERS=['AJ + Courtney + Cali','AJ + Courtney','AJ','Courtney','Cali','Station'];   /* v59p-ajname */
 function evNormState(){ evState=(evState&&typeof evState==='object')?evState:{}; evState.pin=evState.pin||{}; evState.hide=evState.hide||{}; evState.owner=evState.owner||{}; return evState; }
 function evUser(){ const d=(typeof hsDevice!=='undefined'&&hsDevice)||''; if(d && d!=='studio' && d!=='unpinned') return d; try{ return profileId()||'truce'; }catch(e){ return 'truce'; } }
 function evUserLabel(u){ try{ return (typeof hsWhoName==='function'?hsWhoName(u):u)||u; }catch(e){ return u; } }
@@ -9085,7 +9123,7 @@ function evHiddenRec(id){ const r=evNormState().hide[evUser()]; return r&&r[id];
 function evTogglePin(id){ evNormState(); const u=evUser(); evState.pin[u]=evState.pin[u]||{}; if(evState.pin[u][id]) delete evState.pin[u][id]; else evState.pin[u][id]={by:u, at:new Date().toISOString()}; if(!Object.keys(evState.pin[u]).length) delete evState.pin[u]; evSave(); evRepaintSoon(); }
 function evToggleHide(id){ evNormState(); const u=evUser(); evState.hide[u]=evState.hide[u]||{}; if(evState.hide[u][id]) delete evState.hide[u][id]; else { evState.hide[u][id]={by:u, at:new Date().toISOString()}; if(evState.pin[u]){ delete evState.pin[u][id]; if(!Object.keys(evState.pin[u]).length) delete evState.pin[u]; } } if(!Object.keys(evState.hide[u]).length) delete evState.hide[u]; evSave(); evRepaintSoon(); }
 function evSetOwner(id, owner){ evNormState(); const u=evUser(); evState.owner[id]={owner:String(owner||''), by:u, at:new Date().toISOString()}; evSave(); evRepaintSoon(); }
-function evOwner(it){ const o=evState.owner[it.seriesId||it.id]||evState.owner[it.id]; return (o&&o.owner)||it.owner||''; }
+function evOwner(it){ const o=evState.owner[it.seriesId||it.id]||evState.owner[it.id]; return evAjOwner((o&&o.owner)||it.owner||'', it); }
 function evToday(){ try{ return etParts().date; }catch(e){ return new Date().toISOString().slice(0,10); } }
 function evDays(a,b){ const A=Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)), B=Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8,10)); return Math.round((B-A)/864e5); }
 function evNice(d){ d=String(d||''); if(!/^\d{4}-\d\d-\d\d/.test(d)) return 'Date TBA'; const dt=new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),12)); return DAYS[dt.getUTCDay()]+' '+MONS[dt.getUTCMonth()]+' '+dt.getUTCDate(); }
@@ -9112,11 +9150,11 @@ function evCardOne(it, today){
   c.append(top, h('div',{className:'evt'}, it.title||'Event'));
   const when=evNice(it._d||it.date)+(it.time?' · '+evT(it.time):'');
   const what=(it.category&&it.category!=='Other')?it.category:(it.tag==='comedy'?'Comedy':it.type==='Appearance-Remote'?'Appearance / Remote':it.type);
-  const rows=[['What', what], ['When', when], ['Where', it.where||'See listing'], ['Who', it.who||'See listing'], ['Why', it.why||'See listing']];
+  const rows=[['What', what], ['When', when], ['Where', ajVisible(it.where||'See listing')], ['Who', evAjOwner(it.who, it)||'See listing'], ['Why', ajVisible(it.why||'See listing')]];
   const f=h('div',{className:'evf'}); rows.forEach(([k,v])=>f.append(h('b',{},k), h('span',{}, String(v==null||v===''?'See listing':v)))); c.append(f);
   if(it.activations && it.activations.length){ const a=h('div',{className:'evacts'}, h('span',{className:'evby'}, 'Activations:')); it.activations.forEach(t=>a.append(h('span',{className:'evact'}, evT(t)))); if(it.how) a.append(h('span',{className:'evby'}, '· '+it.how)); c.append(a); }
   else if(it.how){ c.append(h('div',{className:'evacts'}, h('span',{className:'evby'}, it.how))); }
-  if(it.desc){ const d=h('div',{className:'evd'}, it.desc); d.addEventListener('click',()=>d.classList.toggle('open')); c.append(d); }
+  if(it.desc){ const d=h('div',{className:'evd'}, ajVisible(it.desc)); d.addEventListener('click',()=>d.classList.toggle('open')); c.append(d); }
   const foot=h('div',{className:'evfoot'});
   foot.append(h('button',{type:'button', className:pin?'on evpin':'evpin', title:'Pin to the top for you', on:{click:()=>evTogglePin(it.id)}}, pin?'📌 Pinned':'📌 Pin'));
   foot.append(h('button',{type:'button', className:hid?'on evhide':'evhide', title:hid?'Show it again':'Hide this for you', on:{click:()=>evToggleHide(it.id)}}, hid?'↩ Unhide':'👎'));
@@ -9154,10 +9192,10 @@ function evCard(){
   const news=(f.news||[]).filter(n=>n&&n.title&&n.url);
   if(news.length){ const d=h('details',{className:'evnews'}, h('summary',{}, '📰 Local news · Northern Express ('+news.length+')')); news.forEach(n=>d.append(h('div',{className:'evn', 'data-ev-news':n.id||''}, h('a',{href:n.url, target:'_blank', rel:'noopener'}, n.title), h('div',{className:'evby'}, (n.pub?evNice(n.pub)+' · ':'')+'Source: Northern Express'+(n.section?' · '+n.section:'')), n.summary?h('div',{}, n.summary):null))); wrap.append(d); }
   return wrap; }
-window.__evTest={feed:()=>evFeed, setFeed:(j)=>{ evFeed=j; evRepaintSoon(); }, state:()=>evNormState(), user:evUser, items:evFiltered, ui:evUi, pin:evTogglePin, hide:evToggleHide, owner:evSetOwner, syncApply:(k,v)=>syncApply(k,v), syncKeys:()=>Object.keys(syncSnap()), syncHas:()=>SYNC_KEYS.has('hs:evState')};
+window.__evTest={ajVisible:(s)=>ajVisible(s), evAjOwner, owners:()=>EV_OWNERS, feed:()=>evFeed, setFeed:(j)=>{ evFeed=j; evRepaintSoon(); }, state:()=>evNormState(), user:evUser, items:evFiltered, ui:evUi, pin:evTogglePin, hide:evToggleHide, owner:evSetOwner, syncApply:(k,v)=>syncApply(k,v), syncKeys:()=>Object.keys(syncSnap()), syncHas:()=>SYNC_KEYS.has('hs:evState')};
 try{ evLoad(); setInterval(evLoad, 60*60000); }catch(e){}
 /* evRebuild-js:end */
-window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
+window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
 if(window.__hsTest) Object.assign(window.__hsTest, {audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
 })();
 </script>
