@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -671,7 +671,7 @@ button:active{transform:scale(.96)}
 .cbody{white-space:pre-wrap;font-size:.8em;color:#cfd7de;margin-top:4px;line-height:1.35}
 .clc .player{margin:8px 0 0}
 .cfile{margin-top:6px;font-size:.75em;color:var(--dim);font-weight:700}
-.csrc{display:inline-block;margin-top:6px;font-size:.8em;font-weight:800}
+.csrc{display:inline-block;margin-top:6px;font-size:.8em;font-weight:800}/* v59p-audiocards: setup line on the card; hide leftover source/path/Aired labels */.csetup{font-size:.98em;font-weight:700;line-height:1.4;color:var(--text);margin:0 0 8px}.clc .csrc{display:inline-flex;align-items:center;gap:4px;margin:6px 0 0;padding:0;font-size:.78em;font-weight:800;color:var(--accent2);text-decoration:none;border:0;background:none}.clc .cctrls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.clc .cbody,.clc .cslot,.clc .cheld,.clc .cready,.clc .cplayed.aired,.clc>.airedbox{display:none!important}
 .ccheck,.cundo{flex:0 0 auto;width:64px;min-height:64px;align-self:center;padding:0;font-size:1.6em;font-weight:900;border-radius:var(--r);background:#2ecc71;color:#06210f;border-color:#2ecc71}
 .cundo{background:var(--panel2);color:var(--text);border-color:var(--line2);font-size:1.3em}
 .clshow{width:100%;min-height:52px;margin:6px 0 10px;border-style:dashed;color:var(--dim);font-weight:800}
@@ -5595,6 +5595,7 @@ function renderViewCore(){
 }
 function renderClips(view, v){
   const tracked = renderClipTracker(view); try{ hsTrendingExtras(view); }catch(e){}
+  if(tracked) return; /* v59p-audiocards: don't also dump filenames, paths, or raw sheet content */
   const text = tracked ? '' : cleanText(state.clipsText || v.content).trim();
   const ie = indexEntry(state.date);
   if(state.clipsLoaded && state.clips.length){
@@ -6102,7 +6103,8 @@ function clipFillDur(el, p, url){
 }
 function clipPickMeta(x){
   return {duration:x.duration, duration_sec:x.duration_sec, secs:x.secs, kind:x.kind||'', intro_sec:x.intro_sec,
-    performer:x.performer||'', comedian:x.comedian||'', artist:x.artist||'', who:x.who||'', speaker:x.speaker||'', source:x.source||'', credit:x.credit||''};
+    performer:x.performer||'', comedian:x.comedian||'', artist:x.artist||'', who:x.who||'', speaker:x.speaker||'', source:x.source||'', credit:x.credit||'',
+    setup:x.setup||'', leadIn:x.leadIn||x.leadin||'', summary:x.summary||''};
 }
 function clipPicks(key){
   const v=state.sheet && state.sheet[key]; if(!isSection(v)) return [];
@@ -6235,7 +6237,7 @@ const OPENER_RE=/SUPER|OPENER|STAND-?\s?UP|LATE-?\s?NIGHT|COMEDY/i;
 function openerRank(p){ const t=(p.slot||'')+' '+p.title; return /SUPER|OPENER/i.test(t)?0:/STAND-?\s?UP|COMEDY/i.test(t)?1:2; }
 function renderClipTracker(view, opts){ opts=opts||{};
   let groups=[{key:'newsclips', label:'📰 News Audio'},{key:'clips', label:'🔥 Trending Audio'}].map(g=>({...g, picks:clipPicks(g.key)}));
-  { const seenK=new Set(); groups.forEach(g=>{ g.picks=g.picks.filter(p=>{ const k=audioKey(p); if(!k) return true; if(seenK.has(k)) return false; seenK.add(k); return true; }); }); }   // same audio file in News + Trending: list it once
+  { const rank=p=>(p&&((p.setup||p.leadIn||p.summary)?4:0)+(/^20\d{2}-\d{2}-\d{2}-/.test(String(p.id||''))?2:0)+((p.file||p.audio)?1:0))||0; const best=new Map(); groups.forEach(g=>g.picks.forEach(p=>{ const k=audioKey(p); if(!k) return; const prev=best.get(k); if(!prev || rank(p)>rank(prev)) best.set(k,p); })); groups.forEach(g=>{ g.picks=g.picks.filter(p=>{ const k=audioKey(p); if(!k) return true; const w=best.get(k); if(w!==p) return false; best.set(k,null); return true; }); }); }   // v59p-audiocards: same audio file once; prefer the sheet row with setup/id
   const all=groups.flatMap(g=>g.picks);
   if(typeof findHoldOrigin==='function') all.forEach(p=>findHoldOrigin(p));
   const heldIn=heldIncoming(all);
@@ -6261,14 +6263,21 @@ function renderClipTracker(view, opts){ opts=opts||{};
   wrap.append(h('div',{className:'cltop'}, h('span',{className:'n'}, String(left)), h('span',{}, ' of '+allG.length+' left'), h('span',{className:'d'}, ' · '+nice(clipDate()))));
   const card=(p, used)=>{ const s=cst(p.id); const dn=audioDone(p); used=!!dn;
     const c=h('article',{className:'clc'+((s.s||s.p)?' sampled':'')+(dn?' played aired':'')+(used?' used':''), 'data-id':p.id, 'data-akey':audioKey(p), 'data-arch':isArch(p)?'1':'', 'data-saved':p.heldFrom||''});
-    const tags=h('div',{className:'ctags'}, p.slot?h('span',{className:'cslot'}, p.slot):null, p.heldFrom?h('span',{className:'cheld'}, 'Saved from '+nice(p.heldFrom)):null, p.ready?h('span',{className:'cready'},'READY'):null, ...audioTagBits(p), audioPinBtn(p), h('span',{className:'ctk'}, clipAirBtn(p), holdBtn(p)));
-    const main=h('div',{className:'cmain'}, tags, h('div',{className:'ctitle'}, ...clipTitleParts(p)));
-    if(p.body) main.append(h('div',{className:'cbody'}, p.body));
+    const airCtl=(typeof clipAirBtn==='function')?clipAirBtn(p):airBtn('clip:'+p.id, readable(p.title), 'clips', true, p.body);
+    const pinCtl=(typeof audioPinBtn==='function')?audioPinBtn(p):null;
+    const tags=h('div',{className:'ctags cctrls'}, pinCtl, h('span',{className:'ctk'}, airCtl, typeof holdBtn==='function'?holdBtn(p):null));
+    const main=h('div',{className:'cmain'});
+    const setupTxt=(typeof clipSetupOf==='function'?clipSetupOf(p):'')||String(p.setup||p.leadIn||p.leadin||p.summary||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    if(setupTxt) main.append(h('div',{className:'csetup'}, setupTxt));
+    main.append(h('div',{className:'ctitle'}, ...clipTitleParts(p)));
+    const srcUrl=(typeof clipSourceUrl==='function')?clipSourceUrl(p):String(p.source||p.src||'');
+    if(srcUrl && /^https?:/i.test(srcUrl)){ const cred=String(p.credit||'').replace(/<[^>]+>/g,' ').trim(); const lab=cred?('Source: '+cred):'Source';
+      main.append(h('a',{className:'csrc', href:srcUrl, target:'_blank', rel:'noopener noreferrer', title:lab, 'aria-label':lab}, h('span',{'aria-hidden':'true'},'↗'), ' Source')); }
     const url=(p.heldFrom && typeof heldAudioUrl==='function' && heldAudioUrl(p)) || clipAudioUrl(p.audio);
     if(url){ main.append(makePlayer(p.title, url, '', true, p.id, clipSecsOf(p))); }
-    else if(p.src) main.append(h('a',{className:'csrc', href:p.src, target:'_blank', rel:'noopener'}, 'Source ↗'));
-    else if(p.ready && p.file) main.append(h('div',{className:'cfile'}, '🎧 '+p.file+' · not online yet'));
+    else if(p.ready) main.append(h('div',{className:'cfile'}, 'Audio not online yet'));
     clipFillDur(c, p, url);
+    main.append(tags);
     c.append(main); return c; };
   for(const g of groups){ if(!g.picks.length) continue; const gl=g.picks.filter(p=>!clipUsed(p)); const ordered=audioPinSort(g.picks);
     wrap.append(h('div',{className:'clgh'}, g.label, h('span',{className:'cc'}, gl.length+' of '+g.picks.length+' left')));
@@ -6713,10 +6722,27 @@ function storyTok(t, loose){
 }
 function clipSetupOf(p){
   if(!p) return '';
-  for(const k of ['setup','intro','desc','description']){ const v=String(p[k]||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); if(v && !/^https?:/i.test(v)) return v; }
-  const body=String(p.body||p.recap||p.content||'').replace(/<br\s*\/?>/gi,'\n');
-  const m=body.match(/(?:🎙️\s*)?SET UP:\s*([\s\S]+?)(?=\s*(?:🔈|•|IN\s*:|OUT\s*:|$))/i);
-  return m?String(m[1]).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim():'';
+  for(const k of ['setup','leadIn','leadin','lead_in','intro','summary','desc','description']){
+    const v=String(p[k]||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    if(v && !/^https?:/i.test(v) && !/^(?:\/workspace\/|\/home\/)/.test(v)) return v;
+  }
+  return '';
+}
+/* v59p-audiocards: only an explicit http(s) source, or exactly one YouTube id in the body. */
+function clipSourceUrl(p){
+  if(!p) return '';
+  const fields=[p.source,p.src,p.story,p.link,p.article_url,p.credit_url];
+  for(const v of fields){
+    const s=String(v||'').trim();
+    const m=s.match(/https?:\/\/[^\s<"')]+/i);
+    if(m && !/\.(mp3|m4a|wav|aac|ogg)(\?|$)/i.test(m[0])) return m[0].replace(/[.,);]+$/,'').replace(/&.*$/,'');
+  }
+  const blob=String(p.body||p.recap||p.content||'');
+  const ids=new Set();
+  const re=/https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})|YouTube(?:\s+official)?(?:,)?\s+([A-Za-z0-9_-]{11})\b|\(([A-Za-z0-9_-]{11})\)|,\s*([A-Za-z0-9_-]{11})(?=\s*,|\s+\d+:\d)/gi;
+  let m; while((m=re.exec(blob))){ ids.add(m[1]||m[2]||m[3]||m[4]); }
+  if(ids.size===1) return 'https://www.youtube.com/watch?v='+[...ids][0];
+  return '';
 }
 function clipIntroOf(c){
   let setup=clipSetupOf(c);

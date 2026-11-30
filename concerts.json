@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-11-30T14:26:07-05:00",
+ "updated": "2026-11-30T14:43:01-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 391,
  "sources": {
@@ -82,8 +82,8 @@
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
-    "status": "ok",
-    "count": 7
+    "status": "no-events-in-static-page",
+    "count": 0
    },
    "Ford Field": {
     "status": "no-events-in-static-page",
@@ -91,11 +91,8 @@
    }
   },
   "googleNews": {
-   "status": "partial",
-   "count": 170,
-   "errors": [
-    "HTTPError"
-   ]
+   "status": "ok",
+   "count": 176
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -104,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 168
+   "count": 171
   }
  },
  "shows": [
@@ -2677,10 +2674,24 @@
     "Stella Lefty"
    ],
    "priority": 60,
-   "ageDays": 1.4,
+   "ageDays": 1.5,
    "pub": "2026-11-29",
    "old": false
+  },
+  {
+   "title": "KATSEYE reschedules postponed 'THE WILDWORLD TOUR' shows: Chicago on January 6, Detroit on January 8 and Minneapolis on January 10. - Complex",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RMG9aYnIxWGlTdkVUS1pWSWh0MEY3VDNCVVNiV1V4TjhDaDhneURtcEZTLWxianBtTWgzOE1CTlNnR3pVSTVTbVRJYjRSMEtjSE1vcExNelROZXQ5dVBKWVY0Z2RSMEtEOEE?oc=5",
+   "at": "2026-11-25T02:10:02+00:00",
+   "src": "Complex",
+   "artists": [
+    "KATSEYE"
+   ],
+   "priority": 60,
+   "ageDays": 5.7,
+   "pub": "2026-11-24",
+   "old": true,
+   "alsoCovered": 2
   }
  ],
- "tookSec": 32.4
+ "tookSec": 31.4
 }
