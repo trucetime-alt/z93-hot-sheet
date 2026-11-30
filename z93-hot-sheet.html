@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -5034,6 +5034,7 @@ function renderTabs(){
   const keepVibe=typeof flagShouldShowVibe==='function' && flagShouldShowVibe();
   const main=hideM?list.filter(x=>!morn.has(x.key) || (x.key==='vibe' && keepVibe)):list;
   let saved=(typeof tabPrefRead==='function'?tabPrefRead():null)||LS.getItem('hs:tab');
+  if(typeof calTabAlias==='function'){ saved=calTabAlias(saved); if(state.tab) state.tab=calTabAlias(state.tab); }   /* v59p-calidedupe */
   if(hideM && morn.has(state.tab) && !window.__hsMorningPeek && !(state.tab==='vibe' && keepVibe)){
     state.tab = main.find(x=>x.key===saved && !morn.has(saved)) ? saved : ((main[0]&&main[0].key)||(list[0]&&list[0].key));
   }
@@ -5586,6 +5587,7 @@ function goNews(col){ state.tab='news'; LS.setItem('hs:tab','news'); newsCol=col
   const v=$('#view'); if(v) window.scrollTo({top:Math.max(0, v.getBoundingClientRect().top+scrollY-(typeof stickyH==='function'?stickyH():0)-8), behavior:'smooth'}); }
 function renderView(){ renderViewCore(); try{ b59Post($('#view')); document.querySelectorAll('.ncol').forEach(c=>c.classList.toggle('active', c.id==='ncol-'+newsCol)); }catch(e){ console.warn('b59 post', e); } try{ if(typeof renderWeekCal==='function') renderWeekCal(); }catch(e){} }
 function renderViewCore(){
+  if(typeof calTabAlias==='function' && state && state.tab) state.tab=calTabAlias(state.tab);   /* v59p-calidedupe */
   const view=$('#view'); view.innerHTML=''; view.classList.toggle('newsmode', state.tab==='news');
   if(state.tab==='news'){ const fbb=fbBanner(); if(fbb) view.append(fbb); try{ const ms=r1MissingStrip(); if(ms) view.append(ms); }catch(e){} renderNewsView(view); return; }
   if(!state.sheet){
@@ -8798,9 +8800,14 @@ function calData(){ const c=state.sheet&&state.sheet.callie; return (c&&typeof c
 function calArr(k, pfx){ const a=calData()[k]; return (Array.isArray(a)?a:[]).map((x,i)=>{ if(typeof x==='string') x={text:x}; return Object.assign({id:'callie-'+pfx+'-'+String(i+1).padStart(2,'0')}, x||{}); }); }
 function calSheetLines(key){ const sec=state.sheet&&state.sheet[key]; if(!sec||typeof sec!=='object'||!sec.content) return []; return cleanText(sec.content).split('\n').map(t=>t.replace(/^[-•*\d.)\s]+/,'').trim()).filter(t=>t.length>14).slice(0,12).map((t,i)=>({id:'callie-'+key+'-'+String(i+1).padStart(2,'0'), text:t, src:'Sheet · '+(sec.title||key)})); }
 const calTxt=x=>String(x.text||x.body||x.line||x.copy||x.summary||'').trim(), calTtl=x=>String(x.title||x.headline||x.name||'').trim();
-function b59CalSections(base){ /* v59p-chunk2: Cali's bits on top of the FULL main slider; clips is left out because cal_audio (Trending audio) is her one audio home */ const util=base.filter(x=>x.key!=='clips');
+function calTabAlias(key){ /* v59p-calidedupe: old Cali-only tabs map onto the shared section of the same name */
+  return ({cal_audio:'clips',cal_events:'events',cal_fb:'fb',cal_liners:'liners',cal_lifestyle:'lifestyle',cal_buzz:'buzz',cal_office:'officeschool'})[key]||key;
+}
+function b59CalSections(base){ /* v59p-calidedupe: unique Cali bits on top of the main slider; shared sections keep the same labels as AJ. clips stays — it is her Trending audio too. */
   const mk=(key,title,cat)=>({key, v:{title, category:cat, content:'x', virtual:true}});
-  return [mk('cal_song','🎶 Cali woke up with a song in her head','Recurring bit'), mk('cal_tea','☕ Cali\'s Tea Party','Celebrity news & gossip'), mk('cal_audio','🔊 Trending audio','Sounds blowing up'), mk('cal_events','📅 Events','This week at Z93 + concerts'), mk('cal_fb','📣 Facebook drafts','Copy only · never posted'), mk('cal_liners','💬 Liners','Say it on air'), mk('cal_lifestyle','🌿 Lifestyle trends','Say it on air'), mk('cal_buzz','🔥 Trending local buzz','Daily Buzz carry-over'), mk('cal_office','🏢 Office & school bits','Plenty to pull from')].concat(util); }
+  const unique=[mk('cal_song','🎶 Cali woke up with a song in her head','Recurring bit'), mk('cal_tea','☕ Cali\'s Tea Party','Celebrity news & gossip')];
+  return unique.concat(base||[]);
+}
 /* v59p-chunk2: Cali items that are only a pointer ({pointer:'2026-11-30-life-01'}, {pointer:'fb'}, {pointer:'2026-11-30-c03'}) resolve to the real item by id */
 function calFindPtr(ptr, x){ ptr=String(ptr||'').trim(); if(!ptr) return null; const s=state.sheet||{};
   for(const [k,v] of Object.entries(s)){ if(!v || typeof v!=='object' || !Array.isArray(v.items)) continue; const it=v.items.find(i=>i && String(i.id)===ptr); if(it) return {kind:'item', sec:k, item:it, v}; }
@@ -9116,7 +9123,7 @@ function evSyncApply(kind, rest, val, del){ evNormState();
   else { const j=rest.indexOf(':'); const u=rest.slice(0,j), id=rest.slice(j+1); const B=kind==='evp'?evState.pin:evState.hide; B[u]=B[u]||{}; if(del) delete B[u][id]; else B[u][id]=val; if(!Object.keys(B[u]).length) delete B[u]; }
   try{ LS.setItem('hs:evState', JSON.stringify(evState)); }catch(e){} evRepaintSoon(); }
 var evRT=0;
-function evRepaintSoon(){ clearTimeout(evRT); evRT=setTimeout(()=>{ try{ if(state && (state.tab==='events'||state.tab==='cal_events') && typeof renderView==='function') renderView(); }catch(e){} }, 120); }
+function evRepaintSoon(){ clearTimeout(evRT); evRT=setTimeout(()=>{ try{ if(state && ((typeof calTabAlias==='function'?calTabAlias(state.tab):state.tab)==='events') && typeof renderView==='function') renderView();   /* v59p-calidedupe */ }catch(e){} }, 120); }
 async function evLoad(){ if(!isHttp) return; try{ const j=await fetchJson('events-feed.json'); if(j && Array.isArray(j.items)){ evFeed=j; try{ LS.setItem('hs:evFeed', JSON.stringify(j)); }catch(e){} evRepaintSoon(); } }catch(e){} }
 function evPinned(id){ const r=evNormState().pin[evUser()]; return r&&r[id]; }
 function evHiddenRec(id){ const r=evNormState().hide[evUser()]; return r&&r[id]; }

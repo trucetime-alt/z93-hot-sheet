@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-11-30T16:48:11-05:00",
+ "updated": "2026-11-30T16:59:15-05:00",
  "today": "2026-11-30",
  "horizonDays": 60,
  "horizonEnd": "2027-01-28",
@@ -14,10 +14,10 @@
   "Community"
  ],
  "counts": {
-  "items": 182,
+  "items": 183,
   "bySource": {
    "z93-giveaways": 18,
-   "northern-express": 144,
+   "northern-express": 145,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
@@ -29,12 +29,12 @@
   "byType": {
    "Giveaway": 6,
    "Community": 81,
-   "Concert": 83,
+   "Concert": 84,
    "Contest": 12
   },
   "news": 20,
   "flagged": 55,
-  "newSinceYesterday": 1
+  "newSinceYesterday": 2
  },
  "sources": {
   "ticketmaster": {
@@ -45,7 +45,7 @@
    "status": "ok",
    "count": 55,
    "file": "concerts.json",
-   "updated": "2026-11-30T16:48:09-05:00"
+   "updated": "2026-11-30T16:59:11-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -86,7 +86,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 708,
+    "count": 709,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-11-30/2027-01-28/"
    },
    "news": {
@@ -95,11 +95,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 114,
+    "fetchedThisRun": 1,
+    "cached": 115,
     "max": 40
    },
-   "calendarSeries": 116
+   "calendarSeries": 117
   }
  },
  "items": [
@@ -3772,6 +3772,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-downtown-sound-tbd-a-capella",
+   "type": "Concert",
+   "tag": "music",
+   "group": "concerts",
+   "title": "Downtown Sound: TBD A Capella",
+   "date": "2026-12-11",
+   "time": "19:30",
+   "where": "Crooked Tree Arts Center, Theater, Petoskey",
+   "who": "Downtown Sound: TBD A Capella",
+   "why": "Local live music listeners can catch.",
+   "desc": "Hailing from Detroit, TBD uses only their voices & vocal percussion to bring well-known songs to life through rich harmonies, featured soloists & beatboxing.",
+   "category": "Music",
+   "price": "$10-$40",
+   "url": "https://www.northernexpress.com/calendar/2026/12/11/downtown-sound-tbd-a-capella/",
+   "moreUrl": "https://www.crookedtree.org/events-and-exhibitions/events/downtown-sound.html",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-11-30T16:59:15-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T16:59:15-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-nmc-band-christmas-concert",
    "type": "Concert",
    "tag": "music",
@@ -6225,5 +6252,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.9
+ "tookSec": 3.6
 }
