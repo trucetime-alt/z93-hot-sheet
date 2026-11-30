@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1491,7 +1491,7 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
   <div class="jqhead">
     <div>
       <h2 id="jqTitle">Jonas Brothers qualifiers</h2>
-      <p class="jqnote">15 listening appointments · names and phone numbers show on every station device. Never published.</p>
+      <p class="jqnote">15 listening appointments. Names and phones sync across your synced devices; never published publicly.</p>
     </div>
     <button type="button" id="jqClose" aria-label="Close">✕</button>
   </div>
@@ -6751,7 +6751,7 @@ function openSync(){ const b=$('#syncBody'); b.innerHTML='';
       h('div',{className:'rowb'}, h('button',{type:'button', on:{click:async()=>{ try{ await navigator.clipboard.writeText(syncCode()); toast('Sync code copied'); }catch(e){ code.select(); } }}}, '📋 Copy code'),
         h('button',{type:'button', on:{click:()=>syncNow()}}, '⟳ Sync now')),
       h('div',{className:'hint', id:'syncStatus'}),
-      h('p',{className:'hint'}, 'Easiest: use your station links (one tap, no typing). Backup: ☰ Menu → Sync devices → paste this code → Join. Treat it like a password: anyone with it can change these lists. Jonas qualifier names and phone numbers sync across your devices. Other giveaway winners stay on this device.'),
+      h('p',{className:'hint'}, 'Easiest: use your station links (one tap, no typing). Backup: ☰ Menu → Sync devices → paste this code → Join. Treat it like a password: anyone with it can change these lists. Jonas qualifier names and phones sync across your synced devices; never published publicly. Other giveaway winners stay on this device.'),
       h('div',{className:'rowb'}, h('button',{type:'button', className:'danger', on:{click:syncOff}}, 'Turn off on this device')));
   } else {
     const inp=h('input',{type:'text', placeholder:'HS1-… or paste the link', 'aria-label':'Sync code or link from your other device', autocapitalize:'off', autocomplete:'off', spellcheck:false});
@@ -7096,7 +7096,7 @@ function renderGvWinLog(gid, host){
   const list=gvWinList(g); const cap=+g.pairs||0;
   const rows=h('div',{className:'gvlog'});
   rows.append(h('h4',{},'Z93 winners: '+list.length+(cap?'/'+cap:'')));
-  rows.append(h('p',{className:'hint'},'Name and phone show on every station device. They are not published.'));
+  rows.append(h('p',{className:'hint'}, (g && g.id==='gv-jonas-brothers') ? 'Names and phones sync across your synced devices; never published publicly.' : 'Name and phone stay on this device only. They are not published.'));
   for(const w of list){
     rows.append(h('div',{className:'gvwinrow','data-win':w.id},
       h('input',{type:'text', className:'gvwname', value:w.name||'', placeholder:'Winner name', 'aria-label':'Winner name', on:{change:e=>{ w.name=e.target.value.trim(); gvWinUpdate(g.id,w); if(typeof renderReadStrip==='function') renderReadStrip(); }}}),
@@ -7191,7 +7191,7 @@ function gvWeekdays(g){ const start=ymdOrEmpty(g.start)||etParts().date; const e
 function openGvEditor(){
   let work=clone(allGiveaways()); const box=$('#gvEditor');
   const draw=()=>{ box.innerHTML='';
-    box.append(h('div',{className:'hint'},'One mention a day on show days, from the start date through the end date (leave the end blank to keep it up until you set one or delete it). You can limit a giveaway to AJ\'s morning shift only. A winners date shows a separate tick on that show day. Keywords start blank and show as “TBD” until you fill them in. Jonas winner and qualifier names and phones show on every station device. Other giveaway winners stay on this device. They are never exported or published.'));
+    box.append(h('div',{className:'hint'},'One mention a day on show days, from the start date through the end date (leave the end blank to keep it up until you set one or delete it). You can limit a giveaway to AJ\'s morning shift only. A winners date shows a separate tick on that show day. Keywords start blank and show as “TBD” until you fill them in. Jonas winner and qualifier names and phones sync across your synced devices. Other giveaway winners stay on this device. They are never published publicly.'));
     const todayTicks=liveGiveawayTicks();
     if(todayTicks.length){ box.append(h('label',{},'Today\'s giveaway ticks ('+etParts().date+')'));
       for(const sp of todayTicks) box.append(h('div',{className:'ed'}, h('div',{style:'font-weight:900'}, (sp.icon||'🎟')+' '+(sp.short||sp.name)), tickButton(sp, ()=>draw()))); }
@@ -7215,7 +7215,7 @@ function openGvEditor(){
           h('input',{type:'text', value:g.eventName||'', placeholder:'Show name', on:{input:e=>g.eventName=e.target.value}})),
         h('label',{},'Custom daily mention (optional; use {keyword}, {times}, {line})'), h('textarea',{value:g.mention||'', rows:3, placeholder:'Leave blank for the listening-appointment wording', on:{input:e=>g.mention=e.target.value}}),
         h('label',{},'Show this mention on'), (function(){ const sel=h('select',{on:{change:e=>{ g.onlyShift=e.target.value; }}}); sel.append(h('option',{value:''},'Every weekday shift'), h('option',{value:'truce'},"AJ's morning shift only")); sel.value=g.onlyShift||''; return sel; })(),
-        h('label',{className:'chk'}, h('input',{type:'checkbox', checked:!!g.logWinners || !!(+g.pairs), on:{change:e=>g.logWinners=e.target.checked}}), 'Log winner names and phones (device + sync only, never published)'),
+        h('label',{className:'chk'}, h('input',{type:'checkbox', checked:!!g.logWinners || !!(+g.pairs), on:{change:e=>g.logWinners=e.target.checked}}), 'Log winner names and phones (Jonas winners sync across your synced devices; others stay on this device; never published publicly)'),
         h('label',{},'Tag a sheet section (e.g. cross for Cross Talk)'), h('input',{type:'text', value:g.tagSection||'', placeholder:'cross', on:{input:e=>g.tagSection=e.target.value.trim()}}),
         h('label',{className:'chk'}, h('input',{type:'checkbox', checked:g.studioLine!==false, on:{change:e=>g.studioLine=e.target.checked}}), 'Mention the studio line (links the TVC Airport read)'),
         h('label',{},'Notes'), h('textarea',{value:g.notes||'', rows:3, on:{input:e=>g.notes=e.target.value}}),
