@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-11-30T14:43:01-05:00",
+ "updated": "2026-11-30T14:58:56-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 391,
  "sources": {
@@ -75,7 +75,7 @@
    },
    "The Fillmore Detroit": {
     "status": "ok",
-    "count": 39
+    "count": 38
    },
    "Pine Knob": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 176
+   "count": 179
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 171
+   "count": 175
   }
  },
  "shows": [
@@ -1093,33 +1093,6 @@
     "northern-express"
    ],
    "kind": "community",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-something-different-presents-unpopular-2026-12-03-the-fillmore-d",
-   "artist": "Something Different Presents: Unpopular Opinion Night - Ages 21+",
-   "title": "Something Different Presents: Unpopular Opinion Night - Ages 21+",
-   "matched": [],
-   "inRotation": false,
-   "venue": "The Fillmore Detroit",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2026-12-03",
-   "time": "19:00",
-   "daysOut": 3,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.livenation.com/event/vv1AFZk4tGkeBg0ee/something-different-presents-unpopular-opinion-night-ages-21",
-   "source": "venue-jsonld",
-   "priority": 5.0,
-   "why": "local concert room",
-   "sources": [
-    "venue-page"
-   ],
-   "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
@@ -2693,5 +2666,5 @@
    "alsoCovered": 2
   }
  ],
- "tookSec": 31.4
+ "tookSec": 33.1
 }

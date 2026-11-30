@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1358,6 +1358,45 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .sqmore>summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
 .r1card.remixed{border-color:#8cbcff}
 </style>
+<style id="evRebuild-css">
+/* evRebuild: Events timeline (events-feed.json) */
+.evr{margin:6px 0 16px;border:1px solid #2c3a52;border-radius:14px;padding:12px;background:rgba(14,20,32,.72)}
+.evr h3{margin:0 0 4px;font-size:1.12em}
+.evr .evsub{color:var(--dim,#9aa7bd);font-size:.85em;margin-bottom:8px}
+.evr .evbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.evr .evbar button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid #3d5070;background:#111a29;color:#dbe6f7;font-weight:700;font-size:.85em}
+.evr .evbar button.on{background:#2f6fd6;border-color:#8cbcff;color:#fff}
+.evr .evday{margin:12px 0 4px;font-weight:900;font-size:.9em;letter-spacing:.04em;color:#ffcf7a;text-transform:uppercase}
+.evr .evc{position:relative;border:1px solid #2a3850;border-radius:12px;padding:10px 12px;margin:6px 0;background:#0f1724}
+.evr .evc.pinned{border-color:#ffcf7a;box-shadow:0 0 0 1px #ffcf7a55 inset}
+.evr .evc.hid{opacity:.55}
+.evr .evtop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.evr .evtype{font-size:.7em;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#33415c;color:#fff}
+.evr .evtype.t-Giveaway{background:#c2185b}.evr .evtype.t-Contest{background:#7b3fe4}.evr .evtype.t-Concert{background:#1f7a52}
+.evr .evtype.t-Appearance-Remote{background:#d9822b}.evr .evtype.t-Guest{background:#00838f}.evr .evtype.t-Community{background:#3d5a99}
+.evr .evchip{font-size:.72em;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid #4a5d80;color:#cfe3ff}
+.evr .evchip.cd{border-color:#ffcf7a;color:#ffcf7a}.evr .evchip.new{border-color:#7ee0c3;color:#7ee0c3}.evr .evchip.sale{border-color:#ff8a3d;color:#ff8a3d}
+.evr .evchip.flag{border-color:#ff6b6b;color:#ff9a9a}
+.evr .evt{font-weight:800;font-size:1.02em;margin:2px 0 4px}
+.evr .evf{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:.88em}
+.evr .evf b{color:var(--dim,#9aa7bd);font-weight:700}
+.evr .evf span{min-width:0;overflow-wrap:anywhere}
+.evr .evd{font-size:.86em;color:#c9d4e6;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.evr .evd.open{display:block}
+.evr .evacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.evr .evact{font-size:.78em;font-weight:800;padding:3px 9px;border-radius:8px;background:#22324d;color:#e6f0ff}
+.evr .evfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.evr .evfoot button{min-height:36px;min-width:44px;padding:4px 10px;border-radius:10px;border:1px solid #3d5070;background:#111a29;color:#e6f0ff;font-weight:700}
+.evr .evfoot button.on{background:#5b4300;border-color:#ffcf7a}
+.evr .evfoot a{color:#8cbcff;font-size:.85em;font-weight:700}
+.evr .evfoot select{min-height:34px;max-width:100%;border-radius:8px;background:#111a29;color:#e6f0ff;border:1px solid #3d5070;font-size:.82em}
+.evr .evby{font-size:.75em;color:var(--dim,#9aa7bd)}
+.evr .evmore{width:100%;min-height:40px;margin-top:8px;border-radius:10px;border:1px dashed #4a5d80;background:transparent;color:#cfe3ff;font-weight:800}
+.evr details.evnews{margin-top:12px}.evr details.evnews summary{font-weight:900;cursor:pointer;min-height:36px;line-height:36px}
+.evr .evn{padding:6px 0;border-top:1px solid #22324d;font-size:.88em;overflow-wrap:anywhere}.evr .evn a{color:#8cbcff;font-weight:800}
+.evr .evempty{color:var(--dim,#9aa7bd);font-style:italic;padding:8px 0}
+@media (max-width:520px){.evr{padding:10px 8px}.evr .evf{font-size:.84em}}
+</style>
 </head>
 <body>
 <button id="swBanner" type="button">Update available — tap to reload</button>
@@ -2038,7 +2077,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const clone=o=>JSON.parse(JSON.stringify(o));
 function lsGet(k,def){ try{ const v=JSON.parse(LS.getItem(k)); return v==null?def:v; }catch(e){ return def; } }
 /* never add hs:gvWins or hs:jonasQual or hs:audioPins:<profileId> — those stay on this device and must never sync */
-const SYNC_KEYS=new Set(['hs:flags','hs:manualPlays','hs:caliQueue','hs:calSong','hs:bricks','hs:gotit','hs:readlog','hs:chase','hs:songLocks','hs:r1Skip','hs:spLocal','hs:cdLocal','hs:reads','hs:clipState','hs:stLocal','hs:linerUsed','hs:air','hs:saved','hs:holds','hs:gvLocal','hs:guLocal','hs:guMentions','hs:weekCal','hs:songPicks','hs:buzzRemix','hs:storyRemix','hs:moviePicks','hs:remix','hs:storyKeep','hs:tabByProfile','hs:openerDraft','hs:studioqRemix','hs:studioqPins','hs:studioqHits']);
+const SYNC_KEYS=new Set(['hs:flags','hs:manualPlays','hs:caliQueue','hs:calSong','hs:bricks','hs:gotit','hs:readlog','hs:chase','hs:songLocks','hs:r1Skip','hs:spLocal','hs:cdLocal','hs:reads','hs:clipState','hs:stLocal','hs:linerUsed','hs:air','hs:saved','hs:holds','hs:gvLocal','hs:guLocal','hs:guMentions','hs:weekCal','hs:songPicks','hs:buzzRemix','hs:storyRemix','hs:moviePicks','hs:remix','hs:storyKeep','hs:tabByProfile','hs:openerDraft','hs:studioqRemix','hs:studioqPins','hs:studioqHits','hs:evState']);
 function lsSet(k,v){ try{ LS.setItem(k,JSON.stringify(v)); }catch(e){} if(SYNC_KEYS.has(k) && window.__hsSyncSoon) window.__hsSyncSoon(); }
 function h(tag, attrs={}, ...kids){ const e=document.createElement(tag);
   for(const [k,v] of Object.entries(attrs||{})){ if(k==='on') Object.entries(v).forEach(([ev,fn])=>e.addEventListener(ev,fn)); else if(k in e && k!=='list') e[k]=v; else e.setAttribute(k,v); }
@@ -4971,6 +5010,7 @@ function sectionListBase(){
   if(!out.find(x=>x.key==='clips') && state.clips.length) out.push({key:'clips', v:{title:'🔊 Trending audio', category:'', content:''}});
   { const ci=out.findIndex(x=>x.key==='clips'); if(ci>=0) out[ci]={key:'clips', v:Object.assign({}, out[ci].v, {title:'🔊 Trending audio', category:'All audio · every host'})}; }   // v59p-chunk1: one audio home, same label for every host
   { const hm=etParts().hm, i=out.findIndex(x=>x.key==='flash'); if(i>1 && hm>='08:30' && hm<'09:30') out.splice(1,0,out.splice(i,1)[0]); }   // 9AM Flashback up front around 9
+  if(!out.find(x=>x.key==='events') && typeof evCard==='function') out.push({key:'events', v:{title:'📅 Events', category:'This week at Z93 · concerts · community', content:'x', virtual:true, evVirtual:true}});   /* evRebuild */
   if(typeof liveLiners==='function' && liveLiners().length) out.push({key:'liners', v:{title:'Liners', category:'Station', content:'x', virtual:true}});
   out.push({key:'saved', v:{title:'📥 Saved for Show', category:(()=>{ const n=savedList().filter(x=>!x.used).length; return n?n+' to use':'Shares'; })(), content:'x', virtual:true}});
   out.push({key:'wrap', v:{title:'🎬 Show Wrap', category:'Recap', content:'x', virtual:true}});
@@ -5552,6 +5592,7 @@ function renderViewCore(){
   if(item.key==='kuwc'){ r1RenderHollywood(view); return; }
   if(item.key==='studioq'){ r1RenderStudioQ(view); return; }
   if(item.key==='movies'){ renderWeekendMovies(view); return; }
+  if(item.key==='events' && item.v && item.v.evVirtual && typeof evCard==='function'){ view.append(mk('div',{className:'catline'}, item.v.category), mk('h2',{}, item.v.title), evCard()); return; }   /* evRebuild */
   const fbs=item.key==='flash' ? fbData() : null;   // structured 9AM Flashback fields → card; else the old blob
   if(item.key!=='flash'){ const fbb=fbBanner(); if(fbb) view.append(fbb); }
   let v=item.v; const rx=(typeof isSongSec==='function' && isSongSec(item.key)) ? null : ((typeof remixView==='function') ? remixView(item.key, v) : null); if(rx) v=rx;
@@ -5560,6 +5601,7 @@ function renderViewCore(){
   const h=document.createElement('h2'); h.textContent=v.title||item.key; view.append(h);
   try{ const st=r1SecStamp(item.v); if(st) view.append(st); if(item.key==='buzz'){ const ms=r1MissingStrip(); if(ms) view.append(ms); } const tb=r1TopBlock(item.key); if(tb) view.append(tb); }catch(e){ console.warn('r1 extras', e); }
   if(typeof gvSectionCard==='function'){ const gc=gvSectionCard(item.key); if(gc) view.append(gc); }
+  if(item.key==='events' && typeof evCard==='function'){ try{ view.append(evCard()); }catch(e){ console.warn('events', e); } }   /* evRebuild */
   if(item.key===openerTab()) view.append(openerCard());
   if(item.key==='vibe'){ try{ if(typeof renderWorkOn==='function'){ const wo=renderWorkOn(); if(wo) view.append(wo); } }catch(e){ console.warn('work on', e); } }
   if(item.key==='vibe'){ try{ const ow=mk('div',{className:'openerclips'}); if(renderClipTracker(ow,{opener:true})) view.append(ow); }catch(e){ console.warn('opener clips', e); } }
@@ -6445,6 +6487,7 @@ function syncSnap(){ const m={};
   for(const [id,o] of Object.entries((typeof weekCal!=='undefined'&&weekCal&&weekCal.items)||{})) m['wc:'+id]=o;
   for(const [id,v] of Object.entries((typeof weekCal!=='undefined'&&weekCal&&weekCal.hidden)||{})) if(v) m['wh:'+id]=v;
   for(const [id,v] of Object.entries((typeof weekCal!=='undefined'&&weekCal&&weekCal.allByProfile)||{})) if(v) m['wa:'+id]=v;
+  if(typeof evSyncSnap==='function') evSyncSnap(m);   /* evRebuild */
   for(const [d,r] of Object.entries((typeof remixSt!=='undefined'&&remixSt)||{})) for(const [id,o] of Object.entries(r||{})) m['rx:'+d+':'+id]=o;
   for(const [prof,days] of Object.entries((typeof hsFlags!=='undefined'&&hsFlags)||{})) for(const [day,recs] of Object.entries(days||{})) for(const [id,o] of Object.entries(recs||{})) if(o) m['fl:'+prof+':'+day+':'+id]=o;
   for(const [prof,r] of Object.entries((typeof storyKeep!=='undefined'&&storyKeep&&storyKeep.pins)||{})) for(const [id,o] of Object.entries(r||{})) m['kp:'+prof+':'+id]=o;
@@ -6464,6 +6507,7 @@ function syncSnap(){ const m={};
   return m; }
 function syncApply(key, val){ const del=(val==='~'||val===undefined); const i=key.indexOf(':'); const kind=key.slice(0,i), rest=key.slice(i+1);
   const two=()=>{ const j=rest.indexOf(':'); return [rest.slice(0,j), rest.slice(j+1)]; };
+  if((kind==='evp'||kind==='evh'||kind==='evo') && typeof evSyncApply==='function'){ evSyncApply(kind, rest, val, del); return; }   /* evRebuild */
   if(kind==='sp'){ spOv.items=spOv.items||{}; if(del) delete spOv.items[rest]; else spOv.items[rest]=val; }
   else if(kind==='ss'){ spOv.settings=spOv.settings||{}; if(del) delete spOv.settings[rest]; else spOv.settings[rest]=val; }
   else if(kind==='cd'){ cdOv.items=cdOv.items||{}; if(del) delete cdOv.items[rest]; else cdOv.items[rest]=val; }
@@ -8803,7 +8847,7 @@ function hsTrendingExtras(view){ let L=[]; try{ L=calArr('trendingAudio','ta'); 
     if(pid) continue;   // pointer to a clip that is not on today's sheet: nothing playable to show
     const card=calCard(x,'audio'); card.classList.add('taextra'); view.append(card); n++; }
   return n; }
-function calEvents(view){ calHead(view,'📅 Events','This week at Z93 + concerts'); let L=calArr('events','ev'); if(!L.length) L=calSheetLines('events'); L.forEach(x=>view.append(calCard(x,'events',{cls:'stub'})));
+function calEvents(view){ calHead(view,'📅 Events','This week at Z93 + concerts'); if(typeof evCard==='function'){ try{ view.append(evCard()); }catch(e){ console.warn('events', e); } }   /* evRebuild */ let L=calArr('events','ev'); if(!L.length) L=calSheetLines('events'); L.forEach(x=>view.append(calCard(x,'events',{cls:'stub'})));
   let wk=[]; try{ wk=weekCalCollect(etParts()); }catch(e){} view.append(h('div',{className:'nsub'}, 'This week at Z93')); const by={}; wk.forEach(it=>{ (by[it.date]=by[it.date]||[]).push(it); });
   const days=Object.keys(by).sort(); if(!days.length) calEmpty(view,'Nothing on the Z93 calendar this week.'); days.forEach(d=>{ const g=h('div',{className:'b59evday'}, h('b',{}, nice(d))); by[d].forEach(it=>g.append(h('div',{className:'b59evrow'}, (typeof weekCalRange==='function'&&weekCalRange(it))||'', ' ', it.title||it.text||it.name||''))); view.append(g); });
   try{ const cc=b59ConcertsCard(); if(cc) view.append(cc); }catch(e){} }
@@ -9015,6 +9059,104 @@ window.__hsChunk2={calFindPtr:(p,x)=>calFindPtr(p,x||{}), flagListAll:()=>flagLi
 window.__hsStudioQ={list:()=>studioqSheetPack().items, bench:()=>studioqSheetPack().bench, all:()=>studioqAll().all, pack:()=>studioqSheetPack(), norm:(q,i)=>studioqNorm(q,i), setOv:(o)=>{ studioqOv=o; }, clearOv:()=>{ studioqOv=null; }, remix:()=>studioqRemix, pins:()=>studioqPins, hits:()=>studioqHits, day:()=>studioqDay(), next:(o)=>studioqNext(o), remixTo:(s,p)=>studioqRemixTo(s,p), resolve:(o)=>studioqResolve(o), pin:(q)=>studioqTogglePin(q), hit:(q)=>studioqToggleHit(q), isPinned:(id)=>studioqIsPinned(id), isHit:(id)=>studioqIsHit(id), hitsText:()=>studioqHitsText(), bestFor:(p,s)=>studioqBestFor(p,s), ordered:()=>studioqOrdered(), load:()=>studioqLoad()};
 window.__hs = state; // for debugging
 window.__b59={clip:{markPlayed:(id)=>markPlayed(id), cst:(id)=>cst(id), wrapEntries:()=>wrapEntries(), air:()=>air}, weekCal:()=>weekCal, brkPoll:b59BrkPoll, brkPush:b59BrkPush, brkPaint:b59BrkPaint, tease:b59PaintTease, autoBuzz:b59AutoBuzz, caliAdd:b59CaliAdd, caliOpen:b59CaliOpen, Bricks:()=>b59Bricks, Got:()=>b59Got, Log:()=>b59Log, lock:b59Lock, gotIt:b59GotIt, undo:b59Undo, icons:b59Icons, battleTitle:b59BattleTitle, rels:b59Rels, tabsSet:b59TabsSet, boost:b59Boost, newsItems:newsItemsWithKeep, newsData:newsData, cur:()=>b59Cur, ctx:()=>scoresCtx, events:()=>weekEvents, viewProfile, setViewProfile, curNews, loadTicker:()=>loadTicker(true), syncSnap, syncApply, ticker:()=>tickerCur};
+/* evRebuild-js:start */
+/* evRebuild: Events timeline from events-feed.json (tools/events_build.py). Per-user pin + thumbs-down/hide and per-item owner
+   are synced through the station sync (hs:evState via SYNC_KEYS/lsSet; sync kinds evp/evh/evo). */
+var evFeed=lsGet('hs:evFeed', null);
+var evState=lsGet('hs:evState', {pin:{}, hide:{}, owner:{}});
+var evUi={filter:'all', all:false, days:7, showHidden:false};
+var EV_OWNERS=['Truce + Courtney','Truce','Courtney','Cali','Station'];
+function evNormState(){ evState=(evState&&typeof evState==='object')?evState:{}; evState.pin=evState.pin||{}; evState.hide=evState.hide||{}; evState.owner=evState.owner||{}; return evState; }
+function evUser(){ const d=(typeof hsDevice!=='undefined'&&hsDevice)||''; if(d && d!=='studio' && d!=='unpinned') return d; try{ return profileId()||'truce'; }catch(e){ return 'truce'; } }
+function evUserLabel(u){ try{ return (typeof hsWhoName==='function'?hsWhoName(u):u)||u; }catch(e){ return u; } }
+function evSave(){ lsSet('hs:evState', evNormState()); }
+function evSyncSnap(m){ evNormState(); for(const [u,r] of Object.entries(evState.pin)) for(const [id,o] of Object.entries(r||{})) if(o) m['evp:'+u+':'+id]=o;
+  for(const [u,r] of Object.entries(evState.hide)) for(const [id,o] of Object.entries(r||{})) if(o) m['evh:'+u+':'+id]=o;
+  for(const [id,o] of Object.entries(evState.owner)) if(o) m['evo:'+id]=o; }
+function evSyncApply(kind, rest, val, del){ evNormState();
+  if(kind==='evo'){ if(del) delete evState.owner[rest]; else evState.owner[rest]=val; }
+  else { const j=rest.indexOf(':'); const u=rest.slice(0,j), id=rest.slice(j+1); const B=kind==='evp'?evState.pin:evState.hide; B[u]=B[u]||{}; if(del) delete B[u][id]; else B[u][id]=val; if(!Object.keys(B[u]).length) delete B[u]; }
+  try{ LS.setItem('hs:evState', JSON.stringify(evState)); }catch(e){} evRepaintSoon(); }
+var evRT=0;
+function evRepaintSoon(){ clearTimeout(evRT); evRT=setTimeout(()=>{ try{ if(state && (state.tab==='events'||state.tab==='cal_events') && typeof renderView==='function') renderView(); }catch(e){} }, 120); }
+async function evLoad(){ if(!isHttp) return; try{ const j=await fetchJson('events-feed.json'); if(j && Array.isArray(j.items)){ evFeed=j; try{ LS.setItem('hs:evFeed', JSON.stringify(j)); }catch(e){} evRepaintSoon(); } }catch(e){} }
+function evPinned(id){ const r=evNormState().pin[evUser()]; return r&&r[id]; }
+function evHiddenRec(id){ const r=evNormState().hide[evUser()]; return r&&r[id]; }
+function evTogglePin(id){ evNormState(); const u=evUser(); evState.pin[u]=evState.pin[u]||{}; if(evState.pin[u][id]) delete evState.pin[u][id]; else evState.pin[u][id]={by:u, at:new Date().toISOString()}; if(!Object.keys(evState.pin[u]).length) delete evState.pin[u]; evSave(); evRepaintSoon(); }
+function evToggleHide(id){ evNormState(); const u=evUser(); evState.hide[u]=evState.hide[u]||{}; if(evState.hide[u][id]) delete evState.hide[u][id]; else { evState.hide[u][id]={by:u, at:new Date().toISOString()}; if(evState.pin[u]){ delete evState.pin[u][id]; if(!Object.keys(evState.pin[u]).length) delete evState.pin[u]; } } if(!Object.keys(evState.hide[u]).length) delete evState.hide[u]; evSave(); evRepaintSoon(); }
+function evSetOwner(id, owner){ evNormState(); const u=evUser(); evState.owner[id]={owner:String(owner||''), by:u, at:new Date().toISOString()}; evSave(); evRepaintSoon(); }
+function evOwner(it){ const o=evState.owner[it.seriesId||it.id]||evState.owner[it.id]; return (o&&o.owner)||it.owner||''; }
+function evToday(){ try{ return etParts().date; }catch(e){ return new Date().toISOString().slice(0,10); } }
+function evDays(a,b){ const A=Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)), B=Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8,10)); return Math.round((B-A)/864e5); }
+function evNice(d){ d=String(d||''); if(!/^\d{4}-\d\d-\d\d/.test(d)) return 'Date TBA'; const dt=new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),12)); return DAYS[dt.getUTCDay()]+' '+MONS[dt.getUTCMonth()]+' '+dt.getUTCDate(); }
+function evT(tm){ if(!/^\d\d:\d\d$/.test(tm||'')) return ''; const [H,M]=tm.split(':').map(Number); return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H>=12?'pm':'am'); }
+function evCountdown(it, today){ if(it.endDate && it.date<=today && it.endDate>=today && it.endDate!==today) return 'Through '+evNice(it.endDate);
+  const n=evDays(today, it._d||it.date); return n<=0?'Today':n===1?'Tomorrow':'In '+n+' days'; }
+function evVisibleShift(it, prof){ const s=Array.isArray(it.shifts)&&it.shifts.length?it.shifts:['all']; return s.indexOf('all')>=0 || s.indexOf(prof)>=0; }
+function evItems(){ const f=evFeed; if(!f||!Array.isArray(f.items)) return []; const today=evToday(); const end=(f.horizonEnd||'9999');
+  return f.items.filter(it=>it && it.id && it.date && ((it.endDate||it.date)>=today) && it.date<=end).map(it=>Object.assign({}, it, {_d:(it.date<today?today:it.date)})); }
+function evProf(){ try{ return profileId()||'truce'; }catch(e){ return 'truce'; } }
+function evFiltered(){ const prof=evProf(); const allHosts=evUi.all || prof==='callie';
+  return evItems().filter(it=> (allHosts || evVisibleShift(it, prof)) && (evUi.filter==='all' || (evUi.filter==='z93'?it.group==='z93':evUi.filter==='concerts'?it.type==='Concert':evUi.filter==='community'?it.type==='Community':true))); }
+function evSrcName(s){ return ({'northern-express':'Northern Express','z93-giveaways':'Z93 giveaways','z93-guests':'Z93 guests','z93-events':'Z93 calendar','interlochen':'Interlochen','city-opera-house':'City Opera House','alluvion':'The Alluvion','little-river':'Little River Casino','odawa':'Odawa Casino','glca':'Great Lakes Center for the Arts','fillmore':'The Fillmore Detroit','lansing-center':'Lansing Center','ticketmaster':'Ticketmaster','nmc':'NMC','fresh-coast':'Fresh Coast','venue-page':'Venue page','tour-tracker':'Tour tracker'})[s]||String(s||''); }
+function evCardOne(it, today){
+  const pin=evPinned(it.id), hid=evHiddenRec(it.id);
+  const c=h('div',{className:'evc'+(pin?' pinned':'')+(hid?' hid':''), 'data-ev-id':it.id, 'data-ev-type':it.type});
+  const top=h('div',{className:'evtop'}, h('span',{className:'evtype t-'+it.type}, it.type==='Appearance-Remote'?'Appearance / Remote':it.type), h('span',{className:'evchip cd'}, evCountdown(it, today)));
+  if(it.series && it.series.dates>1 && it.endDate && !(it.date<=today)) top.append(h('span',{className:'evchip'}, 'Runs through '+evNice(it.endDate)));
+  if(it.series && it.series.of) top.append(h('span',{className:'evchip'}, 'Day '+it.series.day+' of '+it.series.of));
+  if(it.newSinceYesterday) top.append(h('span',{className:'evchip new'}, 'NEW'));
+  if(it.onSaleSoon) top.append(h('span',{className:'evchip sale'}, 'On sale soon'));
+  if(it.tag==='comedy') top.append(h('span',{className:'evchip'}, '🎤 Comedy'));
+  (it.flags||[]).forEach(fl=>top.append(h('span',{className:'evchip flag', title:'Flagged by the daily build'}, fl==='no-description'?'⚑ No description':fl==='no-date'?'⚑ No date':'⚑ '+fl)));
+  c.append(top, h('div',{className:'evt'}, it.title||'Event'));
+  const when=evNice(it._d||it.date)+(it.time?' · '+evT(it.time):'');
+  const what=(it.category&&it.category!=='Other')?it.category:(it.tag==='comedy'?'Comedy':it.type==='Appearance-Remote'?'Appearance / Remote':it.type);
+  const rows=[['What', what], ['When', when], ['Where', it.where||'See listing'], ['Who', it.who||'See listing'], ['Why', it.why||'See listing']];
+  const f=h('div',{className:'evf'}); rows.forEach(([k,v])=>f.append(h('b',{},k), h('span',{}, String(v==null||v===''?'See listing':v)))); c.append(f);
+  if(it.activations && it.activations.length){ const a=h('div',{className:'evacts'}, h('span',{className:'evby'}, 'Activations:')); it.activations.forEach(t=>a.append(h('span',{className:'evact'}, evT(t)))); if(it.how) a.append(h('span',{className:'evby'}, '· '+it.how)); c.append(a); }
+  else if(it.how){ c.append(h('div',{className:'evacts'}, h('span',{className:'evby'}, it.how))); }
+  if(it.desc){ const d=h('div',{className:'evd'}, it.desc); d.addEventListener('click',()=>d.classList.toggle('open')); c.append(d); }
+  const foot=h('div',{className:'evfoot'});
+  foot.append(h('button',{type:'button', className:pin?'on evpin':'evpin', title:'Pin to the top for you', on:{click:()=>evTogglePin(it.id)}}, pin?'📌 Pinned':'📌 Pin'));
+  foot.append(h('button',{type:'button', className:hid?'on evhide':'evhide', title:hid?'Show it again':'Hide this for you', on:{click:()=>evToggleHide(it.id)}}, hid?'↩ Unhide':'👎'));
+  if(it.ownerEditable){ const sel=h('select',{className:'evowner', title:'Owner', on:{change:e=>evSetOwner(it.seriesId||it.id, e.target.value)}}); const cur=evOwner(it); const opts=(EV_OWNERS.indexOf(cur)<0&&cur)?[cur].concat(EV_OWNERS):EV_OWNERS; opts.forEach(o=>{ const op=h('option',{value:o}, 'Owner: '+o); if(o===cur) op.selected=true; sel.append(op); }); foot.append(sel); }
+  const src=(it.sources||[]).map(evSrcName).join(' + ');
+  if(it.url) foot.append(h('a',{href:it.url, target:'_blank', rel:'noopener', title:src}, '↗ '+(src||'Source')));
+  if(it.moreUrl) foot.append(h('a',{href:it.moreUrl, target:'_blank', rel:'noopener'}, 'Tickets / info'));
+  else if(it.ticketUrl && it.ticketUrl!==it.url) foot.append(h('a',{href:it.ticketUrl, target:'_blank', rel:'noopener'}, 'Tickets'));
+  const rec=pin||hid; if(rec && rec.at){ let t=''; try{ t=new Date(rec.at).toLocaleString('en-US',{timeZone:'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); }catch(e){} foot.append(h('span',{className:'evby'}, (pin?'Pinned':'Hidden')+' by '+evUserLabel(rec.by)+(t?' · '+t+' ET':''))); }
+  c.append(foot); return c; }
+function evCard(){
+  evNormState(); const wrap=h('section',{className:'evr', id:'evRebuild'});
+  const f=evFeed; const today=evToday();
+  wrap.append(h('h3',{}, '📅 Events · next 60 days'));
+  if(!f||!Array.isArray(f.items)){ wrap.append(h('div',{className:'evempty'}, 'Events are loading…')); return wrap; }
+  const all=evFiltered();
+  const hiddenN=all.filter(it=>evHiddenRec(it.id)).length;
+  const list=all.filter(it=>evUi.showHidden || !evHiddenRec(it.id));
+  wrap.append(h('div',{className:'evsub'}, 'This week at Z93, concerts and community events in one timeline · '+list.length+' upcoming'+(f.updated?' · updated '+evNice(String(f.updated).slice(0,10))+' '+evT(String(f.updated).slice(11,16))+' ET':'')));
+  const bar=h('div',{className:'evbar'});
+  [['all','All'],['z93','This week at Z93'],['concerts','Concerts'],['community','Community']].forEach(([k,l])=>bar.append(h('button',{type:'button', className:evUi.filter===k?'on':'', 'data-ev-filter':k, on:{click:()=>{ evUi.filter=k; evRepaintSoon(); }}}, l)));
+  const prof=evProf();
+  if(prof!=='callie') bar.append(h('button',{type:'button', className:evUi.all?'on':'', 'data-ev-hosts':'1', on:{click:()=>{ evUi.all=!evUi.all; evRepaintSoon(); }}}, evUi.all?'Everyone':'Mine · '+(typeof showTabLabel==='function'?showTabLabel(prof):prof)));
+  if(hiddenN) bar.append(h('button',{type:'button', className:evUi.showHidden?'on':'', 'data-ev-showhidden':'1', on:{click:()=>{ evUi.showHidden=!evUi.showHidden; evRepaintSoon(); }}}, (evUi.showHidden?'Hide hidden':'Hidden ('+hiddenN+')')));
+  wrap.append(bar);
+  const key=it=>it._d+(it.time||'99:99')+(it.title||'');
+  const pins=list.filter(it=>evPinned(it.id)).sort((a,b)=>key(a).localeCompare(key(b)));
+  if(pins.length){ wrap.append(h('div',{className:'evday'}, '📌 Pinned')); pins.forEach(it=>wrap.append(evCardOne(it, today))); }
+  const rest=list.filter(it=>!evPinned(it.id)).sort((a,b)=>key(a).localeCompare(key(b)));
+  const lim=evUi.days; let shown=0, lastDay='';
+  for(const it of rest){ const n=evDays(today, it._d); if(n>=lim) break; if(it._d!==lastDay){ lastDay=it._d; wrap.append(h('div',{className:'evday', 'data-ev-day':it._d}, (n===0?'Today · ':n===1?'Tomorrow · ':'')+evNice(it._d))); } wrap.append(evCardOne(it, today)); shown++; }
+  if(!shown && !pins.length) wrap.append(h('div',{className:'evempty'}, 'Nothing on the calendar for this filter.'));
+  const more=rest.filter(it=>evDays(today,it._d)>=lim).length;
+  if(more) wrap.append(h('button',{type:'button', className:'evmore', 'data-ev-more':'1', on:{click:()=>{ evUi.days=Math.min(60, evUi.days+14); evRepaintSoon(); }}}, 'Show more days ('+more+' more, through '+evNice(f.horizonEnd||today)+')'));
+  const news=(f.news||[]).filter(n=>n&&n.title&&n.url);
+  if(news.length){ const d=h('details',{className:'evnews'}, h('summary',{}, '📰 Local news · Northern Express ('+news.length+')')); news.forEach(n=>d.append(h('div',{className:'evn', 'data-ev-news':n.id||''}, h('a',{href:n.url, target:'_blank', rel:'noopener'}, n.title), h('div',{className:'evby'}, (n.pub?evNice(n.pub)+' · ':'')+'Source: Northern Express'+(n.section?' · '+n.section:'')), n.summary?h('div',{}, n.summary):null))); wrap.append(d); }
+  return wrap; }
+window.__evTest={feed:()=>evFeed, setFeed:(j)=>{ evFeed=j; evRepaintSoon(); }, state:()=>evNormState(), user:evUser, items:evFiltered, ui:evUi, pin:evTogglePin, hide:evToggleHide, owner:evSetOwner, syncApply:(k,v)=>syncApply(k,v), syncKeys:()=>Object.keys(syncSnap()), syncHas:()=>SYNC_KEYS.has('hs:evState')};
+try{ evLoad(); setInterval(evLoad, 60*60000); }catch(e){}
+/* evRebuild-js:end */
 window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
 if(window.__hsTest) Object.assign(window.__hsTest, {audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
 })();
