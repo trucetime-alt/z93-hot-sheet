@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-30T08:56:10-05:00",
+ "updated": "2026-11-30T11:55:54-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 379,
  "sources": {
@@ -72,15 +72,12 @@
    }
   },
   "googleNews": {
-   "status": "partial",
-   "count": 160,
-   "errors": [
-    "HTTPError"
-   ]
+   "status": "ok",
+   "count": 204
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 156
+   "count": 199
   }
  },
  "shows": [
@@ -115,7 +112,7 @@
     "Stella Lefty"
    ],
    "priority": 60,
-   "ageDays": 1.2,
+   "ageDays": 1.3,
    "pub": "2026-11-29",
    "old": false
   },
@@ -128,11 +125,11 @@
     "KATSEYE"
    ],
    "priority": 60,
-   "ageDays": 5.5,
+   "ageDays": 5.6,
    "pub": "2026-11-24",
    "old": true,
-   "alsoCovered": 1
+   "alsoCovered": 2
   }
  ],
- "tookSec": 28.6
+ "tookSec": 30.3
 }

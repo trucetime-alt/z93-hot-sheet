@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-flags">
+<meta name="hs-build" content="v59p-aj-updated">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1213,10 +1213,35 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 #b59Brk{position:fixed;top:0;left:0;right:0;z-index:99999;background:#c4121b;color:#fff;padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.85em;box-shadow:0 2px 10px #0008}#b59Brk a{color:#fff;font-weight:800;flex:1;min-width:160px}#b59Brk small{opacity:.9}#b59Brk button{min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid #fff8;background:#0003;color:#fff;font-weight:800}html.b59brk body{padding-top:56px}
 .b59cal .tt{font-weight:800}.b59caltx{margin:4px 0;font-size:.88em;white-space:pre-wrap}.b59calrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.b59callcard{padding:10px}.b59calln{font-size:.82em;margin-top:6px}.b59calln.yes{color:#7be3a3}.b59calln.no{color:#ffb86b}.b59calln.fact{font-style:italic}.b59chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.b59calsong .r1search{width:100%;min-height:44px;box-sizing:border-box;margin-top:6px}
 .b59cal.stub{border-left:6px solid var(--accent);border-style:solid dashed solid solid}.b59evday{margin:6px 0;font-size:.82em}.b59evrow{padding:3px 0 3px 10px;border-left:2px solid var(--line)}
+
+/* v59p-aj-updated: dismissible "AJ updated just now" popup (not #swBanner, not #toast) */
+#ajUpBack{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(96px,calc(80px + env(safe-area-inset-bottom,0px))) max(16px,env(safe-area-inset-left,0px));
+  box-sizing:border-box;align-items:center;justify-content:center;pointer-events:auto}
+#ajUpBack.on{display:flex}
+#ajUp{width:min(360px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:min(70vh,calc(100vh - 180px));overflow:auto;
+  background:#fff;color:#111;border-radius:18px;border:3px solid #111;box-shadow:0 12px 40px rgba(0,0,0,.55);
+  padding:18px 16px 14px;text-align:center;box-sizing:border-box}
+#ajUp h2{margin:0 0 8px;font-size:1.25em;font-weight:900;line-height:1.2}
+#ajUp p{margin:0 0 14px;font-size:.95em;font-weight:700;color:#333;line-height:1.35}
+#ajUp .rowb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#ajUp button{min-height:48px;min-width:96px;font-weight:900;border-radius:12px;padding:0 16px;cursor:pointer}
+#ajUp #ajUpOk{background:#111;color:#fff;border:2px solid #111}
+#ajUp #ajUpReload{background:var(--accent);color:#111;border:2px solid #111}
+@media (max-height:560px){
+  #ajUpBack{padding-bottom:max(72px,calc(64px + env(safe-area-inset-bottom,0px)));align-items:flex-start;padding-top:max(12px,env(safe-area-inset-top,0px))}
+  #ajUp{max-height:calc(100vh - 150px);padding:14px 14px 12px}
+  #ajUp h2{font-size:1.12em}
+}
 </style>
 </head>
 <body>
 <button id="swBanner" type="button">Update available — tap to reload</button>
+<div id="ajUpBack"><div id="ajUp" role="alertdialog" aria-modal="true" aria-labelledby="ajUpTitle" aria-describedby="ajUpWhy">
+<h2 id="ajUpTitle">AJ's doing an update.</h2>
+<p id="ajUpWhy"></p>
+<div class="rowb"><button type="button" id="ajUpReload" hidden>Reload</button><button type="button" id="ajUpOk">OK</button></div>
+</div></div>
 <div id="spBanner" role="alert"><span class="t" id="spBannerText"></span><button id="spBannerBtn">Read it</button><button id="spBannerX" class="alertx" type="button" aria-label="Clear alert" title="Clear" onclick="this.parentNode.classList.remove('on')">✕</button></div>
 <header id="top">
   <div id="readStrip" hidden></div>
@@ -6254,15 +6279,22 @@ function syncApply(key, val){ const del=(val==='~'||val===undefined); const i=ke
   else if(kind==='us'){ const [b,id]=two(); r1Skip=r1Skip||{}; r1Skip[b]=r1Skip[b]||{}; if(del) delete r1Skip[b][id]; else r1Skip[b][id]=val; if(!Object.keys(r1Skip[b]).length) delete r1Skip[b]; try{ LS.setItem('hs:r1Skip', JSON.stringify(r1Skip)); }catch(e){} }
   else if(kind==='tb'){ const o=lsGet('hs:tabByProfile',{}); if(del) delete o[rest]; else o[rest]=val; lsSet('hs:tabByProfile', o); }
   else if(kind==='od'){ const all=lsGet('hs:openerDraft',{})||{byProfile:true}; all.byProfile=true; if(del) delete all[rest]; else all[rest]=val; lsSet('hs:openerDraft', all); } }
+function hsDevId(){ let id=''; try{ id=LS.getItem('hs:devId')||''; }catch(e){}
+  if(!id){ id=(typeof crypto!=='undefined' && crypto.randomUUID)?crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)); try{ LS.setItem('hs:devId', id); }catch(e){} }
+  return id; }
+function hsSyncWriter(){ return {w:(typeof deviceRole==='function'?deviceRole():(hsDevice||'')), d:hsDevId()}; }
 function syncMark(){ const snap=syncSnap(); const now=Date.now(); const st=syncMeta.stamps, last=syncMeta.last;
+  const wr=hsSyncWriter(); syncMeta.writers=syncMeta.writers||{};
   for(const k of new Set([...Object.keys(snap), ...Object.keys(last)])){ const cur=k in snap ? JSON.stringify(snap[k]) : '"~"';
-    if(cur!==(last[k]||'"~"')){ st[k]=now; last[k]=cur; } }
+    if(cur!==(last[k]||'"~"')){ st[k]=now; last[k]=cur; syncMeta.writers[k]={w:wr.w, d:wr.d}; } }
   lsSet('hs:syncMeta', syncMeta); }
-function syncLocalDoc(){ const snap=syncSnap(); const items={};
-  for(const [k,t] of Object.entries(syncMeta.stamps)) items[k]={v: k in snap ? snap[k] : '~', t};
+function syncLocalDoc(){ const snap=syncSnap(); const items={}; const wr=syncMeta.writers||{};
+  for(const [k,t] of Object.entries(syncMeta.stamps)){ const rec={v: k in snap ? snap[k] : '~', t}; if(wr[k] && (wr[k].w||wr[k].d)){ rec.w=wr[k].w||''; rec.d=wr[k].d||''; } items[k]=rec; }
   return items; }
 const parseLoose=t=>{ try{ return JSON.parse(t); }catch(e){ const i=t.search(/<!doctype|<html/i); return JSON.parse((i>0?t.slice(0,i):t).trim()); } };
-async function syncReq(method, body){ const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),15000);
+var __hsSyncReqHook=null;
+async function syncReq(method, body){ if(typeof __hsSyncReqHook==='function') return __hsSyncReqHook(method, body);
+  const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),15000);
   try{ const r=await fetch(SYNC_API+(method==='POST'?'':'/'+syncCfg.id), {method, signal:ctl.signal, cache:'no-store',
       headers:Object.assign({'Security-key':syncCfg.key}, body?{'Content-Type':'application/json'}:{}, method==='POST'?{'Private':'true'}:{}), body:body?JSON.stringify(body, (k,v)=>k==='phone'?undefined:v):undefined});   // last line of defense: no 'phone' field ever leaves the device
     const txt=await r.text(); if(!r.ok) throw new Error('HTTP '+r.status); return txt?parseLoose(txt):null; } finally{ clearTimeout(tm); } }
@@ -6273,17 +6305,20 @@ async function syncNow(){
   if(syncBusy){ syncAgain=true; return; } syncBusy=true; renderSyncState();
   try{
     syncMark(); const local=syncLocalDoc(); const remote=((await syncReq('GET'))||{}).items||{};
-    const merged={}; let pushNeeded=false, pulled=0;
+    const merged={}; let pushNeeded=false, pulled=0; const pulledWriters=[];
     for(const k of Object.keys(remote)) if(k.indexOf('gw:')===0 || k.indexOf('jq:')===0 || k==='hs:jonasQual' || k.indexOf('jonasQual')>=0){ delete remote[k]; pushNeeded=true; }   // scrub winner/qualifier phones from the bin if an older build left any
     for(const k of Object.keys(local)) if(k.indexOf('gw:')===0 || k.indexOf('jq:')===0 || k==='hs:jonasQual' || k.indexOf('jonasQual')>=0) delete local[k];
     for(const k of new Set([...Object.keys(local), ...Object.keys(remote)])){ const L=local[k], R=remote[k];
-      if(R && (!L || R.t>=L.t)){ merged[k]=R; if(!L || JSON.stringify(L.v)!==JSON.stringify(R.v)){ syncApply(k, R.v); pulled++; } }
+      if(R && (!L || R.t>=L.t)){ merged[k]=R; if(!L || JSON.stringify(L.v)!==JSON.stringify(R.v)){ syncApply(k, R.v); pulled++; if(R.w||R.d) pulledWriters.push({k,t:R.t,w:R.w,d:R.d}); } }
       else { merged[k]=L; pushNeeded=true; } }
     syncPrune(merged);
     if(pulled){ if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); LS.setItem('hs:spLocal', JSON.stringify(spOv)); LS.setItem('hs:cdLocal', JSON.stringify(cdOv)); LS.setItem('hs:reads', JSON.stringify(reads)); LS.setItem('hs:clipState', JSON.stringify(clipState)); LS.setItem('hs:stLocal', JSON.stringify(stOv)); LS.setItem('hs:linerUsed', JSON.stringify(linerUsed)); LS.setItem('hs:air', JSON.stringify(air)); LS.setItem('hs:saved', JSON.stringify(savedMap)); LS.setItem('hs:holds', JSON.stringify(holds)); LS.setItem('hs:gvLocal', JSON.stringify(gvOv)); LS.setItem('hs:guLocal', JSON.stringify(guOv||{items:{}})); LS.setItem('hs:songPicks', JSON.stringify(songPicks)); LS.setItem('hs:buzzRemix', JSON.stringify(buzzRemix)); LS.setItem('hs:storyRemix', JSON.stringify(storyRemix||{})); LS.setItem('hs:moviePicks', JSON.stringify(moviePicks||{})); LS.setItem('hs:guMentions', JSON.stringify(guMentions||{})); LS.setItem('hs:weekCal', JSON.stringify(weekCal||{items:{},hidden:{}})); LS.setItem('hs:remix', JSON.stringify(remixSt||{})); LS.setItem('hs:storyKeep', JSON.stringify(storyKeep||{pins:{},saves:{}})); LS.setItem('hs:flags', JSON.stringify(hsFlags||{})); }
     if(pulled){ try{ b59ClipMigrate(); }catch(e){} }
     syncMeta.stamps=Object.fromEntries(Object.entries(merged).map(([k,x])=>[k,x.t]));
+    syncMeta.writers=syncMeta.writers||{};
+    for(const [k,x] of Object.entries(merged)){ if(x && (x.w||x.d)) syncMeta.writers[k]={w:x.w||'', d:x.d||''}; }
     const snap=syncSnap(); syncMeta.last=Object.fromEntries(Object.keys(merged).map(k=>[k, k in snap?JSON.stringify(snap[k]):'"~"'])); lsSet('hs:syncMeta', syncMeta);
+    if(pulledWriters.length && typeof hsAjNoteFromPulled==='function') hsAjNoteFromPulled(pulledWriters);
     if(pushNeeded) await syncReq('PUT', {app:'z93-hot-sheet', v:1, at:new Date().toISOString(), items:merged});
     syncCfg.lastOk=Date.now(); syncCfg.err=''; lsSet('hs:sync', syncCfg); syncRetryN=0; clearTimeout(syncRetryT);
     if(pulled){ refreshSponsorUI(true); renderCountdowns(); if(state.tab==='liners'||state.tab==='wrap'||state.tab==='saved'||state.tab==='clips'||state.tab==='cross'||state.tab==='vibe'||state.tab==='mood'||state.tab==='flash'||state.tab==='buzz'||state.tab==='lifestyle'||state.tab==='battle'||state.tab==='movies'||state.tab==='news') rerender(); }
@@ -7747,6 +7782,69 @@ function recapFor(e){ const k=e.key;
   }catch(_){}
   return e.body ? (summarize(e.body)||clip180(e.body)) : ''; }
 /* ---------- PWA ---------- */
+
+/* v59p-aj-updated: popup when AJ's other device wrote a sync change, or when the app itself updated. */
+var ajUpT=null, ajUpPrevFocus=null, ajUpAppOffered=false;
+function hsAjSeen(){ try{ return JSON.parse(LS.getItem('hs:ajUpSeen')||'null'); }catch(e){ return null; } }
+function hsAjSeenSet(rec){ try{ LS.setItem('hs:ajUpSeen', JSON.stringify(rec)); }catch(e){} }
+function hsAjUpdatedHide(){
+  const back=$('#ajUpBack'); if(!back) return;
+  back.classList.remove('on');
+  const rel=$('#ajUpReload'); if(rel) rel.hidden=true;
+  clearTimeout(ajUpT); ajUpT=null;
+  try{ if(ajUpPrevFocus && ajUpPrevFocus.focus) ajUpPrevFocus.focus({preventScroll:true}); }catch(e){}
+  ajUpPrevFocus=null;
+}
+function hsAjReload(){
+  if(typeof window.__hsAjReloadHook==='function'){ window.__hsAjReloadHook(); return; }
+  if(window.__hsReloading) return; window.__hsReloading=true; location.reload();
+}
+function hsAjUpdatedShow(kind){
+  const back=$('#ajUpBack'), title=$('#ajUpTitle'), why=$('#ajUpWhy'), rel=$('#ajUpReload'), ok=$('#ajUpOk');
+  if(!back||!title) return false;
+  const ban=$('#swBanner'); if(ban) ban.classList.remove('on');
+  if(kind==='app'){ title.textContent='AJ updated just now.'; why.textContent='The app just updated. If the screen jumped, that was why.'; if(rel) rel.hidden=false; ajUpAppOffered=true; }
+  else { title.textContent="AJ's doing an update."; why.textContent="Your shit's getting better."; if(rel) rel.hidden=true; }
+  back.classList.add('on');
+  if(!ajUpPrevFocus) ajUpPrevFocus=document.activeElement;
+  setTimeout(()=>{ const b=(kind==='app'&&rel&&!rel.hidden)?rel:ok; if(b&&b.focus) b.focus({preventScroll:true}); },30);
+  clearTimeout(ajUpT);
+  ajUpT=setTimeout(hsAjUpdatedHide, 8000);
+  return true;
+}
+function hsAjNoteFromPulled(list){
+  const me=hsDevId(); const now=Date.now(); let best=null;
+  for(const x of list||[]){
+    if(!x || x.w!=='truce' || !x.d || x.d===me) continue;
+    if(String(x.k||'').indexOf('pair:')===0) continue;
+    if(!x.t || (now-x.t)>5*60*1000 || (x.t-now)>30000) continue;
+    if(!best || x.t>best.t) best=x;
+  }
+  if(!best) return false;
+  const id=best.d+':'+best.t;
+  const seen=hsAjSeen();
+  if(seen && seen.id===id) return false;
+  hsAjSeenSet({id:id, t:best.t});
+  hsAjUpdatedShow('sync');
+  return true;
+}
+function hsOnSwControllerChange(){
+  if(window.__hsReloading) return;
+  hsAjUpdatedShow('app');
+}
+function hsOnSwOffer(reg, ban){
+  if(!(reg && reg.waiting)) return;
+  if(typeof hsAjUpdatedShow==='function'){ if(ban) ban.classList.remove('on'); if(!ajUpAppOffered){ ajUpAppOffered=true; hsAjUpdatedShow('app'); } }
+  else if(ban) ban.classList.add('on');
+}
+(function hsAjBind(){
+  const back=$('#ajUpBack'), ok=$('#ajUpOk'), rel=$('#ajUpReload');
+  if(ok) ok.addEventListener('click',()=>{ hsAjUpdatedHide(); });
+  if(rel) rel.addEventListener('click',()=>{ hsAjUpdatedHide(); hsAjReload(); });
+  if(back) back.addEventListener('click',e=>{ if(e.target===back) hsAjUpdatedHide(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && back && back.classList.contains('on')){ e.preventDefault(); hsAjUpdatedHide(); } });
+})();
+
 function hsCheckForUpdate(fromUser){
   if(!isHttp || !('serviceWorker' in navigator)) return;
   navigator.serviceWorker.getRegistration().then(reg=>{
@@ -7761,13 +7859,11 @@ if(isHttp && 'serviceWorker' in navigator){
   const ban=$('#swBanner');
   if(ban) ban.onclick=()=>{ ban.classList.remove('on'); location.reload(); };
   if(navigator.serviceWorker.controller){
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{
-      if(window.__hsReloading) return; window.__hsReloading=true; location.reload();
-    });
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ hsOnSwControllerChange(); });
   }
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
     const kick=w=>{ try{ w.postMessage({type:'SKIP_WAITING'}); }catch(e){} };
-    const offer=()=>{ if(reg.waiting && ban){ ban.classList.add('on'); } };
+    const offer=()=>{ hsOnSwOffer(reg, ban); };
     if(reg.waiting){ kick(reg.waiting); setTimeout(offer,1500); }
     reg.addEventListener('updatefound',()=>{
       const w=reg.installing; if(!w) return;
@@ -8342,7 +8438,7 @@ function b59CompactRow(){ const row=$('#daysRow'); if(!row) return; const p=etPa
 
 window.__hs = state; // for debugging
 window.__b59={clip:{markPlayed:(id)=>markPlayed(id), cst:(id)=>cst(id), wrapEntries:()=>wrapEntries(), air:()=>air}, weekCal:()=>weekCal, brkPoll:b59BrkPoll, brkPush:b59BrkPush, brkPaint:b59BrkPaint, tease:b59PaintTease, autoBuzz:b59AutoBuzz, caliAdd:b59CaliAdd, caliOpen:b59CaliOpen, Bricks:()=>b59Bricks, Got:()=>b59Got, Log:()=>b59Log, lock:b59Lock, gotIt:b59GotIt, undo:b59Undo, icons:b59Icons, battleTitle:b59BattleTitle, rels:b59Rels, tabsSet:b59TabsSet, boost:b59Boost, newsItems:newsItemsWithKeep, newsData:newsData, cur:()=>b59Cur, ctx:()=>scoresCtx, events:()=>weekEvents, viewProfile, setViewProfile, curNews, loadTicker:()=>loadTicker(true), syncSnap, syncApply, ticker:()=>tickerCur};
-window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, hsFlags:()=>hsFlags, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
+window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
 })();
 </script>
 </body>
