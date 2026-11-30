@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1333,6 +1333,30 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .clc .ctags .ctk{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
 .clc .apin{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--dim);font-weight:900;font-size:.78em;cursor:pointer}
 .clc .apin.on{border-color:#ffd23f;background:#3a3206;color:#ffe27a}
+
+/* v59p-studioq */
+.sqhead{margin:0 0 8px}
+.sqtools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.sqcard{position:relative}
+.sqtags{margin-bottom:6px}
+.sqchip{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:.68em}
+.sq-news{color:#8cbcff}.sq-seasonal{color:#ffd23f}.sq-nostalgia{color:#ff9ad4}.sq-wyr{color:#b5ff8a}.sq-confession{color:#ffb48a}.sq-local{color:#8affd2}.sq-poll{color:#c4b5ff}.sq-hollywood{color:#ff8aa8}
+.sqremix{color:#9b82ff}
+.sqsetup{font-size:.92em;line-height:1.4;margin:0 0 8px;color:var(--text)}
+.sqfu{margin:8px 0}
+.sqlab{font-weight:800;font-size:.75em;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.sqtake{margin:8px 0;padding:8px 10px;border-left:3px solid #ffd23f;background:rgba(255,210,63,.08);border-radius:0 8px 8px 0}
+.sqsides{margin:6px 0 8px;padding-left:1.2em}
+.sqextras{margin:8px 0}
+.sqfold{margin:4px 0;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel)}
+.sqfold summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center}
+.sqfoldtxt{white-space:pre-wrap;margin:6px 0;font-size:.92em}
+.sqcopy{margin-top:4px}
+.sqact{margin-top:10px}
+.sqpin.on,.sqhit.on{border-color:#ffd23f;color:#ffd23f}
+.sqmore{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.sqmore>summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
+.r1card.remixed{border-color:#8cbcff}
 </style>
 </head>
 <body>
@@ -2014,7 +2038,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const clone=o=>JSON.parse(JSON.stringify(o));
 function lsGet(k,def){ try{ const v=JSON.parse(LS.getItem(k)); return v==null?def:v; }catch(e){ return def; } }
 /* never add hs:gvWins or hs:jonasQual or hs:audioPins:<profileId> — those stay on this device and must never sync */
-const SYNC_KEYS=new Set(['hs:flags','hs:manualPlays','hs:caliQueue','hs:calSong','hs:bricks','hs:gotit','hs:readlog','hs:chase','hs:songLocks','hs:r1Skip','hs:spLocal','hs:cdLocal','hs:reads','hs:clipState','hs:stLocal','hs:linerUsed','hs:air','hs:saved','hs:holds','hs:gvLocal','hs:guLocal','hs:guMentions','hs:weekCal','hs:songPicks','hs:buzzRemix','hs:storyRemix','hs:moviePicks','hs:remix','hs:storyKeep','hs:tabByProfile','hs:openerDraft']);
+const SYNC_KEYS=new Set(['hs:flags','hs:manualPlays','hs:caliQueue','hs:calSong','hs:bricks','hs:gotit','hs:readlog','hs:chase','hs:songLocks','hs:r1Skip','hs:spLocal','hs:cdLocal','hs:reads','hs:clipState','hs:stLocal','hs:linerUsed','hs:air','hs:saved','hs:holds','hs:gvLocal','hs:guLocal','hs:guMentions','hs:weekCal','hs:songPicks','hs:buzzRemix','hs:storyRemix','hs:moviePicks','hs:remix','hs:storyKeep','hs:tabByProfile','hs:openerDraft','hs:studioqRemix','hs:studioqPins','hs:studioqHits']);
 function lsSet(k,v){ try{ LS.setItem(k,JSON.stringify(v)); }catch(e){} if(SYNC_KEYS.has(k) && window.__hsSyncSoon) window.__hsSyncSoon(); }
 function h(tag, attrs={}, ...kids){ const e=document.createElement(tag);
   for(const [k,v] of Object.entries(attrs||{})){ if(k==='on') Object.entries(v).forEach(([ev,fn])=>e.addEventListener(ev,fn)); else if(k in e && k!=='list') e[k]=v; else e.setAttribute(k,v); }
@@ -5846,7 +5870,7 @@ $('#prevDay').onclick=()=>{ const d=stepDate(baseDate(),-1); if(d) load(d); };
 $('#nextDay').onclick=()=>{ const d=stepDate(baseDate(),+1); if(d) load(d); };
 $('#datePick').onchange=e=>{ if(e.target.value) load(e.target.value); };
 $('#latestBtn').onclick=()=>load(null);
-$('#refreshBtn').onclick=async()=>{ if(typeof hsCheckForUpdate==='function') hsCheckForUpdate(true); await loadIndex(); loadDays(); loadSponsorDefaults(); loadCountdownDefaults(); loadStationReads(); loadGiveaways(); loadGuests(); if(typeof renderWeekCal==='function') renderWeekCal(); loadSchedules(); loadMovies(); loadTicker(true); load(state.mode==='latest'?null:state.date); };
+$('#refreshBtn').onclick=async()=>{ if(typeof hsCheckForUpdate==='function') hsCheckForUpdate(true); await loadIndex(); loadDays(); loadSponsorDefaults(); loadCountdownDefaults(); loadStationReads(); loadGiveaways(); loadGuests(); if(typeof renderWeekCal==='function') renderWeekCal(); loadSchedules(); loadMovies(); loadTicker(true); if(typeof studioqLoad==='function') studioqLoad(); load(state.mode==='latest'?null:state.date); };
 
 
 /* weather alert banner: tap opens the full statement, tap again / outside / Escape closes */
@@ -6425,6 +6449,9 @@ function syncSnap(){ const m={};
   const od=lsGet('hs:openerDraft',{})||{};
   if(od.byProfile){ for(const [id,v] of Object.entries(od)) if(id!=='byProfile' && v) m['od:'+id]=v; }
   else if(od.date||od.text) m['od:truce']=od;
+  for(const [d,r] of Object.entries((typeof studioqRemix!=='undefined'&&studioqRemix)||{})) for(const [id,o] of Object.entries(r||{})) m['qr:'+d+':'+id]=o;
+  for(const [d,r] of Object.entries((typeof studioqPins!=='undefined'&&studioqPins)||{})) for(const [id,o] of Object.entries(r||{})) m['qp:'+d+':'+id]=o;
+  if(typeof studioqHits!=='undefined'&&studioqHits) m['qh:all']=studioqHits;
   return m; }
 function syncApply(key, val){ const del=(val==='~'||val===undefined); const i=key.indexOf(':'); const kind=key.slice(0,i), rest=key.slice(i+1);
   const two=()=>{ const j=rest.indexOf(':'); return [rest.slice(0,j), rest.slice(j+1)]; };
@@ -6468,7 +6495,10 @@ function syncApply(key, val){ const del=(val==='~'||val===undefined); const i=ke
   else if(kind==='bk'||kind==='gi'||kind==='rl'){ const [b,id]=two(); const S=kind==='bk'?b59Bricks:kind==='gi'?b59Got:b59Log; S[b]=S[b]||{}; if(del) delete S[b][id]; else S[b][id]=val; if(!Object.keys(S[b]).length) delete S[b]; try{ LS.setItem(kind==='bk'?'hs:bricks':kind==='gi'?'hs:gotit':'hs:readlog', JSON.stringify(S)); }catch(e){} b59LearnCache=null; }
   else if(kind==='us'){ const [b,id]=two(); r1Skip=r1Skip||{}; r1Skip[b]=r1Skip[b]||{}; if(del) delete r1Skip[b][id]; else r1Skip[b][id]=val; if(!Object.keys(r1Skip[b]).length) delete r1Skip[b]; try{ LS.setItem('hs:r1Skip', JSON.stringify(r1Skip)); }catch(e){} }
   else if(kind==='tb'){ const o=lsGet('hs:tabByProfile',{}); if(del) delete o[rest]; else o[rest]=val; lsSet('hs:tabByProfile', o); }
-  else if(kind==='od'){ const all=lsGet('hs:openerDraft',{})||{byProfile:true}; all.byProfile=true; if(del) delete all[rest]; else all[rest]=val; lsSet('hs:openerDraft', all); } }
+  else if(kind==='od'){ const all=lsGet('hs:openerDraft',{})||{byProfile:true}; all.byProfile=true; if(del) delete all[rest]; else all[rest]=val; lsSet('hs:openerDraft', all); }
+  else if(kind==='qr'){ const [d,id]=two(); studioqRemix=studioqRemix||{}; studioqRemix[d]=studioqRemix[d]||{}; if(del) delete studioqRemix[d][id]; else studioqRemix[d][id]=val; if(!Object.keys(studioqRemix[d]).length) delete studioqRemix[d]; try{ LS.setItem('hs:studioqRemix', JSON.stringify(studioqRemix)); }catch(e){} }
+  else if(kind==='qp'){ const [d,id]=two(); studioqPins=studioqPins||{}; studioqPins[d]=studioqPins[d]||{}; if(del) delete studioqPins[d][id]; else studioqPins[d][id]=val; if(!Object.keys(studioqPins[d]).length) delete studioqPins[d]; try{ LS.setItem('hs:studioqPins', JSON.stringify(studioqPins)); }catch(e){} }
+  else if(kind==='qh'){ studioqHits=del?{events:[]}:val; if(!studioqHits||typeof studioqHits!=='object') studioqHits={events:[]}; try{ LS.setItem('hs:studioqHits', JSON.stringify(studioqHits)); }catch(e){} } }
 function hsDevId(){ let id=''; try{ id=LS.getItem('hs:devId')||''; }catch(e){}
   if(!id){ id=(typeof crypto!=='undefined' && crypto.randomUUID)?crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)); try{ LS.setItem('hs:devId', id); }catch(e){} }
   return id; }
@@ -6502,7 +6532,7 @@ async function syncNow(){
       if(R && (!L || R.t>=L.t)){ merged[k]=R; if(!L || JSON.stringify(L.v)!==JSON.stringify(R.v)){ syncApply(k, R.v); pulled++; if(R.w||R.d) pulledWriters.push({k,t:R.t,w:R.w,d:R.d}); } }
       else { merged[k]=L; pushNeeded=true; } }
     syncPrune(merged);
-    if(pulled){ if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); LS.setItem('hs:spLocal', JSON.stringify(spOv)); LS.setItem('hs:cdLocal', JSON.stringify(cdOv)); LS.setItem('hs:reads', JSON.stringify(reads)); LS.setItem('hs:clipState', JSON.stringify(clipState)); LS.setItem('hs:stLocal', JSON.stringify(stOv)); LS.setItem('hs:linerUsed', JSON.stringify(linerUsed)); LS.setItem('hs:air', JSON.stringify(air)); LS.setItem('hs:saved', JSON.stringify(savedMap)); LS.setItem('hs:holds', JSON.stringify(holds)); LS.setItem('hs:gvLocal', JSON.stringify(gvOv)); LS.setItem('hs:guLocal', JSON.stringify(guOv||{items:{}})); LS.setItem('hs:songPicks', JSON.stringify(songPicks)); LS.setItem('hs:buzzRemix', JSON.stringify(buzzRemix)); LS.setItem('hs:storyRemix', JSON.stringify(storyRemix||{})); LS.setItem('hs:moviePicks', JSON.stringify(moviePicks||{})); LS.setItem('hs:guMentions', JSON.stringify(guMentions||{})); LS.setItem('hs:weekCal', JSON.stringify(weekCal||{items:{},hidden:{}})); LS.setItem('hs:remix', JSON.stringify(remixSt||{})); LS.setItem('hs:storyKeep', JSON.stringify(storyKeep||{pins:{},saves:{}})); LS.setItem('hs:flags', JSON.stringify(hsFlags||{})); }
+    if(pulled){ if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); LS.setItem('hs:spLocal', JSON.stringify(spOv)); LS.setItem('hs:cdLocal', JSON.stringify(cdOv)); LS.setItem('hs:reads', JSON.stringify(reads)); LS.setItem('hs:clipState', JSON.stringify(clipState)); LS.setItem('hs:stLocal', JSON.stringify(stOv)); LS.setItem('hs:linerUsed', JSON.stringify(linerUsed)); LS.setItem('hs:air', JSON.stringify(air)); LS.setItem('hs:saved', JSON.stringify(savedMap)); LS.setItem('hs:holds', JSON.stringify(holds)); LS.setItem('hs:gvLocal', JSON.stringify(gvOv)); LS.setItem('hs:guLocal', JSON.stringify(guOv||{items:{}})); LS.setItem('hs:songPicks', JSON.stringify(songPicks)); LS.setItem('hs:buzzRemix', JSON.stringify(buzzRemix)); LS.setItem('hs:storyRemix', JSON.stringify(storyRemix||{})); LS.setItem('hs:moviePicks', JSON.stringify(moviePicks||{})); LS.setItem('hs:guMentions', JSON.stringify(guMentions||{})); LS.setItem('hs:weekCal', JSON.stringify(weekCal||{items:{},hidden:{}})); LS.setItem('hs:remix', JSON.stringify(remixSt||{})); LS.setItem('hs:storyKeep', JSON.stringify(storyKeep||{pins:{},saves:{}})); LS.setItem('hs:flags', JSON.stringify(hsFlags||{})); LS.setItem('hs:studioqRemix', JSON.stringify(studioqRemix||{})); LS.setItem('hs:studioqPins', JSON.stringify(studioqPins||{})); LS.setItem('hs:studioqHits', JSON.stringify(studioqHits||{events:[]})); }
     if(pulled){ try{ b59ClipMigrate(); }catch(e){} }
     syncMeta.stamps=Object.fromEntries(Object.entries(merged).map(([k,x])=>[k,x.t]));
     syncMeta.writers=syncMeta.writers||{};
@@ -8074,7 +8104,7 @@ if(typeof tick==='function') tick();
 if(typeof renderShowTabs==='function') renderShowTabs();
 if(typeof bindShowTabScrollFade==='function') bindShowTabScrollFade();
 if(typeof renderBuildLabel==='function') renderBuildLabel();
-loadIndex().then(()=>load(null)); loadDays(); loadSponsorDefaults(); loadCountdownDefaults(); loadStationReads(); loadGiveaways(); loadGuests(); if(typeof renderWeekCal==='function') renderWeekCal(); loadSchedules(); loadMovies(); loadTicker();
+loadIndex().then(()=>load(null)); loadDays(); loadSponsorDefaults(); loadCountdownDefaults(); loadStationReads(); loadGiveaways(); loadGuests(); if(typeof renderWeekCal==='function') renderWeekCal(); loadSchedules(); loadMovies(); loadTicker(); if(typeof studioqLoad==='function') studioqLoad();
 /* ================= v58 round 1: station.json, Now/On deck, Show Ready, Courtney tab, top-story pieces,
    on-air timer, clip pad, audio ZIP, archive search, tomorrow preview, What's Missing, used/skipped export,
    song lock-in + song DB. All client-side; no AI, no secrets. ================= */
@@ -8282,12 +8312,142 @@ function r1RenderHollywood(view){ const c=r1Court()||{}; const list=Array.isArra
       if(url){ const a=h('audio',{controls:true, preload:'none', src:url}); w.append(a); } else w.append(h('div',{className:'hint'}, 'No audio file'));
       w.append(h('div',{className:'r1act'}, airBtn('cwc:'+(cl.file||cl.title), 'Clip: '+(cl.title||cl.file), 'kuwc', true))); view.append(w); }); }
 }
-function r1RenderStudioQ(view){ const c=r1Court()||{}; const list=Array.isArray(c.studioLine)?c.studioLine:[]; const line=spSettings().studioLine||'';
-  view.append(h('div',{className:'catline'}, '1:30 · Studio line '+line), h('h2',{}, '📞 Studio Line Question'));
-  if(!list.length){ view.append(h('p',{className:'hint'}, 'No questions from Hot Sheet yet for today.')); return; }
-  list.forEach((q,i)=>{ const id=q.id||('sq-'+i); view.append(h('article',{className:'r1card'+(r1IsSkipped(id)?' skipped':'')}, h('div',{className:'r1q'}, cleanText(q.question||'')),
-    q.followup?h('div',{className:'r1sum'}, 'Follow-up: '+cleanText(q.followup)):null, h('div',{className:'hint'}, 'Call or text '+line),
-    h('div',{className:'r1act'}, airBtn('sq:'+id, 'Studio line: '+String(q.question||''), 'studioq', true)))); }); }
+/* v59p-studioq: richer Studio Line Question (Courtney 1:30). Backward compatible with {question, followup}. */
+var studioqOv=null;
+var studioqRemix=lsGet('hs:studioqRemix', {});
+var studioqPins=lsGet('hs:studioqPins', {});
+var studioqHits=lsGet('hs:studioqHits', {events:[]});
+if(!studioqHits || typeof studioqHits!=='object') studioqHits={events:[]};
+if(!Array.isArray(studioqHits.events)) studioqHits.events=[];
+const STUDIOQ_BUCKETS={news:'News hook',seasonal:'Seasonal',nostalgia:'Nostalgia / music',wyr:'Would you rather',confession:'Confession',local:'Local',poll:'Poll',hollywood:'Hollywood'};
+function studioqToday(){ return (typeof r1Today==='function'?r1Today():(typeof etParts==='function'?etParts().date:'')); }
+function studioqPruneMap(obj, n=14){ if(typeof pruneByDate==='function') return pruneByDate(obj, n);
+  const dates=[...new Set(Object.keys(obj||{}).map(k=>String(k).slice(0,10)))].sort().slice(-n);
+  return Object.fromEntries(Object.entries(obj||{}).filter(([k])=>dates.includes(String(k).slice(0,10)))); }
+function studioqSaveRemix(){ studioqRemix=studioqPruneMap(studioqRemix,14); lsSet('hs:studioqRemix', studioqRemix); }
+function studioqSavePins(){ studioqPins=studioqPruneMap(studioqPins,30); lsSet('hs:studioqPins', studioqPins); }
+function studioqSaveHits(){ const ev=studioqHits.events||[]; studioqHits.events=ev.slice(-400); lsSet('hs:studioqHits', studioqHits); }
+function studioqDay(){ const d=(typeof profileBucket==='function'?profileBucket():studioqToday()); studioqRemix[d]=studioqRemix[d]||{}; return studioqRemix[d]; }
+function studioqPinDay(){ const d=(typeof profileBucket==='function'?profileBucket():studioqToday()); studioqPins[d]=studioqPins[d]||{}; return studioqPins[d]; }
+function studioqWho(){ return (typeof profileId==='function'&&profileId())||(typeof viewProfile==='function'&&viewProfile())||'truce'; }
+function studioqNorm(q,i){ if(q==null) q={}; if(typeof q!=='object' || Array.isArray(q)) q={question:String(q||'')};
+  const followups=Array.isArray(q.followups)?q.followups.map(x=>String(x||'').trim()).filter(Boolean):(q.followup?[String(q.followup)]:[]);
+  return {id:String(q.id||('sq-'+i)), bucket:String(q.bucket||''), question:String(q.question||''), setup:String(q.setup||''),
+    followups, take:String(q.take||''), runSec:+q.runSec||0, article_url:q.article_url||q.link||'', article_title:q.article_title||'',
+    textIn:String(q.textIn||''), fbPost:String(q.fbPost||''), sides:Array.isArray(q.sides)?q.sides.map(String):[], source:q._src||q.source||''}; }
+function studioqSheetPack(){ const c=(typeof r1Court==='function'&&r1Court())||{};
+  let items=Array.isArray(c.studioLine)?c.studioLine:[], bench=Array.isArray(c.studioLineBench)?c.studioLineBench:[];
+  const ov=studioqOv, today=studioqToday();
+  if(ov && Array.isArray(ov.items) && ov.items.length && (!ov.date || !today || ov.date===today)){ items=ov.items; if(Array.isArray(ov.bench)) bench=ov.bench; }
+  return {items:items.map(studioqNorm), bench:bench.map(studioqNorm)}; }
+function studioqAll(){ const p=studioqSheetPack(); const seen=new Set(); const out=[];
+  const add=q=>{ if(!q||!q.id||seen.has(q.id)) return; seen.add(q.id); out.push(q); };
+  p.items.forEach(add); p.bench.forEach(add); return {pack:p, all:out}; }
+async function studioqLoad(){ if(typeof isHttp==='undefined'||!isHttp) return;
+  const date=studioqToday();
+  for(const name of [date?date+'-studioline.json':'', 'studioline.json']){ if(!name) continue;
+    try{ const j=await fetchJson(name); if(j && (Array.isArray(j.items)||Array.isArray(j.studioLine))){ studioqOv={date:j.date||date, items:j.items||j.studioLine, bench:j.bench||[]}; break; } }catch(e){} }
+  if(state.tab==='studioq' && typeof renderView==='function') renderView(); }
+function studioqResolve(orig){ const st=studioqDay()[orig.id]; if(!st || !st.id) return orig;
+  const {all}=studioqAll(); const hit=all.find(x=>x.id===String(st.id));
+  return hit?Object.assign({}, hit, {remixed:true, slotId:orig.id}):orig; }
+function studioqShownIds(){ const pack=studioqSheetPack();
+  const ids=pack.items.map(q=>String((studioqDay()[q.id]&&studioqDay()[q.id].id)||q.id));
+  return new Set(ids); }
+function studioqNext(orig){ const {all}=studioqAll(); const bucket=orig.bucket||'';
+  const taken=studioqShownIds(); taken.add(String(orig.id));
+  const st=studioqDay()[orig.id]||{seen:[]}; const seen=new Set((st.seen||[]).map(String));
+  if(st.id) taken.add(String(st.id)); seen.add(String(orig.id));
+  const same=all.filter(q=>q.bucket && bucket && q.bucket===bucket);
+  const fresh=same.filter(q=>!taken.has(q.id) && !seen.has(q.id));
+  const rest=same.filter(q=>!taken.has(q.id) && q.id!==String(st.id||orig.id));
+  return fresh[0]||rest[0]||null; }
+function studioqRemixTo(slotId, pick){ const prev=studioqDay()[slotId]||{seen:[]};
+  const seen=[...new Set([...(prev.seen||[]), String(pick.id)])];
+  const undo={id:prev.id||null, seen:prev.seen||[]};
+  studioqDay()[slotId]={id:String(pick.id), seen};
+  studioqSaveRemix(); if(typeof renderView==='function') renderView();
+  toast('🔀 Remixed: '+(pick.question||'question').slice(0,60), ()=>{ studioqDay()[slotId]=undo; studioqSaveRemix(); if(typeof renderView==='function') renderView(); }); }
+function studioqIsPinned(id){ return !!studioqPinDay()[id]; }
+function studioqTogglePin(q){ const d=studioqPinDay(); const who=studioqWho();
+  if(d[q.id]) delete d[q.id]; else d[q.id]={at:new Date().toISOString(), by:who, id:q.id, question:String(q.question||'').slice(0,200)};
+  studioqSavePins(); if(typeof renderView==='function') renderView(); }
+function studioqHitRec(id){ return (studioqHits.events||[]).filter(e=>e && e.id===id); }
+function studioqHitCount(id){ return studioqHitRec(id).reduce((n,e)=>n+(e.n||1),0) || ((studioqHits.byId&&studioqHits.byId[id]&&studioqHits.byId[id].n)||0); }
+function studioqIsHit(id){ return studioqHitCount(id)>0 && !((studioqHits.cleared||{})[id]); }
+function studioqToggleHit(q){ studioqHits.byId=studioqHits.byId||{}; studioqHits.cleared=studioqHits.cleared||{}; studioqHits.events=studioqHits.events||[];
+  const who=studioqWho(); const at=new Date().toISOString();
+  if(studioqIsHit(q.id)){ studioqHits.cleared[q.id]={at, by:who}; }
+  else { delete studioqHits.cleared[q.id]; const rec=studioqHits.byId[q.id]||{id:q.id, question:String(q.question||'').slice(0,200), bucket:q.bucket||'', n:0, first:at, by:[]};
+    rec.n=(rec.n||0)+1; rec.last=at; rec.question=String(q.question||rec.question||'').slice(0,200); rec.bucket=q.bucket||rec.bucket||'';
+    rec.by=Array.isArray(rec.by)?rec.by:[]; rec.by.push({who, at}); studioqHits.byId[q.id]=rec;
+    studioqHits.events.push({at, by:who, id:q.id, question:rec.question, bucket:rec.bucket, n:rec.n}); }
+  studioqSaveHits(); if(typeof renderView==='function') renderView(); }
+function studioqHitsText(){ const recs=Object.values((studioqHits.byId)||{}).filter(r=>r && r.n && !((studioqHits.cleared||{})[r.id]));
+  recs.sort((a,b)=>(b.n||0)-(a.n||0) || String(b.last||'').localeCompare(String(a.last||'')));
+  if(!recs.length) return 'Studio Line hits: none marked yet.';
+  return recs.map(r=>{ const last=r.by&&r.by[r.by.length-1]; const who=last&&last.who?last.who:''; const when=r.last?((typeof fmtStamp==='function'?fmtStamp(r.last):r.last)):'';
+    return '⭐ '+r.question+'  ['+(r.bucket||'?')+']  hits: '+(r.n||1)+(who?'  last: '+who:'')+(when?'  '+when:''); }).join('\n'); }
+function studioqCopy(txt, msg){ if(typeof b59Copy==='function') return b59Copy(txt, msg||'Copied');
+  try{ navigator.clipboard.writeText(txt); toast(msg||'Copied'); }catch(_){ toast('Copy failed'); } }
+function studioqAired(id){ return (typeof airEntryFor==='function')?!!airEntryFor('sq:'+id):false; }
+function studioqBestFor(profile, shift){ const {all}=studioqAll(); if(!all.length) return null;
+  const pid=String(profile||studioqWho()||'callie');
+  let shiftId=''; if(shift && typeof shift==='object') shiftId=String(shift.id||shift.shift||'');
+  else shiftId=String(shift||'');
+  const afternoon=(pid==='callie' || shiftId==='callie' || /14:00|2-7|14-19/.test(shiftId));
+  const timely=afternoon?{local:3,seasonal:3,nostalgia:2,poll:2,hollywood:2,news:1,wyr:1,confession:1}:{news:2,hollywood:2,seasonal:2,local:2,poll:1,nostalgia:1,wyr:1,confession:1};
+  let best=null, bestS=-1;
+  all.forEach((q,i)=>{ let s=0; s+=(studioqHitCount(q.id)||0)*100; if(!studioqAired(q.id) && !(typeof r1IsSkipped==='function' && r1IsSkipped(q.id))) s+=40; s+=(timely[q.bucket]||0)*10; if(q.take) s+=2; if(s>bestS){ bestS=s; best=q; } });
+  return best; }
+function studioqOrdered(){ const pack=studioqSheetPack();
+  const rows=pack.items.map((orig,i)=>{ const shown=studioqResolve(orig); return {orig, shown, i}; });
+  const pinAt=id=>{ const r=studioqPinDay()[id]; return r&&r.at?r.at:''; };
+  rows.sort((a,b)=>{ const ap=studioqIsPinned(a.shown.id)?1:0, bp=studioqIsPinned(b.shown.id)?1:0; if(ap!==bp) return bp-ap; if(ap) return String(pinAt(b.shown.id)).localeCompare(String(pinAt(a.shown.id))); return a.i-b.i; });
+  return rows; }
+function studioqCard(row){ const orig=row.orig, q=row.shown, id=q.id, line=spSettings().studioLine||'';
+  const skipped=(typeof r1IsSkipped==='function' && r1IsSkipped(id));
+  const card=h('article',{className:'r1card sqcard'+(skipped?' skipped':'')+(q.remixed?' remixed':''), 'data-sq-id':id, 'data-sq-slot':orig.id, 'data-sq-bucket':q.bucket||''});
+  const tags=h('div',{className:'r1tags sqtags'});
+  if(q.bucket) tags.append(h('span',{className:'sqchip sq-'+q.bucket}, STUDIOQ_BUCKETS[q.bucket]||q.bucket));
+  if(q.runSec) tags.append(h('span',{className:'r1rt'}, '⏱ '+(typeof r1Mmss==='function'?r1Mmss(q.runSec):q.runSec+'s')));
+  else if(typeof r1Mmss==='function') tags.append(h('span',{className:'r1rt'}, '⏱ '+r1Mmss(Math.max(20, Math.round(((q.setup+' '+q.question+' '+(q.followups||[]).join(' ')+' '+q.take).split(/\s+/).filter(Boolean).length)/2.7)))));
+  if(q.remixed) tags.append(h('span',{className:'sqchip sqremix'}, 'Remixed'));
+  card.append(tags);
+  if(q.setup) card.append(h('div',{className:'sqsetup'}, q.setup));
+  card.append(h('div',{className:'r1q'}, cleanText(q.question||'')));
+  if(q.sides && q.sides.length){ const ul=h('ul',{className:'sqsides'}); q.sides.forEach(s=>ul.append(h('li',{}, String(s)))); card.append(ul); }
+  if(q.followups && q.followups.length){ const fu=h('div',{className:'sqfu'}, h('div',{className:'sqlab'}, 'Follow-ups')); q.followups.forEach(f=>fu.append(h('div',{className:'r1sum'}, cleanText(f)))); card.append(fu); }
+  else if(orig.followups && !q.followups) {}
+  if(q.take) card.append(h('div',{className:'sqtake'}, h('span',{className:'sqlab'}, 'Our take'), ' '+cleanText(q.take)));
+  if(q.article_url) card.append(h('div',{className:'ssrc'}, 'Source: ', h('a',{href:q.article_url, target:'_blank', rel:'noopener'}, q.article_title||'Article')));
+  const extras=h('div',{className:'sqextras'});
+  const fold=(lab, txt)=>{ if(!txt) return; const d=h('details',{className:'sqfold'}, h('summary',{}, lab), h('div',{className:'sqfoldtxt'}, txt),
+    h('button',{type:'button', className:'r1pill sqcopy', on:{click:()=>{ tapHaptic(); studioqCopy(txt, lab+' copied'); }}}, '⧉ Copy')); extras.append(d); };
+  fold('Text-in', q.textIn||('Text '+(line||'the studio line')+': '+(q.question||'')));
+  fold('Facebook post', q.fbPost||((q.question||'')+' Call or text '+(line||'the studio line')+'.'));
+  card.append(extras);
+  const act=h('div',{className:'r1act sqact'},
+    airBtn('sq:'+id, 'Studio line: '+String(q.question||''), 'studioq', true, [q.setup,q.question].filter(Boolean).join(' — ')),
+    h('button',{type:'button', className:'rxbtn sqremixbtn', title:'Swap in the next question from this bucket', on:{click:()=>{ tapHaptic(); const pick=studioqNext(orig); if(pick) studioqRemixTo(orig.id, pick); else toast('No more questions in this bucket'); }}}, '🔀 Remix'),
+    h('button',{type:'button', className:'r1skip'+(skipped?' on':''), on:{click:()=>{ tapHaptic(); const on=!skipped; if(typeof r1SetSkip==='function') r1SetSkip(id, q.question, 'studioq', on); card.classList.toggle('skipped', on); toast(on?'Skipped (Hot Sheet learns from this)':'Un-skipped'); }}}, skipped?'↩ Skipped':'⤼ Skip'),
+    h('button',{type:'button', className:'r1pill sqpin'+(studioqIsPinned(q.id)?' on':''), title:'Pin to the top (synced)', on:{click:()=>{ tapHaptic(); studioqTogglePin(q); }}}, studioqIsPinned(q.id)?'📌 Pinned':'📌 Pin favorite'),
+    h('button',{type:'button', className:'r1pill sqhit'+(studioqIsHit(q.id)?' on':''), title:'Mark as a hit so prep learns what works (synced)', on:{click:()=>{ tapHaptic(); studioqToggleHit(q); }}}, studioqIsHit(q.id)?'⭐ Hit':'⭐ Hit')
+  );
+  card.append(act);
+  return card; }
+function r1RenderStudioQ(view){ const line=spSettings().studioLine||'';
+  const head=h('div',{className:'sqhead'});
+  head.append(h('div',{className:'catline'}, '1:30 · Studio line '+line), h('h2',{}, '📞 Studio Line Question'));
+  const tools=h('div',{className:'sqtools'},
+    h('button',{type:'button', className:'r1pill', title:'Copy the hit log for prep', on:{click:()=>{ tapHaptic(); studioqCopy(studioqHitsText(), 'Hits copied'); }}}, '📋 Copy hits'));
+  head.append(tools); view.append(head);
+  const rows=studioqOrdered();
+  if(!rows.length){ view.append(h('p',{className:'hint'}, 'No questions from Hot Sheet yet for today.')); return; }
+  view.append(h('p',{className:'hint'}, 'Call or text '+line+'. Three questions up top. Remix swaps in another from the same bucket (undo in the toast). Pin stays on this host today and syncs. Mark a hit so prep can see what worked.'));
+  const top=rows.slice(0,3), rest=rows.slice(3);
+  const topBox=h('div',{className:'sqtop', 'data-sq-top':'1'}); top.forEach(r=>topBox.append(studioqCard(r))); view.append(topBox);
+  if(rest.length){ const more=h('details',{className:'sqmore'}, h('summary',{}, 'More questions · '+rest.length)); rest.forEach(r=>more.append(studioqCard(r))); view.append(more); } }
 function r1CourtBattle(view){ const c=r1Court(); const list=c&&Array.isArray(c.songBattle)?c.songBattle:[]; if(!list.length) return;
   const box=h('div',{className:'r1battle'}, h('div',{className:'splab'}, 'Today\'s matchups from Hot Sheet'));
   list.forEach(m=>{ const a=m.a||{}, b=m.b||{}; const t=x=>(x.title||'')+(x.artist?' — '+x.artist:'');
@@ -8826,6 +8986,7 @@ function b59CompactRow(){ const row=$('#daysRow'); if(!row) return; const p=etPa
 })();
 
 window.__hsChunk2={calFindPtr:(p,x)=>calFindPtr(p,x||{}), flagListAll:()=>flagListAll(), savedList:()=>savedList(), storyBench:k=>storyBench(k), mvSheetBoxOffice:()=>mvSheetBoxOffice(), moviesData:()=>moviesData, setMovies:j=>{ moviesData=j; }, defaultShifts:()=>defaultShifts(), flagToggle:(s,on)=>flagToggle(s,on), setSaved:(m)=>{ savedMap=m; }};
+window.__hsStudioQ={list:()=>studioqSheetPack().items, bench:()=>studioqSheetPack().bench, all:()=>studioqAll().all, pack:()=>studioqSheetPack(), norm:(q,i)=>studioqNorm(q,i), setOv:(o)=>{ studioqOv=o; }, clearOv:()=>{ studioqOv=null; }, remix:()=>studioqRemix, pins:()=>studioqPins, hits:()=>studioqHits, day:()=>studioqDay(), next:(o)=>studioqNext(o), remixTo:(s,p)=>studioqRemixTo(s,p), resolve:(o)=>studioqResolve(o), pin:(q)=>studioqTogglePin(q), hit:(q)=>studioqToggleHit(q), isPinned:(id)=>studioqIsPinned(id), isHit:(id)=>studioqIsHit(id), hitsText:()=>studioqHitsText(), bestFor:(p,s)=>studioqBestFor(p,s), ordered:()=>studioqOrdered(), load:()=>studioqLoad()};
 window.__hs = state; // for debugging
 window.__b59={clip:{markPlayed:(id)=>markPlayed(id), cst:(id)=>cst(id), wrapEntries:()=>wrapEntries(), air:()=>air}, weekCal:()=>weekCal, brkPoll:b59BrkPoll, brkPush:b59BrkPush, brkPaint:b59BrkPaint, tease:b59PaintTease, autoBuzz:b59AutoBuzz, caliAdd:b59CaliAdd, caliOpen:b59CaliOpen, Bricks:()=>b59Bricks, Got:()=>b59Got, Log:()=>b59Log, lock:b59Lock, gotIt:b59GotIt, undo:b59Undo, icons:b59Icons, battleTitle:b59BattleTitle, rels:b59Rels, tabsSet:b59TabsSet, boost:b59Boost, newsItems:newsItemsWithKeep, newsData:newsData, cur:()=>b59Cur, ctx:()=>scoresCtx, events:()=>weekEvents, viewProfile, setViewProfile, curNews, loadTicker:()=>loadTicker(true), syncSnap, syncApply, ticker:()=>tickerCur};
 window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
