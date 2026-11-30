@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 0,
+  "newSinceYesterday": 1,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-11-30T12:55:39-05:00",
+ "updated": "2026-11-30T13:01:27-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 379,
+ "artistsWatched": 391,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -58,8 +58,9 @@
     "count": 3
    },
    "Odawa Casino": {
-    "status": "ok",
-    "count": 9
+    "status": "failed",
+    "error": "RuntimeError",
+    "count": 0
    },
    "Great Lakes Center for the Arts": {
     "status": "ok",
@@ -67,7 +68,7 @@
    },
    "Northern Express live music": {
     "status": "ok",
-    "count": 56
+    "count": 57
    },
    "Soaring Eagle": {
     "status": "no-events-in-static-page",
@@ -91,8 +92,14 @@
    }
   },
   "googleNews": {
-   "status": "ok",
-   "count": 198
+   "status": "partial",
+   "count": 62,
+   "errors": [
+    "HTTPError",
+    "HTTPError",
+    "HTTPError",
+    "HTTPError"
+   ]
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +108,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 192
+   "count": 62
   }
  },
  "shows": [
@@ -132,9 +139,7 @@
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
-   "onSaleSoon": false,
-   "announcedAt": "2026-11-29T08:52:26+00:00",
-   "announcementUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQTEyanBwOEZuSzctVmxuQ2txaVBhdUNMYnhwUzFoUlp1NXluZXdFT2t4d2xtVHVBSGl0cllvSFY5eE5kRlkya0p6S2JHdjBzMVgzOFNHbENLMjRKelJqZGprb19ReUp5NDZEZ0oxbUFCeWx2ZXNqb1hRcmR0WkxnT0M3Tk9Td1ZqWGs2NTZZWXBJbU1sdmJJOGVGWktFM2dkaEhGUTR5REpSY19IX3FHejgtUVp4NUU?oc=5"
+   "onSaleSoon": false
   },
   {
    "id": "cw-wrif-presents-daughtry-20-years-unplu-2027-02-23-the-fillmore-d",
@@ -192,6 +197,33 @@
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-luke-woltanski-2026-12-06-st-ambrose-ce",
+   "artist": "Luke Woltanski",
+   "title": "Luke Woltanski",
+   "matched": [],
+   "inRotation": false,
+   "venue": "St. Ambrose Cellars",
+   "city": "Beulah",
+   "region": "Northern Michigan",
+   "date": "2026-12-06",
+   "time": "13:00",
+   "daysOut": 6,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/luke-woltanski-218/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-11-30T13:01:27-05:00",
+   "newSinceYesterday": true,
    "onSaleSoon": false
   },
   {
@@ -423,33 +455,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
-   "artist": "Yankee Station Band at Victories",
-   "title": "Yankee Station Band at Victories",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Odawa Casino · Victories Sports & Entertainment",
-   "city": "Petoskey",
-   "region": "Northern Michigan",
-   "date": "2026-12-11",
-   "time": "21:00",
-   "daysOut": 11,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/",
-   "source": "odawa",
-   "priority": 13.0,
-   "why": "local concert room",
-   "sources": [
-    "odawa"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
    "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
    "artist": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
    "title": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
@@ -530,33 +535,6 @@
    ],
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
-   "artist": "Deckhand at Victories",
-   "title": "Deckhand at Victories",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Odawa Casino · Victories Sports & Entertainment",
-   "city": "Petoskey",
-   "region": "Northern Michigan",
-   "date": "2026-12-18",
-   "time": "21:00",
-   "daysOut": 18,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
-   "source": "odawa",
-   "priority": 13.0,
-   "why": "local concert room",
-   "sources": [
-    "odawa"
-   ],
-   "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
@@ -2637,34 +2615,6 @@
    "onSaleSoon": false
   }
  ],
- "announcements": [
-  {
-   "title": "STELLA LEFTY opens Long Way Home Tour in Detroit on January 9 - ad-hoc-news.de",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQTEyanBwOEZuSzctVmxuQ2txaVBhdUNMYnhwUzFoUlp1NXluZXdFT2t4d2xtVHVBSGl0cllvSFY5eE5kRlkya0p6S2JHdjBzMVgzOFNHbENLMjRKelJqZGprb19ReUp5NDZEZ0oxbUFCeWx2ZXNqb1hRcmR0WkxnT0M3Tk9Td1ZqWGs2NTZZWXBJbU1sdmJJOGVGWktFM2dkaEhGUTR5REpSY19IX3FHejgtUVp4NUU?oc=5",
-   "at": "2026-11-29T08:52:26+00:00",
-   "src": "ad-hoc-news.de",
-   "artists": [
-    "Stella Lefty"
-   ],
-   "priority": 60,
-   "ageDays": 1.4,
-   "pub": "2026-11-29",
-   "old": false
-  },
-  {
-   "title": "KATSEYE reschedules postponed 'THE WILDWORLD TOUR' shows: Chicago on January 6, Detroit on January 8 and Minneapolis on January 10. - Complex",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RMG9aYnIxWGlTdkVUS1pWSWh0MEY3VDNCVVNiV1V4TjhDaDhneURtcEZTLWxianBtTWgzOE1CTlNnR3pVSTVTbVRJYjRSMEtjSE1vcExNelROZXQ5dVBKWVY0Z2RSMEtEOEE?oc=5",
-   "at": "2026-11-25T02:10:02+00:00",
-   "src": "Complex",
-   "artists": [
-    "KATSEYE"
-   ],
-   "priority": 60,
-   "ageDays": 5.7,
-   "pub": "2026-11-24",
-   "old": true,
-   "alsoCovered": 2
-  }
- ],
- "tookSec": 30.1
+ "announcements": [],
+ "tookSec": 30.6
 }
