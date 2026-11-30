@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-11-30T18:43:11-05:00",
+ "updated": "2026-11-30T18:54:23-05:00",
  "today": "2026-11-30",
  "horizonDays": 60,
  "horizonEnd": "2027-01-28",
@@ -14,14 +14,13 @@
   "Community"
  ],
  "counts": {
-  "items": 191,
+  "items": 182,
   "bySource": {
    "z93-giveaways": 18,
    "northern-express": 149,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
-   "alluvion": 9,
    "interlochen": 2,
    "odawa": 2,
    "city-opera-house": 3
@@ -29,11 +28,11 @@
   "byType": {
    "Giveaway": 6,
    "Community": 85,
-   "Concert": 88,
+   "Concert": 79,
    "Contest": 12
   },
   "news": 20,
-  "flagged": 58,
+  "flagged": 49,
   "newSinceYesterday": 7
  },
  "sources": {
@@ -43,9 +42,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 58,
+   "count": 49,
    "file": "concerts.json",
-   "updated": "2026-11-30T18:43:09-05:00"
+   "updated": "2026-11-30T18:54:21-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -2857,37 +2856,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-alluvion-presents-chris-bathgate-trio-2026-12-05-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Alluvion Presents: Chris Bathgate Trio & The Antivillains",
-   "date": "2026-12-05",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "Alluvion Presents: Chris Bathgate Trio & The Antivillains",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/alluvion-presents-chris-bathgate-antivillains",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-blissfest-traditional-community-dance",
    "type": "Community",
    "tag": "stage",
@@ -4389,37 +4357,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
-   "date": "2026-12-12",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-marcus-elliot-africa-brass-coltrane",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-a-christmas-carol",
    "type": "Community",
    "tag": "holiday",
@@ -4540,37 +4477,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-alluvion-presents-claudia-schmidt-alb-2026-12-13-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Alluvion Presents: Claudia Schmidt - Album Release Celebration - Matinee Show",
-   "date": "2026-12-13",
-   "time": "15:00",
-   "where": "The Alluvion, Traverse City",
-   "who": "Alluvion Presents: Claudia Schmidt - Album Release Celebration - Matinee Show",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/alluvion-presents-claudia-schmidt-album-release",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "nx-tc-phils-encore-symphony-winds-concert",
@@ -5147,37 +5053,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-alluvion-presents-bob-james-disimone-2026-12-19-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Alluvion Presents: Bob James & DiSimone Family Holiday Show",
-   "date": "2026-12-19",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "Alluvion Presents: Bob James & DiSimone Family Holiday Show",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/alluvion-presents-bob-james-disimone-family-holiday-show-2026",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-home-for-the-holidays-let-it-swing-saturday",
    "type": "Concert",
    "tag": "music",
@@ -5357,37 +5232,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-alluvion-presents-breathe-owl-breathe-w-2026-12-22-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
-   "date": "2026-12-22",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/alluvion-presents-breathe-owl-breathe",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "cw-pop-superstars-live-2026-12-27-the-fillmore-d",
    "type": "Concert",
    "group": "concerts",
@@ -5481,37 +5325,6 @@
    "newSinceYesterday": false
   },
   {
-   "id": "cw-the-alluvion-jazz-series-presents-the-b-2027-01-09-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
-   "date": "2027-01-09",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-bill-sears-quintet-2027",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-winter-trails-day",
    "type": "Community",
    "tag": "holiday",
@@ -5537,37 +5350,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-alluvion-presents-around-townes-a-tri-2027-01-16-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
-   "date": "2027-01-16",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/around-townes-townes-van-zandt-tribute-alluvion",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "nx-dr-martin-luther-king-jr-day-performance",
@@ -5616,37 +5398,6 @@
     "all"
    ],
    "region": "Detroit",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-alluvion-presents-tae-the-neighborly-2027-01-22-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
-   "date": "2027-01-22",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/tae-and-the-neighborly-jan-22-2027-alluvion",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
    "onSale": "",
    "onSaleSoon": false,
    "announcedAt": "",
@@ -5747,37 +5498,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
-   "date": "2027-01-27",
-   "time": "19:30",
-   "where": "The Alluvion, Traverse City",
-   "who": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-endea-owens-and-the-cookout",
-   "ticketUrl": "",
-   "sources": [
-    "alluvion"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   }
  ],
  "news": [
@@ -6254,15 +5974,6 @@
    "url": "https://www.northernexpress.com/calendar/delilah-dewylde-96/"
   },
   {
-   "id": "cw-alluvion-presents-chris-bathgate-trio-2026-12-05-the-alluvion",
-   "title": "Alluvion Presents: Chris Bathgate Trio & The Antivillains",
-   "date": "2026-12-05",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/alluvion-presents-chris-bathgate-antivillains"
-  },
-  {
    "id": "cw-driving-dawn-2026-12-05-the-wigwam",
    "title": "Driving Dawn",
    "date": "2026-12-05",
@@ -6344,24 +6055,6 @@
    "url": "https://www.lrcr.com/event/grand-rapids-caroling-company-2"
   },
   {
-   "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
-   "title": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
-   "date": "2026-12-12",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-marcus-elliot-africa-brass-coltrane"
-  },
-  {
-   "id": "cw-alluvion-presents-claudia-schmidt-alb-2026-12-13-the-alluvion",
-   "title": "Alluvion Presents: Claudia Schmidt - Album Release Celebration - Matinee Show",
-   "date": "2026-12-13",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/alluvion-presents-claudia-schmidt-album-release"
-  },
-  {
    "id": "nx-holiday-music-cherry-capital-mens-chorus",
    "title": "Holiday Music: Cherry Capital Men's Chorus",
    "date": "2026-12-13",
@@ -6389,15 +6082,6 @@
    "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/"
   },
   {
-   "id": "cw-alluvion-presents-bob-james-disimone-2026-12-19-the-alluvion",
-   "title": "Alluvion Presents: Bob James & DiSimone Family Holiday Show",
-   "date": "2026-12-19",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/alluvion-presents-bob-james-disimone-family-holiday-show-2026"
-  },
-  {
    "id": "nx-holiday-music-tlc-handbell-choir",
    "title": "Holiday Music: TLC Handbell Choir",
    "date": "2026-12-20",
@@ -6414,15 +6098,6 @@
     "no-description"
    ],
    "url": "https://www.livenation.com/event/vv17OZ_3Gkmw8gMK/rene-vaca-that-mexican-ot-ages-18"
-  },
-  {
-   "id": "cw-alluvion-presents-breathe-owl-breathe-w-2026-12-22-the-alluvion",
-   "title": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
-   "date": "2026-12-22",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/alluvion-presents-breathe-owl-breathe"
   },
   {
    "id": "cw-pop-superstars-live-2026-12-27-the-fillmore-d",
@@ -6452,24 +6127,6 @@
    "url": "https://www.livenation.com/event/vv1AFZkfKGkeSu99T/stella-lefty-long-way-home-tour"
   },
   {
-   "id": "cw-the-alluvion-jazz-series-presents-the-b-2027-01-09-the-alluvion",
-   "title": "The Alluvion Jazz Series Presents: The Bill Sears Quintet",
-   "date": "2027-01-09",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-bill-sears-quintet-2027"
-  },
-  {
-   "id": "cw-alluvion-presents-around-townes-a-tri-2027-01-16-the-alluvion",
-   "title": "Alluvion Presents: Around Townes - A Tribute to Townes Van Zandt with Agnes Su, Jacob Bullard, John Richard Paul & Metal Bubble Trio",
-   "date": "2027-01-16",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/around-townes-townes-van-zandt-tribute-alluvion"
-  },
-  {
    "id": "cw-dylan-scott-2027-01-21-the-fillmore-d",
    "title": "Dylan Scott",
    "date": "2027-01-21",
@@ -6479,15 +6136,6 @@
    "url": "https://www.livenation.com/event/vv1AFZkfIGkddZ4Or/dylan-scott"
   },
   {
-   "id": "cw-alluvion-presents-tae-the-neighborly-2027-01-22-the-alluvion",
-   "title": "Alluvion Presents: TAE & The Neighborly wsg John Pomeroy",
-   "date": "2027-01-22",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/tae-and-the-neighborly-jan-22-2027-alluvion"
-  },
-  {
    "id": "cw-alexandra-kay-the-one-woman-show-2027-01-23-the-fillmore-d",
    "title": "ALEXANDRA KAY - THE ONE WOMAN SHOW",
    "date": "2027-01-23",
@@ -6495,17 +6143,8 @@
     "no-description"
    ],
    "url": "https://www.livenation.com/event/vv17OZ_4GknK9x2w/alexandra-kay-the-one-woman-show"
-  },
-  {
-   "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
-   "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
-   "date": "2027-01-27",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-endea-owens-and-the-cookout"
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.8
+ "tookSec": 2.0
 }

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -6353,6 +6353,12 @@ function renderClipTracker(view, opts){ opts=opts||{};
       wrap.append(det);
     }
   }
+  if(!opts.opener){ try{ if(typeof hsWantTomorrowClips==='function') hsWantTomorrowClips();
+      const tmr=(typeof hsTomorrowClips==='function'&&hsTomorrowClips())||[];
+      if(tmr.length){ wrap.append(h('div',{className:'clgh cltmr'}, '📅 '+(typeof hsTomorrowLabel==='function'?hsTomorrowLabel():'Tomorrow'), h('span',{className:'cc'}, tmr.length+' ready')));
+        tmr.forEach(raw=>{ const p=Object.assign({id:String(raw.id||raw.file||''), title:raw.title||raw.file||'Clip', audio:raw.audio||raw.file||'', file:raw.file||'', ready:raw.ready!==false, sec:'clips'}, raw);
+          wrap.append(card(p, false)); }); }
+    }catch(e){} }
   view.append(wrap); return true; }
 function rerender(){ const y=scrollY; renderView(); window.scrollTo(0,y); }
 
@@ -8586,12 +8592,34 @@ let r1PadPage=null;
 function r1ClipKind(c){ if(c.kind) return c.kind; const t=((c.slot||'')+' '+(c.title||'')).toUpperCase();
   return /SUPERCUT|OPENER/.test(t)?'opener':/LATE-?\s?NIGHT|KIMMEL|FALLON/.test(t)?'late-night':/STAND-?\s?UP|COMEDY|DRY BAR/.test(t)?'comedy':/NEWS|ANCHOR|CNN|ABC|FOX/.test(t)?'news':'trending'; }
 function r1ClipDur(c){ const s=typeof clipSecsOf==='function'?clipSecsOf(c):0; if(s && typeof fmt==='function') return fmt(s); if(c.duration && !/^\d+(\.\d+)?$/.test(String(c.duration))) return c.duration; const m=String(c.title||'').match(/\((?:TIGHT\s+)?(\d+:\d{2})\)/i); return m?m[1]:''; }
+function hsClipFileOf(c){ return String((c&&(c.file||c.audio||c.path||c.id))||'').split('/').pop(); }
+function hsDedupeClips(list){ const seen=new Set(), out=[];
+  for(const c of (list||[])){ if(!c) continue; const f=hsClipFileOf(c); const id=String(c.id||''); const k=id||f; if(!k || seen.has(k) || (f && seen.has(f))) continue; if(id) seen.add(id); if(f) seen.add(f); out.push(c); }
+  return out; }
+/* v59p-fullaudio: every profile / pad tab gets the full daily trending list (shared clips + any court-* still sitting on courtney.clips). No per-host filter. */
+function hsAllTrendingClips(){ const main=(((state.sheet||{}).clips||{}).clips||[]); const court=((typeof r1Court==='function'&&r1Court())||{}).clips||[]; return hsDedupeClips([].concat(main, court)); }
+function hsTomorrowDate(){ const d=(typeof clipDate==='function'&&clipDate())||((typeof etParts==='function'&&etParts().date)||''); return (typeof dateAdd==='function'&&d)?dateAdd(d,1):''; }
+function hsTomorrowLabel(d){ d=d||hsTomorrowDate();
+  try{ const [Y,M,D]=String(d).split('-').map(Number); const dt=new Date(Date.UTC(Y,(M||1)-1,D||1));
+    const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return days[dt.getUTCDay()]+' '+months[dt.getUTCMonth()]+' '+dt.getUTCDate(); }
+  catch(e){ return d||'Tomorrow'; } }
+function hsTomorrowClips(){ const d=hsTomorrowDate(); if(!d) return []; if(state._tmrDate===d) return state._tmrClips||[]; return []; }
+function hsWantTomorrowClips(){ const d=hsTomorrowDate(); if(!d || typeof fetchJson!=='function') return;
+  if(state._tmrDate===d && state._tmrTried) return;
+  state._tmrDate=d; state._tmrTried=true;
+  Promise.resolve(fetchJson(d+'-hot-sheet.json')).then(j=>{
+    const main=(((j||{}).clips||{}).clips||[]); const court=(((j||{}).courtney||{}).clips||[]);
+    state._tmrClips=hsDedupeClips([].concat(main, court)); state._tmrDate=d; state._tmrTried=true;
+    if(state._tmrClips.length && typeof rerender==='function') try{ rerender(); }catch(e){}
+  }).catch(()=>{ state._tmrClips=state._tmrClips||[]; }); }
 function r1ClipPad(view){
   const page=r1PadPage||viewProfile(); const wrap=h('div',{className:'r1pad'});
   const tabs=h('div',{className:'r1padtabs'}); SHOW_TABS.forEach(t=>tabs.append(h('button',{type:'button', className:'r1ptab'+(t.id===page?' on':''), on:{click:()=>{ r1PadPage=t.id; rerender(); }}}, t.label)));
   tabs.append(h('button',{type:'button', className:'r1pill r1zip', on:{click:r1DownloadZip}}, '⬇ Today\'s audio (ZIP)'));
   wrap.append(tabs);
-  const list=page==='truce' ? (((state.sheet||{}).clips||{}).clips||[]) : page==='courtney' ? ((r1Court()||{}).clips||[]) : [];
+  const list=hsAllTrendingClips();   /* v59p-fullaudio: same full list on every host tab */
   const grid=h('div',{className:'r1grid'});
   if(!list.length) grid.append(h('div',{className:'hint'}, 'No clips on this page today.'));
   airedLast(list, c=>({id:c.id, file:c.file, audio:c.audio})).forEach(c=>{ const id=String(c.id||c.file||''); const kind=r1ClipKind(c); const dur=r1ClipDur(c); const used=c.id?clipUsed({id:c.id, file:c.file, audio:c.audio}):false;
@@ -8602,7 +8630,19 @@ function r1ClipPad(view){
       h('span',{className:'r1pk'}, kind.replace('-',' ')), h('span',{className:'r1pt'}, String(c.title||c.file||'Clip').replace(/\s*\((?:TIGHT\s+)?\d+:\d{2}\)\s*$/i,'').slice(0,60)),
       who?h('span',{className:'r1pwho'}, who):(comedy?h('span',{className:'r1pwho missing'}, 'Comedian: ?'):null),
       h('span',{className:'r1pd'}, (dur?'⏱ '+dur:'')+(c.intro_sec?' · talk-up '+r1Mmss(c.intro_sec):'')+(used?' · ✓ aired':'')))); });
-  wrap.append(grid); view.append(wrap); }
+  wrap.append(grid);
+  try{ if(typeof hsWantTomorrowClips==='function') hsWantTomorrowClips();
+    const tmr=(typeof hsTomorrowClips==='function'&&hsTomorrowClips())||[];
+    if(tmr.length){ wrap.append(h('div',{className:'nsub r1tmrhead'}, (typeof hsTomorrowLabel==='function'?hsTomorrowLabel():'Tomorrow')));
+      const grid2=h('div',{className:'r1grid r1tmr'});
+      airedLast(tmr, c=>({id:c.id, file:c.file, audio:c.audio})).forEach(c=>{ const id=String(c.id||c.file||''); const kind=r1ClipKind(c); const dur=r1ClipDur(c);
+        grid2.append(h('button',{type:'button', className:'r1padbtn k-'+kind, title:String(c.title||''), on:{click:()=>{ if(typeof tapHaptic==='function') tapHaptic();
+          const url=clipAudioUrl(c.audio||c.file); if(url){ const a=new Audio(url); a.dataset.clip=id; a.play().catch(()=>{}); } else if(typeof toast==='function') toast('No audio for this clip'); }}},
+          h('span',{className:'r1pk'}, kind.replace('-',' ')), h('span',{className:'r1pt'}, String(c.title||c.file||'Clip').replace(/\s*\((?:TIGHT\s+)?\d+:\d{2}\)\s*$/i,'').slice(0,60)),
+          h('span',{className:'r1pd'}, dur?'⏱ '+dur:''))); });
+      wrap.append(grid2); }
+  }catch(e){}
+  view.append(wrap); }
 /* ---- Download today's audio: published ZIP if the publish step built one, else built here (stored ZIP) ---- */
 const R1_CRC=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
 function r1Crc(u8){ let c=0xFFFFFFFF; for(let i=0;i<u8.length;i++) c=R1_CRC[(c^u8[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
