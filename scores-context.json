@@ -1,183 +1,119 @@
 {
  "version": 1,
- "updated": "2026-11-29T18:23:12-05:00",
- "updatedMs": 1795994592094,
+ "updated": "2026-11-30T05:01:58-05:00",
+ "updatedMs": 1796032918944,
  "games": [
   {
    "id": "401910055",
    "league": "nba",
    "sport": "basketball",
    "atMs": 1795993200000,
-   "state": "in",
-   "detail": "5:49 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "8",
     "abbr": "DET",
     "name": "Pistons",
-    "score": "4",
+    "score": "101",
     "winner": false,
     "rank": null,
-    "record": "12-6"
+    "record": "12-7"
    },
    "away": {
     "id": "19",
     "abbr": "ORL",
     "name": "Magic",
-    "score": "13",
-    "winner": false,
+    "score": "108",
+    "winner": true,
     "rank": null,
-    "record": "8-10"
+    "record": "9-10"
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nba/game/_/gameId/401910055/magic-pistons",
    "weight": 40,
-   "line": "D. Jenkins 2; A. Thompson 3"
+   "line": "Franz Wagner's 31 points and Desmond Bane's 27 lead Magic to 108-101 win over Pistons"
   },
   {
-   "id": "401892812",
-   "league": "nhl",
-   "sport": "hockey",
-   "atMs": 1795910400000,
+   "id": "401873086",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1796001600000,
    "state": "post",
    "detail": "Final",
    "home": {
     "id": "5",
-    "abbr": "DET",
-    "name": "Red Wings",
-    "score": "2",
+    "abbr": "CLE",
+    "name": "Browns",
+    "score": "13",
     "winner": false,
     "rank": null,
-    "record": ""
+    "record": "6-5"
    },
    "away": {
-    "id": "27",
-    "abbr": "NSH",
-    "name": "Predators",
-    "score": "3",
+    "id": "13",
+    "abbr": "LV",
+    "name": "Raiders",
+    "score": "16",
     "winner": true,
     "rank": null,
-    "record": ""
+    "record": "5-7"
    },
-   "detroit": true,
+   "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nhl/game/_/gameId/401892812/predators-red-wings",
-   "weight": 40,
-   "line": "Predators extend their point streak to 4 games with a 3-2 win over the Red Wings"
-  },
-  {
-   "id": "401858542",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795900500000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "164",
-    "abbr": "RUTG",
-    "name": "Rutgers",
-    "score": "21",
-    "winner": false,
-    "rank": null,
-    "record": "3-9"
-   },
-   "away": {
-    "id": "127",
-    "abbr": "MSU",
-    "name": "Michigan St",
-    "score": "25",
-    "winner": true,
-    "rank": null,
-    "record": "4-8"
-   },
-   "detroit": true,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401858542/michigan-st-rutgers",
-   "weight": 40,
-   "line": "Coffman's late TD pass gives Michigan State a 25-21 comeback win over Rutgers"
-  },
-  {
-   "id": "401858540",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795885200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "194",
-    "abbr": "OSU",
-    "name": "Ohio State",
-    "score": "45",
-    "winner": true,
-    "rank": 21,
-    "record": "8-4"
-   },
-   "away": {
-    "id": "130",
-    "abbr": "MICH",
-    "name": "Michigan",
-    "score": "0",
-    "winner": false,
-    "rank": null,
-    "record": "6-6"
-   },
-   "detroit": true,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401858540/michigan-ohio-state",
-   "weight": 40,
-   "line": "No. 25 Ohio State routs Michigan 45-0 as Jeremiah Smith sets Big Ten touchdown record"
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873086/raiders-browns",
+   "weight": 15,
+   "line": "Mendoza gets 1st win as NFL quarterback as Raiders edge Browns 16-13, Watson injured late"
   },
   {
    "id": "401873092",
    "league": "nfl",
    "sport": "football",
    "atMs": 1795987500000,
-   "state": "in",
-   "detail": "2:50 - 3rd",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "22",
     "abbr": "ARI",
     "name": "Cardinals",
-    "score": "7",
+    "score": "17",
     "winner": false,
     "rank": null,
-    "record": "3-8"
+    "record": "3-9"
    },
    "away": {
     "id": "28",
     "abbr": "WSH",
     "name": "Commanders",
-    "score": "7",
-    "winner": false,
+    "score": "27",
+    "winner": true,
     "rank": null,
-    "record": "4-5-1"
+    "record": "5-5-1"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873092/commanders-cardinals",
    "weight": 15,
-   "line": ""
+   "line": "Commanders shake off slow start, force 6 turnovers in 27-17 win over Cardinals"
   },
   {
    "id": "401873091",
    "league": "nfl",
    "sport": "football",
    "atMs": 1795987500000,
-   "state": "in",
-   "detail": "8:31 - 3rd",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "25",
     "abbr": "SF",
     "name": "49ers",
-    "score": "3",
-    "winner": false,
+    "score": "20",
+    "winner": true,
     "rank": null,
-    "record": "9-1"
+    "record": "10-1"
    },
    "away": {
     "id": "26",
@@ -186,22 +122,22 @@
     "score": "17",
     "winner": false,
     "rank": null,
-    "record": "6-4"
+    "record": "6-5"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873091/seahawks-49ers",
    "weight": 15,
-   "line": ""
+   "line": "Mac Jones rallies the 49ers from 14 points down to beat the Seahawks 20-17"
   },
   {
    "id": "401873093",
    "league": "nfl",
    "sport": "football",
    "atMs": 1795986300000,
-   "state": "in",
-   "detail": "14:55 - 4th",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "24",
     "abbr": "LAC",
@@ -209,23 +145,23 @@
     "score": "10",
     "winner": false,
     "rank": null,
-    "record": "1-9"
+    "record": "1-10"
    },
    "away": {
     "id": "17",
     "abbr": "NE",
     "name": "Patriots",
     "score": "35",
-    "winner": false,
+    "winner": true,
     "rank": null,
-    "record": "5-5"
+    "record": "6-5"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873093/patriots-chargers",
    "weight": 15,
-   "line": ""
+   "line": "Rhamondre Stevenson scores 4 TDs, Tommy DeVito shines as Patriots pound Chargers 35-10"
   },
   {
    "id": "401873087",
@@ -418,454 +354,6 @@
    "link": "https://www.espn.com/nfl/game/_/gameId/401873085/ravens-texans",
    "weight": 15,
    "line": "Ka'imi Fairbairn drills 57-yard OT winner as the Texans rally from 10 down to beat the Ravens 26-23"
-  },
-  {
-   "id": "401856757",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795912200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "333",
-    "abbr": "ALA",
-    "name": "Alabama",
-    "score": "23",
-    "winner": false,
-    "rank": 6,
-    "record": "9-3"
-   },
-   "away": {
-    "id": "2",
-    "abbr": "AUB",
-    "name": "Auburn",
-    "score": "30",
-    "winner": true,
-    "rank": null,
-    "record": "8-4"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401856757/auburn-alabama",
-   "weight": 10,
-   "line": "Auburn beats No. 6 Alabama 30-23 and potentially knocks the Crimson Tide out of the CFP"
-  },
-  {
-   "id": "401856765",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795910400000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "238",
-    "abbr": "VAN",
-    "name": "Vanderbilt",
-    "score": "12",
-    "winner": false,
-    "rank": null,
-    "record": "4-8"
-   },
-   "away": {
-    "id": "2633",
-    "abbr": "TENN",
-    "name": "Tennessee",
-    "score": "26",
-    "winner": true,
-    "rank": 5,
-    "record": "10-2"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401856765/tennessee-vanderbilt",
-   "weight": 10,
-   "line": "No. 7 Tennessee beats Vanderbilt 26-12, closing in on hosting a CFP game at Neyland"
-  },
-  {
-   "id": "401856760",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795897800000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "61",
-    "abbr": "UGA",
-    "name": "Georgia",
-    "score": "63",
-    "winner": true,
-    "rank": 1,
-    "record": "11-1"
-   },
-   "away": {
-    "id": "59",
-    "abbr": "GT",
-    "name": "Georgia Tech",
-    "score": "0",
-    "winner": false,
-    "rank": null,
-    "record": "3-9"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401856760/georgia-tech-georgia",
-   "weight": 10,
-   "line": "Stockton accounts for 5 TDs as No. 1 Georgia bullies Georgia Tech 63-0 in biggest rout in rivalry"
-  },
-  {
-   "id": "401858312",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795897800000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "154",
-    "abbr": "WAKE",
-    "name": "Wake Forest",
-    "score": "31",
-    "winner": true,
-    "rank": 8,
-    "record": "11-1"
-   },
-   "away": {
-    "id": "150",
-    "abbr": "DUKE",
-    "name": "Duke",
-    "score": "7",
-    "winner": false,
-    "rank": null,
-    "record": "7-5"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401858312/duke-wake-forest",
-   "weight": 10,
-   "line": "Eli Potts' TD return of an onside kick sparks No. 8 Wake Forest to its 11th win, 31-7 win over Duke"
-  },
-  {
-   "id": "401858543",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795897800000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "26",
-    "abbr": "UCLA",
-    "name": "UCLA",
-    "score": "10",
-    "winner": false,
-    "rank": 9,
-    "record": "10-2"
-   },
-   "away": {
-    "id": "30",
-    "abbr": "USC",
-    "name": "USC",
-    "score": "45",
-    "winner": true,
-    "rank": 15,
-    "record": "9-3"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401858543/usc-ucla",
-   "weight": 10,
-   "line": "No. 15 USC beats No. 10 UCLA 45-10; Bruins get the help they needed to reach Big Ten title game"
-  },
-  {
-   "id": "401856876",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795897800000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "252",
-    "abbr": "BYU",
-    "name": "BYU",
-    "score": "42",
-    "winner": true,
-    "rank": 10,
-    "record": "10-2"
-   },
-   "away": {
-    "id": "2132",
-    "abbr": "CIN",
-    "name": "Cincinnati",
-    "score": "10",
-    "winner": false,
-    "rank": null,
-    "record": "6-6"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401856876/cincinnati-byu",
-   "weight": 10,
-   "line": "Bachmeier throws for 3 TDs, runs for another score to lead No. 12 BYU past Cincinnati"
-  },
-  {
-   "id": "401858314",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795885200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "183",
-    "abbr": "SYR",
-    "name": "Syracuse",
-    "score": "17",
-    "winner": false,
-    "rank": null,
-    "record": "5-7"
-   },
-   "away": {
-    "id": "87",
-    "abbr": "ND",
-    "name": "Notre Dame",
-    "score": "52",
-    "winner": true,
-    "rank": 4,
-    "record": "11-1"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401858314/notre-dame-syracuse",
-   "weight": 10,
-   "line": "Notre Dame solidifies playoff position in dominating 52-17 victory over Syracuse"
-  },
-  {
-   "id": "401858311",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795885200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "2390",
-    "abbr": "MIA",
-    "name": "Miami",
-    "score": "45",
-    "winner": true,
-    "rank": 7,
-    "record": "11-1"
-   },
-   "away": {
-    "id": "103",
-    "abbr": "BC",
-    "name": "Boston College",
-    "score": "11",
-    "winner": false,
-    "rank": null,
-    "record": "5-7"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401858311/boston-college-miami",
-   "weight": 10,
-   "line": "Darian Mensah throws for 431 yards and 5 TDs, No. 4 Miami rolls past Boston College 45-11"
-  },
-  {
-   "id": "401856874",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795919400000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "248",
-    "abbr": "HOU",
-    "name": "Houston",
-    "score": "30",
-    "winner": true,
-    "rank": 18,
-    "record": "9-3"
-   },
-   "away": {
-    "id": "239",
-    "abbr": "BAY",
-    "name": "Baylor",
-    "score": "27",
-    "winner": false,
-    "rank": null,
-    "record": "6-6"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401856874/baylor-houston",
-   "weight": 0,
-   "line": "Dimas hits 50-yard field goal as time expires and No. 17 Houston stuns Baylor 30-27"
-  },
-  {
-   "id": "401856873",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795917600000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "12",
-    "abbr": "ARIZ",
-    "name": "Arizona",
-    "score": "42",
-    "winner": true,
-    "rank": 16,
-    "record": "9-3"
-   },
-   "away": {
-    "id": "9",
-    "abbr": "ASU",
-    "name": "Arizona St",
-    "score": "21",
-    "winner": false,
-    "rank": null,
-    "record": "6-6"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401856873/arizona-st-arizona",
-   "weight": 0,
-   "line": "Noah Fifita accounts for 4 TDs in home finale, No. 16 Arizona blows out rival Arizona State 42-21"
-  },
-  {
-   "id": "401858541",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795912200000,
-   "state": "post",
-   "detail": "Final/2OT",
-   "home": {
-    "id": "2483",
-    "abbr": "ORE",
-    "name": "Oregon",
-    "score": "27",
-    "winner": false,
-    "rank": 12,
-    "record": "8-4"
-   },
-   "away": {
-    "id": "264",
-    "abbr": "WASH",
-    "name": "Washington",
-    "score": "33",
-    "winner": true,
-    "rank": 24,
-    "record": "8-4"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401858541/washington-oregon",
-   "weight": 0,
-   "line": "Washington beats No. 14 Oregon 33-27 in 2OT to leave Ducks out of Big Ten title game"
-  },
-  {
-   "id": "401858538",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795910400000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "84",
-    "abbr": "IU",
-    "name": "Indiana",
-    "score": "41",
-    "winner": true,
-    "rank": 14,
-    "record": "10-2"
-   },
-   "away": {
-    "id": "2509",
-    "abbr": "PUR",
-    "name": "Purdue",
-    "score": "14",
-    "winner": false,
-    "rank": null,
-    "record": "3-9"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401858538/purdue-indiana",
-   "weight": 0,
-   "line": "Becker helps No. 12 Indiana beat rival Purdue 41-14, advancing to 2nd straight Big Ten title game"
-  },
-  {
-   "id": "401856763",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795900500000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "142",
-    "abbr": "MIZ",
-    "name": "Missouri",
-    "score": "31",
-    "winner": false,
-    "rank": 23,
-    "record": "7-5"
-   },
-   "away": {
-    "id": "201",
-    "abbr": "OU",
-    "name": "Oklahoma",
-    "score": "34",
-    "winner": true,
-    "rank": 17,
-    "record": "8-4"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401856763/oklahoma-missouri",
-   "weight": 0,
-   "line": "Oklahoma rallies from a 20-0 first-half deficit to beat No. 24 Missouri 34-31"
-  },
-  {
-   "id": "401856761",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1795885200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "96",
-    "abbr": "UK",
-    "name": "Kentucky",
-    "score": "24",
-    "winner": true,
-    "rank": null,
-    "record": "8-4"
-   },
-   "away": {
-    "id": "97",
-    "abbr": "LOU",
-    "name": "Louisville",
-    "score": "21",
-    "winner": false,
-    "rank": 19,
-    "record": "8-4"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401856761/louisville-kentucky",
-   "weight": 0,
-   "line": "Adam Zouagui kicks winning field goal as time expires, Kentucky beat No. 18 Louisville 24-21"
   }
  ],
  "local": [
