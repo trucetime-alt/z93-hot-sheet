@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-11-30T18:00:56-05:00",
+ "updated": "2026-11-30T18:13:34-05:00",
  "today": "2026-11-30",
  "horizonDays": 60,
  "horizonEnd": "2027-01-28",
@@ -44,7 +44,7 @@
    "status": "ok",
    "count": 56,
    "file": "concerts.json",
-   "updated": "2026-11-30T18:00:48-05:00"
+   "updated": "2026-11-30T18:13:31-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -94,7 +94,7 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 3,
+    "fetchedThisRun": 0,
     "cached": 118,
     "max": 40
    },
@@ -6372,5 +6372,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 8.2
+ "tookSec": 1.9
 }
