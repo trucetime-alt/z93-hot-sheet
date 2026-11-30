@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-11-30T18:13:34-05:00",
+ "updated": "2026-11-30T18:32:01-05:00",
  "today": "2026-11-30",
  "horizonDays": 60,
  "horizonEnd": "2027-01-28",
@@ -14,26 +14,27 @@
   "Community"
  ],
  "counts": {
-  "items": 187,
+  "items": 191,
   "bySource": {
    "z93-giveaways": 18,
-   "northern-express": 147,
+   "northern-express": 149,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
    "alluvion": 9,
    "interlochen": 2,
+   "odawa": 2,
    "city-opera-house": 3
   },
   "byType": {
    "Giveaway": 6,
-   "Community": 84,
-   "Concert": 85,
+   "Community": 85,
+   "Concert": 88,
    "Contest": 12
   },
   "news": 20,
-  "flagged": 56,
-  "newSinceYesterday": 5
+  "flagged": 58,
+  "newSinceYesterday": 8
  },
  "sources": {
   "ticketmaster": {
@@ -42,9 +43,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 56,
+   "count": 58,
    "file": "concerts.json",
-   "updated": "2026-11-30T18:13:31-05:00"
+   "updated": "2026-11-30T18:31:54-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -85,7 +86,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 712,
+    "count": 716,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-11-30/2027-01-28/"
    },
    "news": {
@@ -94,11 +95,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 118,
+    "fetchedThisRun": 3,
+    "cached": 121,
     "max": 40
    },
-   "calendarSeries": 120
+   "calendarSeries": 123
   }
  },
  "items": [
@@ -3879,6 +3880,37 @@
    "newSinceYesterday": false
   },
   {
+   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Yankee Station Band at Victories",
+   "date": "2026-12-11",
+   "time": "21:00",
+   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
+   "who": "Yankee Station Band at Victories",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/",
+   "ticketUrl": "",
+   "sources": [
+    "odawa"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
+  },
+  {
    "id": "gv-secret-santa-2026-12-11",
    "type": "Contest",
    "group": "z93",
@@ -3967,6 +3999,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-free-kids-christmas-movie",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Free Kids' Christmas Movie",
+   "date": "2026-12-12",
+   "time": "10:00",
+   "where": "Gaylord Cinema West",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "Meet Santa at 10am. Movies start at 11am. They include \"The Grinch,\" \"Elf,\" \"Polar Express\" & \"Home Alone.\" First 100 children get a gift.",
+   "category": "Film/Theater/Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/free-kids-christmas-movie/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-11-30T18:32:01-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T18:32:01-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-old-mission-womens-club-30th-annual-cookie-sale",
    "type": "Community",
    "tag": "local",
@@ -4051,20 +4110,20 @@
    "onSaleSoon": false
   },
   {
-   "id": "nx-caac-dance-winter-showcase",
+   "id": "nx-caac-dance-holiday-showcase",
    "type": "Community",
    "tag": "arts",
    "group": "community",
-   "title": "CAAC Dance: Winter Showcase",
+   "title": "CAAC Dance Holiday Showcase",
    "date": "2026-12-12",
    "time": "14:00",
    "where": "The Cheboygan Opera House",
    "who": "Listed by Northern Express",
    "why": "Arts happening worth a quick mention.",
-   "desc": "The Cheboygan Area Arts Council Dancers take to the stage in a variety of styles! The youngest students perform in only one showcase, so be sure to inquire with your dancer so you know which show to go to!",
+   "desc": "Cheboygan Area Arts Council Dancers take to the stage in a variety of styles: ballet, jazz, tap, lyrical, hip hop & musical theater.",
    "category": "The Cheboygan Opera House",
    "price": "Entertainment",
-   "url": "https://www.northernexpress.com/calendar/2026/12/12/caac-dance-winter-showcase/",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/caac-dance-holiday-showcase/",
    "moreUrl": "https://ci.ovationtix.com/OperaHouse/production/1296046",
    "sources": [
     "northern-express"
@@ -4072,9 +4131,13 @@
    "shifts": [
     "all"
    ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
+   "links": [
+    "https://www.northernexpress.com/calendar/2026/12/12/caac-dance-winter-showcase/"
+   ],
+   "dupMerged": 1,
+   "firstSeen": "2026-11-30T18:32:01-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T18:32:01-05:00",
    "onSaleSoon": false
   },
   {
@@ -4422,6 +4485,33 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-christmas-carols-koledy",
+   "type": "Concert",
+   "tag": "music",
+   "group": "concerts",
+   "title": "Christmas Carols & Koledy",
+   "date": "2026-12-13",
+   "time": "14:00",
+   "where": "Mt. Carmel Centre, Gaylord",
+   "who": "Christmas Carols & Koledy",
+   "why": "Local live music listeners can catch.",
+   "desc": "Sing along to traditional carols & Polish carols. There will also be special guests!",
+   "category": "Music",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/13/christmas-carols-koledy/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-11-30T18:32:01-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T18:32:01-05:00",
    "onSaleSoon": false
   },
   {
@@ -4915,6 +5005,37 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Deckhand at Victories",
+   "date": "2026-12-18",
+   "time": "21:00",
+   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
+   "who": "Deckhand at Victories",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
+   "ticketUrl": "",
+   "sources": [
+    "odawa"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
   },
   {
    "id": "nx-i-want-a-hippopotamus-for-christmas",
@@ -6200,6 +6321,15 @@
    "url": "https://www.interlochen.org/events/nutcracker-2026-12-11"
   },
   {
+   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
+   "title": "Yankee Station Band at Victories",
+   "date": "2026-12-11",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/"
+  },
+  {
    "id": "nx-blessing-of-the-skis-snowboards",
    "title": "Blessing of The Skis & Snowboards",
    "date": "2026-12-12",
@@ -6252,6 +6382,15 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/2026/12/14/bishop-baraga-catholic-school-christmas-program/"
+  },
+  {
+   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
+   "title": "Deckhand at Victories",
+   "date": "2026-12-18",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/"
   },
   {
    "id": "cw-alluvion-presents-bob-james-disimone-2026-12-19-the-alluvion",
@@ -6372,5 +6511,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.9
+ "tookSec": 7.6
 }
