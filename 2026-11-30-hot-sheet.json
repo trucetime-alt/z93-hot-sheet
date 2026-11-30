@@ -1,0 +1,1287 @@
+{
+ "weather": {
+  "temp": "37°",
+  "cond": "Cloudy",
+  "advisory": "No advisories",
+  "traffic": "Park Dr closed at S Airport; S Airport 1 lane each way Racquet Club-Park Dr",
+  "high": "39°",
+  "low": "35°",
+  "tonight": "Cloudy",
+  "updated": "2026-11-30T04:11-05:00",
+  "source": [
+   "https://api.weather.gov/stations/KTVC/observations/latest",
+   "https://api.weather.gov/gridpoints/APX/30,46/forecast",
+   "https://api.weather.gov/alerts/active?zone=MIZ026"
+  ],
+  "advisory_detail": {
+   "active": false
+  },
+  "today": "Partly Sunny",
+  "icon": "cloudy",
+  "week": [
+   {
+    "day": "Tonight",
+    "date": "2026-11-30",
+    "high": null,
+    "low": 35,
+    "short": "Cloudy",
+    "icon": "cloudy",
+    "pop": 9
+   },
+   {
+    "day": "Mon",
+    "date": "2026-11-30",
+    "high": 39,
+    "low": 27,
+    "short": "Partly Sunny",
+    "icon": "partly",
+    "pop": 9
+   },
+   {
+    "day": "Tue",
+    "date": "2026-12-01",
+    "high": 44,
+    "low": 31,
+    "short": "Chance Rain Showers then Mostly Cloudy",
+    "icon": "rain",
+    "pop": 32
+   },
+   {
+    "day": "Wed",
+    "date": "2026-12-02",
+    "high": 51,
+    "low": 41,
+    "short": "Partly Sunny",
+    "icon": "partly",
+    "pop": 0
+   },
+   {
+    "day": "Thu",
+    "date": "2026-12-03",
+    "high": 51,
+    "low": 34,
+    "short": "Mostly Sunny",
+    "icon": "sunny",
+    "pop": 0
+   },
+   {
+    "day": "Fri",
+    "date": "2026-12-04",
+    "high": 49,
+    "low": 37,
+    "short": "Chance Rain Showers",
+    "icon": "rain",
+    "pop": 53
+   },
+   {
+    "day": "Sat",
+    "date": "2026-12-05",
+    "high": 45,
+    "low": 32,
+    "short": "Slight Chance Rain Showers then Partly Sunny",
+    "icon": "rain",
+    "pop": 20
+   }
+  ],
+  "hourly": [
+   {
+    "t": "4 AM",
+    "temp": 37
+   },
+   {
+    "t": "5 AM",
+    "temp": 36
+   },
+   {
+    "t": "6 AM",
+    "temp": 36
+   },
+   {
+    "t": "7 AM",
+    "temp": 36
+   },
+   {
+    "t": "8 AM",
+    "temp": 36
+   },
+   {
+    "t": "9 AM",
+    "temp": 37
+   },
+   {
+    "t": "10 AM",
+    "temp": 37
+   },
+   {
+    "t": "11 AM",
+    "temp": 37
+   },
+   {
+    "t": "12 PM",
+    "temp": 38
+   },
+   {
+    "t": "1 PM",
+    "temp": 38
+   },
+   {
+    "t": "2 PM",
+    "temp": 38
+   },
+   {
+    "t": "3 PM",
+    "temp": 38
+   },
+   {
+    "t": "4 PM",
+    "temp": 38
+   },
+   {
+    "t": "5 PM",
+    "temp": 36
+   },
+   {
+    "t": "6 PM",
+    "temp": 34
+   },
+   {
+    "t": "7 PM",
+    "temp": 33
+   },
+   {
+    "t": "8 PM",
+    "temp": 32
+   },
+   {
+    "t": "9 PM",
+    "temp": 32
+   },
+   {
+    "t": "10 PM",
+    "temp": 32
+   }
+  ],
+  "wind": "NW 10 mph, becoming W 5 this evening",
+  "waves": "Bay 2-4 ft, subsiding to 2-3 ft · Lake MI 2-4 ft (NW 15-25 kt) · Small Craft Advisory until 1 PM"
+ },
+ "promo-dance-party": {
+  "id": "promo-dance-party",
+  "title": "PROMO READ: 90s, 2K & TODAY DANCE PARTY",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: 90s, 2K & TODAY DANCE PARTY<br>📣 STATION READ (once per shift): \"Join AJ for the 90s, 2K and Today Dance Party at The Pub and North Bar every Saturday night! It's a double shot of dance with bangers from the 90s and 2000s at The Pub and today's hits at North Bar! Two bars, two vibes! One amazing Saturday night! It's Traverse City's hottest dance party, every Saturday night! Don't miss it!\"<br>🔁 LINER (optional): \"The songs you grew up with... and the songs you're obsessed with RIGHT NOW! Every Saturday at The Pub and North Bar!\"<br>🔁 LINER (optional): \"One night. Two bars. Zero excuses to stay home! It's the 90s, 2k & Today Dance Party!\"",
+  "notes": "Station read verbatim from station-hot-sheet-2026-11-23.txt (kill 12/31). Liners from promos/dance-party.md. Monday: no 'this Saturday' push (Fri/Sat only). Kill 12/31.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "c58c3ee6ca1b",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "promo-secret-santa": {
+  "id": "promo-secret-santa",
+  "title": "PROMO READ: Z93 SECRET SANTA",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: Z93 SECRET SANTA<br>📣 STATION READ (once per shift): \"Be a Secret Santa to somebody this Christmas by signing them up to win some amazing gifts from our merchant partners. Over a thousand dollars in prizes are up for grabs. Head over to Z93 Hits dot com and nominate somebody today!\"",
+  "notes": "Station read from station-hot-sheet-2026-11-23.txt (kill 12/10). Kill 12/10.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "bd41f27e0e20",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "promo-teacher": {
+  "id": "promo-teacher",
+  "title": "PROMO READ: Z93 TEACHER OF THE MONTH",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: Z93 TEACHER OF THE MONTH<br>📣 STATION READ (once per shift): \"Know a teacher who deserves recognition? Nominate them for the Z93 Teacher of the Month award at Z93 Hits dot com. Each month we'll choose a winner, highlight them on the air and award them with a prize package. We'll announce a winner on the third Thursday of each month.\"",
+  "notes": "Station read from station-hot-sheet-2026-11-23.txt (kill TBD).",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "27b82c05f637",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "promo-kurtz": {
+  "id": "promo-kurtz",
+  "title": "PROMO READ: KURTZ CAR STEREO 93-MINUTE PLAYLIST",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: KURTZ CAR STEREO 93-MINUTE PLAYLIST<br>📣 STATION READ (once per shift): \"Tune in and turn it up with Kurtz Car Stereo and Z93's 93-minute commercial-free playlist at 10:20, 2:20 and 6:20 every weekday.\"",
+  "notes": "Station read from station-hot-sheet-2026-11-23.txt (kill 12/31).",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "a7487be2d692",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "vibe": {
+  "id": "vibe",
+  "title": "Vibe Check",
+  "category": "5AM",
+  "type": "text",
+  "content": "SLOW JAM: SAVAGE GARDEN, \"TRULY MADLY DEEPLY\" (1997)<br>• STAT: Spent two weeks at No. 1 on the Billboard Hot 100 in January 1998.<br>• STORY: Darren Hayes and Daniel Jones wrote it in Australia, and it became the Australian duo's biggest hit. It's the song that played at about half the slow dances of 1998. It's quiet, it's sweet, and it goes perfectly with coffee and a dark Monday morning.<br>➜ TAKE: If you slow danced in a gym in 1998, you're humming the 'cherry on top' line right now.<br>➜ BAIT: Text 231-929-4487: what song was playing at your first slow dance?<br>😂 JOKES: 'I want to stand with you on a mountain.' Buddy, it's 36 degrees, let's stand by the coffee maker. / Truly, madly, deeply. Also how I feel about my snooze button.<br>🔗 Truly Madly Deeply (song) (Wikipedia, citing Billboard): https://en.wikipedia.org/wiki/Truly_Madly_Deeply_(song)<br><br>🚗 DRIVE TEASE: Dry and mostly cloudy, about 36 from 6 to 8 AM with a northwest wind around 10 mph, turning partly sunny, high near 39. Small Craft Advisory on the Bay and Lake Michigan until 1 PM, waves 2 to 4 feet. Watch for one lane each way on South Airport Road between Racquet Club and Park Drive.<br><br>📅 THIS DAY: THRILLER CAME OUT 44 YEARS AGO TODAY<br>• Michael Jackson's Thriller was released Nov. 30, 1982. It's still recognized as the best-selling album of all time, with estimates from more than 67 million to over 100 million copies worldwide. Seven of its nine songs became top-10 singles.<br>➜ TAKE: Every wedding DJ in Michigan still owes this album a thank-you card.<br>😂 JOKES: Forty-four years old and it still clears the dance floor of anyone who can't do the zombie arms. / Thriller sold maybe 100 million copies. I can't sell my old treadmill on Marketplace.<br>⚠️ FLAG: 'Seven of nine top-10 singles' is widely reported; drop it if unsure.<br>🔗 Michael Jackson's 'Thriller' anniversary: Still all-time best-seller (CNBC): https://www.cnbc.com/make-it/2018/11/30/michael-jacksons-thriller-anniversary-still-all-time-best-seller.html<br><br>💡 FUN FACT: THE MASON JAR GOT ITS PATENT ON THIS DAY IN 1858<br>• John Landis Mason got U.S. Patent No. 22,186 on Nov. 30, 1858, for a glass jar with a screw-threaded neck and a lid that sealed airtight. That's why today is National Mason Jar Day. His patent ran out in 1879, and that's when everybody started making them.<br>➜ TAKE: Grandma's pickles, your craft cocktail and that one jar of mystery screws in the garage all go back to one guy.<br>😂 JOKES: Today's Mason Jar Day. Up North, that's also known as Tuesday's salad and Wednesday's sweet tea. / His patent ran out in 1879, and Pinterest has been thanking him ever since.<br>⚠️ FLAG: Patent-expiry year 1879 is from Smithsonian; drop if unsure.<br>🔗 A Brief History of the Mason Jar (Smithsonian Magazine): https://www.smithsonianmag.com/innovation/brief-history-mason-jar-180975546/<br><br>🎉 NATIONAL DAYS (Mon Nov 30; verified National Day Calendar + Days of the Year, 3:45 AM ET)<br>• Cyber Monday: Supercut theme (AOL 'You've got mail,' Futurama 'Shut up and take my money'). Bits: Adobe's $15.1B forecast, the TODAY 'are the deals real?' clip (c09), Rutledge's Amazon algorithm (c03).<br>• Computer Security Day: Michael McIntyre's password bit (c10). IT Crowd's 'Have you tried turning it off and on again?' is in the opener. Call-in: what's your worst password ever? (Don't say it on air.)<br>• National Mason Jar Day: Fun fact (patent, Nov 30, 1858). Call-in: what's living in a mason jar at your house right now?<br>• National Mousse Day: Chocolate mousse vs. hair mousse. 80s and 90s hair-mousse callback: who had the crunchiest bangs in your class?<br>• Stay Home Because You're Well Day: The anti-sick-day. 'Bueller... Bueller...' energy. Call-in: if you could take one guilt-free day off this week, what would you do?<br>• National Personal Space Day: Elevator etiquette; Seinfeld's 'close talker' episode ('The Raincoats,' 1994) is the classic reference.<br>• National Mississippi Day: Light: can you spell Mississippi without singing it?<br>• National Meth Awareness Day: Acknowledge only; no bits.<br>• Day of Remembrance for All Victims of Chemical Warfare (UN): Acknowledge only; no bits.<br>👀 LOOK-AHEAD<br>• TUE DEC 1: Giving Tuesday (timeanddate); National Eat a Red Apple Day, National Peppermint Bark Day, National Cookie Cutter Day, National Twin With Your Dog Day (Days of the Year).<br>• WED DEC 2: Days of the Year page didn't load on the 4 AM pass; check before Wednesday's sheet.<br>• THU DEC 3: Make a Gift Day, National Green Bean Casserole Day, Let's Hug Day, Celebrate Shelter Pets Day (Days of the Year).",
+  "notes": "Slow jam, drive tease, This Day, Fun Fact, national days + look-ahead.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-11-30-vibe-01",
+    "title": "SLOW JAM: Truly Madly Deeply",
+    "body": "SLOW JAM: Truly Madly Deeply<br>• Darren Hayes and Daniel Jones wrote it in Australia, and it became the Australian duo's biggest hit. It's the song that played at about half the slow dances of 1998. It's quiet, it's sweet, and it goes perfectly with coffee and a dark Monday morning.<br>➜ TAKE: If you slow danced in a gym in 1998, you're humming the 'cherry on top' line right now.<br>➜ BAIT: Text 231-929-4487: what song was playing at your first slow dance?<br>😂 JOKES: 'I want to stand with you on a mountain.' Buddy, it's 36 degrees, let's stand by the coffee maker. / Truly, madly, deeply. Also how I feel about my snooze button.<br>🔗 Truly Madly Deeply (song) (Wikipedia, citing Billboard): https://en.wikipedia.org/wiki/Truly_Madly_Deeply_(song)",
+    "recap": "",
+    "article_url": "https://en.wikipedia.org/wiki/Truly_Madly_Deeply_(song)",
+    "article_title": "Truly Madly Deeply (song) (Wikipedia, citing Billboard)",
+    "jokes": [
+     "'I want to stand with you on a mountain.' Buddy, it's 36 degrees, let's stand by the coffee maker.",
+     "Truly, madly, deeply. Also how I feel about my snooze button."
+    ],
+    "rank": 1,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-vibe-02",
+    "title": "THRILLER CAME OUT 44 YEARS AGO TODAY",
+    "body": "THRILLER CAME OUT 44 YEARS AGO TODAY<br>• Michael Jackson's Thriller was released Nov. 30, 1982. It's still recognized as the best-selling album of all time, with estimates from more than 67 million to over 100 million copies worldwide. Seven of its nine songs became top-10 singles.<br>➜ TAKE: Every wedding DJ in Michigan still owes this album a thank-you card.<br>😂 JOKES: Forty-four years old and it still clears the dance floor of anyone who can't do the zombie arms. / Thriller sold maybe 100 million copies. I can't sell my old treadmill on Marketplace.<br>⚠️ FLAG: 'Seven of nine top-10 singles' is widely reported; drop it if unsure.<br>🔗 Michael Jackson's 'Thriller' anniversary: Still all-time best-seller (CNBC): https://www.cnbc.com/make-it/2018/11/30/michael-jacksons-thriller-anniversary-still-all-time-best-seller.html",
+    "recap": "",
+    "article_url": "https://www.cnbc.com/make-it/2018/11/30/michael-jacksons-thriller-anniversary-still-all-time-best-seller.html",
+    "article_title": "Michael Jackson's 'Thriller' anniversary: Still all-time best-seller (CNBC)",
+    "jokes": [
+     "Forty-four years old and it still clears the dance floor of anyone who can't do the zombie arms.",
+     "Thriller sold maybe 100 million copies. I can't sell my old treadmill on Marketplace."
+    ],
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-vibe-03",
+    "title": "THE MASON JAR GOT ITS PATENT ON THIS DAY IN 1858",
+    "body": "THE MASON JAR GOT ITS PATENT ON THIS DAY IN 1858<br>• John Landis Mason got U.S. Patent No. 22,186 on Nov. 30, 1858, for a glass jar with a screw-threaded neck and a lid that sealed airtight. That's why today is National Mason Jar Day. His patent ran out in 1879, and that's when everybody started making them.<br>➜ TAKE: Grandma's pickles, your craft cocktail and that one jar of mystery screws in the garage all go back to one guy.<br>😂 JOKES: Today's Mason Jar Day. Up North, that's also known as Tuesday's salad and Wednesday's sweet tea. / His patent ran out in 1879, and Pinterest has been thanking him ever since.<br>⚠️ FLAG: Patent-expiry year 1879 is from Smithsonian; drop if unsure.<br>🔗 A Brief History of the Mason Jar (Smithsonian Magazine): https://www.smithsonianmag.com/innovation/brief-history-mason-jar-180975546/",
+    "recap": "",
+    "article_url": "https://www.smithsonianmag.com/innovation/brief-history-mason-jar-180975546/",
+    "article_title": "A Brief History of the Mason Jar (Smithsonian Magazine)",
+    "jokes": [
+     "Today's Mason Jar Day. Up North, that's also known as Tuesday's salad and Wednesday's sweet tea.",
+     "His patent ran out in 1879, and Pinterest has been thanking him ever since."
+    ],
+    "rank": 3,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://en.wikipedia.org/wiki/Truly_Madly_Deeply_(song)",
+  "article_title": "Truly Madly Deeply (song) (Wikipedia, citing Billboard)",
+  "jokes": [
+   "'I want to stand with you on a mountain.' Buddy, it's 36 degrees, let's stand by the coffee maker.",
+   "Truly, madly, deeply. Also how I feel about my snooze button."
+  ],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "cb316013c92d",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "mood": {
+  "id": "mood",
+  "title": "Mood Boost",
+  "category": "6AM",
+  "type": "text",
+  "content": "MOOD BOOST: THE BEACH BOYS, \"KOKOMO\" (1988)<br>• STAT: Went to No. 1 on the Billboard Hot 100 on Nov. 5, 1988, the Beach Boys' last No. 1. Mike Love sang lead on the verses and chorus.<br>• STORY: A tribute pick for Mike Love, who died Saturday at 85. He co-wrote 'Kokomo' with Terry Melcher, John Phillips and Scott McKenzie for the movie Cocktail, and it gave the band a No. 1 more than 20 years after 'Good Vibrations.' It's three minutes of warm weather on a 36-degree morning.<br>➜ TAKE: It's 36 degrees out, so let's all go to a made-up island for three minutes.<br>➜ BAIT: Text 231-929-4487: Aruba, Jamaica, or Traverse City in July?<br>😂 JOKES: Kokomo doesn't exist, which makes it the only vacation I can actually afford. / Mike Love sang about Bermuda and Bahama. Up North we sing about Kalkaska and Kingsley. Same vibe, more snow.<br>⚠️ FLAG: Was listed as an unplayed Flashback backup the week of Nov 16; tribute justifies it. Writers per Wikipedia/Billboard; drop the writers line if unsure.<br>🔗 The Beach Boys' Top Songs on Billboard's Hot 100: Kokomo (Billboard): https://www.billboard.com/lists/beach-boys-top-songs-billboard-hot-100/kokomo/<br>🔊 Pair with c08 (Mike Love on Kokomo).",
+  "notes": "Tribute pick for Mike Love.",
+  "custom": false,
+  "items": [],
+  "article_url": "https://www.billboard.com/lists/beach-boys-top-songs-billboard-hot-100/kokomo/",
+  "article_title": "The Beach Boys' Top Songs on Billboard's Hot 100: Kokomo (Billboard)",
+  "jokes": [
+   "Kokomo doesn't exist, which makes it the only vacation I can actually afford.",
+   "Mike Love sang about Bermuda and Bahama. Up North we sing about Kalkaska and Kingsley. Same vibe, more snow."
+  ],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "8508af910ab7",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "buzz": {
+  "id": "buzz",
+  "title": "Daily Buzz",
+  "category": "7AM",
+  "type": "text",
+  "content": "⭐ THEY MADE IT: KALKASKA'S DANCERS MARCHED IN THE MACY'S PARADE<br>• Fifteen dancers from Kalkaska's Fitch Dance Company flew to New York for the 100th Macy's Thanksgiving Day Parade, and then the storm pushed the parade back. The delay meant extra hotel nights, meals and changed flights for families who had already spent thousands on the trip. One parent started a GoFundMe with a $20,000 goal, and it blew past it, with almost 280 donations and just under $25,000. That kept almost all of the dancers in New York long enough to march.<br>• Dancer Brynn Foerster says she has been dreaming about this parade since she was four, and when she heard it was postponed, she thought it was a joke. The coach says they only hoped to raise enough to keep the dancers who were staying.<br>• WHO: Fitch Dance Company, Kalkaska; coach Delaney Denike; dancers Brynn Foerster, Kennedy Manchester and Victoria Wellman. WHAT: Made the 100th Macy's parade after the postponement, thanks to a GoFundMe. WHERE: New York City, from Kalkaska County. WHY IT MATTERS: On Friday these kids were stuck. Northern Michigan chipped in, and they got their moment.<br>• NOTE: Follow-up to Friday's Buzz #1 (they were stranded).<br>➜ TAKE: Friday we told you these kids were stranded. By Sunday, Up North had passed the hat and gotten them down the parade route. That's the most Northern Michigan thing that happened all weekend.<br>➜ BAIT: Text 231-929-4487: did you give, or do you know one of these dancers? Send them a shout-out and we'll read it.<br>😂 JOKES: The parade got delayed two days and Kalkaska said, that's cute, we've waited out worse snow than this. / Almost 280 people chipped in. In Kalkaska, that's basically a town meeting with a credit card.<br>🔗 Kalkaska dancers make Macy's Thanksgiving Day Parade after postponement (UpNorthLive, Nov 29): https://upnorthlive.com/news/local/kalkaska-dancers-make-macys-thanksgiving-day-parade-after-postponement<br>🕒 Published 2026-11-29T12:50-05:00 · checked 2026-11-30 ~4 AM ET<br><br>THE TEAM THAT BEAT KINGSLEY GOT ROUTED IN THE STATE FINAL<br>• Kingsley's season ended 12-1 when Almont beat the Stags 30-6 in the Division 6 semifinal on Nov. 21. Almont went on to Ford Field Friday and lost the state title game 50-22 to Jackson Lumen Christi. It was Lumen Christi's fifth straight state title, and their coach, Herb Brogan, got win No. 444, the most ever for a Michigan high school football coach.<br>➜ TAKE: So Kingsley lost to the second-best team in the state. Not a bad way to go out, Stags. Twelve wins and a semifinal is a season people will talk about for years.<br>➜ BAIT: Text 231-929-4487: Stags fans, what was your favorite moment of this run?<br>😂 JOKES: Kingsley lost to Almont, and Almont lost to a dynasty. That's not a loss, that's a bracket with a boss level. / Herb Brogan has 444 wins. I can't win an argument with my GPS.<br>🔗 MHSAA 2026 Football Playoff Scoreboard (MHSAA): https://www.mhsaa.com/sites/default/files/Football-11/2026/2026-playoff-scoreboard.txt<br>🕒 Published 2026-11-28T22:00-05:00 · checked 2026-11-30 ~4 AM ET<br><br>TC'S FARMERS MARKET IS GETTING A ROOF (FINALLY)<br>• The Sara Hardy Downtown Farmers Market is getting a permanent pavilion on its longtime downtown parking lot, a project 25 years in the making. Crews started in August on a football-field-length structure with running water, electricity and better weather cover, with room for 74 to 113 vendor booths. The lot stays public parking when the market isn't running, but drops from 136 spaces to 100. The plan is to open in the new home when the market season starts in May, if the weather lets crews pave early.<br>➜ TAKE: Twenty-five years of standing in the rain buying asparagus, and now we get a roof. Michigan patience pays off.<br>➜ BAIT: Text 231-929-4487: what's the one thing you always buy at the farmers market?<br>😂 JOKES: A permanent roof for the farmers market. Now the only thing getting soaked is your wallet at the cherry booth. / They lose 36 parking spots. So the parking situation downtown stays exactly the same: impossible.<br>🔗 Traverse City's farmers market is about to get a huge upgrade, 25 years in the making (MLive, Nov 28): https://www.mlive.com/life/2026/11/traverse-citys-farmers-market-is-about-to-get-a-huge-upgrade-25-years-in-the-making.html<br>🕒 Published 2026-11-28T09:00-05:00 · checked 2026-11-30 ~4 AM ET<br><br>THE OLD SWAN'S NEST SPOT ON US-31 COULD FINALLY GET A NEW LIFE<br>• The empty lot at 1818 US-31 North, between Green Mitt and Dairy Queen, could become the new headquarters of Cardinal Insurance Group. The one-story office would be about 3,690 square feet, and a later phase would add four townhomes. East Bay Township planning commissioners look at it Tuesday at 6:30 PM. The site has sat vacant since Swan's Nest Gifts closed in 2019 and the building came down in 2022.<br>➜ TAKE: If you've driven US-31 in the last few years, you know that lot. Something is finally going there.<br>➜ BAIT: Text 231-929-4487: what did you buy at Swan's Nest back in the day?<br>😂 JOKES: Next to Dairy Queen is prime real estate. Those townhome folks are going to have Blizzard access 24-7. / Seven years of an empty lot. Even the seagulls were asking what's going in there.<br>🔗 US-31 Development, Next Camp Greilick Phase on East Bay Agenda (The Ticker, Nov 30): https://www.traverseticker.com/news/us-31-development-next-camp-greilick-phase-on-east-bay-agenda/<br>🕒 Published 2026-11-30T00:00-05:00 · checked 2026-11-30 ~4 AM ET<br><br>THE CHRISTMAS SHIP SAILED: 1,400 TREES ARE ON THE WAY TO CHICAGO<br>• We told you last week it was coming, and Saturday it happened. The Coast Guard Cutter Mackinaw left Cheboygan with 1,400 northern Michigan Christmas trees headed for families in Chicago. More than 150 people watched it go, and there was a wreath ceremony for the original Christmas tree ship, the Rouse Simmons, lost in a 1912 storm. The Cheboygan Area Chamber of Commerce collected nearly 3,000 decorated letters to send along with the trees.<br>• NOTE: Self-aware nod: we previewed this on Wed Nov 25.<br>➜ TAKE: Fourteen hundred Up North trees in Chicago living rooms. They'll never know their tree has better roots than they do.<br>➜ BAIT: Text 231-929-4487: real tree or fake tree at your house this year?<br>😂 JOKES: The Coast Guard is shipping trees to Chicago. Meanwhile I can't get mine to stand up straight in the living room. / Fourteen hundred trees on one ship. That's the most pine needles in one place outside my car.<br>🔗 Coast Guard Cutter Mackinaw departs with 1,400 northern Michigan Christmas trees (UpNorthLive, Nov 29): https://upnorthlive.com/news/local/coast-guard-cutter-mackinaw-departs-with-1400-northern-michigan-christmas-trees-cheboygan-county<br>🕒 Published 2026-11-29T13:00-05:00 · checked 2026-11-30 ~4 AM ET<br><br>BEACH BOYS CO-FOUNDER MIKE LOVE DIES AT 85<br>• Mike Love, co-founder and longtime lead singer of the Beach Boys, died Saturday, Nov. 28, at 85. His representative said the cause was cardiac arrest. Love sang lead on 'California Girls' and and 'Kokomo.' Al Jardine, 84, is now the last surviving original Beach Boy.<br>➜ TAKE: 'Kokomo' was a No. 1 song in 1988, so a whole lot of us learned it before we could spell Jamaica.<br>➜ BAIT: Text 231-929-4487: what's your Beach Boys song, and where were you when it got you?<br>😂 JOKES: Mike Love made the whole country want to move to the beach. Then we checked the price of a beach house. / Kokomo is not a real place. Every travel agent in America found that out the hard way.<br>🔗 Mike Love's cause of death revealed. Beach Boys co-founder was 85 (USA Today, Nov 29): https://www.usatoday.com/story/entertainment/music/2026/11/29/mike-love-cause-of-death-beach-boys/93008012007/<br>🕒 Published 2026-11-29T18:21-05:00 · checked 2026-11-30 ~4 AM ET",
+  "notes": "5 local + 1 national; bench below. Road story kept to Roads section.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-11-30-buzz-01",
+    "title": "THEY MADE IT: KALKASKA'S DANCERS MARCHED IN THE MACY'S PARADE",
+    "body": "⭐ THEY MADE IT: KALKASKA'S DANCERS MARCHED IN THE MACY'S PARADE<br>• Fifteen dancers from Kalkaska's Fitch Dance Company flew to New York for the 100th Macy's Thanksgiving Day Parade, and then the storm pushed the parade back. The delay meant extra hotel nights, meals and changed flights for families who had already spent thousands on the trip. One parent started a GoFundMe with a $20,000 goal, and it blew past it, with almost 280 donations and just under $25,000. That kept almost all of the dancers in New York long enough to march.<br>• Dancer Brynn Foerster says she has been dreaming about this parade since she was four, and when she heard it was postponed, she thought it was a joke. The coach says they only hoped to raise enough to keep the dancers who were staying.<br>• WHO: Fitch Dance Company, Kalkaska; coach Delaney Denike; dancers Brynn Foerster, Kennedy Manchester and Victoria Wellman. WHAT: Made the 100th Macy's parade after the postponement, thanks to a GoFundMe. WHERE: New York City, from Kalkaska County. WHY IT MATTERS: On Friday these kids were stuck. Northern Michigan chipped in, and they got their moment.<br>• NOTE: Follow-up to Friday's Buzz #1 (they were stranded).<br>➜ TAKE: Friday we told you these kids were stranded. By Sunday, Up North had passed the hat and gotten them down the parade route. That's the most Northern Michigan thing that happened all weekend.<br>➜ BAIT: Text 231-929-4487: did you give, or do you know one of these dancers? Send them a shout-out and we'll read it.<br>😂 JOKES: The parade got delayed two days and Kalkaska said, that's cute, we've waited out worse snow than this. / Almost 280 people chipped in. In Kalkaska, that's basically a town meeting with a credit card.<br>🔗 Kalkaska dancers make Macy's Thanksgiving Day Parade after postponement (UpNorthLive, Nov 29): https://upnorthlive.com/news/local/kalkaska-dancers-make-macys-thanksgiving-day-parade-after-postponement<br>🕒 Published 2026-11-29T12:50-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We celebrated Kalkaska's Fitch Dance Company making the Macy's parade after a GoFundMe kept them in New York.",
+    "article_url": "https://upnorthlive.com/news/local/kalkaska-dancers-make-macys-thanksgiving-day-parade-after-postponement",
+    "article_title": "Kalkaska dancers make Macy's Thanksgiving Day Parade after postponement (UpNorthLive, Nov 29)",
+    "jokes": [
+     "The parade got delayed two days and Kalkaska said, that's cute, we've waited out worse snow than this.",
+     "Almost 280 people chipped in. In Kalkaska, that's basically a town meeting with a credit card."
+    ],
+    "published": "2026-11-29T12:50-05:00",
+    "top": true,
+    "rank": 1,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-11-30-buzz-02",
+    "title": "THE TEAM THAT BEAT KINGSLEY GOT ROUTED IN THE STATE FINAL",
+    "body": "THE TEAM THAT BEAT KINGSLEY GOT ROUTED IN THE STATE FINAL<br>• Kingsley's season ended 12-1 when Almont beat the Stags 30-6 in the Division 6 semifinal on Nov. 21. Almont went on to Ford Field Friday and lost the state title game 50-22 to Jackson Lumen Christi. It was Lumen Christi's fifth straight state title, and their coach, Herb Brogan, got win No. 444, the most ever for a Michigan high school football coach.<br>➜ TAKE: So Kingsley lost to the second-best team in the state. Not a bad way to go out, Stags. Twelve wins and a semifinal is a season people will talk about for years.<br>➜ BAIT: Text 231-929-4487: Stags fans, what was your favorite moment of this run?<br>😂 JOKES: Kingsley lost to Almont, and Almont lost to a dynasty. That's not a loss, that's a bracket with a boss level. / Herb Brogan has 444 wins. I can't win an argument with my GPS.<br>🔗 MHSAA 2026 Football Playoff Scoreboard (MHSAA): https://www.mhsaa.com/sites/default/files/Football-11/2026/2026-playoff-scoreboard.txt<br>🕒 Published 2026-11-28T22:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We wrapped Kingsley's 12-1 season: Almont, who beat the Stags, lost the D6 final 50-22 to Lumen Christi.",
+    "article_url": "https://www.mhsaa.com/sites/default/files/Football-11/2026/2026-playoff-scoreboard.txt",
+    "article_title": "MHSAA 2026 Football Playoff Scoreboard (MHSAA)",
+    "jokes": [
+     "Kingsley lost to Almont, and Almont lost to a dynasty. That's not a loss, that's a bracket with a boss level.",
+     "Herb Brogan has 444 wins. I can't win an argument with my GPS."
+    ],
+    "published": "2026-11-28T22:00-05:00",
+    "rank": 3,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-11-30-buzz-03",
+    "title": "TC'S FARMERS MARKET IS GETTING A ROOF (FINALLY)",
+    "body": "TC'S FARMERS MARKET IS GETTING A ROOF (FINALLY)<br>• The Sara Hardy Downtown Farmers Market is getting a permanent pavilion on its longtime downtown parking lot, a project 25 years in the making. Crews started in August on a football-field-length structure with running water, electricity and better weather cover, with room for 74 to 113 vendor booths. The lot stays public parking when the market isn't running, but drops from 136 spaces to 100. The plan is to open in the new home when the market season starts in May, if the weather lets crews pave early.<br>➜ TAKE: Twenty-five years of standing in the rain buying asparagus, and now we get a roof. Michigan patience pays off.<br>➜ BAIT: Text 231-929-4487: what's the one thing you always buy at the farmers market?<br>😂 JOKES: A permanent roof for the farmers market. Now the only thing getting soaked is your wallet at the cherry booth. / They lose 36 parking spots. So the parking situation downtown stays exactly the same: impossible.<br>🔗 Traverse City's farmers market is about to get a huge upgrade, 25 years in the making (MLive, Nov 28): https://www.mlive.com/life/2026/11/traverse-citys-farmers-market-is-about-to-get-a-huge-upgrade-25-years-in-the-making.html<br>🕒 Published 2026-11-28T09:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We talked about the Sara Hardy Farmers Market's new permanent pavilion, aiming to open in May.",
+    "article_url": "https://www.mlive.com/life/2026/11/traverse-citys-farmers-market-is-about-to-get-a-huge-upgrade-25-years-in-the-making.html",
+    "article_title": "Traverse City's farmers market is about to get a huge upgrade, 25 years in the making (MLive, Nov 28)",
+    "jokes": [
+     "A permanent roof for the farmers market. Now the only thing getting soaked is your wallet at the cherry booth.",
+     "They lose 36 parking spots. So the parking situation downtown stays exactly the same: impossible."
+    ],
+    "published": "2026-11-28T09:00-05:00",
+    "rank": 6,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-buzz-04",
+    "title": "THE OLD SWAN'S NEST SPOT ON US-31 COULD FINALLY GET A NEW LIFE",
+    "body": "THE OLD SWAN'S NEST SPOT ON US-31 COULD FINALLY GET A NEW LIFE<br>• The empty lot at 1818 US-31 North, between Green Mitt and Dairy Queen, could become the new headquarters of Cardinal Insurance Group. The one-story office would be about 3,690 square feet, and a later phase would add four townhomes. East Bay Township planning commissioners look at it Tuesday at 6:30 PM. The site has sat vacant since Swan's Nest Gifts closed in 2019 and the building came down in 2022.<br>➜ TAKE: If you've driven US-31 in the last few years, you know that lot. Something is finally going there.<br>➜ BAIT: Text 231-929-4487: what did you buy at Swan's Nest back in the day?<br>😂 JOKES: Next to Dairy Queen is prime real estate. Those townhome folks are going to have Blizzard access 24-7. / Seven years of an empty lot. Even the seagulls were asking what's going in there.<br>🔗 US-31 Development, Next Camp Greilick Phase on East Bay Agenda (The Ticker, Nov 30): https://www.traverseticker.com/news/us-31-development-next-camp-greilick-phase-on-east-bay-agenda/<br>🕒 Published 2026-11-30T00:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We flagged the former Swan's Nest site on US-31 becoming Cardinal Insurance's headquarters, with townhomes later.",
+    "article_url": "https://www.traverseticker.com/news/us-31-development-next-camp-greilick-phase-on-east-bay-agenda/",
+    "article_title": "US-31 Development, Next Camp Greilick Phase on East Bay Agenda (The Ticker, Nov 30)",
+    "jokes": [
+     "Next to Dairy Queen is prime real estate. Those townhome folks are going to have Blizzard access 24-7.",
+     "Seven years of an empty lot. Even the seagulls were asking what's going in there."
+    ],
+    "published": "2026-11-30T00:00-05:00",
+    "rank": 4,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-buzz-05",
+    "title": "THE CHRISTMAS SHIP SAILED: 1,400 TREES ARE ON THE WAY TO CHICAGO",
+    "body": "THE CHRISTMAS SHIP SAILED: 1,400 TREES ARE ON THE WAY TO CHICAGO<br>• We told you last week it was coming, and Saturday it happened. The Coast Guard Cutter Mackinaw left Cheboygan with 1,400 northern Michigan Christmas trees headed for families in Chicago. More than 150 people watched it go, and there was a wreath ceremony for the original Christmas tree ship, the Rouse Simmons, lost in a 1912 storm. The Cheboygan Area Chamber of Commerce collected nearly 3,000 decorated letters to send along with the trees.<br>• NOTE: Self-aware nod: we previewed this on Wed Nov 25.<br>➜ TAKE: Fourteen hundred Up North trees in Chicago living rooms. They'll never know their tree has better roots than they do.<br>➜ BAIT: Text 231-929-4487: real tree or fake tree at your house this year?<br>😂 JOKES: The Coast Guard is shipping trees to Chicago. Meanwhile I can't get mine to stand up straight in the living room. / Fourteen hundred trees on one ship. That's the most pine needles in one place outside my car.<br>🔗 Coast Guard Cutter Mackinaw departs with 1,400 northern Michigan Christmas trees (UpNorthLive, Nov 29): https://upnorthlive.com/news/local/coast-guard-cutter-mackinaw-departs-with-1400-northern-michigan-christmas-trees-cheboygan-county<br>🕒 Published 2026-11-29T13:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We followed up on the Christmas Ship: the Mackinaw left Cheboygan with 1,400 trees for Chicago.",
+    "article_url": "https://upnorthlive.com/news/local/coast-guard-cutter-mackinaw-departs-with-1400-northern-michigan-christmas-trees-cheboygan-county",
+    "article_title": "Coast Guard Cutter Mackinaw departs with 1,400 northern Michigan Christmas trees (UpNorthLive, Nov 29)",
+    "jokes": [
+     "The Coast Guard is shipping trees to Chicago. Meanwhile I can't get mine to stand up straight in the living room.",
+     "Fourteen hundred trees on one ship. That's the most pine needles in one place outside my car."
+    ],
+    "published": "2026-11-29T13:00-05:00",
+    "rank": 2,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-11-30-buzz-n1",
+    "title": "BEACH BOYS CO-FOUNDER MIKE LOVE DIES AT 85",
+    "body": "BEACH BOYS CO-FOUNDER MIKE LOVE DIES AT 85<br>• Mike Love, co-founder and longtime lead singer of the Beach Boys, died Saturday, Nov. 28, at 85. His representative said the cause was cardiac arrest. Love sang lead on 'California Girls' and and 'Kokomo.' Al Jardine, 84, is now the last surviving original Beach Boy.<br>➜ TAKE: 'Kokomo' was a No. 1 song in 1988, so a whole lot of us learned it before we could spell Jamaica.<br>➜ BAIT: Text 231-929-4487: what's your Beach Boys song, and where were you when it got you?<br>😂 JOKES: Mike Love made the whole country want to move to the beach. Then we checked the price of a beach house. / Kokomo is not a real place. Every travel agent in America found that out the hard way.<br>🔗 Mike Love's cause of death revealed. Beach Boys co-founder was 85 (USA Today, Nov 29): https://www.usatoday.com/story/entertainment/music/2026/11/29/mike-love-cause-of-death-beach-boys/93008012007/<br>🕒 Published 2026-11-29T18:21-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We marked the death of Beach Boys co-founder Mike Love at 85.",
+    "article_url": "https://www.usatoday.com/story/entertainment/music/2026/11/29/mike-love-cause-of-death-beach-boys/93008012007/",
+    "article_title": "Mike Love's cause of death revealed. Beach Boys co-founder was 85 (USA Today, Nov 29)",
+    "jokes": [
+     "Mike Love made the whole country want to move to the beach. Then we checked the price of a beach house.",
+     "Kokomo is not a real place. Every travel agent in America found that out the hard way."
+    ],
+    "published": "2026-11-29T18:21-05:00",
+    "rank": 5,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://upnorthlive.com/news/local/kalkaska-dancers-make-macys-thanksgiving-day-parade-after-postponement",
+  "article_title": "Kalkaska dancers make Macy's Thanksgiving Day Parade after postponement (UpNorthLive, Nov 29)",
+  "jokes": [
+   "The parade got delayed two days and Kalkaska said, that's cute, we've waited out worse snow than this.",
+   "Almost 280 people chipped in. In Kalkaska, that's basically a town meeting with a credit card."
+  ],
+  "owner": "truce",
+  "as_of": "2026-11-30T00:00-05:00",
+  "localBench": [
+   {
+    "id": "2026-11-30-bench-01",
+    "title": "SMALL BUSINESS SATURDAY PACKED DOWNTOWN TC",
+    "body": "SMALL BUSINESS SATURDAY PACKED DOWNTOWN TC<br>• Small Business Saturday drew crowds into downtown Traverse City shops this weekend. American Spoon general manager Christina Androsky said the big question is where you want your dollars to go, and that locals keep stores alive through the slow months. Shoppers told 9&10 they like seeing and trying things in person.<br>➜ TAKE: Today is Cyber Monday, but Saturday downtown showed people still like to touch the stuff before they buy it.<br>➜ BAIT: Text 231-929-4487: what's the best thing you bought downtown this weekend?<br>😂 JOKES: She said the stores let you smell and taste everything. Try licking your laptop on Cyber Monday. Not the same. / Shop small Saturday, then Cyber Monday. My bank account calls that a two-day hostage situation.<br>🔗 Traverse City Small Business Saturday draws crowds to local storefronts (9&10 News, Nov 28): https://www.9and10news.com/2026/11/28/traverse-city-small-business-saturday-draws-crowds-to-local-storefronts/<br>🕒 Published 2026-11-28T18:42-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We noted Small Business Saturday crowds downtown.",
+    "article_url": "https://www.9and10news.com/2026/11/28/traverse-city-small-business-saturday-draws-crowds-to-local-storefronts/",
+    "article_title": "Traverse City Small Business Saturday draws crowds to local storefronts (9&10 News, Nov 28)",
+    "jokes": [
+     "She said the stores let you smell and taste everything. Try licking your laptop on Cyber Monday. Not the same.",
+     "Shop small Saturday, then Cyber Monday. My bank account calls that a two-day hostage situation."
+    ],
+    "published": "2026-11-28T18:42-05:00"
+   },
+   {
+    "id": "2026-11-30-bench-02",
+    "title": "TOMMY'S EXPRESS CAR WASH EYES THE COTTAGE ON MUNSON",
+    "body": "TOMMY'S EXPRESS CAR WASH EYES THE COTTAGE ON MUNSON<br>• Tommy's Express Car Wash is taking another swing at Traverse City, this time at 472 Munson Avenue, where The Cottage restaurant sits. It's only an informal discussion with planning commissioners Tuesday at 6 PM, and the company also has a separate US-31 site in Garfield Township, with a public hearing Dec. 9.<br>➜ TAKE: Tommy's really wants to wash our salt-covered cars, and honestly, by March I'll let them.<br>➜ BAIT: Text 231-929-4487: car wash in the winter, worth it or waste of money?<br>😂 JOKES: Trading a restaurant for a car wash. So now the cars eat better than we do. / Tommy's has applied in more spots than my nephew after college.<br>🔗 City Planning Commissioners to Consider New Tommy's Express Site, Goals, ADUs/Second Dwellings (The Ticker, Nov 28): https://www.traverseticker.com/news/city-planning-commissioners-to-consider-new-tommys-express-site-goals-adussecond-dwellings/<br>🕒 Published 2026-11-28T00:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We flagged Tommy's Express pitching a car wash on The Cottage site on Munson.",
+    "article_url": "https://www.traverseticker.com/news/city-planning-commissioners-to-consider-new-tommys-express-site-goals-adussecond-dwellings/",
+    "article_title": "City Planning Commissioners to Consider New Tommy's Express Site, Goals, ADUs/Second Dwellings (The Ticker, Nov 28)",
+    "jokes": [
+     "Trading a restaurant for a car wash. So now the cars eat better than we do.",
+     "Tommy's has applied in more spots than my nephew after college."
+    ],
+    "published": "2026-11-28T00:00-05:00"
+   },
+   {
+    "id": "2026-11-30-bench-03",
+    "title": "SHIPYARD SOLAR PUBLIC MEETINGS START TONIGHT",
+    "body": "SHIPYARD SOLAR PUBLIC MEETINGS START TONIGHT<br>• Ranger Power holds public meetings on the proposed Shipyard Solar project tonight and Tuesday at 7 PM, at the Wexford Township and Grant Township halls at the same time. The project would cover about 1,600 acres of farmland in Wexford County. It's drawn strong opinions on both sides, and these meetings are the public's chance to ask questions.<br>➜ TAKE: If you care about this one either way, tonight is your night to show up and say it.<br>➜ BAIT: Text 231-929-4487: are you going to one of the Shipyard Solar meetings?<br>😂 JOKES: A packed township hall in December. Bring a folding chair and a thermos. / Sixteen hundred acres. That's a lot of panels to scrape snow off of.<br>⚠️ FLAG: Land-use controversy; keep it neutral.<br>🔗 Shipyard Solar public meetings set for Nov. 30 and Dec. 1 (Daily Traverse City, Nov 25, citing Interlochen Public Radio and Cadillac News): https://dailytraversecity.com/local-news/editions/11-25-2026<br>🕒 Published 2026-11-25T06:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We noted Shipyard Solar's public meetings Nov 30 and Dec 1 at 7 PM.",
+    "article_url": "https://dailytraversecity.com/local-news/editions/11-25-2026",
+    "article_title": "Shipyard Solar public meetings set for Nov. 30 and Dec. 1 (Daily Traverse City, Nov 25, citing Interlochen Public Radio and Cadillac News)",
+    "jokes": [
+     "A packed township hall in December. Bring a folding chair and a thermos.",
+     "Sixteen hundred acres. That's a lot of panels to scrape snow off of."
+    ],
+    "published": "2026-11-25T06:00-05:00"
+   },
+   {
+    "id": "2026-11-30-bench-04",
+    "title": "EDUCATOR VILLAGE: GARFIELD TOWNSHIP WANTS TO MAKE IT WORK",
+    "body": "EDUCATOR VILLAGE: GARFIELD TOWNSHIP WANTS TO MAKE IT WORK<br>• Garfield Township officials say they want to work with the developers of the proposed Grand Traverse Educator Village, an affordable housing project for teachers and school staff. The project has hit some hurdles with the township, and officials plan to meet soon to sort them out. We first told you about the idea on Nov. 20.<br>• NOTE: Was an office/school bit Fri Nov 20; new angle (township meeting).<br>➜ TAKE: Teachers who can afford to live where they teach. That's a story worth following.<br>➜ BAIT: Text 231-929-4487: teachers, how far do you commute?<br>😂 JOKES: Housing just for teachers. Finally, a neighborhood where somebody will tell you to use your inside voice. / A whole village of teachers. That's a lot of grading at the kitchen table.<br>🔗 Garfield Township officials plan to meet soon on the Educator Village housing project (Daily Traverse City, Nov 29, citing The Ticker): https://dailytraversecity.com/mi/traverse-city/news/2026-11-29/educator-village<br>🕒 Published 2026-11-29T06:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We noted Garfield Township planning to meet on the Educator Village housing project.",
+    "article_url": "https://dailytraversecity.com/mi/traverse-city/news/2026-11-29/educator-village",
+    "article_title": "Garfield Township officials plan to meet soon on the Educator Village housing project (Daily Traverse City, Nov 29, citing The Ticker)",
+    "jokes": [
+     "Housing just for teachers. Finally, a neighborhood where somebody will tell you to use your inside voice.",
+     "A whole village of teachers. That's a lot of grading at the kitchen table."
+    ],
+    "published": "2026-11-29T06:00-05:00"
+   }
+  ],
+  "as_of_src": "items",
+  "as_of_sig": "be29c122c850",
+  "stale_after": "2026-11-30T12:00-05:00"
+ },
+ "sports": {
+  "id": "sports",
+  "title": "Weekend Sports Recap",
+  "category": "Sports",
+  "type": "text",
+  "content": "HIGH SCHOOL: KINGSLEY'S RUN ENDED AT 12-1; STATE FINAL WENT TO LUMEN CHRISTI<br>• Final word on the Stags: Almont beat Kingsley 30-6 in the D6 semifinal Nov. 21, then lost the state final at Ford Field Friday, Jackson Lumen Christi 50, Almont 22. Gaylord St. Mary's 8-player D2 title (49-34 over Mendon, Nov. 21) stands as the area's state championship this fall.<br>• Lumen Christi: five straight titles; coach Herb Brogan's 444th win is the Michigan record.<br>🔗 MHSAA 2026 Football Playoff Scoreboard: https://www.mhsaa.com/sites/default/files/Football-11/2026/2026-playoff-scoreboard.txt<br><br>HIGH SCHOOL: HOCKEY AND HOOPS<br>• TC Central hockey hosted Sparta Friday and Escanaba Saturday at Centre Ice; final scores weren't posted by air time, so no score on the sheet. TC Central boys basketball opens Tuesday, Dec. 1, at Rockford, 6:30 PM (MaxPreps).<br>• Scores not verified: say 'check back' rather than guessing.<br>🔗 Traverse City Central Basketball Schedule (MaxPreps): https://www.maxpreps.com/mi/traverse-city/traverse-city-central-trojans/basketball/schedule/<br><br>LIONS: LOST 39-35 ON THANKSGIVING; NEXT: SUN AT ATLANTA, 1 PM, CBS<br>• The Lions lost a 39-35 shootout on Thanksgiving and are 8-3. They were off Sunday. Next: at the Falcons, Sunday, Dec. 6, 1 PM ET, CBS.<br>• Ten days off to stew on that one.<br>🔗 Lions at Falcons, Week 13 (Detroit Lions): https://www.detroitlions.com/game-day/2026/reg-week13/lions-at-falcons/<br><br>U-M: OHIO STATE 45, MICHIGAN 0<br>• No. 25 Ohio State shut out Michigan 45-0 in Columbus on Saturday. Michigan managed 150 total yards, and Jeremiah Smith caught three touchdown passes to set the Big Ten single-season record with 20. Michigan finishes the regular season 6-6.<br>• Bryce Underwood went 9 of 17 for 86 yards.<br>🔗 Postgame Notes: #25 Ohio State 45, Michigan 0 (University of Michigan Athletics): https://mgoblue.com/news/2026/11/28/football-postgame-notes-michigan-at-ohio-state<br><br>MSU: MICHIGAN STATE 25, RUTGERS 21<br>• Michigan State rallied from 14-3 down at the half to win its season finale at Rutgers. Freshman quarterback Kayd Coffman threw for 249 yards and three touchdowns, including the 11-yard game-winner to Bryson Williams with 27 seconds left, confirmed on replay.<br>• Audio: c05 (game-winning TD call and replay ruling).<br>🔗 Spartans Close Out Season in Winning Fashion, Rally Past Rutgers, 25-21 (MSU Athletics): https://msuspartans.com/news/2026/11/28/football-spartan-close-out-season-in-winning-fashion-rally-past-rutgers-25-21<br><br>QUICK HITS: PISTONS, RED WINGS<br>• Pistons beat the Bucks 113-98 Friday. Red Wings beat Columbus 2-0 Friday, then lost 3-2 to Nashville Saturday.<br>• Scores from ESPN game pages in Ticker's feed.<br>🔗 Predators beat Red Wings 3-2 (ESPN): https://www.espn.com/nhl/game/_/gameId/401892812/predators-red-wings<br>😂 JOKES: Herb Brogan has 444 wins. I've got 444 unread emails. We're basically even. / Michigan State won its last game in the last 27 seconds. That's how I finish every work project too.",
+  "notes": "Monday recap. Kingsley never missed. TC hockey scores not posted, not guessed.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-11-30-sports-01",
+    "title": "HIGH SCHOOL: KINGSLEY'S RUN ENDED AT 12-1; STATE FINAL WENT TO LUMEN CHRISTI",
+    "body": "HIGH SCHOOL: KINGSLEY'S RUN ENDED AT 12-1; STATE FINAL WENT TO LUMEN CHRISTI<br>• Final word on the Stags: Almont beat Kingsley 30-6 in the D6 semifinal Nov. 21, then lost the state final at Ford Field Friday, Jackson Lumen Christi 50, Almont 22. Gaylord St. Mary's 8-player D2 title (49-34 over Mendon, Nov. 21) stands as the area's state championship this fall.<br>• Lumen Christi: five straight titles; coach Herb Brogan's 444th win is the Michigan record.<br>🔗 MHSAA 2026 Football Playoff Scoreboard: https://www.mhsaa.com/sites/default/files/Football-11/2026/2026-playoff-scoreboard.txt",
+    "recap": "",
+    "article_url": "https://www.mhsaa.com/sites/default/files/Football-11/2026/2026-playoff-scoreboard.txt",
+    "article_title": "MHSAA 2026 Football Playoff Scoreboard",
+    "jokes": [],
+    "rank": 1,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-11-30-sports-02",
+    "title": "HIGH SCHOOL: HOCKEY AND HOOPS",
+    "body": "HIGH SCHOOL: HOCKEY AND HOOPS<br>• TC Central hockey hosted Sparta Friday and Escanaba Saturday at Centre Ice; final scores weren't posted by air time, so no score on the sheet. TC Central boys basketball opens Tuesday, Dec. 1, at Rockford, 6:30 PM (MaxPreps).<br>• Scores not verified: say 'check back' rather than guessing.<br>🔗 Traverse City Central Basketball Schedule (MaxPreps): https://www.maxpreps.com/mi/traverse-city/traverse-city-central-trojans/basketball/schedule/",
+    "recap": "",
+    "article_url": "https://www.maxpreps.com/mi/traverse-city/traverse-city-central-trojans/basketball/schedule/",
+    "article_title": "Traverse City Central Basketball Schedule (MaxPreps)",
+    "jokes": [],
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-sports-03",
+    "title": "LIONS: LOST 39-35 ON THANKSGIVING; NEXT: SUN AT ATLANTA, 1 PM, CBS",
+    "body": "LIONS: LOST 39-35 ON THANKSGIVING; NEXT: SUN AT ATLANTA, 1 PM, CBS<br>• The Lions lost a 39-35 shootout on Thanksgiving and are 8-3. They were off Sunday. Next: at the Falcons, Sunday, Dec. 6, 1 PM ET, CBS.<br>• Ten days off to stew on that one.<br>🔗 Lions at Falcons, Week 13 (Detroit Lions): https://www.detroitlions.com/game-day/2026/reg-week13/lions-at-falcons/",
+    "recap": "",
+    "article_url": "https://www.detroitlions.com/game-day/2026/reg-week13/lions-at-falcons/",
+    "article_title": "Lions at Falcons, Week 13 (Detroit Lions)",
+    "jokes": [],
+    "rank": 3,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-sports-04",
+    "title": "U-M: OHIO STATE 45, MICHIGAN 0",
+    "body": "U-M: OHIO STATE 45, MICHIGAN 0<br>• No. 25 Ohio State shut out Michigan 45-0 in Columbus on Saturday. Michigan managed 150 total yards, and Jeremiah Smith caught three touchdown passes to set the Big Ten single-season record with 20. Michigan finishes the regular season 6-6.<br>• Bryce Underwood went 9 of 17 for 86 yards.<br>🔗 Postgame Notes: #25 Ohio State 45, Michigan 0 (University of Michigan Athletics): https://mgoblue.com/news/2026/11/28/football-postgame-notes-michigan-at-ohio-state",
+    "recap": "",
+    "article_url": "https://mgoblue.com/news/2026/11/28/football-postgame-notes-michigan-at-ohio-state",
+    "article_title": "Postgame Notes: #25 Ohio State 45, Michigan 0 (University of Michigan Athletics)",
+    "jokes": [],
+    "rank": 4,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-sports-05",
+    "title": "MSU: MICHIGAN STATE 25, RUTGERS 21",
+    "body": "MSU: MICHIGAN STATE 25, RUTGERS 21<br>• Michigan State rallied from 14-3 down at the half to win its season finale at Rutgers. Freshman quarterback Kayd Coffman threw for 249 yards and three touchdowns, including the 11-yard game-winner to Bryson Williams with 27 seconds left, confirmed on replay.<br>• Audio: c05 (game-winning TD call and replay ruling).<br>🔗 Spartans Close Out Season in Winning Fashion, Rally Past Rutgers, 25-21 (MSU Athletics): https://msuspartans.com/news/2026/11/28/football-spartan-close-out-season-in-winning-fashion-rally-past-rutgers-25-21",
+    "recap": "",
+    "article_url": "https://msuspartans.com/news/2026/11/28/football-spartan-close-out-season-in-winning-fashion-rally-past-rutgers-25-21",
+    "article_title": "Spartans Close Out Season in Winning Fashion, Rally Past Rutgers, 25-21 (MSU Athletics)",
+    "jokes": [],
+    "rank": 5,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-sports-06",
+    "title": "QUICK HITS: PISTONS, RED WINGS",
+    "body": "QUICK HITS: PISTONS, RED WINGS<br>• Pistons beat the Bucks 113-98 Friday. Red Wings beat Columbus 2-0 Friday, then lost 3-2 to Nashville Saturday.<br>• Scores from ESPN game pages in Ticker's feed.<br>🔗 Predators beat Red Wings 3-2 (ESPN): https://www.espn.com/nhl/game/_/gameId/401892812/predators-red-wings",
+    "recap": "",
+    "article_url": "https://www.espn.com/nhl/game/_/gameId/401892812/predators-red-wings",
+    "article_title": "Predators beat Red Wings 3-2 (ESPN)",
+    "jokes": [],
+    "rank": 6,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.mhsaa.com/sites/default/files/Football-11/2026/2026-playoff-scoreboard.txt",
+  "article_title": "MHSAA 2026 Football Playoff Scoreboard",
+  "jokes": [
+   "Herb Brogan has 444 wins. I've got 444 unread emails. We're basically even.",
+   "Michigan State won its last game in the last 27 seconds. That's how I finish every work project too."
+  ],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "180f8dda5fbd",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "box_office": {
+  "id": "box_office",
+  "title": "Weekend Box Office",
+  "category": "Daily",
+  "type": "text",
+  "content": "WEEKEND BOX OFFICE (Nov 27-29, three-day)<br>• 1. The Hunger Games: Sunrise on the Reaping: $56.75 million (week 2, down 52%; $231.7 million domestic, $419.2 million worldwide per Boxoffice Pro/AP)<br>• 2. Focker-in-Law: $26.44 million (new; $39.5 million over five days) — the No. 1 opener<br>• 3. Hexed (Disney): $20.0 million (new; $32.0 million five-day)<br>• 4. Ebenezer: $8.4 million<br>• 5. I Play Rocky: $6.88 million<br>• Boxoffice Pro called it the slowest Thanksgiving three-day since 2023 ($143.4 million total). Hunger Games did $83.5 million over the five-day holiday. Hexed is Walt Disney Animation's first original feature in three years, and it started slow.<br>➜ TAKE: Two new comedies and a new Disney movie, and the girl with the bow and arrow still beat all of them.<br>😂 JOKES: Focker-in-Law opened second. Meet the Parents, meet the parents' box office ceiling. / Slowest Thanksgiving in three years. Turns out everybody stayed home and watched their own family drama for free.<br>🔗 Weekend Domestic Box Office Chart for November 27, 2026 (The Numbers): https://www.the-numbers.com/box-office-chart/weekend/2026/11/27",
+  "notes": "Three-day weekend numbers (The Numbers, Sunday estimates). Boxoffice Pro blocked our fetch; used The Numbers.",
+  "custom": false,
+  "items": [],
+  "article_url": "https://www.the-numbers.com/box-office-chart/weekend/2026/11/27",
+  "article_title": "Weekend Domestic Box Office Chart for November 27, 2026 (The Numbers)",
+  "jokes": [
+   "Focker-in-Law opened second. Meet the Parents, meet the parents' box office ceiling.",
+   "Slowest Thanksgiving in three years. Turns out everybody stayed home and watched their own family drama for free."
+  ],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "c77701d24487",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "events": {
+  "id": "events",
+  "title": "Events",
+  "category": "Daily",
+  "type": "text",
+  "content": "SHIPYARD SOLAR PUBLIC MEETINGS<br>• Tonight and Tue, 7 PM, Wexford Township Hall and Grant Township Hall.<br>🔗 https://dailytraversecity.com/local-news/editions/11-25-2026<br><br>FUNKY FUN MONDAYS AT THE ALLUVION<br>• Tonight, 7 PM, Big Fun with DJ Ras Marco (per The Alluvion's listing).<br>🔗 https://www.thealluvion.org/tickets/funky-fun-mondays/11-30-26<br><br>GIVING TUESDAY: TART TRAILS<br>• Tue Dec 1: Timber Ridge matches up to $10,000 in gifts; TART event 4:30-7 PM.<br>🔗 https://dailytraversecity.com/local-news/editions/11-29-2026<br><br>TC PLANNING COMMISSION / EAST BAY PLANNING<br>• Tue Dec 1: TC at 6 PM (Tommy's Express informal talk); East Bay at 6:30 PM (US-31 Cardinal Insurance site, Camp Greilick).<br>🔗 https://www.traverseticker.com/news/us-31-development-next-camp-greilick-phase-on-east-bay-agenda/<br><br>RECESS OF GIVING (TCAPS STUDENT SUPPORT NETWORK)<br>• Wed Dec 2, 5-7 PM, former TCAPS admin building on Webster St. $15.<br>🔗 https://www.traverseticker.com/news/join-us-for-recess-of-giving-wednesday-support-the-tcaps-ssn/<br><br>LIFTUP KIDS SHARE NIGHT<br>• Wed Dec 2, 5-8 PM, Culver's share night for Give a Kid a Christmas.<br>🔗 https://www.record-eagle.com/news/lifestyles/central-high-students-rally-community-care-through-liftup-kids-club/article_507be947-fca9-4ea4-aeb5-9e16ac968be5.html<br>",
+  "notes": "Community listings; business names OK on air, never on FB art.",
+  "custom": false,
+  "items": [],
+  "article_url": "https://dailytraversecity.com/local-news/editions/11-25-2026",
+  "article_title": "SHIPYARD SOLAR PUBLIC MEETINGS",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "d84c1a7cb978",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "gta6": {
+  "id": "gta6",
+  "title": "GTA 6 Watch",
+  "category": "Daily",
+  "type": "text",
+  "content": "🎮 GTA 6 WATCH: YES, NEWS TODAY<br>• CONFIRMED: Rockstar 'completely rewrote' GTA 6's vehicle simulation. Technical director Ben Lyons says planes now simulate every wing surface, propeller and engine, with turbulence from clouds and weather, which is why flying feels harder (PC Gamer, Nov 29; first reported by GamesRadar+). (https://www.pcgamer.com/games/grand-theft-auto/rockstar-completely-rewrote-gta-6s-vehicle-simulation-and-its-why-flying-planes-is-harder-than-ever-before/)<br>• CONFIRMED: 'Grand Theft Auto 6: The Album' is out on Spotify, Apple Music and YouTube, 34 new licensed songs from Dua Lipa, Morgan Wallen, Justice with Michael McDonald and more, with limited CD and vinyl (Game Rant, Nov 29). (https://gamerant.com/grand-theft-auto-6-album-soundtrack/)<br>• RUMOR: Dataminers found menu text hinting at a mission-replay feature that may have been cut. Rockstar hasn't announced anything (DualShockers). (https://www.dualshockers.com/gta-6-datamine-reveals-evidence-of-scrapped-mission-replay-feature/)<br>• CYBER MONDAY ANGLE: Adobe's holiday forecast lists GTA VI among the season's top-selling games (Adobe, Sept 28). (https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record)<br>➜ TAKE: Rockstar made flying so real that I crashed a seaplane in a video game and still felt like I owed the insurance company money.<br>😂 JOKES: They rebuilt the physics for every wing and propeller. I still can't parallel park in real life. / The soundtrack has Michael McDonald on it. GTA 6 is now officially yacht rock with a wanted level.",
+  "notes": "Confirmed items and one labeled rumor.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-11-30-gta-01",
+    "title": "CONFIRMED:  Rockstar 'completely rewrote' GTA 6's vehicle simulation. Technical d",
+    "body": "CONFIRMED: Rockstar 'completely rewrote' GTA 6's vehicle simulation. Technical director Ben Lyons says planes now simulate every wing surface, propeller and engine, with turbulence from clouds and weather, which is why flying feels harder (PC Gamer, Nov 29; first reported by GamesRadar+).",
+    "recap": "",
+    "article_url": "https://www.pcgamer.com/games/grand-theft-auto/rockstar-completely-rewrote-gta-6s-vehicle-simulation-and-its-why-flying-planes-is-harder-than-ever-before/",
+    "article_title": "",
+    "jokes": [],
+    "rank": 1,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-gta-02",
+    "title": "CONFIRMED:  'Grand Theft Auto 6",
+    "body": "CONFIRMED: 'Grand Theft Auto 6: The Album' is out on Spotify, Apple Music and YouTube, 34 new licensed songs from Dua Lipa, Morgan Wallen, Justice with Michael McDonald and more, with limited CD and vinyl (Game Rant, Nov 29).",
+    "recap": "",
+    "article_url": "https://gamerant.com/grand-theft-auto-6-album-soundtrack/",
+    "article_title": "",
+    "jokes": [],
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-gta-03",
+    "title": "RUMOR:  Dataminers found menu text hinting at a mission-replay feature that m",
+    "body": "RUMOR: Dataminers found menu text hinting at a mission-replay feature that may have been cut. Rockstar hasn't announced anything (DualShockers).",
+    "recap": "",
+    "article_url": "https://www.dualshockers.com/gta-6-datamine-reveals-evidence-of-scrapped-mission-replay-feature/",
+    "article_title": "",
+    "jokes": [],
+    "rank": 3,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-gta-04",
+    "title": "CYBER MONDAY ANGLE:  Adobe's holiday forecast lists GTA VI among the season's top-selling ",
+    "body": "CYBER MONDAY ANGLE: Adobe's holiday forecast lists GTA VI among the season's top-selling games (Adobe, Sept 28).",
+    "recap": "",
+    "article_url": "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record",
+    "article_title": "",
+    "jokes": [],
+    "rank": 4,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.pcgamer.com/games/grand-theft-auto/rockstar-completely-rewrote-gta-6s-vehicle-simulation-and-its-why-flying-planes-is-harder-than-ever-before/",
+  "article_title": "PC Gamer",
+  "jokes": [
+   "They rebuilt the physics for every wing and propeller. I still can't parallel park in real life.",
+   "The soundtrack has Michael McDonald on it. GTA 6 is now officially yacht rock with a wanted level."
+  ],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "7c21b34f68ce",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "lifestyle": {
+  "id": "lifestyle",
+  "title": "Lifestyle",
+  "category": "8AM",
+  "type": "text",
+  "content": "CYBER MONDAY COULD BE THE FIRST $15 BILLION SHOPPING DAY<br>• Adobe expects shoppers to spend $15.1 billion online today, up 6.2 percent, the first time a single online shopping day tops $15 billion. The deepest discounts should be on electronics and computers. Buy Now Pay Later is expected to cover about $1.09 billion of today's spending. Adobe pegs the whole Cyber Week at $47.5 billion.<br>• LOCAL ANGLE: Up North, that's the snow-day shopping cart: order the boots tonight, hope they beat the first real storm.<br>➜ BAIT: Text 231-929-4487: what's in your cart right now? No judgment. Some judgment.<br>😂 JOKES: Fifteen billion dollars in one day. Somewhere a delivery driver just felt a disturbance in the force. / Buy Now Pay Later is a billion dollars today. Future me is going to be so mad at present me.<br>🔗 Adobe: U.S. Holiday Shopping Season to Hit Record $275.1 Billion Online, Rising 6.7% YoY (Adobe, Sept 28): https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record<br>🕒 Published 2026-09-28T05:00-04:00 · checked 2026-11-30 ~4 AM ET<br><br>GIVING TUESDAY IS TOMORROW, AND TART HAS A $10,000 MATCH<br>• Giving Tuesday is Dec. 1. Timber Ridge will match up to $10,000 in donations to TART Trails made that day, in person or online. TART also has a Giving Tuesday get-together tomorrow from 4:30 to 7 PM. Today's Cyber Monday; tomorrow's the day to give some back.<br>• LOCAL ANGLE: Our trails are free all year. Tomorrow's a good day to say thanks.<br>➜ BAIT: Text 231-929-4487: what local cause are you giving to this year?<br>😂 JOKES: Cyber Monday you spend on yourself, Giving Tuesday you spend on everybody else. Wednesday you eat ramen. / A $10,000 match for the trails. Finally a way to exercise just by clicking.<br>⚠️ FLAG: Names a private business (Timber Ridge) and a brewery venue: fine on air as news, keep off FB art.<br>🔗 Sara Hardy farmers market gets a permanent pavilion downtown, News Notes: Giving Tuesday (Daily Traverse City, Nov 29, citing Record-Eagle and TART Trails): https://dailytraversecity.com/local-news/editions/11-29-2026<br>🕒 Published 2026-11-29T06:00-05:00 · checked 2026-11-30 ~4 AM ET",
+  "notes": "",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-11-30-life-01",
+    "title": "CYBER MONDAY COULD BE THE FIRST $15 BILLION SHOPPING DAY",
+    "body": "CYBER MONDAY COULD BE THE FIRST $15 BILLION SHOPPING DAY<br>• Adobe expects shoppers to spend $15.1 billion online today, up 6.2 percent, the first time a single online shopping day tops $15 billion. The deepest discounts should be on electronics and computers. Buy Now Pay Later is expected to cover about $1.09 billion of today's spending. Adobe pegs the whole Cyber Week at $47.5 billion.<br>• LOCAL ANGLE: Up North, that's the snow-day shopping cart: order the boots tonight, hope they beat the first real storm.<br>➜ BAIT: Text 231-929-4487: what's in your cart right now? No judgment. Some judgment.<br>😂 JOKES: Fifteen billion dollars in one day. Somewhere a delivery driver just felt a disturbance in the force. / Buy Now Pay Later is a billion dollars today. Future me is going to be so mad at present me.<br>🔗 Adobe: U.S. Holiday Shopping Season to Hit Record $275.1 Billion Online, Rising 6.7% YoY (Adobe, Sept 28): https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record<br>🕒 Published 2026-09-28T05:00-04:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We talked Cyber Monday's forecast $15.1 billion online.",
+    "article_url": "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record",
+    "article_title": "Adobe: U.S. Holiday Shopping Season to Hit Record $275.1 Billion Online, Rising 6.7% YoY (Adobe, Sept 28)",
+    "jokes": [
+     "Fifteen billion dollars in one day. Somewhere a delivery driver just felt a disturbance in the force.",
+     "Buy Now Pay Later is a billion dollars today. Future me is going to be so mad at present me."
+    ],
+    "published": "2026-09-28T05:00-04:00",
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-life-02",
+    "title": "GIVING TUESDAY IS TOMORROW, AND TART HAS A $10,000 MATCH",
+    "body": "GIVING TUESDAY IS TOMORROW, AND TART HAS A $10,000 MATCH<br>• Giving Tuesday is Dec. 1. Timber Ridge will match up to $10,000 in donations to TART Trails made that day, in person or online. TART also has a Giving Tuesday get-together tomorrow from 4:30 to 7 PM. Today's Cyber Monday; tomorrow's the day to give some back.<br>• LOCAL ANGLE: Our trails are free all year. Tomorrow's a good day to say thanks.<br>➜ BAIT: Text 231-929-4487: what local cause are you giving to this year?<br>😂 JOKES: Cyber Monday you spend on yourself, Giving Tuesday you spend on everybody else. Wednesday you eat ramen. / A $10,000 match for the trails. Finally a way to exercise just by clicking.<br>⚠️ FLAG: Names a private business (Timber Ridge) and a brewery venue: fine on air as news, keep off FB art.<br>🔗 Sara Hardy farmers market gets a permanent pavilion downtown, News Notes: Giving Tuesday (Daily Traverse City, Nov 29, citing Record-Eagle and TART Trails): https://dailytraversecity.com/local-news/editions/11-29-2026<br>🕒 Published 2026-11-29T06:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We plugged Giving Tuesday and TART's $10,000 match.",
+    "article_url": "https://dailytraversecity.com/local-news/editions/11-29-2026",
+    "article_title": "Sara Hardy farmers market gets a permanent pavilion downtown, News Notes: Giving Tuesday (Daily Traverse City, Nov 29, citing Record-Eagle and TART Trails)",
+    "jokes": [
+     "Cyber Monday you spend on yourself, Giving Tuesday you spend on everybody else. Wednesday you eat ramen.",
+     "A $10,000 match for the trails. Finally a way to exercise just by clicking."
+    ],
+    "published": "2026-11-29T06:00-05:00",
+    "rank": 1,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record",
+  "article_title": "Adobe: U.S. Holiday Shopping Season to Hit Record $275.1 Billion Online, Rising 6.7% YoY (Adobe, Sept 28)",
+  "jokes": [
+   "Fifteen billion dollars in one day. Somewhere a delivery driver just felt a disturbance in the force.",
+   "Buy Now Pay Later is a billion dollars today. Future me is going to be so mad at present me."
+  ],
+  "owner": "truce",
+  "as_of": "2026-11-29T06:00-05:00",
+  "as_of_src": "items",
+  "as_of_sig": "b33054192890",
+  "stale_after": "2026-11-29T18:00-05:00"
+ },
+ "officeschool": {
+  "id": "officeschool",
+  "title": "Office & School",
+  "category": "8AM",
+  "type": "text",
+  "content": "OFFICE: 29 PERCENT OF US SHOP AT WORK (AND 22 PERCENT ON THE TOILET)<br>• An Omnisend survey found 29 percent admit to shopping at work, and 6 percent have shopped during meetings or class. Twenty-two percent say they've shopped online while on the toilet. And 44 percent admit hiding an online purchase from someone. Today is Cyber Monday, so look around your office.<br>➜ BAIT: Text 231-929-4487: be honest, how many tabs of deals are open on your work computer right now?<br>😂 JOKES: Twenty-nine percent shop at work. The other 71 percent are lying. / Six percent shop during meetings. That's not multitasking, that's a cry for help with free shipping.<br>⚠️ FLAG: Mild bathroom reference.<br>🔗 From the Office to the Toilet: 52% of Americans Shop in Unexpected Places (Omnisend, Mar 4, 2026): https://www.omnisend.com/latest-news/from-the-office-to-the-toilet-52-of-americans-shop-in-unexpected-places/<br>🕒 Published 2026-03-04T09:00-05:00 · checked 2026-11-30 ~4 AM ET<br><br>OFFICE: THE AIRPORT BOSS GOT A $96,720 BONUS. EVERYBODY ELSE GOT $1,000<br>• The Northwest Regional Airport Authority board approved a 30 percent performance bonus for Cherry Capital Airport CEO Kevin Klein, $96,720 on his $322,400 salary, Staff get $1,000 bonuses, and raises are 3.5 percent. It comes as the airport keeps setting passenger records.<br>➜ BAIT: Text 231-929-4487: what's the best (or worst) work bonus you ever got? Fruitcake counts.<br>😂 JOKES: A 30 percent bonus. My last bonus was a 'see me' sticky note. / A thousand dollars is nice. A thousand dollars is also one family trip through the TVC parking lot.<br>⚠️ FLAG: Names a real person's pay; keep it light, no digs at Klein.<br>🔗 TVC Board Approves Raises, Bonuses (The Ticker, Nov 20): https://www.traverseticker.com/news/tvc-board-approves-raises-bonuses/<br>🕒 Published 2026-11-20T00:00-05:00 · checked 2026-11-30 ~4 AM ET<br><br>SCHOOL: CENTRAL HIGH'S LIFTUP KIDS ARE TRYING TO BEAT $3,000<br>• Traverse City Central's student-run LiftUp Kids club raised $3,000 last year for Give a Kid a Christmas and is trying to top it this year. They have a Culver's share night Wednesday, Dec. 2, from 5 to 8 PM, to help get there. It's students running the whole thing.<br>➜ BAIT: Text 231-929-4487: shout out a kid you know who's doing good stuff this season.<br>😂 JOKES: High schoolers raising three grand for other kids. At that age I was raising three dollars for a Mountain Dew. / Order dinner Wednesday and help a kid. Best excuse for a ButterBurger ever.<br>⚠️ FLAG: Culver's named as the share-night venue (on-air OK, not on FB art). Record-Eagle body partly paywalled; facts from the readable 'If You Go' box and Daily TC summary.<br>🔗 Central High students rally community care through LiftUp Kids club (Record-Eagle, Nov 28): https://www.record-eagle.com/news/lifestyles/central-high-students-rally-community-care-through-liftup-kids-club/article_507be947-fca9-4ea4-aeb5-9e16ac968be5.html<br>🕒 Published 2026-11-28T06:00-05:00 · checked 2026-11-30 ~4 AM ET<br><br>SCHOOL: RECESS OF GIVING WEDNESDAY HELPS TCAPS KIDS<br>• The Ticker's Recess of Giving is Wednesday, Dec. 2, 5 to 7 PM, in the former TCAPS administration building, now Ford Insurance Agency. Admission is $15, and proceeds go to the TCAPS Student Support Network. Last school year the network served 384 students experiencing homelessness and handed out about 550 coats.<br>➜ BAIT: Text 231-929-4487: what's one thing that helped you when you were a kid in school?<br>😂 JOKES: Recess for grownups. Same rules: no running, share your snacks. / Fifteen bucks to get into the old administration building. When I was a kid I got in for free, but I was in trouble.<br>⚠️ FLAG: Sponsored/event post by The Ticker; names businesses (on air OK).<br>🔗 Join Us for Recess of Giving Wednesday & Support the TCAPS SSN! (The Ticker, Nov 25): https://www.traverseticker.com/news/join-us-for-recess-of-giving-wednesday-support-the-tcaps-ssn/<br>🕒 Published 2026-11-25T00:00-05:00 · checked 2026-11-30 ~4 AM ET",
+  "notes": "",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-11-30-os-01",
+    "title": "OFFICE: 29 PERCENT OF US SHOP AT WORK (AND 22 PERCENT ON THE TOILET)",
+    "body": "OFFICE: 29 PERCENT OF US SHOP AT WORK (AND 22 PERCENT ON THE TOILET)<br>• An Omnisend survey found 29 percent admit to shopping at work, and 6 percent have shopped during meetings or class. Twenty-two percent say they've shopped online while on the toilet. And 44 percent admit hiding an online purchase from someone. Today is Cyber Monday, so look around your office.<br>➜ BAIT: Text 231-929-4487: be honest, how many tabs of deals are open on your work computer right now?<br>😂 JOKES: Twenty-nine percent shop at work. The other 71 percent are lying. / Six percent shop during meetings. That's not multitasking, that's a cry for help with free shipping.<br>⚠️ FLAG: Mild bathroom reference.<br>🔗 From the Office to the Toilet: 52% of Americans Shop in Unexpected Places (Omnisend, Mar 4, 2026): https://www.omnisend.com/latest-news/from-the-office-to-the-toilet-52-of-americans-shop-in-unexpected-places/<br>🕒 Published 2026-03-04T09:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We asked who's shopping at work on Cyber Monday (29% admit it).",
+    "article_url": "https://www.omnisend.com/latest-news/from-the-office-to-the-toilet-52-of-americans-shop-in-unexpected-places/",
+    "article_title": "From the Office to the Toilet: 52% of Americans Shop in Unexpected Places (Omnisend, Mar 4, 2026)",
+    "jokes": [
+     "Twenty-nine percent shop at work. The other 71 percent are lying.",
+     "Six percent shop during meetings. That's not multitasking, that's a cry for help with free shipping."
+    ],
+    "published": "2026-03-04T09:00-05:00",
+    "rank": 4,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-os-02",
+    "title": "OFFICE: THE AIRPORT BOSS GOT A $96,720 BONUS. EVERYBODY ELSE GOT $1,000",
+    "body": "OFFICE: THE AIRPORT BOSS GOT A $96,720 BONUS. EVERYBODY ELSE GOT $1,000<br>• The Northwest Regional Airport Authority board approved a 30 percent performance bonus for Cherry Capital Airport CEO Kevin Klein, $96,720 on his $322,400 salary, Staff get $1,000 bonuses, and raises are 3.5 percent. It comes as the airport keeps setting passenger records.<br>➜ BAIT: Text 231-929-4487: what's the best (or worst) work bonus you ever got? Fruitcake counts.<br>😂 JOKES: A 30 percent bonus. My last bonus was a 'see me' sticky note. / A thousand dollars is nice. A thousand dollars is also one family trip through the TVC parking lot.<br>⚠️ FLAG: Names a real person's pay; keep it light, no digs at Klein.<br>🔗 TVC Board Approves Raises, Bonuses (The Ticker, Nov 20): https://www.traverseticker.com/news/tvc-board-approves-raises-bonuses/<br>🕒 Published 2026-11-20T00:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We talked holiday bonuses, starting with TVC's.",
+    "article_url": "https://www.traverseticker.com/news/tvc-board-approves-raises-bonuses/",
+    "article_title": "TVC Board Approves Raises, Bonuses (The Ticker, Nov 20)",
+    "jokes": [
+     "A 30 percent bonus. My last bonus was a 'see me' sticky note.",
+     "A thousand dollars is nice. A thousand dollars is also one family trip through the TVC parking lot."
+    ],
+    "published": "2026-11-20T00:00-05:00",
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-os-03",
+    "title": "SCHOOL: CENTRAL HIGH'S LIFTUP KIDS ARE TRYING TO BEAT $3,000",
+    "body": "SCHOOL: CENTRAL HIGH'S LIFTUP KIDS ARE TRYING TO BEAT $3,000<br>• Traverse City Central's student-run LiftUp Kids club raised $3,000 last year for Give a Kid a Christmas and is trying to top it this year. They have a Culver's share night Wednesday, Dec. 2, from 5 to 8 PM, to help get there. It's students running the whole thing.<br>➜ BAIT: Text 231-929-4487: shout out a kid you know who's doing good stuff this season.<br>😂 JOKES: High schoolers raising three grand for other kids. At that age I was raising three dollars for a Mountain Dew. / Order dinner Wednesday and help a kid. Best excuse for a ButterBurger ever.<br>⚠️ FLAG: Culver's named as the share-night venue (on-air OK, not on FB art). Record-Eagle body partly paywalled; facts from the readable 'If You Go' box and Daily TC summary.<br>🔗 Central High students rally community care through LiftUp Kids club (Record-Eagle, Nov 28): https://www.record-eagle.com/news/lifestyles/central-high-students-rally-community-care-through-liftup-kids-club/article_507be947-fca9-4ea4-aeb5-9e16ac968be5.html<br>🕒 Published 2026-11-28T06:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We gave a shout to Central High's LiftUp Kids club.",
+    "article_url": "https://www.record-eagle.com/news/lifestyles/central-high-students-rally-community-care-through-liftup-kids-club/article_507be947-fca9-4ea4-aeb5-9e16ac968be5.html",
+    "article_title": "Central High students rally community care through LiftUp Kids club (Record-Eagle, Nov 28)",
+    "jokes": [
+     "High schoolers raising three grand for other kids. At that age I was raising three dollars for a Mountain Dew.",
+     "Order dinner Wednesday and help a kid. Best excuse for a ButterBurger ever."
+    ],
+    "published": "2026-11-28T06:00-05:00",
+    "rank": 3,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-11-30-os-04",
+    "title": "SCHOOL: RECESS OF GIVING WEDNESDAY HELPS TCAPS KIDS",
+    "body": "SCHOOL: RECESS OF GIVING WEDNESDAY HELPS TCAPS KIDS<br>• The Ticker's Recess of Giving is Wednesday, Dec. 2, 5 to 7 PM, in the former TCAPS administration building, now Ford Insurance Agency. Admission is $15, and proceeds go to the TCAPS Student Support Network. Last school year the network served 384 students experiencing homelessness and handed out about 550 coats.<br>➜ BAIT: Text 231-929-4487: what's one thing that helped you when you were a kid in school?<br>😂 JOKES: Recess for grownups. Same rules: no running, share your snacks. / Fifteen bucks to get into the old administration building. When I was a kid I got in for free, but I was in trouble.<br>⚠️ FLAG: Sponsored/event post by The Ticker; names businesses (on air OK).<br>🔗 Join Us for Recess of Giving Wednesday & Support the TCAPS SSN! (The Ticker, Nov 25): https://www.traverseticker.com/news/join-us-for-recess-of-giving-wednesday-support-the-tcaps-ssn/<br>🕒 Published 2026-11-25T00:00-05:00 · checked 2026-11-30 ~4 AM ET",
+    "recap": "We plugged Recess of Giving for the TCAPS Student Support Network.",
+    "article_url": "https://www.traverseticker.com/news/join-us-for-recess-of-giving-wednesday-support-the-tcaps-ssn/",
+    "article_title": "Join Us for Recess of Giving Wednesday & Support the TCAPS SSN! (The Ticker, Nov 25)",
+    "jokes": [
+     "Recess for grownups. Same rules: no running, share your snacks.",
+     "Fifteen bucks to get into the old administration building. When I was a kid I got in for free, but I was in trouble."
+    ],
+    "published": "2026-11-25T00:00-05:00",
+    "rank": 1,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.omnisend.com/latest-news/from-the-office-to-the-toilet-52-of-americans-shop-in-unexpected-places/",
+  "article_title": "From the Office to the Toilet: 52% of Americans Shop in Unexpected Places (Omnisend, Mar 4, 2026)",
+  "jokes": [
+   "Twenty-nine percent shop at work. The other 71 percent are lying.",
+   "Six percent shop during meetings. That's not multitasking, that's a cry for help with free shipping."
+  ],
+  "owner": "truce",
+  "as_of": "2026-11-28T06:00-05:00",
+  "as_of_src": "items",
+  "as_of_sig": "049fba9536ca",
+  "stale_after": "2026-11-28T18:00-05:00"
+ },
+ "mental": {
+  "id": "mental",
+  "title": "Mental Health Minute",
+  "category": "8AM",
+  "type": "text",
+  "content": "GIVE THE CART A DAY<br><br>It's Cyber Monday, the first full week back after the holiday, and the sun is going down before most of us get out of work. So when the deals start buzzing in your pocket this morning, here's one small thing to try. Put the stuff in your cart, and then just leave it there until tomorrow. Because a survey this year found more than half of us have bought something mainly because it felt like a good deal, even when we didn't need it, and a lot of us ended up hiding it from somebody. When you give the cart a day, you get to decide with a clear head instead of a countdown timer. And if it's still a good idea tomorrow, great, buy it and enjoy it. If it isn't, you just saved yourself a little money and a little guilt, and that feels pretty good on a dark December evening. So try it today, and text me at 231-929-4487 with the one thing you're letting sit in the cart overnight.<br><br>📚 Evidence: From the Office to the Toilet: 52% of Americans Shop in Unexpected Places (Omnisend, Mar 4, 2026): https://www.omnisend.com/latest-news/from-the-office-to-the-toilet-52-of-americans-shop-in-unexpected-places/<br>⚠️ FLAG: Survey is a marketing-company poll, not clinical research; the move is a simple pause, no health claims.",
+  "notes": "New move (24-hour cart pause); not used before.",
+  "custom": false,
+  "items": [],
+  "article_url": "https://www.omnisend.com/latest-news/from-the-office-to-the-toilet-52-of-americans-shop-in-unexpected-places/",
+  "article_title": "From the Office to the Toilet: 52% of Americans Shop in Unexpected Places (Omnisend, Mar 4, 2026)",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "04a6715b7640",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "verse": {
+  "id": "verse",
+  "title": "Verse Reverse",
+  "category": "9AM",
+  "type": "text",
+  "content": "",
+  "notes": "Not built today.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "a1687280ac7d",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "flash": {
+  "id": "flash",
+  "title": "Flashback",
+  "category": "9AM",
+  "type": "text",
+  "content": "BLACK OR WHITE, MICHAEL JACKSON<br>• Released: 1991<br>• Chart peaks: US Billboard Hot 100 No. 1 for seven weeks (Dec. 1991 to Jan. 1992); No. 1 in the UK and many other countries.<br>🎤 SONG STORY: It was the lead single from Dangerous, released in November 1991, and the video premiered across several networks at once with a famous morphing-faces sequence. It's our backup pick because today is Thriller's 44th birthday.<br>😂 JOKES: Black or White spent seven weeks at No. 1. My New Year's resolutions don't last seven days. / The morphing video blew our minds in 1991. Now my phone does that to my face by accident.<br>🔗 Black or White (Wikipedia, citing Billboard): https://en.wikipedia.org/wiki/Black_or_White",
+  "notes": "Backup pick (no flashback-request file today). Thriller anniversary tie-in.",
+  "custom": false,
+  "items": [],
+  "article_url": "https://en.wikipedia.org/wiki/Black_or_White",
+  "article_title": "Black or White (Wikipedia, citing Billboard)",
+  "jokes": [
+   "Black or White spent seven weeks at No. 1. My New Year's resolutions don't last seven days.",
+   "The morphing video blew our minds in 1991. Now my phone does that to my face by accident."
+  ],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "9b414e0daf52",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "cross": {
+  "id": "cross",
+  "title": "Cross Talk",
+  "category": "9AM",
+  "type": "text",
+  "content": "CROSS TALK: WHAT'S SITTING IN YOUR CART RIGHT NOW?<br>• It's Cyber Monday, Adobe expects $15.1 billion spent online today, and TODAY says one in five 'deals' were the same price a month earlier.<br>• So: what's in your cart, and is it actually a deal?<br>PROMPT 1: What's in your cart right now that you KNOW you don't need?<br>PROMPT 2: Best online deal you ever scored, or the worst thing that showed up on your porch?<br>PROMPT 3: Do you hide packages from your spouse? (No names.)<br>📞 Text/call 231-929-4487<br>🔗 Adobe: https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record",
+  "notes": "",
+  "custom": false,
+  "items": [],
+  "article_url": "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record",
+  "article_title": "Adobe holiday forecast",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "55020dab338c",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "clips": {
+  "id": "clips",
+  "title": "Trending Audio",
+  "category": "Clips",
+  "type": "text",
+  "content": "10 of 10 clips + supercut (news 4: c01 c05 c06 c07 · trending/comedy 4: c02 c03 c04 c10 · buffer 2: c08 c09) · all new audio, 0 repeats · all READY ~4:06 AM ET<br><br>CYBER MONDAY OPENER SUPERCUT · OPENER<br>🎙️ SET UP: Show open, Cyber Monday. Dry, no music bed.<br>🔈 AUDIO SOURCE: AOL 'You've got mail' (AOL, Vd7DKRJiEjs) / IT Crowd (5UT8RkSmN4k) / Jurassic Park 'It's a UNIX system' (JOeY07qKU9c) / Futurama 'buy some iPhones online' (Hulu, a340wvC8fX4) / Parks and Rec 'Treat Yo Self' (gSjM5B3QNlw) / Pretty Woman 'Big mistake. Huge.' (HyQPUuGVXwM) / Futurama 'Shut up and take my money!'<br>🔊 IN: \"Welcome.\" (AOL)<br>OUT: \"Shut up and take my money!\"<br>~0:22 · PLAY · READY<br>➜ WHY: Cyber Monday plus Computer Security Day; 90s-to-now internet shopping nostalgia.<br>⚠️ FLAG: Two bites are fan uploads (IT Crowd, Jurassic Park; Jurassic bite has film score under it). Mastered about -14 LUFS.<br>📁 /workspace/morning-rush/clips/2026-11-30/c00-opener-supercut.mp3<br><br>LATE-NIGHT: SNL WEEKEND UPDATE KRAFT JOKE + FALLON ON HOLIDAY FAMILY · LATE-NIGHT<br>🎙️ SET UP: Late-night slot. No new SNL Saturday (rerun of the Nov 7 show); new episodes return Dec 5 with host Amanda Seyfried.<br>🔈 AUDIO SOURCE: SNL official, YouTube lw99lLIkcTg (Weekend Update, Kraft cinnamon-roll joke) + The Tonight Show official, 3dYyEZZvoSY, 0:46.6-1:07.3 (Thanksgiving 2025 monologue)<br>🔊 IN: SNL: Kraft cinnamon-roll joke<br>OUT: \"neck pillow? What's happening?\"<br>~0:32 · PLAY · READY<br>➜ WHY: Only clean usable Update joke from the rerun; Fallon's family-types bit fits the post-holiday Monday.<br>⚠️ FLAG: SHORT (32 s, target about 1 min). 'Childhood Obesity aisle' line. Update anchor not verified, so no name. Fallon segment is from the same 2025 episode as the Nov 24 Thank You Notes clip (different segment). Rest of the Update had sex, religion and politics, excluded.<br>📁 /workspace/morning-rush/clips/2026-11-30/c02-late-night-snl-update-plus-fallon-family.mp3<br><br>GABRIEL RUTLEDGE: AMAZON'S ALGORITHM THINKS HE'S FAT · TRENDING<br>🎙️ SET UP: Cyber Monday comedy.<br>🔈 AUDIO SOURCE: Dry Bar Comedy, YouTube AYNBM2AocCM, 1:00.8-2:35.3<br>🔊 IN: \"I got an email from Amazon.\"<br>OUT: \"...it's effective.\"<br>~1:36 · PLAY · READY<br>➜ WHY: Amazon recommendation emails on the biggest online shopping day of the year.<br>⚠️ FLAG: Self-deprecating weight humor ('fat list'); runs 1:36 (long).<br>📁 /workspace/morning-rush/clips/2026-11-30/c03-standup-gabriel-rutledge-amazon-algorithm.mp3<br><br>JEFF ALLEN: ALEXA AND THE LIGHT · TRENDING<br>🎙️ SET UP: Smart-home gadgets, Cyber Monday's top sellers.<br>🔈 AUDIO SOURCE: Dry Bar Comedy, YouTube KugJBs6oeYo, 3:33.1-4:34.95<br>🔊 IN: \"So one night...\"<br>OUT: \"you got to know how to talk to a woman.\"<br>~1:04 · PLAY · READY<br>➜ WHY: Everybody's buying smart speakers today.<br>⚠️ FLAG: 'Go to the bathroom' line; mild husband/wife gender joke at the button.<br>📁 /workspace/morning-rush/clips/2026-11-30/c04-standup-jeff-allen-alexa-light-one.mp3<br><br>MICHAEL MCINTYRE: PASSWORDS · TRENDING<br>🎙️ SET UP: Computer Security Day.<br>🔈 AUDIO SOURCE: Michael McIntyre / Netflix official, YouTube aHaBH4LqGsI, 0:59.1-2:24.4<br>🔊 IN: \"And at the beginning, we all had one password.\"<br>OUT: \"...now capitalized password.\"<br>~1:27 · PLAY · READY<br>➜ WHY: National day tie, universal bit.<br>⚠️ FLAG: F-word at 0:31.6 in the source is outside the cut. British accent, fine.<br>📁 /workspace/morning-rush/clips/2026-11-30/c10-standup-michael-mcintyre-passwords.mp3",
+  "notes": "Comedy performers listed where verified; c02 performer blank (SNL desk anchor unverified; second half is Jimmy Fallon).",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:11-05:00",
+  "clips": [
+   {
+    "id": "2026-11-30-c00",
+    "slot": "OPENER",
+    "title": "Cyber Monday opener supercut",
+    "body": "CYBER MONDAY OPENER SUPERCUT · OPENER<br>🎙️ SET UP: Show open, Cyber Monday. Dry, no music bed.<br>🔈 AUDIO SOURCE: AOL 'You've got mail' (AOL, Vd7DKRJiEjs) / IT Crowd (5UT8RkSmN4k) / Jurassic Park 'It's a UNIX system' (JOeY07qKU9c) / Futurama 'buy some iPhones online' (Hulu, a340wvC8fX4) / Parks and Rec 'Treat Yo Self' (gSjM5B3QNlw) / Pretty Woman 'Big mistake. Huge.' (HyQPUuGVXwM) / Futurama 'Shut up and take my money!'<br>🔊 IN: \"Welcome.\" (AOL)<br>OUT: \"Shut up and take my money!\"<br>~0:22 · PLAY · READY<br>➜ WHY: Cyber Monday plus Computer Security Day; 90s-to-now internet shopping nostalgia.<br>⚠️ FLAG: Two bites are fan uploads (IT Crowd, Jurassic Park; Jurassic bite has film score under it). Mastered about -14 LUFS.<br>📁 /workspace/morning-rush/clips/2026-11-30/c00-opener-supercut.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c00-opener-supercut.mp3",
+    "file": "c00-opener-supercut.mp3",
+    "ready": true,
+    "duration_sec": 22.3,
+    "duration": "0:22",
+    "secs": 22,
+    "kind": "supercut",
+    "performer": ""
+   },
+   {
+    "id": "2026-11-30-c01",
+    "slot": "NEWS 6AM",
+    "title": "TODAY: Beach Boys' Mike Love dies at 85",
+    "body": "TODAY: BEACH BOYS' MIKE LOVE DIES AT 85 · NEWS 6AM<br>🎙️ SET UP: Pair with National Buzz (Mike Love).<br>🔈 AUDIO SOURCE: TODAY (NBC), YouTube wBngkAjGUqQ, 0:00-0:40.6 + 1:11.6-1:56.6<br>🔊 IN: \"He was the voice of a generation.\"<br>OUT: \"He was 85 years old.\"<br>~1:26 · PLAY · READY<br>➜ WHY: Biggest music story of the weekend; Kokomo is today's Mood Boost.<br>⚠️ FLAG: Music bed under package; mentions wheelchair and health problems. Somber, back-sell gently.<br>📁 /workspace/morning-rush/clips/2026-11-30/c01-today-mike-love-dies-at-85.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c01-today-mike-love-dies-at-85.mp3",
+    "file": "c01-today-mike-love-dies-at-85.mp3",
+    "ready": true,
+    "duration_sec": 86.1,
+    "duration": "1:26",
+    "secs": 86,
+    "kind": "news"
+   },
+   {
+    "id": "2026-11-30-c02",
+    "slot": "LATE-NIGHT",
+    "title": "Late-night: SNL Weekend Update Kraft joke + Fallon on holiday family",
+    "body": "LATE-NIGHT: SNL WEEKEND UPDATE KRAFT JOKE + FALLON ON HOLIDAY FAMILY · LATE-NIGHT<br>🎙️ SET UP: Late-night slot. No new SNL Saturday (rerun of the Nov 7 show); new episodes return Dec 5 with host Amanda Seyfried.<br>🔈 AUDIO SOURCE: SNL official, YouTube lw99lLIkcTg (Weekend Update, Kraft cinnamon-roll joke) + The Tonight Show official, 3dYyEZZvoSY, 0:46.6-1:07.3 (Thanksgiving 2025 monologue)<br>🔊 IN: SNL: Kraft cinnamon-roll joke<br>OUT: \"neck pillow? What's happening?\"<br>~0:32 · PLAY · READY<br>➜ WHY: Only clean usable Update joke from the rerun; Fallon's family-types bit fits the post-holiday Monday.<br>⚠️ FLAG: SHORT (32 s, target about 1 min). 'Childhood Obesity aisle' line. Update anchor not verified, so no name. Fallon segment is from the same 2025 episode as the Nov 24 Thank You Notes clip (different segment). Rest of the Update had sex, religion and politics, excluded.<br>📁 /workspace/morning-rush/clips/2026-11-30/c02-late-night-snl-update-plus-fallon-family.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c02-late-night-snl-update-plus-fallon-family.mp3",
+    "file": "c02-late-night-snl-update-plus-fallon-family.mp3",
+    "ready": true,
+    "duration_sec": 32.5,
+    "duration": "0:32",
+    "secs": 32,
+    "kind": "comedy",
+    "performer": ""
+   },
+   {
+    "id": "2026-11-30-c03",
+    "slot": "TRENDING",
+    "title": "Gabriel Rutledge: Amazon's algorithm thinks he's fat",
+    "body": "GABRIEL RUTLEDGE: AMAZON'S ALGORITHM THINKS HE'S FAT · TRENDING<br>🎙️ SET UP: Cyber Monday comedy.<br>🔈 AUDIO SOURCE: Dry Bar Comedy, YouTube AYNBM2AocCM, 1:00.8-2:35.3<br>🔊 IN: \"I got an email from Amazon.\"<br>OUT: \"...it's effective.\"<br>~1:36 · PLAY · READY<br>➜ WHY: Amazon recommendation emails on the biggest online shopping day of the year.<br>⚠️ FLAG: Self-deprecating weight humor ('fat list'); runs 1:36 (long).<br>📁 /workspace/morning-rush/clips/2026-11-30/c03-standup-gabriel-rutledge-amazon-algorithm.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c03-standup-gabriel-rutledge-amazon-algorithm.mp3",
+    "file": "c03-standup-gabriel-rutledge-amazon-algorithm.mp3",
+    "ready": true,
+    "duration_sec": 96.2,
+    "duration": "1:36",
+    "secs": 96,
+    "kind": "comedy",
+    "performer": "Gabriel Rutledge"
+   },
+   {
+    "id": "2026-11-30-c04",
+    "slot": "TRENDING",
+    "title": "Jeff Allen: Alexa and the light",
+    "body": "JEFF ALLEN: ALEXA AND THE LIGHT · TRENDING<br>🎙️ SET UP: Smart-home gadgets, Cyber Monday's top sellers.<br>🔈 AUDIO SOURCE: Dry Bar Comedy, YouTube KugJBs6oeYo, 3:33.1-4:34.95<br>🔊 IN: \"So one night...\"<br>OUT: \"you got to know how to talk to a woman.\"<br>~1:04 · PLAY · READY<br>➜ WHY: Everybody's buying smart speakers today.<br>⚠️ FLAG: 'Go to the bathroom' line; mild husband/wife gender joke at the button.<br>📁 /workspace/morning-rush/clips/2026-11-30/c04-standup-jeff-allen-alexa-light-one.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c04-standup-jeff-allen-alexa-light-one.mp3",
+    "file": "c04-standup-jeff-allen-alexa-light-one.mp3",
+    "ready": true,
+    "duration_sec": 63.6,
+    "duration": "1:04",
+    "secs": 64,
+    "kind": "comedy",
+    "performer": "Jeff Allen"
+   },
+   {
+    "id": "2026-11-30-c05",
+    "slot": "SPORTS",
+    "title": "MSU's game-winner at Rutgers",
+    "body": "MSU'S GAME-WINNER AT RUTGERS · SPORTS<br>🎙️ SET UP: Weekend sports recap: MSU 25, Rutgers 21.<br>🔈 AUDIO SOURCE: Big Ten Football, YouTube H0XdIgj8GG4<br>🔊 IN: Snap, Coffman to Bryson Williams<br>OUT: \"it's a touchdown.\"<br>~0:37 · PLAY · READY<br>➜ WHY: Spartans win the finale in the final 27 seconds.<br>⚠️ FLAG: Network broadcast audio; credit Big Ten/FOX.<br>📁 /workspace/morning-rush/clips/2026-11-30/c05-msu-game-winning-td-rutgers.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c05-msu-game-winning-td-rutgers.mp3",
+    "file": "c05-msu-game-winning-td-rutgers.mp3",
+    "ready": true,
+    "duration_sec": 36.6,
+    "duration": "0:37",
+    "secs": 37,
+    "kind": "news"
+   },
+   {
+    "id": "2026-11-30-c06",
+    "slot": "NEWS",
+    "title": "UpNorthLive: Kalkaska dancers made the parade",
+    "body": "UPNORTHLIVE: KALKASKA DANCERS MADE THE PARADE · NEWS<br>🎙️ SET UP: Pair with Buzz #1.<br>🔈 AUDIO SOURCE: UpNorthLive/WPBN, YouTube vZljDWNfkw0, 1:18.6-2:09.1<br>🔊 IN: \"The delay meant extra hotel nights...\"<br>OUT: \"...thank you so much.\"<br>~0:51 · PLAY · READY<br>➜ WHY: Local follow-up to Friday's top story.<br>⚠️ FLAG: Another station's audio, credit UpNorthLive. TV figures (about 250 donations, about $22,000) are older than the article (almost 280, just under $25,000); quote the article numbers.<br>📁 /workspace/morning-rush/clips/2026-11-30/c06-upnorthlive-kalkaska-dancers-made-it.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c06-upnorthlive-kalkaska-dancers-made-it.mp3",
+    "file": "c06-upnorthlive-kalkaska-dancers-made-it.mp3",
+    "ready": true,
+    "duration_sec": 51.0,
+    "duration": "0:51",
+    "secs": 51,
+    "kind": "news"
+   },
+   {
+    "id": "2026-11-30-c07",
+    "slot": "NEWS",
+    "title": "NBC: Magnitude 5 quake rattles LA",
+    "body": "NBC: MAGNITUDE 5 QUAKE RATTLES LA · NEWS<br>🎙️ SET UP: Saturday 9:30 AM PT, magnitude 5, 90-plus aftershocks, no significant injuries (NBC).<br>🔈 AUDIO SOURCE: NBC News, YouTube B4obIxCuTHE, 0:02.3-0:56.15<br>🔊 IN: Cold open, shaking<br>OUT: \"strongest earthquake I've ever felt.\"<br>~0:54 · PLAY · READY<br>➜ WHY: Big national weekend story with good sound.<br>⚠️ FLAG: Mild fear; a mother shielding her baby. National, non-political.<br>📁 /workspace/morning-rush/clips/2026-11-30/c07-nbc-la-earthquake-manhattan-beach.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c07-nbc-la-earthquake-manhattan-beach.mp3",
+    "file": "c07-nbc-la-earthquake-manhattan-beach.mp3",
+    "ready": true,
+    "duration_sec": 54.4,
+    "duration": "0:54",
+    "secs": 54,
+    "kind": "news"
+   },
+   {
+    "id": "2026-11-30-c08",
+    "slot": "BUFFER",
+    "title": "WSJ: Mike Love on 'Kokomo'",
+    "body": "WSJ: MIKE LOVE ON 'KOKOMO' · BUFFER<br>🎙️ SET UP: Back-sell Kokomo (Mood Boost).<br>🔈 AUDIO SOURCE: Wall Street Journal, YouTube D9HILO3udI8, 0:11.7-0:33.4 + 1:17.7-1:25.5<br>🔊 IN: Brian Wilson memoir quote on Kokomo<br>OUT: \"Brian was in the video, but he wasn't on the record.\"<br>~0:30 · PLAY · READY<br>➜ WHY: Mike Love telling the Kokomo story in his own voice.<br>⚠️ FLAG: Join is slightly abrupt; band-feud context, keep it light.<br>📁 /workspace/morning-rush/clips/2026-11-30/c08-wsj-mike-love-on-kokomo.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c08-wsj-mike-love-on-kokomo.mp3",
+    "file": "c08-wsj-mike-love-on-kokomo.mp3",
+    "ready": true,
+    "duration_sec": 30.1,
+    "duration": "0:30",
+    "secs": 30,
+    "kind": "news"
+   },
+   {
+    "id": "2026-11-30-c09",
+    "slot": "BUFFER",
+    "title": "TODAY: Are Cyber Monday deals real?",
+    "body": "TODAY: ARE CYBER MONDAY DEALS REAL? · BUFFER<br>🎙️ SET UP: Pair with Cross Talk / Lifestyle.<br>🔈 AUDIO SOURCE: TODAY (NBC), YouTube S_H2cKHzJX4, 0:05.1-0:33.3 + 0:39.6-1:02.95<br>🔊 IN: Amazon deals study<br>OUT: Price-tracking tip<br>~0:52 · PLAY · READY<br>➜ WHY: Useful consumer angle on Cyber Monday.<br>⚠️ FLAG: Brand names (Amazon). 'Progressive Advocacy Group' line cut out.<br>📁 /workspace/morning-rush/clips/2026-11-30/c09-today-are-cyber-monday-deals-real.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c09-today-are-cyber-monday-deals-real.mp3",
+    "file": "c09-today-are-cyber-monday-deals-real.mp3",
+    "ready": true,
+    "duration_sec": 52.1,
+    "duration": "0:52",
+    "secs": 52,
+    "kind": "news"
+   },
+   {
+    "id": "2026-11-30-c10",
+    "slot": "TRENDING",
+    "title": "Michael McIntyre: passwords",
+    "body": "MICHAEL MCINTYRE: PASSWORDS · TRENDING<br>🎙️ SET UP: Computer Security Day.<br>🔈 AUDIO SOURCE: Michael McIntyre / Netflix official, YouTube aHaBH4LqGsI, 0:59.1-2:24.4<br>🔊 IN: \"And at the beginning, we all had one password.\"<br>OUT: \"...now capitalized password.\"<br>~1:27 · PLAY · READY<br>➜ WHY: National day tie, universal bit.<br>⚠️ FLAG: F-word at 0:31.6 in the source is outside the cut. British accent, fine.<br>📁 /workspace/morning-rush/clips/2026-11-30/c10-standup-michael-mcintyre-passwords.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-11-30/c10-standup-michael-mcintyre-passwords.mp3",
+    "file": "c10-standup-michael-mcintyre-passwords.mp3",
+    "ready": true,
+    "duration_sec": 87.0,
+    "duration": "1:27",
+    "secs": 87,
+    "kind": "comedy",
+    "performer": "Michael McIntyre"
+   }
+  ],
+  "as_of_src": "file",
+  "as_of_sig": "011b00d7310b",
+  "stale_after": "2026-11-30T16:11-05:00"
+ },
+ "newsclips": {
+  "id": "newsclips",
+  "title": "News Audio",
+  "category": "Clips",
+  "type": "text",
+  "content": "TODAY: BEACH BOYS' MIKE LOVE DIES AT 85 · NEWS 6AM<br>🎙️ SET UP: Pair with National Buzz (Mike Love).<br>🔈 AUDIO SOURCE: TODAY (NBC), YouTube wBngkAjGUqQ, 0:00-0:40.6 + 1:11.6-1:56.6<br>🔊 IN: \"He was the voice of a generation.\"<br>OUT: \"He was 85 years old.\"<br>~1:26 · PLAY · READY<br>➜ WHY: Biggest music story of the weekend; Kokomo is today's Mood Boost.<br>⚠️ FLAG: Music bed under package; mentions wheelchair and health problems. Somber, back-sell gently.<br>📁 /workspace/morning-rush/clips/2026-11-30/c01-today-mike-love-dies-at-85.mp3<br><br>MSU'S GAME-WINNER AT RUTGERS · SPORTS<br>🎙️ SET UP: Weekend sports recap: MSU 25, Rutgers 21.<br>🔈 AUDIO SOURCE: Big Ten Football, YouTube H0XdIgj8GG4<br>🔊 IN: Snap, Coffman to Bryson Williams<br>OUT: \"it's a touchdown.\"<br>~0:37 · PLAY · READY<br>➜ WHY: Spartans win the finale in the final 27 seconds.<br>⚠️ FLAG: Network broadcast audio; credit Big Ten/FOX.<br>📁 /workspace/morning-rush/clips/2026-11-30/c05-msu-game-winning-td-rutgers.mp3<br><br>UPNORTHLIVE: KALKASKA DANCERS MADE THE PARADE · NEWS<br>🎙️ SET UP: Pair with Buzz #1.<br>🔈 AUDIO SOURCE: UpNorthLive/WPBN, YouTube vZljDWNfkw0, 1:18.6-2:09.1<br>🔊 IN: \"The delay meant extra hotel nights...\"<br>OUT: \"...thank you so much.\"<br>~0:51 · PLAY · READY<br>➜ WHY: Local follow-up to Friday's top story.<br>⚠️ FLAG: Another station's audio, credit UpNorthLive. TV figures (about 250 donations, about $22,000) are older than the article (almost 280, just under $25,000); quote the article numbers.<br>📁 /workspace/morning-rush/clips/2026-11-30/c06-upnorthlive-kalkaska-dancers-made-it.mp3<br><br>NBC: MAGNITUDE 5 QUAKE RATTLES LA · NEWS<br>🎙️ SET UP: Saturday 9:30 AM PT, magnitude 5, 90-plus aftershocks, no significant injuries (NBC).<br>🔈 AUDIO SOURCE: NBC News, YouTube B4obIxCuTHE, 0:02.3-0:56.15<br>🔊 IN: Cold open, shaking<br>OUT: \"strongest earthquake I've ever felt.\"<br>~0:54 · PLAY · READY<br>➜ WHY: Big national weekend story with good sound.<br>⚠️ FLAG: Mild fear; a mother shielding her baby. National, non-political.<br>📁 /workspace/morning-rush/clips/2026-11-30/c07-nbc-la-earthquake-manhattan-beach.mp3<br><br>WSJ: MIKE LOVE ON 'KOKOMO' · BUFFER<br>🎙️ SET UP: Back-sell Kokomo (Mood Boost).<br>🔈 AUDIO SOURCE: Wall Street Journal, YouTube D9HILO3udI8, 0:11.7-0:33.4 + 1:17.7-1:25.5<br>🔊 IN: Brian Wilson memoir quote on Kokomo<br>OUT: \"Brian was in the video, but he wasn't on the record.\"<br>~0:30 · PLAY · READY<br>➜ WHY: Mike Love telling the Kokomo story in his own voice.<br>⚠️ FLAG: Join is slightly abrupt; band-feud context, keep it light.<br>📁 /workspace/morning-rush/clips/2026-11-30/c08-wsj-mike-love-on-kokomo.mp3<br><br>TODAY: ARE CYBER MONDAY DEALS REAL? · BUFFER<br>🎙️ SET UP: Pair with Cross Talk / Lifestyle.<br>🔈 AUDIO SOURCE: TODAY (NBC), YouTube S_H2cKHzJX4, 0:05.1-0:33.3 + 0:39.6-1:02.95<br>🔊 IN: Amazon deals study<br>OUT: Price-tracking tip<br>~0:52 · PLAY · READY<br>➜ WHY: Useful consumer angle on Cyber Monday.<br>⚠️ FLAG: Brand names (Amazon). 'Progressive Advocacy Group' line cut out.<br>📁 /workspace/morning-rush/clips/2026-11-30/c09-today-are-cyber-monday-deals-real.mp3",
+  "notes": "",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:15-05:00"
+ },
+ "fb": {
+  "id": "fb",
+  "title": "Facebook Drafts",
+  "category": "FB",
+  "type": "text",
+  "content": "1A · THEY MADE IT! KALKASKA DANCED NYC<br>On Friday, 15 Fitch Dance Company dancers from Kalkaska were stuck in New York after the Macy's parade got pushed. 🎈 Then almost 280 people chipped in, and the girls marched in the 100th parade! 💃<br>Drop them some love in the comments! 💙<br>#Kalkaska #MacysParade #NorthernMichigan #UpNorth<br>📷 MEDIA: /workspace/z93/fb/2026-11-30/fb1a-kalkaska-dancers-made-it.png<br>📝 Photo: Fitch Dance Company via UpNorthLive; source https://upnorthlive.com/news/local/kalkaska-dancers-make-macys-thanksgiving-day-parade-after-postponement<br><br>1B · THE FARMERS MARKET GETS A ROOF<br>25 years in the making! 🍎 The Sara Hardy Downtown Farmers Market is getting a permanent, football-field-long pavilion with running water and power, with room for up to 113 booths. The goal is to open there in May.<br>What's the first thing you're buying? 🥕<br>#TraverseCity #FarmersMarket #DowntownTC #ShopLocal<br>📷 MEDIA: /workspace/z93/fb/2026-11-30/fb1b-farmers-market-pavilion.png<br>📝 Photo: Joel Bissell/MLive; source MLive Nov 28<br><br>2A · GIVING TUESDAY UP NORTH<br>Tomorrow is Giving Tuesday! 💛 Who are you giving to this year? Food pantry, school, shelter, trail group?<br>Shout out a local cause in the comments so everybody can find them. 👇<br>#GivingTuesday #TraverseCity #NorthernMichigan #GiveLocal<br>📷 MEDIA: /workspace/z93/fb/2026-11-30/fb2a-giving-tuesday.png<br>📝 Typographic card, no business names on the art.<br><br>2B · LAST CALL FOR LEAVES<br>Traverse City's final leaf pickup pass is THIS WEEK. 🍂 Piles had to be at the curb by Sunday.<br>Still raking? Be honest. 😅<br>#TraverseCity #LeafPickup #UpNorth<br>📷 MEDIA: /workspace/z93/fb/2026-11-30/fb2b-last-leaf-pickup.png<br>📝 Source: City of Traverse City post Nov 25 (via Breaker's city pulse). Don't promise late piles get picked up.<br><br>3A · FROM DIAL-UP TO ONE-CLICK<br>Happy Cyber Monday! 💻 Adobe expects a record $15.1 billion spent online today.<br>What was the FIRST thing you ever bought online? Bonus points if it took 20 minutes to load. 📠<br>#CyberMonday #90sKid #Throwback #Z93Hits<br>📷 MEDIA: /workspace/z93/fb/2026-11-30/fb3a-dial-up-to-cyber-monday.png<br>📝 Source: Adobe forecast Sept 28.<br><br>3B · RIP MIKE LOVE<br>Beach Boys co-founder Mike Love, the voice of 'California Girls' and 'Kokomo,' died Saturday at 85. 🌊 'Kokomo' hit No. 1 in 1988.<br>What's your favorite Beach Boys song? 🎶<br>#MikeLove #BeachBoys #Kokomo #RIP<br>📷 MEDIA: /workspace/z93/fb/2026-11-30/fb3b-rip-mike-love.png<br>📝 Typographic card, no photo (no cleared image). Source: USA Today Nov 29; Billboard.",
+  "notes": "Drafts only. Art per STYLE.md, official Z93 logo, no unpaid businesses on art.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-11-30T04:15-05:00"
+ },
+ "courtney": {
+  "songBattle": [
+   {
+    "id": "court-sb-01",
+    "battleTitle": "Cyber Monday Money Moves",
+    "a": {
+     "title": "7 rings",
+     "artist": "Ariana Grande"
+    },
+    "b": {
+     "title": "Price Tag",
+     "artist": "Jessie J"
+    },
+    "angle": "Cyber Monday: 'I see it, I like it, I want it, I got it' vs. 'it's not about the money.' Shopping-day showdown; Ariana's also in Focker-in-Law, the weekend's top opener."
+   },
+   {
+    "id": "court-sb-02",
+    "battleTitle": "New Christmas vs. Modern Classic",
+    "a": {
+     "title": "Miss This Christmas",
+     "artist": "Olivia Rodrigo"
+    },
+    "b": {
+     "title": "Underneath the Tree",
+     "artist": "Kelly Clarkson"
+    },
+    "angle": "Olivia just dropped her sad holiday ballad; Kelly's 2013 song is the modern standard. Sad Christmas or happy Christmas?"
+   }
+  ],
+  "hollywood": [
+   {
+    "id": "court-hw-01",
+    "headline": "Hunger Games wins Thanksgiving weekend",
+    "summary": "The Hunger Games: Sunrise on the Reaping stayed No. 1 with $56.75 million for the three-day weekend and $83.5 million over the five-day holiday. It's at $231.7 million in North America and about $419 million worldwide.",
+    "as_of": "2026-11-29T12:00-05:00",
+    "article_url": "https://www.the-numbers.com/box-office-chart/weekend/2026/11/27",
+    "article_title": "Weekend Domestic Box Office Chart for November 27, 2026 (The Numbers)",
+    "jokes": [
+     "The odds were ever in its favor. Every single weekend.",
+     "Two weekends, $419 million. Katniss is buying the Thanksgiving turkey from now on."
+    ]
+   },
+   {
+    "id": "court-hw-02",
+    "headline": "Focker-in-Law opens second",
+    "summary": "Universal's Focker-in-Law opened at No. 2 with $26.44 million for the weekend and $39.5 million over five days. Disney's Hexed opened third with $20 million, a slow start for Walt Disney Animation's first original movie in three years.",
+    "as_of": "2026-11-29T12:00-05:00",
+    "article_url": "https://www.the-numbers.com/box-office-chart/weekend/2026/11/27",
+    "article_title": "Weekend Domestic Box Office Chart for November 27, 2026 (The Numbers)",
+    "jokes": [
+     "Third Focker movie and they still can't beat a teenager with a bow.",
+     "Hexed opened soft. Somebody check if the movie got hexed."
+    ]
+   },
+   {
+    "id": "court-hw-03",
+    "headline": "Beach Boys' Mike Love dies at 85",
+    "summary": "Beach Boys co-founder and lead singer Mike Love died Saturday at 85 of cardiac arrest, his rep said. John Stamos, who often played with the band, posted a tribute.",
+    "as_of": "2026-11-29T18:21-05:00",
+    "article_url": "https://www.usatoday.com/story/entertainment/music/2026/11/29/mike-love-cause-of-death-beach-boys/93008012007/",
+    "article_title": "Mike Love's cause of death revealed. Beach Boys co-founder was 85 (USA Today)",
+    "jokes": [
+     "Uncle Jesse played drums with the Beach Boys. Full House was a documentary.",
+     "Al Jardine is now the last original Beach Boy. No pressure, Al."
+    ]
+   },
+   {
+    "id": "court-hw-04",
+    "headline": "Olivia Rodrigo drops a sad Christmas song",
+    "summary": "Olivia Rodrigo released the official version of 'Miss This Christmas,' a melancholy piano ballad she wrote with Dan Nigro, exclusively on Amazon Music. She debuted it live in Nashville days earlier and called it 'a really sad Christmas song.'",
+    "as_of": "2026-11-27T12:00-05:00",
+    "article_url": "https://www.rollingstone.com/music/music-news/olivia-rodrigo-miss-this-christmas-amazon-music-1235664984/",
+    "article_title": "Olivia Rodrigo Drops Official Version of Melancholy 'Miss This Christmas' on Amazon Music (Rolling Stone)",
+    "jokes": [
+     "Olivia made a sad Christmas song. Of course she did. It's in her contract.",
+     "Only Olivia could make jingle bells sound like a breakup text."
+    ]
+   }
+  ],
+  "studioLine": [
+   {
+    "id": "court-sl-01",
+    "question": "Cyber Monday: what's the best thing you ever bought online?",
+    "followup": "And the worst thing that ever showed up on your porch?"
+   },
+   {
+    "id": "court-sl-02",
+    "question": "What's your favorite Beach Boys song?",
+    "followup": "Where were you the first time you heard it?"
+   },
+   {
+    "id": "court-sl-03",
+    "question": "Did you see a movie over Thanksgiving weekend?",
+    "followup": "Worth the ticket, or wait for streaming?"
+   }
+  ],
+  "box_office": {
+   "title": "Weekend Box Office",
+   "pointer": "box_office",
+   "content": "WEEKEND BOX OFFICE (Nov 27-29, three-day)<br>• 1. The Hunger Games: Sunrise on the Reaping: $56.75 million (week 2, down 52%; $231.7 million domestic, $419.2 million worldwide per Boxoffice Pro/AP)<br>• 2. Focker-in-Law: $26.44 million (new; $39.5 million over five days) — the No. 1 opener<br>• 3. Hexed (Disney): $20.0 million (new; $32.0 million five-day)<br>• 4. Ebenezer: $8.4 million<br>• 5. I Play Rocky: $6.88 million<br>• Boxoffice Pro called it the slowest Thanksgiving three-day since 2023 ($143.4 million total). Hunger Games did $83.5 million over the five-day holiday. Hexed is Walt Disney Animation's first original feature in three years, and it started slow.<br>➜ TAKE: Two new comedies and a new Disney movie, and the girl with the bow and arrow still beat all of them.<br>😂 JOKES: Focker-in-Law opened second. Meet the Parents, meet the parents' box office ceiling. / Slowest Thanksgiving in three years. Turns out everybody stayed home and watched their own family drama for free.<br>🔗 Weekend Domestic Box Office Chart for November 27, 2026 (The Numbers): https://www.the-numbers.com/box-office-chart/weekend/2026/11/27"
+  }
+ },
+ "callie": {
+  "songInHead": [
+   {
+    "id": "callie-sh-01",
+    "title": "Kokomo",
+    "artist": "The Beach Boys",
+    "hook": "RIP Mike Love. Aruba, Jamaica, ooh I wanna take ya, anywhere warmer than 36 degrees.",
+    "article_url": "https://www.billboard.com/lists/beach-boys-top-songs-billboard-hot-100/kokomo/"
+   }
+  ],
+  "teaParty": [
+   {
+    "id": "callie-tp-01",
+    "headline": "Hunger Games wins Thanksgiving weekend",
+    "summary": "The Hunger Games: Sunrise on the Reaping stayed No. 1 with $56.75 million for the three-day weekend and $83.5 million over the five-day holiday. It's at $231.7 million in North America and about $419 million worldwide.",
+    "article_url": "https://www.the-numbers.com/box-office-chart/weekend/2026/11/27",
+    "article_title": "Weekend Domestic Box Office Chart for November 27, 2026 (The Numbers)",
+    "jokes": []
+   },
+   {
+    "id": "callie-tp-02",
+    "headline": "Focker-in-Law opens second",
+    "summary": "Universal's Focker-in-Law opened at No. 2 with $26.44 million for the weekend and $39.5 million over five days. Disney's Hexed opened third with $20 million, a slow start for Walt Disney Animation's first original movie in three years.",
+    "article_url": "https://www.the-numbers.com/box-office-chart/weekend/2026/11/27",
+    "article_title": "Weekend Domestic Box Office Chart for November 27, 2026 (The Numbers)",
+    "jokes": []
+   },
+   {
+    "id": "callie-tp-03",
+    "headline": "Beach Boys' Mike Love dies at 85",
+    "summary": "Beach Boys co-founder and lead singer Mike Love died Saturday at 85 of cardiac arrest, his rep said. John Stamos, who often played with the band, posted a tribute.",
+    "article_url": "https://www.usatoday.com/story/entertainment/music/2026/11/29/mike-love-cause-of-death-beach-boys/93008012007/",
+    "article_title": "Mike Love's cause of death revealed. Beach Boys co-founder was 85 (USA Today)",
+    "jokes": []
+   }
+  ],
+  "trendingAudio": [
+   {
+    "id": "callie-ta-01",
+    "title": "Gabriel Rutledge: Amazon's algorithm thinks he's fat",
+    "pointer": "2026-11-30-c03"
+   }
+  ],
+  "events": [
+   {
+    "id": "callie-ev-01",
+    "title": "SHIPYARD SOLAR PUBLIC MEETINGS",
+    "detail": "Tonight and Tue, 7 PM, Wexford Township Hall and Grant Township Hall.",
+    "article_url": "https://dailytraversecity.com/local-news/editions/11-25-2026"
+   },
+   {
+    "id": "callie-ev-02",
+    "title": "FUNKY FUN MONDAYS AT THE ALLUVION",
+    "detail": "Tonight, 7 PM, Big Fun with DJ Ras Marco (per The Alluvion's listing).",
+    "article_url": "https://www.thealluvion.org/tickets/funky-fun-mondays/11-30-26"
+   },
+   {
+    "id": "callie-ev-03",
+    "title": "GIVING TUESDAY: TART TRAILS",
+    "detail": "Tue Dec 1: Timber Ridge matches up to $10,000 in gifts; TART event 4:30-7 PM.",
+    "article_url": "https://dailytraversecity.com/local-news/editions/11-29-2026"
+   }
+  ],
+  "fbDrafts": [
+   {
+    "id": "callie-fb-01",
+    "pointer": "fb",
+    "title": "1A Kalkaska dancers"
+   }
+  ],
+  "liners": [],
+  "lifestyle": [
+   {
+    "id": "callie-ls-01",
+    "pointer": "2026-11-30-life-01"
+   }
+  ],
+  "localBuzz": [
+   {
+    "id": "callie-lb-01",
+    "pointer": "2026-11-30-buzz-01"
+   }
+  ],
+  "officeSchool": [
+   {
+    "id": "callie-os-01",
+    "pointer": "2026-11-30-os-01"
+   }
+  ]
+ },
+ "_normalized": {
+  "version": 1,
+  "stale_hours": 12
+ }
+}

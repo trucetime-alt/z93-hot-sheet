@@ -1,8 +1,8 @@
 {
  "version": 1,
- "updated": "2026-11-29T18:25:29-05:00",
+ "updated": "2026-11-30T04:18:35-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 368,
+ "artistsWatched": 369,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -63,8 +63,8 @@
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
-    "status": "no-events-in-static-page",
-    "count": 0
+    "status": "ok",
+    "count": 7
    },
    "Ford Field": {
     "status": "no-events-in-static-page",
@@ -73,14 +73,34 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 202
+   "count": 190
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 201
+   "count": 189
   }
  },
  "shows": [
+  {
+   "id": "cw-dr-seuss-how-the-grinch-stole-christma-2026-12-01-fox-theatre",
+   "artist": "Dr. Seuss' How The Grinch Stole Christmas! The Musical",
+   "title": "Dr. Seuss' How The Grinch Stole Christmas! The Musical",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Fox Theatre",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2026-12-01",
+   "time": "19:30",
+   "daysOut": 1,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.313presents.com/events/detail/how-the-grinch-stole-christmas",
+   "source": "venue-jsonld",
+   "priority": 8.0,
+   "why": "big local venue"
+  },
   {
    "id": "cw-jazz-combo-holidays-showcase-2026-12-06-interlochen",
    "artist": "Jazz Combo Holidays Showcase",
@@ -92,7 +112,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-06",
    "time": "19:30",
-   "daysOut": 7,
+   "daysOut": 6,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -112,10 +132,10 @@
     "Stella Lefty"
    ],
    "priority": 60,
-   "ageDays": 0.6,
+   "ageDays": 1.0,
    "pub": "2026-11-29",
    "old": false
   }
  ],
- "tookSec": 27.7
+ "tookSec": 28.3
 }
