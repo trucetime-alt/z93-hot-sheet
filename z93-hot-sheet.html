@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk1">
+<meta name="hs-build" content="v59p-hostpicker">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1273,6 +1273,49 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 #secPanel #tabs button{width:100%;white-space:normal;text-align:left;min-height:48px;padding:6px 14px;border-radius:14px;font-size:1em}
 #secPanel #tabs button .cat{display:block}
 #wxPanel #wxGrid{margin-top:0}
+
+/* v59p-sizefix: bigger right-edge weather tab; desktop Sections button matches host tabs */
+#wxTab{min-width:64px;min-height:112px;padding:10px 8px 12px 10px;padding-right:max(8px,env(safe-area-inset-right,0px));gap:4px}
+#wxTab #wxTabIcon{width:48px;height:48px}
+#wxTab #wxTabIcon:empty::before{font-size:40px;line-height:48px}
+#wxTab #wxTabTemp{font-size:24px;font-weight:900;line-height:1}
+#secBtn{min-height:64px}
+#secBtn .sl{font-size:11px}
+#secBtn #secTemp{font-size:14px}
+@media (min-width:900px){
+  #secBtn{flex-direction:row;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:48px;height:48px;padding:0 16px 0 12px;padding-left:max(12px,env(safe-area-inset-left,0px));border-radius:0 18px 18px 0;font-size:14px;font-weight:900;letter-spacing:.02em;line-height:1.1}
+  #secBtn .bars{gap:3px}
+  #secBtn .bars i{width:16px;height:2px}
+  #secBtn .sl{font-size:14px;letter-spacing:.02em}
+  #secBtn #secTemp{font-size:14px;font-weight:900}
+}
+@media (min-width:1440px){
+  #secBtn{font-size:15px;padding:0 14px 0 10px;padding-left:max(10px,env(safe-area-inset-left,0px))}
+  #secBtn .sl,#secBtn #secTemp{font-size:15px}
+}
+
+/* v59p-hostpicker: compact host control next to Sections; hide when the pullout or Menu is open */
+#showTabs{display:none!important}
+#edgeLeft{position:fixed;left:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:57;display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;padding:0;pointer-events:none}
+#edgeLeft > *{pointer-events:auto}
+#edgeLeft #secBtn{position:relative;left:auto;bottom:auto!important;z-index:auto}
+#hostPick{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;cursor:pointer;font-weight:900;line-height:1.1;box-sizing:border-box;-webkit-tap-highlight-color:rgba(255,255,255,.2);min-height:48px;padding:0 14px 0 10px;padding-left:max(10px,env(safe-area-inset-left,0px));border:2px solid var(--tab-neon,#ffe566);border-left:none;border-radius:0 16px 16px 0;background:var(--tab-fill,#ffb300);color:var(--tab-text,#1a1200);font-size:13px;letter-spacing:.02em;box-shadow:0 0 0 1px var(--tab-neon,#ffe566),0 0 6px var(--tab-neon,#ffe566);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+#hostPick.tab-aj{--tab-fill:#ffb300;--tab-text:#1a1200;--tab-neon:#ffe566}
+#hostPick.tab-courtney{--tab-fill:#2f6fff;--tab-text:#ffffff;--tab-neon:#8cbcff}
+#hostPick.tab-cali{--tab-fill:#ff3d76;--tab-text:#ffffff;--tab-neon:#ff8fb5}
+#hostPick.tab-studio{--tab-fill:#1a3d2a;--tab-text:#e9fff1;--tab-neon:#9fe3b9}
+#hostPick .hp-caret{font-size:.85em;opacity:.9}
+#hostMenu{position:fixed;z-index:57;min-width:168px;padding:6px;border:2px solid var(--line);border-radius:14px;background:var(--bg,#0e1117);box-shadow:0 8px 28px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:4px;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+#hostMenu[hidden]{display:none}
+#hostMenu .hm-item{display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:var(--text,#fff);font-weight:900;font-size:14px;cursor:pointer}
+#hostMenu .hm-item.on,#hostMenu .hm-item:hover,#hostMenu .hm-item:focus-visible{background:var(--panel2,#1b2029)}
+#hostPick.is-away,#hostMenu.is-away{opacity:0!important;pointer-events:none!important;visibility:hidden!important;transform:translateX(-140%)!important}
+@media (min-width:900px){
+  #hostPick{min-height:48px;height:48px;padding:0 16px 0 12px;padding-left:max(12px,env(safe-area-inset-left,0px));font-size:14px;border-radius:0 18px 18px 0}
+}
+@media (min-width:1440px){
+  #hostPick{font-size:15px;padding:0 14px 0 10px;padding-left:max(10px,env(safe-area-inset-left,0px))}
+}
 </style>
 </head>
 <body>
@@ -8536,6 +8579,110 @@ function b59CompactRow(){ const row=$('#daysRow'); if(!row) return; const p=etPa
   addEventListener('resize', place); if(st){ try{ new MutationObserver(()=>setTimeout(place,0)).observe(st,{childList:true,subtree:true,attributes:true}); }catch(e){} try{ new ResizeObserver(place).observe(st); }catch(e){} }
   place(); setTimeout(place, 300);
   window.__hsChunk1={openSec, openWx, close, place, mirror};
+})();
+
+
+/* v59p-hostpicker: one compact host control next to Sections; hide when pullout/Menu is open */
+(function(){
+  function go(){
+    if(!window.__hsChunk1){ setTimeout(go, 20); return; }
+    const secBtn=document.getElementById('secBtn');
+    const st=document.getElementById('showTabs');
+    if(!secBtn || document.getElementById('hostPick')) return;
+    if(st){ st.setAttribute('aria-hidden','true'); }
+    const btn=h('button',{type:'button', id:'hostPick', 'aria-haspopup':'menu', 'aria-expanded':'false'},
+      h('span',{className:'hp-ic','aria-hidden':'true'}, '👤'),
+      h('span',{className:'hp-name'}, ''),
+      h('span',{className:'hp-caret','aria-hidden':'true'}, '▾'));
+    const menu=h('div',{id:'hostMenu', role:'menu', hidden:true});
+    const wrap=h('div',{id:'edgeLeft'});
+    secBtn.replaceWith(wrap); wrap.append(secBtn, btn);
+    document.body.append(menu);
+    const HOSTS=[{id:'truce',name:'AJ',hours:'6–10',cls:'tab-aj'},{id:'courtney',name:'Courtney',hours:'10–2',cls:'tab-courtney'},{id:'callie',name:'Cali',hours:'2–7',cls:'tab-cali'}];
+    const vp=()=> (window.__b59&&typeof __b59.viewProfile==='function'?__b59.viewProfile():(typeof viewProfile==='function'?viewProfile():'truce'))||'truce';
+    const sv=(id)=>{ if(window.__b59&&typeof __b59.setViewProfile==='function') return __b59.setViewProfile(id); return setViewProfile(id); };
+    const currentId=()=> vp();
+    const paintBtn=()=>{
+      const id=currentId();
+      const t=HOSTS.find(x=>x.id===id);
+      const label=t?t.name:((typeof showTabLabel==='function'&&showTabLabel(id))||id);
+      btn.querySelector('.hp-name').textContent=label;
+      const away=btn.classList.contains('is-away');
+      btn.className='';
+      btn.classList.add(t?t.cls:(id==='studio'?'tab-studio':'tab-aj'));
+      if(away) btn.classList.add('is-away');
+      btn.setAttribute('aria-label','Host: '+label+'. Change host view');
+      btn.dataset.profile=id;
+    };
+    const studioApplies=()=>{ try{ return (typeof deviceRole==='function'?deviceRole():'')==='studio' && (typeof isShowDay!=='function'||isShowDay()); }catch(e){ return false; } };
+    const closeMenu=()=>{ menu.hidden=true; menu.classList.remove('on'); btn.setAttribute('aria-expanded','false'); };
+    const placeMenu=()=>{ if(menu.hidden) return; const r=btn.getBoundingClientRect();
+      menu.style.left=Math.max(8, r.right+6)+'px'; menu.style.bottom=Math.max(8, innerHeight-r.bottom)+'px'; };
+    const openMenu=()=>{
+      if(btn.classList.contains('is-away')) return;
+      menu.innerHTML='';
+      const cur=currentId();
+      HOSTS.forEach(t=>{
+        const b=h('button',{type:'button', className:'hm-item'+(t.id===cur?' on':''), role:'menuitem', 'data-profile':t.id}, t.name+' '+t.hours);
+        if(t.id===cur) b.setAttribute('aria-current','true');
+        b.onclick=e=>{ e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); sv(t.id); closeMenu(); paintBtn(); };
+        menu.append(b);
+      });
+      if(studioApplies()){
+        const b=h('button',{type:'button', className:'hm-item', role:'menuitem', 'data-profile':'studio'}, 'Studio');
+        b.onclick=e=>{ e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); const auto=(typeof autoProfile==='function'&&autoProfile())||(window.__b59&&__b59.viewProfile&&__b59.viewProfile())||'truce'; sv(auto); closeMenu(); paintBtn(); };
+        menu.append(b);
+      }
+      menu.hidden=false; menu.classList.add('on'); btn.setAttribute('aria-expanded','true'); placeMenu();
+    };
+    btn.addEventListener('click', e=>{ e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); if(btn.classList.contains('is-away')) return; if(menu.hidden) openMenu(); else closeMenu(); });
+    document.addEventListener('click', e=>{ if(!menu.contains(e.target) && !btn.contains(e.target)) closeMenu(); });
+    addEventListener('keydown', e=>{ if(e.key==='Escape') closeMenu(); });
+    addEventListener('resize', placeMenu);
+    const pulloutOpen=()=>{
+      const secP=document.getElementById('secPanel');
+      const drawer=document.getElementById('drawer');
+      return !!((secP && !secP.hidden) || (drawer && drawer.getAttribute('aria-hidden')==='false'));
+    };
+    const syncAway=()=>{
+      const away=pulloutOpen();
+      if(away) closeMenu();
+      [btn, menu].forEach(el=>{
+        el.classList.toggle('is-away', away);
+        if(away){
+          el.setAttribute('aria-hidden','true');
+          el.style.opacity='0'; el.style.visibility='hidden'; el.style.pointerEvents='none'; el.style.transform='translateX(-140%)';
+        } else {
+          el.removeAttribute('aria-hidden');
+          el.style.opacity=''; el.style.visibility=''; el.style.pointerEvents=''; el.style.transform='';
+        }
+      });
+    };
+    const C=window.__hsChunk1||{};
+    ['openSec','openWx','close'].forEach(k=>{ const orig=C[k]; if(typeof orig==='function') C[k]=function(){ const r=orig.apply(this, arguments); syncAway(); return r; }; });
+    try{
+      const mo=new MutationObserver(syncAway);
+      const secP=document.getElementById('secPanel'); const drawer=document.getElementById('drawer');
+      if(secP) mo.observe(secP,{attributes:true,attributeFilter:['hidden']});
+      if(drawer) mo.observe(drawer,{attributes:true,attributeFilter:['aria-hidden','class']});
+    }catch(e){}
+    const menuBtn=document.getElementById('menuBtn'); if(menuBtn) menuBtn.addEventListener('click', ()=>setTimeout(syncAway,0), true);
+    if(typeof C.place==='function'){
+      const prev=C.place;
+      C.place=function(){ prev(); secBtn.style.bottom=''; const top=wrap.getBoundingClientRect().top; document.documentElement.style.setProperty('--stTop', (top||innerHeight-80)+'px'); };
+    }
+    if(typeof setViewProfile==='function'){
+      const sv=setViewProfile;
+      window.setViewProfile=function(){ const r=sv.apply(this, arguments); paintBtn(); return r; };
+    }
+    if(typeof renderShowTabs==='function'){
+      const rs=renderShowTabs;
+      window.renderShowTabs=function(){ const r=rs.apply(this, arguments); paintBtn(); return r; };
+    }
+    paintBtn(); syncAway();
+    window.__hsHostPick={paintBtn, openMenu, closeMenu, syncAway, pulloutOpen, btn, menu, wrap};
+  }
+  go();
 })();
 
 window.__hs = state; // for debugging
