@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -5784,7 +5784,7 @@ function refreshNewsView(){
 }
 function goNews(col){ state.tab='news'; LS.setItem('hs:tab','news'); newsCol=col; LS.setItem('hs:newsCol',col); renderTabs(); renderView();
   const v=$('#view'); if(v) window.scrollTo({top:Math.max(0, v.getBoundingClientRect().top+scrollY-(typeof stickyH==='function'?stickyH():0)-8), behavior:'smooth'}); }
-function renderView(){ renderViewCore(); try{ b59Post($('#view')); document.querySelectorAll('.ncol').forEach(c=>c.classList.toggle('active', c.id==='ncol-'+newsCol)); }catch(e){ console.warn('b59 post', e); } try{ if(typeof renderAjNotes==='function') renderAjNotes(); if(typeof ajNotePaint==='function') ajNotePaint($('#view')); }catch(e){} try{ if(typeof renderWeekCal==='function') renderWeekCal(); }catch(e){} }
+function renderView(){ renderViewCore(); try{ hsOneOnAir(document.getElementById('view')||document); }catch(e){}   /* v59p-oneonair */ try{ b59Post($('#view')); document.querySelectorAll('.ncol').forEach(c=>c.classList.toggle('active', c.id==='ncol-'+newsCol)); }catch(e){ console.warn('b59 post', e); } try{ if(typeof renderAjNotes==='function') renderAjNotes(); if(typeof ajNotePaint==='function') ajNotePaint($('#view')); }catch(e){} try{ if(typeof renderWeekCal==='function') renderWeekCal(); }catch(e){} }
 function renderViewCore(){
   if(typeof calTabAlias==='function' && state && state.tab) state.tab=calTabAlias(state.tab);   /* v59p-calidedupe */
   const view=$('#view'); view.innerHTML=''; view.classList.toggle('newsmode', state.tab==='news');
@@ -7139,8 +7139,42 @@ function attachStoryAudio(card, it){   /* v59p-audiobadge: put the clip badge in
   card.classList.add('hasclip');
   card.setAttribute('data-clip-id', id);
   if(it.id) card.setAttribute('data-bit-id', String(it.id));
+  try{ hsOneOnAir(card); setTimeout(()=>{ try{ hsOneOnAir(card); }catch(e){} },0); }catch(e){}   // v59p-oneonair
   return w;
 }
+/* v59p-oneonair: a story tile that already has its own On air button drops the clip's second On air button.
+   The story button stays the one control: marking it on air also marks the clip aired (Trending audio / other hosts see it), undo clears both. */
+var HS_TILE_SEL='.storyblk, .ncard, .buzzcard, .bitcard, .r1card, .calfull, .hasclip';
+function hsStoryAirFor(btn){
+  let tile=btn.closest(HS_TILE_SEL), hops=0;
+  while(tile && hops<3){
+    const own=[...tile.querySelectorAll('.airbtn')].find(b=>!String(b.dataset.air||'').startsWith('clip:') && !b.closest('.sclipw'));
+    if(own) return own;
+    tile=tile.parentElement && tile.parentElement.closest(HS_TILE_SEL); hops++;
+  }
+  return null;
+}
+var hsOneMap={};
+document.addEventListener('click',e=>{ const b=e.target && e.target.closest && e.target.closest('.airbtn'); if(!b) return; const k=String(b.dataset.air||''); if(!k || /^clip:/.test(k) || !hsOneMap[k]) return;
+  setTimeout(()=>{ try{ const on=!!airEntryFor(k);
+    hsOneMap[k].forEach(id=>{ const f=audioFamily(id); const dn=audioDone(id);
+      if(on && !dn) f.ids.forEach(i=>{ if(!cst(i).u) setClip(i,{u:Date.now()}); });
+      else if(!on && dn) audioReset(id); });
+    if(typeof hsPaintAudio==='function') hsPaintAudio(); }catch(err){} },0); }, true);
+function hsOneOnAir(root){
+  root=root||document; let n=0;
+  root.querySelectorAll('.sclipw .airbtn[data-air^="clip:"]').forEach(cb=>{
+    const story=hsStoryAirFor(cb); if(!story) return;
+    const clipId=String(cb.dataset.air).slice(5);
+    cb.remove(); n++;
+    const k=String(story.dataset.air||''); if(k){ (hsOneMap[k]=hsOneMap[k]||new Set()).add(clipId); }
+  });
+  return n;
+}
+(function(){ try{ let t=null; const run=()=>{ t=null; try{ hsOneOnAir(document); }catch(e){} };
+  const mo=new MutationObserver(()=>{ if(!t) t=setTimeout(run,30); });
+  const go=()=>{ mo.observe(document.body,{childList:true,subtree:true}); run(); };
+  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go); }catch(e){} })();
 let inlineCur=null;
 function inlineClipBtn(c){
   const dn=audioDone(c);
@@ -9586,7 +9620,7 @@ window.__evTest={ajVisible:(s)=>ajVisible(s), evAjOwner, owners:()=>EV_OWNERS, f
 try{ evLoad(); setInterval(evLoad, 60*60000); }catch(e){}
 /* evRebuild-js:end */
 window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), gvWinAdd, syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, ajNoteAdd, ajNotesToday, ajNoteText, renderAjNotes, ajNotePaint, ajNoteIsAj, hsAjNotes:()=>hsAjNotes, b59Lock, b59Unlock, fmtTime, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
-if(window.__hsTest) Object.assign(window.__hsTest, {audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
+if(window.__hsTest) Object.assign(window.__hsTest, {hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
 })();
 </script>
 </body>
