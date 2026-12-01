@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-01T04:59:24-05:00",
+ "updated": "2026-12-01T05:30:01-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 395,
  "sources": {
@@ -82,8 +82,8 @@
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
-    "status": "no-events-in-static-page",
-    "count": 0
+    "status": "ok",
+    "count": 7
    },
    "Ford Field": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 155
+   "count": 136
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 150
+   "count": 131
   }
  },
  "shows": [
@@ -2621,7 +2621,7 @@
     "Stella Lefty"
    ],
    "priority": 60,
-   "ageDays": 2.0,
+   "ageDays": 2.1,
    "pub": "2026-11-29",
    "old": false
   },
@@ -2640,5 +2640,5 @@
    "alsoCovered": 2
   }
  ],
- "tookSec": 34.6
+ "tookSec": 32.6
 }

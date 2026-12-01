@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -3717,7 +3717,21 @@ function renderBanner(){ renderReadStrip(); const due=overdueList(); const b=$('
 let lastEtDate=etParts().date, lastShiftSig=(currentShift()||{}).id||'';
 function refreshSponsorUI(withView){ if(typeof expireViewOv==='function') expireViewOv(); if(typeof renderShowTabs==='function') renderShowTabs(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof renderGuests==='function') renderGuests(); if(typeof renderWeekCal==='function') renderWeekCal(); renderWxSponsor(); renderStudio(); renderBanner(); renderCountdowns();
   if(withView){ renderTicker(); if(typeof renderTabs==='function') renderTabs(); if(state.sheet){ const y=scrollY; renderView(); window.scrollTo(0,y); } } }
-function onNewDay(){ refreshSponsorUI(true); if(typeof renderSun==='function') renderSun(); renderDays(); renderSheetTag(); if(typeof renderWeek==='function') renderWeek(); }
+/* v59q-audiodate: an app left open (or a phone PWA resumed from the background) since yesterday kept yesterday's sheet and clips; onNewDay only re-rendered. On a new ET day, on resume, and every 2 min, re-read sheets.json and load the newest sheet when it's newer than the one shown. Never swaps mid-clip. Only in Latest mode (a picked date stays put). */
+let hsFreshAt=0;
+async function hsFreshSheet(force){
+  if(!isHttp || state.mode!=='latest') return;
+  if(!force && Date.now()-hsFreshAt<60000) return;
+  if(typeof hsIsPlaying==='function' && hsIsPlaying()) return;
+  hsFreshAt=Date.now();
+  try{ await loadIndex(); }catch(e){ return; }
+  const want=sheetIndex && sheetIndex.latest; const have=state.date || (state.sheet && sheetDate(state.sheet)) || '';
+  if(want && /^\d{4}-\d{2}-\d{2}$/.test(want) && (!have || want>have) && state.mode==='latest'){ await load(null); if(typeof renderDays==='function') renderDays(); }
+}
+setInterval(()=>{ if(!document.hidden) hsFreshSheet(false); }, 120000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) hsFreshSheet(false); });
+addEventListener('pageshow',e=>{ if(e.persisted) hsFreshSheet(true); });
+function onNewDay(){ hsFreshSheet(true); refreshSponsorUI(true); if(typeof renderSun==='function') renderSun(); renderDays(); renderSheetTag(); if(typeof renderWeek==='function') renderWeek(); }
 function shiftSig(){ const sh=currentShift(); return etParts().date+'|'+(sh?sh.id+(sh.ended?':ended':''):'off')+'|'+readPhase(); }
 setInterval(()=>{ const d=etParts().date, sig=shiftSig(); if(d!==lastEtDate){ lastEtDate=d; lastShiftSig=sig; onNewDay(); } else if(sig!==lastShiftSig){ lastShiftSig=sig; refreshSponsorUI(true); } else { renderBanner(); renderCountdowns(); } }, 30000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ const d=etParts().date, sig=shiftSig(); if(d!==lastEtDate){ lastEtDate=d; lastShiftSig=sig; onNewDay(); } else if(sig!==lastShiftSig){ lastShiftSig=sig; refreshSponsorUI(true); } } });
