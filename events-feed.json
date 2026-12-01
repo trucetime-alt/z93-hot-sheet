@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-11-30T18:57:57-05:00",
+ "updated": "2026-11-30T19:01:46-05:00",
  "today": "2026-11-30",
  "horizonDays": 60,
  "horizonEnd": "2027-01-28",
@@ -14,25 +14,24 @@
   "Community"
  ],
  "counts": {
-  "items": 187,
+  "items": 184,
   "bySource": {
    "z93-giveaways": 13,
-   "northern-express": 150,
+   "northern-express": 149,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
    "alluvion": 9,
    "interlochen": 2,
-   "odawa": 2,
    "city-opera-house": 3
   },
   "byType": {
    "Giveaway": 6,
    "Community": 93,
-   "Concert": 88
+   "Concert": 85
   },
   "news": 20,
-  "flagged": 58,
+  "flagged": 55,
   "newSinceYesterday": 8
  },
  "sources": {
@@ -42,9 +41,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 58,
+   "count": 55,
    "file": "concerts.json",
-   "updated": "2026-11-30T18:57:53-05:00"
+   "updated": "2026-11-30T19:01:44-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -89,7 +88,7 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 1,
+    "fetchedThisRun": 0,
     "cached": 122,
     "max": 40
    },
@@ -713,37 +712,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-poets-meet-musicians-2026-11-30-middlecoast-br",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Poets Meet Musicians",
-   "date": "2026-11-30",
-   "time": "19:00",
-   "where": "MiddleCoast Brewing Co., Traverse City",
-   "who": "Poets Meet Musicians",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/poets-meet-musicians-12/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "gv-jonas-brothers-2026-12-01",
@@ -3833,37 +3801,6 @@
    "newSinceYesterday": false
   },
   {
-   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Yankee Station Band at Victories",
-   "date": "2026-12-11",
-   "time": "21:00",
-   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
-   "who": "Yankee Station Band at Victories",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/",
-   "ticketUrl": "",
-   "sources": [
-    "odawa"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-annual-trinity-lutheran-church-school-christmas-cookie-event",
    "type": "Community",
    "tag": "giving",
@@ -4854,37 +4791,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Deckhand at Victories",
-   "date": "2026-12-18",
-   "time": "21:00",
-   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
-   "who": "Deckhand at Victories",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
-   "ticketUrl": "",
-   "sources": [
-    "odawa"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-i-want-a-hippopotamus-for-christmas",
    "type": "Community",
    "tag": "holiday",
@@ -5835,15 +5741,6 @@
  ],
  "flagged": [
   {
-   "id": "cw-poets-meet-musicians-2026-11-30-middlecoast-br",
-   "title": "Poets Meet Musicians",
-   "date": "2026-11-30",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/poets-meet-musicians-12/"
-  },
-  {
    "id": "cw-the-nightcrawlers-2026-12-01-st-ambrose-ce",
    "title": "The Nightcrawlers",
    "date": "2026-12-01",
@@ -6168,15 +6065,6 @@
    "url": "https://www.interlochen.org/events/nutcracker-2026-12-11"
   },
   {
-   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
-   "title": "Yankee Station Band at Victories",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/"
-  },
-  {
    "id": "nx-blessing-of-the-skis-snowboards",
    "title": "Blessing of The Skis & Snowboards",
    "date": "2026-12-12",
@@ -6229,15 +6117,6 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/2026/12/14/bishop-baraga-catholic-school-christmas-program/"
-  },
-  {
-   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
-   "title": "Deckhand at Victories",
-   "date": "2026-12-18",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/"
   },
   {
    "id": "cw-alluvion-presents-bob-james-disimone-2026-12-19-the-alluvion",
@@ -6358,5 +6237,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 3.8
+ "tookSec": 1.8
 }
