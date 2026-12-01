@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-01T08:58:19-05:00",
+ "updated": "2026-12-01T13:01:45-05:00",
  "today": "2026-12-01",
  "horizonDays": 60,
  "horizonEnd": "2027-01-29",
@@ -14,10 +14,10 @@
   "Community"
  ],
  "counts": {
-  "items": 191,
+  "items": 207,
   "bySource": {
    "z93-giveaways": 11,
-   "northern-express": 155,
+   "northern-express": 171,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
@@ -30,12 +30,12 @@
   },
   "byType": {
    "Giveaway": 5,
-   "Community": 97,
-   "Concert": 89
+   "Community": 111,
+   "Concert": 91
   },
   "news": 20,
-  "flagged": 58,
-  "newSinceYesterday": 15
+  "flagged": 59,
+  "newSinceYesterday": 30
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 58,
    "file": "concerts.json",
-   "updated": "2026-12-01T08:58:09-05:00"
+   "updated": "2026-12-01T12:59:39-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -82,7 +82,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 708,
+    "count": 771,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-01/2027-01-29/"
    },
    "news": {
@@ -91,11 +91,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 4,
-    "cached": 128,
+    "fetchedThisRun": 16,
+    "cached": 144,
     "max": 40
    },
-   "calendarSeries": 129
+   "calendarSeries": 146
   }
  },
  "items": [
@@ -949,6 +949,38 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-kitchen-painters-these-are-a-few-of-our-favorite-things",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Kitchen Painters: These Are a Few of Our Favorite Things",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "where": "Crooked Tree Arts Center, Atrium Gallery, Petoskey",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "This exhibition showcases a collection of artwork created by a group of artists who come together through a shared passion for making art. Working in a variety of mediums, each artist brings an individual perspective & approach to their work. An opening reception will be held on Dec. 5 from 1-3pm. Runs through Jan. 16. See web site for hours.",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/kitchen-painters-these-are-a-few-of-our-favorite-things/",
+   "moreUrl": "https://www.crookedtree.org/events-and-exhibitions/exhibits/these-are-a-few-of-my-favorite-things.html",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 46,
+    "through": "2027-01-16"
+   },
+   "endDate": "2027-01-16",
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
    "onSaleSoon": false
   },
   {
@@ -2316,6 +2348,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-book-signing-interview-with-robert-simonson-steven-reddiclif",
+   "type": "Community",
+   "tag": "stage",
+   "group": "community",
+   "title": "Book Signing & Interview with Robert Simonson & Steven Reddicliffe",
+   "date": "2026-12-05",
+   "time": "13:00",
+   "where": "Horizon Books, TC",
+   "who": "Listed by Northern Express",
+   "why": "Stage and books: something to do up north.",
+   "desc": "Robert will discuss his book \"Bourbon & Rye Cocktails: The History of American Whiskey in 73 Recipes\" in conversation with journalist Steven Reddicliffe (\"New York Times Essential Book of Cocktails\").",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/05/book-signing-interview-with-robert-simonson-steven-reddicliffe/",
+   "moreUrl": "https://horizonbooks.com/event/2026-12-05/book-signing-and-interview-robert-simonson-steven-reddicliffe",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-grown-up-book-fair",
    "type": "Community",
    "tag": "stage",
@@ -3331,6 +3390,63 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-christmas-themed-business-after-hours",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Christmas Themed Business After Hours",
+   "date": "2026-12-08",
+   "time": "17:00",
+   "where": "The Keyhole Bar & Grill, Mackinaw City",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Cash bar, raffles & prizes.",
+   "category": "Business/networking",
+   "price": "$5-$10",
+   "url": "https://www.northernexpress.com/calendar/2026/12/08/christmas-themed-business-after-hours/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-garden-classics-presents-charles-dickens-scrooge",
+   "type": "Community",
+   "tag": "local",
+   "group": "community",
+   "title": "Garden Classics Presents Charles Dickens' Scrooge",
+   "date": "2026-12-08",
+   "time": "18:00",
+   "where": "The Garden Theater, Frankfort",
+   "who": "Listed by Northern Express",
+   "why": "Community happening up north.",
+   "desc": "",
+   "category": "Film/Theater/Art",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/08/garden-classics-presents-charles-dickens-scrooge/",
+   "moreUrl": "https://gardentheater.org/comingsoon",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-grand-traverse-musicale-presents-holiday-favorites-with-choi",
    "type": "Concert",
    "tag": "music",
@@ -3409,6 +3525,33 @@
    "firstSeen": "2026-11-30T18:00:56-05:00",
    "newSinceYesterday": true,
    "announcedAt": "2026-11-30T18:00:56-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-a-very-griswold-christmas-movie-night",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "A Very Griswold Christmas Movie Night",
+   "date": "2026-12-09",
+   "time": "17:30",
+   "where": "Lavender Hill Farm, Boyne City",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Enjoy a screening of \"National Lampoon’s Christmas Vacation.\"",
+   "category": "Film/Theater/Art",
+   "price": "Free; advance tickets required",
+   "url": "https://www.northernexpress.com/calendar/2026/12/09/a-very-griswold-christmas-movie-night/",
+   "moreUrl": "https://lavenderhillfarm.com/artisan-workshops/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
    "onSaleSoon": false
   },
   {
@@ -3547,6 +3690,33 @@
    "firstSeen": "2026-11-30T18:00:56-05:00",
    "newSinceYesterday": true,
    "announcedAt": "2026-11-30T18:00:56-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-mens-night",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Men's Night",
+   "date": "2026-12-10",
+   "time": "17:00",
+   "where": "Downtown TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Unique gifts, special promos, food, drinks & holiday cheer.",
+   "category": "Entertainment",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/10/mens-night-6/",
+   "moreUrl": "https://www.downtowntc.com/events/mens-night.html",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
    "onSaleSoon": false
   },
   {
@@ -3763,6 +3933,60 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-village-of-alanson-holiday-open-house",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Village of Alanson Holiday Open House",
+   "date": "2026-12-11",
+   "time": "17:00",
+   "where": "Village of Alanson",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Various business participants will have chili at their respected store fronts for free! Judging will begin at 5pm with the winner revealed at 7pm. Tree lighting at 6pm. Petoskey Steel Drum Band performs from 6:30-7:30pm.",
+   "category": "Entertainment",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/11/village-of-alanson-holiday-open-house-1/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-16th-annual-presentation-of-phil-klines-unsilent-night",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "16th Annual Presentation of Phil Kline's Unsilent Night",
+   "date": "2026-12-11",
+   "time": "18:00",
+   "where": "Left Foot Charley, TC",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "An outdoor participatory sound sculpture of many individual parts played through a roving swarm of boom boxes, phones & tablets, all carried through a cloud of sound which is different from every listener’s perspective. Bring your own portable musical device to carry along the walk through The Village at Grand Traverse Commons property. 6pm: Gather for Unsilent Night at the Tasting Room, Left Foot Charley. 6:30pm: Start of sound sculpture & walk. 7:15-8pm: Glass pours & bottles available.",
+   "category": "Other",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/11/16th-annual-presentation-of-phil-klines-unsilent-night/",
+   "moreUrl": "https://www.leftfootcharley.com/events-calendar/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-christmas-in-the-city",
    "type": "Community",
    "tag": "arts",
@@ -3960,6 +4184,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-christmas-magic-in-beulah",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Christmas Magic in Beulah",
+   "date": "2026-12-12",
+   "time": "10:00",
+   "where": "Downtown Beulah",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "Shopping, a lighted parade, Santa, wagon rides, face painting, & more.",
+   "category": "Entertainment",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/christmas-magic-in-beulah-1/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-free-kids-christmas-movie",
    "type": "Community",
    "tag": "arts",
@@ -4071,6 +4322,60 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-in-store-book-signing-with-robert-downes",
+   "type": "Community",
+   "tag": "stage",
+   "group": "community",
+   "title": "In-Store Book Signing with Robert Downes",
+   "date": "2026-12-12",
+   "time": "13:00",
+   "where": "Horizon Books, TC",
+   "who": "Listed by Northern Express",
+   "why": "Stage and books: something to do up north.",
+   "desc": "This local author will promote & discuss his newest book, \"Biking Europe.\" His past works will also be available to purchase & be signed.",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/in-store-book-signing-with-robert-downes/",
+   "moreUrl": "https://horizonbooks.com/event/2026-12-12/robert-downes-store-book-signing",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-smores-with-santa",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "S'mores with Santa",
+   "date": "2026-12-12",
+   "time": "13:00",
+   "where": "Camp Daggett, Petoskey",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Bring the family to visit with Santa & snap a festive photo, enjoy cookie decorating, a winter scavenger hunt, & writing letters to the North Pole. Warm up with s’mores & hot cocoa around the campfire. Dress warmly.",
+   "category": "Entertainment",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/smores-with-santa-1/",
+   "moreUrl": "https://www.campdaggett.org/events/smores-with-santa-2026",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-caac-dance-winter-showcase",
    "type": "Community",
    "tag": "arts",
@@ -4151,6 +4456,10 @@
    "shifts": [
     "all"
    ],
+   "links": [
+    "https://www.northernexpress.com/calendar/2026/12/12/sip-savor-swap-plant-based-cookie-exchange/"
+   ],
+   "dupMerged": 1,
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
@@ -4328,6 +4637,60 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-family-movie-day-elf",
+   "type": "Community",
+   "tag": "giving",
+   "group": "community",
+   "title": "Family Movie Day: \"Elf",
+   "date": "2026-12-12",
+   "time": "16:00",
+   "where": "The Garden Theater, Frankfort",
+   "who": "Listed by Northern Express",
+   "why": "Community giving: easy feel-good mention.",
+   "desc": "Singing & dancing preshow, followed by the movie \"Elf.\" $1 tickets, popcorn, juice boxes & snacks. Or free admission with a donation of nonperishable food for BACN.",
+   "category": "Film/Theater/Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/family-movie-day-elf-1/",
+   "moreUrl": "https://gardentheater.org/comingsoon",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-light-up-interlochen",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Light Up Interlochen",
+   "date": "2026-12-12",
+   "time": "16:00",
+   "where": "Traverse Catholic Federal Credit Union, Interlochen",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Tree lighting at 6pm: Countdown to light a 30-ft. Christmas tree with a choreographed light & sound display set to holiday music. Food & beverage tents, photos with Santa, horse-drawn carriage rides, presents for kids & more.",
+   "category": "Entertainment",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/light-up-interlochen-3/",
+   "moreUrl": "https://www.interlochenpublicradio.org/community-calendar/event/light-up-interlochen-29-10-2025-12-40-29",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-ausable-movement-presents-holiday-showcase",
    "type": "Community",
    "tag": "holiday",
@@ -4438,6 +4801,38 @@
    ],
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false
+  },
+  {
+   "id": "nx-karl-manke-in-store-book-signing",
+   "type": "Community",
+   "tag": "stage",
+   "group": "community",
+   "title": "Karl Manke: In-Store Book Signing",
+   "date": "2026-12-13",
+   "time": "10:00",
+   "where": "Horizon Books, TC",
+   "who": "Listed by Northern Express",
+   "why": "Stage and books: something to do up north.",
+   "desc": "Karl is the author of \"Age of Shame,\" \"Secrets, Lies and Dreams\" & more. He will be at Horizon all day on both Dec. 13 & 14.",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/13/karl-manke-in-store-book-signing/",
+   "moreUrl": "https://horizonbooks.com/event/2026-12-13/karl-manke-store-book-signing",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 2,
+    "through": "2026-12-14"
+   },
+   "endDate": "2026-12-14",
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
   },
   {
    "id": "nx-a-christmas-carol",
@@ -4650,6 +5045,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-benzonia-area-community-emergency-fund-concert",
+   "type": "Concert",
+   "tag": "music",
+   "group": "concerts",
+   "title": "Benzonia Area Community Emergency Fund Concert",
+   "date": "2026-12-13",
+   "time": "16:00",
+   "where": "Mills Community House, Benzonia",
+   "who": "Benzonia Area Community Emergency Fund Concert",
+   "why": "Local live music listeners can catch.",
+   "desc": "Featuring Dennis Palmer, who has released five CDs of original music ranging from acoustic blues to contemporary folk. Funds collected financially assist those who have fallen upon hard times.",
+   "category": "Benefit/Charity",
+   "price": "Freewill donation",
+   "url": "https://www.northernexpress.com/calendar/2026/12/13/benzonia-area-community-emergency-fund-concert-2/",
+   "moreUrl": "https://www.millscommhouse.org/benzonia-area-community-emergency-fund.html",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-lighting-the-darkness",
    "type": "Concert",
    "tag": "music",
@@ -4674,6 +5096,33 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-robin-lee-berry-wsg-emme-williams",
+   "type": "Concert",
+   "tag": "music",
+   "group": "concerts",
+   "title": "Robin Lee Berry wsg Emme Williams",
+   "date": "2026-12-13",
+   "time": "16:00",
+   "where": "Twisted Fish Art Gallery, Cottage Gallery, Elk Rapids",
+   "who": "Robin Lee Berry wsg Emme Williams",
+   "why": "Local live music listeners can catch.",
+   "desc": "Robin has 8 records, & joined Lucinda Williams, Shawn Colvin, Gillian Welch & Mary Chapin Carpenter on the Greg Brown tribute album, \"Going Driftless,\" in 2002. Emme was a featured soloist for the Aurora Treble Choir’s world premiere of American Mosaic at TC’s Central United Methodist Church in Nov. Doors open at 3:30pm. 231-264-0123.",
+   "category": "Music",
+   "price": "$30; includes light hors d’oeuvres & a beverage",
+   "url": "https://www.northernexpress.com/calendar/2026/12/13/robin-lee-berry-wsg-emme-williams/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
    "onSaleSoon": false
   },
   {
@@ -6233,6 +6682,15 @@
    "url": "https://www.livenation.com/event/vvG1OZ_GC9c4RK/underoath-define-the-great-line-20th-anniversary-tour"
   },
   {
+   "id": "nx-garden-classics-presents-charles-dickens-scrooge",
+   "title": "Garden Classics Presents Charles Dickens' Scrooge",
+   "date": "2026-12-08",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/2026/12/08/garden-classics-presents-charles-dickens-scrooge/"
+  },
+  {
    "id": "nx-cheboygan-area-schools-holiday-choir-concert",
    "title": "Cheboygan Area Schools: Holiday Choir Concert",
    "date": "2026-12-09",
@@ -6459,5 +6917,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 9.7
+ "tookSec": 30.8
 }

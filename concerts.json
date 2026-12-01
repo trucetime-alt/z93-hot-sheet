@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 3,
+  "newSinceYesterday": 5,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-01T08:58:09-05:00",
+ "updated": "2026-12-01T12:59:39-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 401,
+ "artistsWatched": 408,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -75,7 +75,7 @@
    },
    "The Fillmore Detroit": {
     "status": "ok",
-    "count": 39
+    "count": 41
    },
    "Pine Knob": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 141
+   "count": 109
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 137
+   "count": 109
   }
  },
  "shows": [
@@ -271,6 +271,60 @@
    ],
    "kind": "ticketed",
    "firstSeen": "2026-12-01T08:58:09-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-president-live-across-north-america-202-2027-05-14-the-fillmore-d",
+   "artist": "PRESIDENT: LIVE ACROSS NORTH AMERICA 2027",
+   "title": "PRESIDENT: LIVE ACROSS NORTH AMERICA 2027",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-05-14",
+   "time": "17:30",
+   "daysOut": 164,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv1AFZk4JGkddt4Yg/president-live-across-north-america-2027",
+   "source": "venue-jsonld",
+   "priority": 20.0,
+   "why": "local concert room",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-01T12:59:39-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-haute-freddy-bigger-disgrace-tour-2027-06-08-the-fillmore-d",
+   "artist": "Haute & Freddy - Bigger Disgrace Tour",
+   "title": "Haute & Freddy - Bigger Disgrace Tour",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-06-08",
+   "time": "19:00",
+   "daysOut": 189,
+   "window": "far",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv1AFZk4yGkdih60y/haute-freddy-bigger-disgrace-tour",
+   "source": "venue-jsonld",
+   "priority": 20.0,
+   "why": "local concert room",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-01T12:59:39-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -2636,21 +2690,6 @@
    "onSaleSoon": false
   }
  ],
- "announcements": [
-  {
-   "title": "KATSEYE Reveal Rescheduled Date For Postponed Detroit Show - RTTNews",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdTZFS0hFN1JvbDdxaVowclV3NTJtTnpBZW9wUHQ5QWNzVmhPS3V2c3JKZi12VEd4N2Ixcy1qVldDdzZMWjhNaXRDUjdveXR6MG9xMTJZUnhNbnUtVXFlcDNYdmVKXzNQNkh5enk4d2tDTnZwOHVEVm1aRUR5MlVQSzViaHlnOUNVTG1jQk1neWE4REE0WE9jeVpSRTFBdTZm?oc=5",
-   "at": "2026-11-28T18:04:00+00:00",
-   "src": "RTTNews",
-   "artists": [
-    "KATSEYE"
-   ],
-   "priority": 60,
-   "ageDays": 2.8,
-   "pub": "2026-11-28",
-   "old": false,
-   "alsoCovered": 2
-  }
- ],
- "tookSec": 34.5
+ "announcements": [],
+ "tookSec": 33.3
 }
