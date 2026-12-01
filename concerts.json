@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-01T05:30:01-05:00",
+ "updated": "2026-12-01T05:47:40-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 395,
  "sources": {
@@ -82,8 +82,8 @@
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
-    "status": "ok",
-    "count": 7
+    "status": "no-events-in-static-page",
+    "count": 0
    },
    "Ford Field": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 136
+   "count": 137
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 131
+   "count": 132
   }
  },
  "shows": [
@@ -2640,5 +2640,5 @@
    "alsoCovered": 2
   }
  ],
- "tookSec": 32.6
+ "tookSec": 32.3
 }

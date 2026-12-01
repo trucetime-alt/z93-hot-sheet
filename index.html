@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -7065,7 +7065,7 @@ function storyExplicitClipId(it){
 }
 function storyClipById(id){
   if(!id) return null;
-  const want=String(id).toLowerCase().replace(/^clip[s:]/,'');
+  const want=String(id).toLowerCase().replace(/^clip[s:\-]/,'');   // v59p-audiomatch: clip-2026-12-01-c07 too
   const cl=storyClips();
   return cl.find(c=>String(c.id).toLowerCase()===want || String(c.id).toLowerCase()===String(id).toLowerCase())
     || cl.find(c=>String(c.id).toLowerCase().endsWith('-'+want))
@@ -7086,40 +7086,38 @@ function storyClipFallback(id){   /* v59p-audiobadge */
 function storyClipFor(blk, item){
   if(blk && !Array.isArray(blk) && typeof blk==='object'){ item=blk; blk=[item.title||item.head||'', ...((item.lines)||[]), item.desc||item.recap||item.body||item.content||'', item.link||item.url||item.article_url||'']; }
   const xid=storyExplicitClipId(item||{});
-  if(xid){ const hit=storyClipById(xid); if(hit) return hit; }
+  if(xid){ const xd=(String(xid).match(/\d{4}-\d{2}-\d{2}/)||[])[0]; const hit=(xd && typeof clipDate==='function' && xd!==clipDate())?null:storyClipById(xid); if(hit) return hit; }   // v59p-audiomatch
   const cl=storyClips(); if(!cl.length) return null;
   const arr=Array.isArray(blk)?blk:[blk];
   const head=String(arr[0]||'').replace(/^\s*\d+\)\s*/,'');
   const body=arr.filter(l=>!/^\s*➜/.test(String(l||''))).join(' ');
   const urls=(String(body).match(/https?:\/\/[^\s<"')]+/g)||[]).map(u=>u.replace(/[?#].*$/,'').replace(/\/$/,''));
-  const ht=storyTok(head, true), bt=storyTok(body, true); let best=null, bs=0;
+  const ht=clipMatchTok(head), bt=clipMatchTok(body); let best=null, bs=0, tie=false;   // v59p-audiomatch
   for(const c of cl){
-    if(urls.some(u=>c.urls.includes(u))) return c;                          // 1) same source URL
+    if(urls.length && urls.some(u=>c.urls.includes(u))) return c;                          // 1) same source URL
     const hn=clipPrefixStrip(head).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
     const tn=clipPrefixStrip(c.title).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-    if(hn.length>=8 && hn===tn) return c;   // 2) exact headline only — substring matches were too loose
-    let shared=0, inHead=0, rare=0;
-    for(const w of (c.tt||[])){
-      if(bt.has(w) || ht.has(w)){
-        shared++;
-        if(ht.has(w)) inHead++;
-        if(w.length>=6 && !CLIP_NOSOLO.has(w)) rare++;
-      }
-    }
+    if(hn.length>=8 && hn===tn) return c;   // 2) exact headline
+    // 3) v59p-audiomatch: real title match only. One shared word ("record", "inside", "styles", "america") is never enough.
+    //    Need 2+ clip-title words in the story headline, at least one real topic word, and more than half of the clip's title words in the story.
+    const ct=[...clipMatchTok(c.title)]; if(ct.length<2) continue;
+    const inHead=ct.filter(w=>ht.has(w)), inAny=ct.filter(w=>ht.has(w)||bt.has(w));
+    const strong=inHead.filter(w=>!CLIP_FIRST.has(w) && !CLIP_GENERIC.has(w) && !CLIP_NOSOLO.has(w));
     let sc=0;
-    // Conservative: at least one distinctive, non-generic token must sit in the story headline.
-    // A NOSOLO word like "turkey" in the headline is not enough, even with a second token only in the body.
-    const headDistinct=[...(c.tt||[])].filter(w=>ht.has(w)&&(CLIP_SOLO_OK.has(w)||!CLIP_NOSOLO.has(w)));
-    // v59p-chunk1: a first name (Michael) or a generic word (thinks, update, magnitude) is never enough alone.
-    // Need a last name / real topic word in the headline, or two meaningful shared tokens.
-    const headStrong=headDistinct.filter(w=>CLIP_SOLO_OK.has(w) || (!CLIP_FIRST.has(w) && !CLIP_GENERIC.has(w)));
-    const headRare=headStrong.some(w=>CLIP_SOLO_OK.has(w)||w.length>=6);
-    if(shared>=2 && inHead>=1 && headStrong.length>=1 && (headDistinct.length>=2 || headRare)) sc=shared+inHead+rare;
-    else if(shared===1 && inHead>=1 && headRare) sc=1+inHead;
-    if(sc>bs){ bs=sc; best=c; }
+    if(inHead.length>=2 && strong.length>=1 && inAny.length*2>ct.length) sc=inAny.length+inHead.length;
+    else if(inHead.length>=3 && strong.length>=2) sc=inAny.length+inHead.length;
+    if(sc>bs){ bs=sc; best=c; tie=false; } else if(sc && sc===bs && best && clipFamilyKey(best)!==clipFamilyKey(c)) tie=true;
   }
-  return best;
+  return tie?null:best;
 }
+const CLIP_MATCH_IGNORE=new Set('news christmas xmas holiday holidays santa december november festive season seasonal live watch video clip supercut opener'.split(' '));   // v59p-audiomatch
+function clipMatchTok(t){   // v59p-audiomatch
+  const raw=String(t||'').toLowerCase();
+  const out=new Set([...storyTok(raw, true)].filter(w=>!CLIP_MATCH_IGNORE.has(w) && !/^\d{1,2}am$/.test(w)));
+  for(const m of raw.replace(/https?:\/\/\S+/g,' ').match(/\b(mlb|nba|nhl|nfl|gta|msu|ufc|wwe)\b/g)||[]) out.add(m);
+  return out;
+}
+function clipFamilyKey(c){ return clipPrefixStrip(String((c&&c.title)||'')).toLowerCase().replace(/·.*$/,'').replace(/\(\d+:\d+\)/g,'').replace(/^[^:]{2,30}:\s*/,'').replace(/[^a-z0-9]+/g,' ').trim(); }
 
 function storyAudioOf(it){ if(!it) return null; try{ if(typeof storyClipFor==='function') return storyClipFor(it)||null; }catch(e){} return null; }   // v59p-audiobadge
 function attachStoryAudio(card, it){   /* v59p-audiobadge: put the clip badge inside this tile, keyed to the bit, right under the title */
