@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-01T07:59:24-05:00",
+ "updated": "2026-12-01T08:58:19-05:00",
  "today": "2026-12-01",
  "horizonDays": 60,
  "horizonEnd": "2027-01-29",
@@ -14,10 +14,10 @@
   "Community"
  ],
  "counts": {
-  "items": 185,
+  "items": 191,
   "bySource": {
    "z93-giveaways": 11,
-   "northern-express": 151,
+   "northern-express": 155,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
@@ -25,16 +25,17 @@
    "venue-ical": 1,
    "venue-page": 1,
    "interlochen": 2,
+   "odawa": 2,
    "city-opera-house": 3
   },
   "byType": {
    "Giveaway": 5,
-   "Community": 93,
-   "Concert": 87
+   "Community": 97,
+   "Concert": 89
   },
   "news": 20,
-  "flagged": 56,
-  "newSinceYesterday": 11
+  "flagged": 58,
+  "newSinceYesterday": 15
  },
  "sources": {
   "ticketmaster": {
@@ -43,9 +44,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 56,
+   "count": 58,
    "file": "concerts.json",
-   "updated": "2026-12-01T07:59:22-05:00"
+   "updated": "2026-12-01T08:58:09-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -81,7 +82,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 704,
+    "count": 708,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-01/2027-01-29/"
    },
    "news": {
@@ -90,11 +91,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 124,
+    "fetchedThisRun": 4,
+    "cached": 128,
     "max": 40
    },
-   "calendarSeries": 125
+   "calendarSeries": 129
   }
  },
  "items": [
@@ -3239,6 +3240,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-soup-bread-safe-harbor",
+   "type": "Community",
+   "tag": "giving",
+   "group": "community",
+   "title": "Soup & Bread: Safe Harbor",
+   "date": "2026-12-07",
+   "time": "18:00",
+   "where": "The Little Fleet, TC",
+   "who": "Listed by Northern Express",
+   "why": "Community giving: easy feel-good mention.",
+   "desc": "Local restaurants donate soup. You pay what you want. All money raised today goes to Safe Harbor.",
+   "category": "Benefit/Charity",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/07/soup-bread-safe-harbor/",
+   "moreUrl": "https://www.thelittlefleet.com/events/soup-and-bread-womens-resource-center-lcfky-pjnyw",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T08:58:19-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T08:58:19-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "gv-jonas-brothers-winners",
    "type": "Giveaway",
    "group": "z93",
@@ -3438,6 +3466,60 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-author-talk-with-karen-mulvahill",
+   "type": "Community",
+   "tag": "stage",
+   "group": "community",
+   "title": "Author Talk with Karen Mulvahill",
+   "date": "2026-12-10",
+   "time": "14:00",
+   "where": "Suttons Bay Bingham District Library",
+   "who": "Listed by Northern Express",
+   "why": "Stage and books: something to do up north.",
+   "desc": "Join for a reading and Q&A with local author Karen Mulvahill on her debut novel \"The Lost Woman.\" This novel is a gripping historical tale of courage, betrayal, resistance & love. Copies of the book will be available for sale by the author.",
+   "category": "Other",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/10/author-talk-with-karen-mulvahill/",
+   "moreUrl": "http://www.sbbdl.org",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T08:58:19-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T08:58:19-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-ladies-night-in-elk-rapids",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Ladies Night in Elk Rapids",
+   "date": "2026-12-10",
+   "time": "15:00",
+   "where": "Elk Rapids",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Gather your girlfriends & kick off the holiday season with Downtown Elk Rapids & Ames Street Ladies Night. 3-5pm early bird shopping; 5-8pm main event. Enjoy shopping specials, festive sips, sweet treats & more.",
+   "category": "Entertainment",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/10/ladies-night-in-elk-rapids-4/",
+   "moreUrl": "https://business.elkrapidschamber.org/events/details/ladies-night-in-elk-rapids-55231",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-01T08:58:19-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T08:58:19-05:00",
    "onSaleSoon": false
   },
   {
@@ -3793,6 +3875,37 @@
    "newSinceYesterday": false
   },
   {
+   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Yankee Station Band at Victories",
+   "date": "2026-12-11",
+   "time": "21:00",
+   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
+   "who": "Yankee Station Band at Victories",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/",
+   "ticketUrl": "",
+   "sources": [
+    "odawa"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
+  },
+  {
    "id": "nx-annual-trinity-lutheran-church-school-christmas-cookie-event",
    "type": "Community",
    "tag": "giving",
@@ -4041,6 +4154,38 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-christmas-in-the-village",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Christmas in The Village",
+   "date": "2026-12-12",
+   "time": "15:00",
+   "where": "The Village at GT Commons, TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "A weekend-long celebration filled with shopping specials, visits with Santa, musical performances & more.",
+   "category": "Entertainment",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/christmas-in-the-village-20/",
+   "moreUrl": "https://www.thevillagetc.com/events/christmas2026",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 2,
+    "through": "2026-12-13"
+   },
+   "endDate": "2026-12-13",
+   "firstSeen": "2026-12-01T08:58:19-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-01T08:58:19-05:00",
    "onSaleSoon": false
   },
   {
@@ -4308,7 +4453,7 @@
    "desc": "Enjoy a two man adaptation of a holiday classic, A Christmas Carol. If you can't make this performance, there is also one on Weds., Dec. 16 at 5:30pm.",
    "category": "Film/Theater/Art",
    "price": "Free",
-   "url": "https://www.northernexpress.com/calendar/2026/12/13/a-christmas-carol-11/",
+   "url": "https://www.northernexpress.com/calendar/2026/12/13/a-christmas-carol-12/",
    "moreUrl": "https://www.tadl.org/event/holiday-event-christmas-carol-two-man-adaptation-35966",
    "sources": [
     "northern-express"
@@ -4810,6 +4955,37 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Deckhand at Victories",
+   "date": "2026-12-18",
+   "time": "21:00",
+   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
+   "who": "Deckhand at Victories",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
+   "ticketUrl": "",
+   "sources": [
+    "odawa"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
+  },
+  {
    "id": "nx-i-want-a-hippopotamus-for-christmas",
    "type": "Community",
    "tag": "holiday",
@@ -5247,7 +5423,7 @@
    "region": "Detroit",
    "onSale": "",
    "onSaleSoon": false,
-   "announcedAt": "2026-11-29T08:52:26+00:00",
+   "announcedAt": "",
    "inRotation": true,
    "kind": "ticketed",
    "flags": [
@@ -6093,6 +6269,15 @@
    "url": "https://www.interlochen.org/events/nutcracker-2026-12-11"
   },
   {
+   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
+   "title": "Yankee Station Band at Victories",
+   "date": "2026-12-11",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/"
+  },
+  {
    "id": "nx-blessing-of-the-skis-snowboards",
    "title": "Blessing of The Skis & Snowboards",
    "date": "2026-12-12",
@@ -6145,6 +6330,15 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/2026/12/14/bishop-baraga-catholic-school-christmas-program/"
+  },
+  {
+   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
+   "title": "Deckhand at Victories",
+   "date": "2026-12-18",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/"
   },
   {
    "id": "cw-alluvion-presents-bob-james-disimone-2026-12-19-the-alluvion",
@@ -6265,5 +6459,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 2.1
+ "tookSec": 9.7
 }

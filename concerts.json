@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 2,
+  "newSinceYesterday": 3,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-01T07:59:22-05:00",
+ "updated": "2026-12-01T08:58:09-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 395,
+ "artistsWatched": 401,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -58,9 +58,8 @@
     "count": 3
    },
    "Odawa Casino": {
-    "status": "failed",
-    "error": "RuntimeError",
-    "count": 0
+    "status": "ok",
+    "count": 8
    },
    "Great Lakes Center for the Arts": {
     "status": "ok",
@@ -76,7 +75,7 @@
    },
    "The Fillmore Detroit": {
     "status": "ok",
-    "count": 38
+    "count": 39
    },
    "Pine Knob": {
     "status": "no-events-in-static-page",
@@ -93,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 136
+   "count": 141
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -102,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 132
+   "count": 137
   }
  },
  "shows": [
@@ -133,9 +132,7 @@
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
-   "onSaleSoon": false,
-   "announcedAt": "2026-11-29T08:52:26+00:00",
-   "announcementUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQTEyanBwOEZuSzctVmxuQ2txaVBhdUNMYnhwUzFoUlp1NXluZXdFT2t4d2xtVHVBSGl0cllvSFY5eE5kRlkya0p6S2JHdjBzMVgzOFNHbENLMjRKelJqZGprb19ReUp5NDZEZ0oxbUFCeWx2ZXNqb1hRcmR0WkxnT0M3Tk9Td1ZqWGs2NTZZWXBJbU1sdmJJOGVGWktFM2dkaEhGUTR5REpSY19IX3FHejgtUVp4NUU?oc=5"
+   "onSaleSoon": false
   },
   {
    "id": "cw-wrif-presents-daughtry-20-years-unplu-2027-02-23-the-fillmore-d",
@@ -247,6 +244,33 @@
    ],
    "kind": "ticketed",
    "firstSeen": "2026-12-01T04:19:02-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-wycd-presents-ten-man-jam-2027-02-11-the-fillmore-d",
+   "artist": "WYCD Presents Ten Man Jam",
+   "title": "WYCD Presents Ten Man Jam",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-02-11",
+   "time": "18:30",
+   "daysOut": 72,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv1AFZk4yGkdcVMt3/wycd-presents-ten-man-jam",
+   "source": "venue-jsonld",
+   "priority": 20.0,
+   "why": "local concert room",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-01T08:58:09-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -479,6 +503,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
+   "artist": "Yankee Station Band at Victories",
+   "title": "Yankee Station Band at Victories",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Odawa Casino · Victories Sports & Entertainment",
+   "city": "Petoskey",
+   "region": "Northern Michigan",
+   "date": "2026-12-11",
+   "time": "21:00",
+   "daysOut": 10,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/",
+   "source": "odawa",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "odawa"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
    "artist": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
    "title": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
@@ -559,6 +610,33 @@
    ],
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
+   "artist": "Deckhand at Victories",
+   "title": "Deckhand at Victories",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Odawa Casino · Victories Sports & Entertainment",
+   "city": "Petoskey",
+   "region": "Northern Michigan",
+   "date": "2026-12-18",
+   "time": "21:00",
+   "daysOut": 17,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
+   "source": "odawa",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "odawa"
+   ],
+   "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
@@ -2560,19 +2638,6 @@
  ],
  "announcements": [
   {
-   "title": "STELLA LEFTY opens Long Way Home Tour in Detroit on January 9 - ad-hoc-news.de",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQTEyanBwOEZuSzctVmxuQ2txaVBhdUNMYnhwUzFoUlp1NXluZXdFT2t4d2xtVHVBSGl0cllvSFY5eE5kRlkya0p6S2JHdjBzMVgzOFNHbENLMjRKelJqZGprb19ReUp5NDZEZ0oxbUFCeWx2ZXNqb1hRcmR0WkxnT0M3Tk9Td1ZqWGs2NTZZWXBJbU1sdmJJOGVGWktFM2dkaEhGUTR5REpSY19IX3FHejgtUVp4NUU?oc=5",
-   "at": "2026-11-29T08:52:26+00:00",
-   "src": "ad-hoc-news.de",
-   "artists": [
-    "Stella Lefty"
-   ],
-   "priority": 60,
-   "ageDays": 2.2,
-   "pub": "2026-11-29",
-   "old": false
-  },
-  {
    "title": "KATSEYE Reveal Rescheduled Date For Postponed Detroit Show - RTTNews",
    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdTZFS0hFN1JvbDdxaVowclV3NTJtTnpBZW9wUHQ5QWNzVmhPS3V2c3JKZi12VEd4N2Ixcy1qVldDdzZMWjhNaXRDUjdveXR6MG9xMTJZUnhNbnUtVXFlcDNYdmVKXzNQNkh5enk4d2tDTnZwOHVEVm1aRUR5MlVQSzViaHlnOUNVTG1jQk1neWE4REE0WE9jeVpSRTFBdTZm?oc=5",
    "at": "2026-11-28T18:04:00+00:00",
@@ -2587,5 +2652,5 @@
    "alsoCovered": 2
   }
  ],
- "tookSec": 32.7
+ "tookSec": 34.5
 }
