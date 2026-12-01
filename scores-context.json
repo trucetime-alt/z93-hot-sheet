@@ -1,359 +1,71 @@
 {
  "version": 1,
- "updated": "2026-11-30T12:59:35-05:00",
- "updatedMs": 1796061575658,
+ "updated": "2026-12-01T04:57:14-05:00",
+ "updatedMs": 1796119034914,
  "games": [
   {
-   "id": "401910055",
+   "id": "401910062",
    "league": "nba",
    "sport": "basketball",
-   "atMs": 1795993200000,
+   "atMs": 1796083200000,
    "state": "post",
    "detail": "Final",
    "home": {
     "id": "8",
     "abbr": "DET",
     "name": "Pistons",
-    "score": "101",
-    "winner": false,
-    "rank": null,
-    "record": "12-7"
-   },
-   "away": {
-    "id": "19",
-    "abbr": "ORL",
-    "name": "Magic",
-    "score": "108",
+    "score": "112",
     "winner": true,
     "rank": null,
-    "record": "9-10"
+    "record": "13-7"
+   },
+   "away": {
+    "id": "7",
+    "abbr": "DEN",
+    "name": "Nuggets",
+    "score": "99",
+    "winner": false,
+    "rank": null,
+    "record": "11-8"
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nba/game/_/gameId/401910055/magic-pistons",
+   "link": "https://www.espn.com/nba/game/_/gameId/401910062/nuggets-pistons",
    "weight": 40,
-   "line": "Franz Wagner's 31 points and Desmond Bane's 27 lead Magic to 108-101 win over Pistons"
+   "line": "John Collins scores season-high 33 points and banged-up Pistons beat short-handed Nuggets 112-99"
   },
   {
-   "id": "401873086",
+   "id": "401873094",
    "league": "nfl",
    "sport": "football",
-   "atMs": 1796001600000,
+   "atMs": 1796087700000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "5",
-    "abbr": "CLE",
-    "name": "Browns",
-    "score": "13",
-    "winner": false,
-    "rank": null,
-    "record": "6-5"
-   },
-   "away": {
-    "id": "13",
-    "abbr": "LV",
-    "name": "Raiders",
-    "score": "16",
-    "winner": true,
-    "rank": null,
-    "record": "5-7"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873086/raiders-browns",
-   "weight": 15,
-   "line": "Mendoza gets 1st win as NFL quarterback as Raiders edge Browns 16-13, Watson injured late"
-  },
-  {
-   "id": "401873092",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1795987500000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "22",
-    "abbr": "ARI",
-    "name": "Cardinals",
-    "score": "17",
-    "winner": false,
-    "rank": null,
-    "record": "3-9"
-   },
-   "away": {
-    "id": "28",
-    "abbr": "WSH",
-    "name": "Commanders",
-    "score": "27",
-    "winner": true,
-    "rank": null,
-    "record": "5-5-1"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873092/commanders-cardinals",
-   "weight": 15,
-   "line": "Commanders shake off slow start, force 6 turnovers in 27-17 win over Cardinals"
-  },
-  {
-   "id": "401873091",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1795987500000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "25",
-    "abbr": "SF",
-    "name": "49ers",
+    "id": "27",
+    "abbr": "TB",
+    "name": "Buccaneers",
     "score": "20",
-    "winner": true,
-    "rank": null,
-    "record": "10-1"
-   },
-   "away": {
-    "id": "26",
-    "abbr": "SEA",
-    "name": "Seahawks",
-    "score": "17",
-    "winner": false,
-    "rank": null,
-    "record": "6-5"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873091/seahawks-49ers",
-   "weight": 15,
-   "line": "Mac Jones rallies the 49ers from 14 points down to beat the Seahawks 20-17"
-  },
-  {
-   "id": "401873093",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1795986300000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "24",
-    "abbr": "LAC",
-    "name": "Chargers",
-    "score": "10",
-    "winner": false,
-    "rank": null,
-    "record": "1-10"
-   },
-   "away": {
-    "id": "17",
-    "abbr": "NE",
-    "name": "Patriots",
-    "score": "35",
-    "winner": true,
-    "rank": null,
-    "record": "6-5"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873093/patriots-chargers",
-   "weight": 15,
-   "line": "Rhamondre Stevenson scores 4 TDs, Tommy DeVito shines as Patriots pound Chargers 35-10"
-  },
-  {
-   "id": "401873087",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1795975200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "4",
-    "abbr": "CIN",
-    "name": "Bengals",
-    "score": "19",
-    "winner": true,
-    "rank": null,
-    "record": "8-3"
-   },
-   "away": {
-    "id": "18",
-    "abbr": "NO",
-    "name": "Saints",
-    "score": "9",
     "winner": false,
     "rank": null,
     "record": "3-8"
    },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873087/saints-bengals",
-   "weight": 15,
-   "line": "Joe Burrow and Boye Mafe help the Bengals knock off the Saints 19-9 in the rain"
-  },
-  {
-   "id": "401873088",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1795975200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "11",
-    "abbr": "IND",
-    "name": "Colts",
-    "score": "30",
-    "winner": false,
-    "rank": null,
-    "record": "3-9"
-   },
    "away": {
-    "id": "19",
-    "abbr": "NYG",
-    "name": "Giants",
-    "score": "34",
+    "id": "29",
+    "abbr": "CAR",
+    "name": "Panthers",
+    "score": "38",
     "winner": true,
     "rank": null,
-    "record": "7-3-1"
+    "record": "6-5"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873088/giants-colts",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873094/panthers-buccaneers",
    "weight": 15,
-   "line": "Xavier Gipson's 67-yard punt return for TD helps Giants rally in 4th quarter to beat Colts 34-30"
-  },
-  {
-   "id": "401873089",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1795975200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "15",
-    "abbr": "MIA",
-    "name": "Dolphins",
-    "score": "12",
-    "winner": false,
-    "rank": null,
-    "record": "1-10"
-   },
-   "away": {
-    "id": "20",
-    "abbr": "NYJ",
-    "name": "Jets",
-    "score": "23",
-    "winner": true,
-    "rank": null,
-    "record": "4-8"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873089/jets-dolphins",
-   "weight": 15,
-   "line": "Jets get first win at Miami since 2014, top reeling Dolphins 23-12"
-  },
-  {
-   "id": "401873084",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1795975200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "16",
-    "abbr": "MIN",
-    "name": "Vikings",
-    "score": "28",
-    "winner": true,
-    "rank": null,
-    "record": "8-3"
-   },
-   "away": {
-    "id": "1",
-    "abbr": "ATL",
-    "name": "Falcons",
-    "score": "14",
-    "winner": false,
-    "rank": null,
-    "record": "3-8"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873084/falcons-vikings",
-   "weight": 15,
-   "line": "Vikings rattle Penix with 3 late turnovers in 28-14 victory vs. Falcons as Cousins beats former team"
-  },
-  {
-   "id": "401873090",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1795975200000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "30",
-    "abbr": "JAX",
-    "name": "Jaguars",
-    "score": "37",
-    "winner": true,
-    "rank": null,
-    "record": "8-3"
-   },
-   "away": {
-    "id": "10",
-    "abbr": "TEN",
-    "name": "Titans",
-    "score": "20",
-    "winner": false,
-    "rank": null,
-    "record": "1-10"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873090/titans-jaguars",
-   "weight": 15,
-   "line": "Chris Rodriguez scores 3 TDs, and Jaguars beat Titans 37-20 for 6th straight win in series"
-  },
-  {
-   "id": "401873085",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1795975200000,
-   "state": "post",
-   "detail": "Final/OT",
-   "home": {
-    "id": "34",
-    "abbr": "HOU",
-    "name": "Texans",
-    "score": "26",
-    "winner": true,
-    "rank": null,
-    "record": "5-6"
-   },
-   "away": {
-    "id": "33",
-    "abbr": "BAL",
-    "name": "Ravens",
-    "score": "23",
-    "winner": false,
-    "rank": null,
-    "record": "4-8"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873085/ravens-texans",
-   "weight": 15,
-   "line": "Ka'imi Fairbairn drills 57-yard OT winner as the Texans rally from 10 down to beat the Ravens 26-23"
+   "line": "Chuba Hubbard runs for 198 yards and 3 touchdowns, leading the Panthers to a 38-20 rout of the Bucs"
   }
  ],
  "local": [
