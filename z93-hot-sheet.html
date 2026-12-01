@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1312,11 +1312,6 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 #hostPick.tab-cali{--tab-fill:#ff3d76;--tab-text:#ffffff;--tab-neon:#ff8fb5}
 #hostPick.tab-studio{--tab-fill:#1a3d2a;--tab-text:#e9fff1;--tab-neon:#9fe3b9}
 #hostPick .hp-caret{font-size:.85em;opacity:.9}
-#hostPick .hp-who{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;line-height:1.05}
-#hostPick.tab-cali{height:auto!important;min-height:48px;padding-top:4px;padding-bottom:4px;overflow:visible}
-#hostPick .hp-name{display:block;line-height:1.15}
-#hostPick .hp-sub{display:block;font-size:.62em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.92;margin-top:1px;line-height:1}
-#hostPick .hp-sub[hidden]{display:none!important}
 #ajToday{margin:8px 12px 4px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:.82em}
 #ajToday .ajtoday-lab{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-size:.72em;margin-bottom:4px}
 #ajToday .ajtoday-list{display:flex;flex-wrap:wrap;gap:6px 10px}
@@ -2308,7 +2303,6 @@ function setViewProfile(id){
   if(typeof renderShiftLabel==='function') renderShiftLabel();
   if(typeof renderTabs==='function') renderTabs();
   if(typeof renderView==='function') renderView();
-  try{ if(window.__hsHostPick && typeof __hsHostPick.paintBtn==='function') __hsHostPick.paintBtn(); }catch(e){}   /* v59p-caliview */
 }
 function renderShowTabs(){
   const nav=document.getElementById('showTabs'); if(!nav) return;
@@ -9384,7 +9378,7 @@ function b59CompactRow(){ const row=$('#daysRow'); if(!row) return; const p=etPa
     if(st){ st.setAttribute('aria-hidden','true'); }
     const btn=h('button',{type:'button', id:'hostPick', 'aria-haspopup':'menu', 'aria-expanded':'false'},
       h('span',{className:'hp-ic','aria-hidden':'true'}, '👤'),
-      h('span',{className:'hp-who'}, h('span',{className:'hp-name'}, ''), h('span',{className:'hp-sub', hidden:true}, '')),
+      h('span',{className:'hp-name'}, ''),
       h('span',{className:'hp-caret','aria-hidden':'true'}, '▾'));
     const menu=h('div',{id:'hostMenu', role:'menu', hidden:true});
     const wrap=h('div',{id:'edgeLeft'});
@@ -9399,12 +9393,11 @@ function b59CompactRow(){ const row=$('#daysRow'); if(!row) return; const p=etPa
       const t=HOSTS.find(x=>x.id===id);
       const label=t?t.name:((typeof showTabLabel==='function'&&showTabLabel(id))||id);
       btn.querySelector('.hp-name').textContent=label;
-      const sub=btn.querySelector('.hp-sub'); if(sub){ if(id==='callie'){ sub.textContent='5 AM'; sub.hidden=false; } else { sub.textContent=''; sub.hidden=true; } }   /* v59p-caliview: 5 AM under Cali's name on her host control; real 2–7 shift text elsewhere is unchanged */
       const away=btn.classList.contains('is-away');
       btn.className='';
       btn.classList.add(t?t.cls:(id==='studio'?'tab-studio':'tab-aj'));
       if(away) btn.classList.add('is-away');
-      btn.setAttribute('aria-label','Host: '+label+(id==='callie'?' · 5 AM':'')+'. Change host view');
+      btn.setAttribute('aria-label','Host: '+label+'. Change host view');
       btn.dataset.profile=id;
     };
     const studioApplies=()=>{ try{ return (typeof deviceRole==='function'?deviceRole():'')==='studio' && (typeof isShowDay!=='function'||isShowDay()); }catch(e){ return false; } };

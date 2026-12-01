@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-11-30T19:13:42-05:00",
+ "updated": "2026-11-30T20:18:55-05:00",
  "today": "2026-11-30",
  "horizonDays": 60,
  "horizonEnd": "2027-01-28",
@@ -14,10 +14,10 @@
   "Community"
  ],
  "counts": {
-  "items": 186,
+  "items": 188,
   "bySource": {
    "z93-giveaways": 13,
-   "northern-express": 149,
+   "northern-express": 151,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
@@ -28,12 +28,12 @@
   },
   "byType": {
    "Giveaway": 6,
-   "Community": 93,
-   "Concert": 87
+   "Community": 94,
+   "Concert": 88
   },
   "news": 20,
   "flagged": 57,
-  "newSinceYesterday": 8
+  "newSinceYesterday": 10
  },
  "sources": {
   "ticketmaster": {
@@ -44,7 +44,7 @@
    "status": "ok",
    "count": 57,
    "file": "concerts.json",
-   "updated": "2026-11-30T19:13:40-05:00"
+   "updated": "2026-11-30T20:18:49-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -80,7 +80,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 715,
+    "count": 718,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-11-30/2027-01-28/"
    },
    "news": {
@@ -89,11 +89,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 122,
+    "fetchedThisRun": 2,
+    "cached": 124,
     "max": 40
    },
-   "calendarSeries": 123
+   "calendarSeries": 125
   }
  },
  "items": [
@@ -3248,6 +3248,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-santa-reads",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Santa Reads",
+   "date": "2026-12-07",
+   "time": "15:30",
+   "where": "Jordan Valley District Library, East Jordan",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Visit with Santa & his helpers & enjoy a craft. Dress up for the holidays & bring your cameras. Santa's story time is at 5pm.",
+   "category": "Children's Events",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/07/santa-reads/",
+   "moreUrl": "https://www.jvdl.info/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-11-30T20:18:55-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T20:18:55-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-learn-to-crochet",
    "type": "Community",
    "tag": "arts",
@@ -4167,6 +4194,33 @@
    ],
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false
+  },
+  {
+   "id": "nx-holiday-magic-concert",
+   "type": "Concert",
+   "tag": "music",
+   "group": "concerts",
+   "title": "Holiday Magic Concert",
+   "date": "2026-12-12",
+   "time": "15:00",
+   "where": "The Bay Community Theatre, Suttons Bay",
+   "who": "Holiday Magic Concert",
+   "why": "Local live music listeners can catch.",
+   "desc": "Celebrate the season with holiday favories & traditional standards. Featuring David Chown, Miriam Picó, Dominic Fortuna, Laurie Sears & more.",
+   "category": "The Bay Community Theatre, Suttons Bay",
+   "price": "Music",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/holiday-magic-concert/",
+   "moreUrl": "https://thebaytheatre.org/movie/holiday-magic-concert/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-11-30T20:18:55-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-11-30T20:18:55-05:00",
+   "onSaleSoon": false
   },
   {
    "id": "nx-tc-phil-merry-tubachristmas-traverse-city",
@@ -6318,5 +6372,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.8
+ "tookSec": 6.1
 }
