@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -4139,20 +4139,38 @@ function weekCalSantaWindow(){
   }catch(e){}
   return {start,end};
 }
+function weekCalSantaEntry(d, g){   /* v59p-santaprizes */
+  g=g||{};
+  try{
+    const map=g.dailyPrizes||g.prizesByDay||{};
+    let raw=map && map[d];
+    if(!raw && Array.isArray(g.schedule)) raw=(g.schedule.find(x=>x && x.date===d)||null);
+    if(!raw) return null;
+    if(typeof raw==='string') return {label:raw, winnerPicked:false};
+    const sponsor=String(raw.sponsor||'').trim();
+    const prize=String(raw.prize||raw.title||'').trim();
+    const label=[sponsor, prize].filter(Boolean).join(', ');
+    const winnerPicked=!!(raw.winnerPicked || String(raw.status||'')==='Winner picked');
+    return {label, winnerPicked, sponsor, prize};
+  }catch(e){ return null; }
+}
 function weekCalSantaPrize(d){
   try{
     const g=(typeof allGiveaways==='function'?allGiveaways():[]).find(x=>x&&x.id==='gv-secret-santa');
-    if(!g) return '';
-    const map=g.dailyPrizes||g.prizesByDay||{};
-    if(map && map[d]) return String(map[d]);
-    if(Array.isArray(g.schedule)){ const hit=g.schedule.find(x=>x && x.date===d); if(hit) return String(hit.prize||hit.title||''); }
+    const e=weekCalSantaEntry(d,g);
+    return (e&&e.label)||'';
   }catch(e){}
   return '';
 }
 function weekCalSantaNote(d, g){
-  const prize=weekCalSantaPrize(d);
-  if(prize) return 'During Cross Talk with Courtney. Today\'s prize: '+prize;
-  return (g && (g.mention||g.notes)) || 'During Cross Talk with Courtney. Announce Secret Santa and call today\'s daily winner.';
+  const bonus=(g && (g.bonusPrize||g.bonus)) || 'All winners also get a Two on the Town 2027 discount card.';
+  const e=weekCalSantaEntry(d,g);
+  let note='During Cross Talk with Courtney.';
+  if(e&&e.label) note+=" Today's prize: "+e.label+'.';
+  else note+=' Announce Secret Santa and call today\'s daily winner.';
+  if(bonus) note+=' '+bonus.replace(/\.?$/, '.');
+  if(e&&e.winnerPicked) note+=' Winner picked.';
+  return note.replace(/\s+/g,' ').replace(/\.\./g,'.').trim();
 }
 function weekCalDanceRead(){
   try{
