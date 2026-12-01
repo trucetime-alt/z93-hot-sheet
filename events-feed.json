@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-01T06:30:44-05:00",
+ "updated": "2026-12-01T07:02:33-05:00",
  "today": "2026-12-01",
  "horizonDays": 60,
  "horizonEnd": "2027-01-29",
@@ -14,13 +14,12 @@
   "Community"
  ],
  "counts": {
-  "items": 185,
+  "items": 183,
   "bySource": {
    "z93-giveaways": 11,
    "northern-express": 151,
    "fillmore": 7,
    "little-river": 3,
-   "glca": 2,
    "alluvion": 9,
    "venue-ical": 1,
    "venue-page": 1,
@@ -30,10 +29,10 @@
   "byType": {
    "Giveaway": 5,
    "Community": 93,
-   "Concert": 87
+   "Concert": 85
   },
   "news": 20,
-  "flagged": 56,
+  "flagged": 54,
   "newSinceYesterday": 11
  },
  "sources": {
@@ -43,9 +42,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 56,
+   "count": 54,
    "file": "concerts.json",
-   "updated": "2026-12-01T06:30:42-05:00"
+   "updated": "2026-12-01T07:02:30-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -2431,37 +2430,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-a-christmas-carol-2026-12-05-great-lakes-ce",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "A Christmas Carol",
-   "date": "2026-12-05",
-   "time": "16:00",
-   "where": "Great Lakes Center for the Arts, Bay Harbor",
-   "who": "A Christmas Carol",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.greatlakescfa.org/events/detail/a-christmas-carol-2026",
-   "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/instances/a0FQi000009sIh7MAE",
-   "sources": [
-    "glca"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-an-afternoon-of-word-play",
    "type": "Community",
    "tag": "stage",
@@ -3589,37 +3557,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-messiah-by-candlelight-2026-12-10-great-lakes-ce",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Messiah by Candlelight",
-   "date": "2026-12-10",
-   "time": "",
-   "where": "Great Lakes Center for the Arts, Bay Harbor",
-   "who": "Messiah by Candlelight",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.greatlakescfa.org/events/detail/messiah-by-candlelight-2026",
-   "ticketUrl": "https://glcorchestra.ludus.com/show_page.php?show_id=200530183",
-   "sources": [
-    "glca"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "cw-2026-michigan-thespian-festival-2026-12-11-lansing",
@@ -5967,15 +5904,6 @@
    "url": "https://www.northernexpress.com/calendar/derek-boik-46/"
   },
   {
-   "id": "cw-a-christmas-carol-2026-12-05-great-lakes-ce",
-   "title": "A Christmas Carol",
-   "date": "2026-12-05",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.greatlakescfa.org/events/detail/a-christmas-carol-2026"
-  },
-  {
    "id": "cw-chris-calleja-2026-12-05-brandy-s-harbo",
    "title": "Chris Calleja",
    "date": "2026-12-05",
@@ -6064,15 +5992,6 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/2026/12/09/cheboygan-area-schools-holiday-choir-concert/"
-  },
-  {
-   "id": "cw-messiah-by-candlelight-2026-12-10-great-lakes-ce",
-   "title": "Messiah by Candlelight",
-   "date": "2026-12-10",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.greatlakescfa.org/events/detail/messiah-by-candlelight-2026"
   },
   {
    "id": "cw-2026-michigan-thespian-festival-2026-12-11-lansing",
@@ -6265,5 +6184,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 2.6
+ "tookSec": 2.0
 }
