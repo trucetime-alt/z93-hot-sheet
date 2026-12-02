@@ -2,12 +2,12 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 4,
+  "newSinceYesterday": 3,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-02T04:05:10-05:00",
+ "updated": "2026-12-02T04:32:44-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 410,
  "sources": {
@@ -82,8 +82,8 @@
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
-    "status": "ok",
-    "count": 7
+    "status": "no-events-in-static-page",
+    "count": 0
    },
    "Ford Field": {
     "status": "no-events-in-static-page",
@@ -91,8 +91,12 @@
    }
   },
   "googleNews": {
-   "status": "ok",
-   "count": 107
+   "status": "partial",
+   "count": 49,
+   "errors": [
+    "URLError",
+    "URLError"
+   ]
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +105,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 103
+   "count": 48
   }
  },
  "shows": [
@@ -192,34 +196,6 @@
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-2026-michigan-thespian-festival-2026-12-11-lansing",
-   "artist": "2026 Michigan Thespian Festival",
-   "title": "2026 Michigan Thespian Festival",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Lansing",
-   "city": "",
-   "region": "Lansing",
-   "date": "2026-12-11",
-   "time": "00:00",
-   "daysOut": 9,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://lansingcenter.com/event/michigan-educational-theatre-association-state-thespian-festival-2/",
-   "source": "venue-ical",
-   "priority": 20.0,
-   "why": "big local venue",
-   "sources": [
-    "venue-ical",
-    "venue-page"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-12-01T04:19:02-05:00",
-   "newSinceYesterday": true,
    "onSaleSoon": false
   },
   {
@@ -1909,6 +1885,34 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-2026-michigan-thespian-festival-2026-12-11-lansing",
+   "artist": "2026 Michigan Thespian Festival",
+   "title": "2026 Michigan Thespian Festival",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Lansing",
+   "city": "",
+   "region": "Lansing",
+   "date": "2026-12-11",
+   "time": "00:00",
+   "daysOut": 9,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://lansingcenter.com/event/michigan-educational-theatre-association-state-thespian-festival-2/",
+   "source": "venue-ical",
+   "priority": 5.0,
+   "why": "big local venue",
+   "sources": [
+    "venue-ical",
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-01T04:19:02-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-rene-vaca-that-mexican-ot-ages-18-2026-12-20-the-fillmore-d",
    "artist": "Rene Vaca & That Mexican OT (Ages 18+)",
    "title": "Rene Vaca & That Mexican OT (Ages 18+)",
@@ -2678,21 +2682,7 @@
    "ageDays": 3.0,
    "pub": "2026-11-29",
    "old": true
-  },
-  {
-   "title": "KATSEYE announces Detroit makeup concert after called-off LCA show - The Detroit News",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPa3pOTm5SNi1VVFVPUFhvanVpTTZUMS1mWHJTTHdWOUxfeVdlZTViNFRZQUhCbFN3b0VtT3JEcml0Zm9RUnA2aWRNUEY2cVpqaldsRkk3QXZPMTN4VXZndlRJdlRicU5icEZrRWpEOFQ1QURjR0xsQnZLcXhyQXRfMW9XenJXOG5KczdlaTlFSkZWVjE3VG9PLWVKNGY0c0FSWVdQLXh2LVVUVzNYYWl4MXRoQWZ3a0c0OXozYzhhQVdxcTFDOVdCVDM5cVh6VEIyaTh4aENaQ0RwUQ?oc=5",
-   "at": "2026-11-24T17:53:00+00:00",
-   "src": "The Detroit News",
-   "artists": [
-    "KATSEYE"
-   ],
-   "priority": 60,
-   "ageDays": 7.6,
-   "pub": "2026-11-24",
-   "old": true,
-   "alsoCovered": 1
   }
  ],
- "tookSec": 32.9
+ "tookSec": 46.7
 }

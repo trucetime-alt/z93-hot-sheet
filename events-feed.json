@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-02T04:05:25-05:00",
+ "updated": "2026-12-02T04:32:46-05:00",
  "today": "2026-12-02",
  "horizonDays": 60,
  "horizonEnd": "2027-01-30",
@@ -35,7 +35,7 @@
   },
   "news": 20,
   "flagged": 58,
-  "newSinceYesterday": 28
+  "newSinceYesterday": 27
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 57,
    "file": "concerts.json",
-   "updated": "2026-12-02T04:05:10-05:00"
+   "updated": "2026-12-02T04:32:44-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -91,7 +91,7 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 7,
+    "fetchedThisRun": 0,
     "cached": 151,
     "max": 40
    },
@@ -3776,7 +3776,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-01T04:19:04-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "nx-christmas-holiday-benefit-concert-give-a-little-rock-a-lot",
@@ -6858,5 +6858,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 15.2
+ "tookSec": 1.8
 }
