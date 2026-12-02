@@ -1,71 +1,103 @@
 {
  "version": 1,
- "updated": "2026-12-01T12:57:40-05:00",
- "updatedMs": 1796147860044,
+ "updated": "2026-12-02T04:53:46-05:00",
+ "updatedMs": 1796205226901,
  "games": [
   {
-   "id": "401910062",
-   "league": "nba",
-   "sport": "basketball",
-   "atMs": 1796083200000,
+   "id": "401892831",
+   "league": "nhl",
+   "sport": "hockey",
+   "atMs": 1796169600000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "8",
+    "id": "5",
     "abbr": "DET",
-    "name": "Pistons",
-    "score": "112",
-    "winner": true,
-    "rank": null,
-    "record": "13-7"
-   },
-   "away": {
-    "id": "7",
-    "abbr": "DEN",
-    "name": "Nuggets",
-    "score": "99",
+    "name": "Red Wings",
+    "score": "1",
     "winner": false,
     "rank": null,
-    "record": "11-8"
+    "record": ""
+   },
+   "away": {
+    "id": "3",
+    "abbr": "CGY",
+    "name": "Flames",
+    "score": "3",
+    "winner": true,
+    "rank": null,
+    "record": ""
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nba/game/_/gameId/401910062/nuggets-pistons",
+   "link": "https://www.espn.com/nhl/game/_/gameId/401892831/flames-red-wings",
    "weight": 40,
-   "line": "John Collins scores season-high 33 points and banged-up Pistons beat short-handed Nuggets 112-99"
+   "line": "Flames strike in 36 seconds, close road trip with a 3-1 win over the Red Wings"
   },
   {
-   "id": "401873094",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1796087700000,
+   "id": "401906775",
+   "league": "mens-college-basketball",
+   "sport": "basketball",
+   "atMs": 1796178600000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "27",
-    "abbr": "TB",
-    "name": "Buccaneers",
-    "score": "20",
+    "id": "57",
+    "abbr": "FLA",
+    "name": "Florida",
+    "score": "63",
     "winner": false,
-    "rank": null,
-    "record": "3-8"
+    "rank": 3,
+    "record": "7-2"
    },
    "away": {
-    "id": "29",
-    "abbr": "CAR",
-    "name": "Panthers",
-    "score": "38",
+    "id": "150",
+    "abbr": "DUKE",
+    "name": "Duke",
+    "score": "74",
     "winner": true,
-    "rank": null,
-    "record": "6-5"
+    "rank": 13,
+    "record": "6-2"
    },
    "detroit": false,
    "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873094/panthers-buccaneers",
-   "weight": 15,
-   "line": "Chuba Hubbard runs for 198 yards and 3 touchdowns, leading the Panthers to a 38-20 rout of the Bucs"
+   "note": "SEC/ACC Men's Challenge",
+   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401906775/duke-florida",
+   "weight": 10,
+   "line": "Boozer scores 25, No. 13 Duke takes down No. 3 Florida 74-63"
+  },
+  {
+   "id": "401906870",
+   "league": "mens-college-basketball",
+   "sport": "basketball",
+   "atMs": 1796176800000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "97",
+    "abbr": "LOU",
+    "name": "Louisville",
+    "score": "64",
+    "winner": false,
+    "rank": 7,
+    "record": "7-2"
+   },
+   "away": {
+    "id": "251",
+    "abbr": "TEX",
+    "name": "Texas",
+    "score": "77",
+    "winner": true,
+    "rank": 5,
+    "record": "9-0"
+   },
+   "detroit": false,
+   "postseason": false,
+   "note": "SEC/ACC Men's Challenge",
+   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401906870/texas-louisville",
+   "weight": 10,
+   "line": "Johnson scores 18, No. 5 Texas knocks off No. 7 Louisville 77-64"
   }
  ],
  "local": [

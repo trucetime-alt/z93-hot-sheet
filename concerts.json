@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-02T04:32:44-05:00",
+ "updated": "2026-12-02T04:55:55-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 410,
+ "artistsWatched": 415,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -91,12 +91,8 @@
    }
   },
   "googleNews": {
-   "status": "partial",
-   "count": 49,
-   "errors": [
-    "URLError",
-    "URLError"
-   ]
+   "status": "ok",
+   "count": 104
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -105,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 48
+   "count": 100
   }
  },
  "shows": [
@@ -2682,7 +2678,21 @@
    "ageDays": 3.0,
    "pub": "2026-11-29",
    "old": true
+  },
+  {
+   "title": "KATSEYE announces Detroit makeup concert after called-off LCA show - The Detroit News",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPa3pOTm5SNi1VVFVPUFhvanVpTTZUMS1mWHJTTHdWOUxfeVdlZTViNFRZQUhCbFN3b0VtT3JEcml0Zm9RUnA2aWRNUEY2cVpqaldsRkk3QXZPMTN4VXZndlRJdlRicU5icEZrRWpEOFQ1QURjR0xsQnZLcXhyQXRfMW9XenJXOG5KczdlaTlFSkZWVjE3VG9PLWVKNGY0c0FSWVdQLXh2LVVUVzNYYWl4MXRoQWZ3a0c0OXozYzhhQVdxcTFDOVdCVDM5cVh6VEIyaTh4aENaQ0RwUQ?oc=5",
+   "at": "2026-11-24T17:53:00+00:00",
+   "src": "The Detroit News",
+   "artists": [
+    "KATSEYE"
+   ],
+   "priority": 60,
+   "ageDays": 7.7,
+   "pub": "2026-11-24",
+   "old": true,
+   "alsoCovered": 1
   }
  ],
- "tookSec": 46.7
+ "tookSec": 31.5
 }
