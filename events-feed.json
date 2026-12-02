@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-02T10:41:03-05:00",
+ "updated": "2026-12-02T12:59:47-05:00",
  "today": "2026-12-02",
  "horizonDays": 60,
  "horizonEnd": "2027-01-30",
@@ -14,12 +14,13 @@
   "Community"
  ],
  "counts": {
-  "items": 204,
+  "items": 209,
   "bySource": {
    "z93-giveaways": 9,
-   "northern-express": 172,
+   "northern-express": 175,
    "fillmore": 7,
    "little-river": 3,
+   "glca": 2,
    "alluvion": 9,
    "venue-ical": 1,
    "venue-page": 1,
@@ -29,12 +30,12 @@
   },
   "byType": {
    "Giveaway": 4,
-   "Community": 113,
-   "Concert": 87
+   "Community": 116,
+   "Concert": 89
   },
   "news": 20,
-  "flagged": 56,
-  "newSinceYesterday": 23
+  "flagged": 58,
+  "newSinceYesterday": 26
  },
  "sources": {
   "ticketmaster": {
@@ -43,9 +44,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 55,
+   "count": 57,
    "file": "concerts.json",
-   "updated": "2026-12-02T10:41:01-05:00"
+   "updated": "2026-12-02T12:59:40-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -81,7 +82,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 758,
+    "count": 762,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-02/2027-01-30/"
    },
    "news": {
@@ -90,11 +91,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 151,
+    "fetchedThisRun": 2,
+    "cached": 153,
     "max": 40
    },
-   "calendarSeries": 147
+   "calendarSeries": 150
   }
  },
  "items": [
@@ -2363,6 +2364,37 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-a-christmas-carol-2026-12-05-great-lakes-ce",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "A Christmas Carol",
+   "date": "2026-12-05",
+   "time": "16:00",
+   "where": "Great Lakes Center for the Arts, Bay Harbor",
+   "who": "A Christmas Carol",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.greatlakescfa.org/events/detail/a-christmas-carol-2026",
+   "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/instances/a0FQi000009sIh7MAE",
+   "sources": [
+    "glca"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
+  },
+  {
    "id": "nx-an-afternoon-of-word-play",
    "type": "Community",
    "tag": "stage",
@@ -3081,6 +3113,38 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-good-trouble-assembly",
+   "type": "Community",
+   "tag": "stage",
+   "group": "community",
+   "title": "Good Trouble Assembly",
+   "date": "2026-12-07",
+   "time": "15:30",
+   "where": "Senior Center, TC",
+   "who": "Listed by Northern Express",
+   "why": "Stage and books: something to do up north.",
+   "desc": "The Good Trouble Assembly gathers to demand political accountability & protest authoritarianism. Bring your sign or borrow one.",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/07/good-trouble-assembly/",
+   "moreUrl": "http://www.traverseindivisible.org/good-trouble",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 2,
+    "through": "2026-12-12"
+   },
+   "endDate": "2026-12-12",
+   "firstSeen": "2026-12-02T12:59:47-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T12:59:47-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-santa-reads",
    "type": "Community",
    "tag": "holiday",
@@ -3453,6 +3517,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-good-trouble-assembly",
+   "type": "Community",
+   "tag": "stage",
+   "group": "community",
+   "title": "Good Trouble Assembly",
+   "date": "2026-12-10",
+   "time": "12:00",
+   "where": "Corner of College & Fair streets, TC",
+   "who": "Listed by Northern Express",
+   "why": "Stage and books: something to do up north.",
+   "desc": "The Good Trouble Assembly gathers to demand political accountability & protest authoritarianism. Bring your sign or borrow one.",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/10/good-trouble-assembly-1/",
+   "moreUrl": "http://www.traverseindivisible.org/good-trouble",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-02T12:59:47-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T12:59:47-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-author-talk-with-karen-mulvahill",
    "type": "Community",
    "tag": "stage",
@@ -3682,6 +3773,37 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-messiah-by-candlelight-2026-12-10-great-lakes-ce",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Messiah by Candlelight",
+   "date": "2026-12-10",
+   "time": "",
+   "where": "Great Lakes Center for the Arts, Bay Harbor",
+   "who": "Messiah by Candlelight",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.greatlakescfa.org/events/detail/messiah-by-candlelight-2026",
+   "ticketUrl": "https://glcorchestra.ludus.com/show_page.php?show_id=200530183",
+   "sources": [
+    "glca"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
   },
   {
    "id": "cw-2026-michigan-thespian-festival-2026-12-11-lansing",
@@ -4521,6 +4643,33 @@
    "firstSeen": "2026-12-01T13:01:45-05:00",
    "newSinceYesterday": true,
    "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-holiday-open-house",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Holiday Open House",
+   "date": "2026-12-12",
+   "time": "16:00",
+   "where": "Reynolds Jonkhoff Funeral Home, TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "The Perry Hannah Home, now the Reynolds Jonkhoff Funeral Home, will be decorated for the holidays with 36 Christmas trees, recently gifted Hannah family photos, music, floral arrangements, snowbabies & more. Guests are invited to bring a Toy for Tots or Father Fred food pantry items.",
+   "category": "Entertainment",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/holiday-open-house-16/",
+   "moreUrl": "http://www.reynolds-jonkhoff.com",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-02T12:59:47-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T12:59:47-05:00",
    "onSaleSoon": false
   },
   {
@@ -5759,7 +5908,7 @@
    "region": "Detroit",
    "onSale": "",
    "onSaleSoon": false,
-   "announcedAt": "2026-11-29T08:52:26+00:00",
+   "announcedAt": "",
    "inRotation": true,
    "kind": "ticketed",
    "flags": [
@@ -6470,6 +6619,15 @@
    "url": "https://www.northernexpress.com/calendar/derek-boik-46/"
   },
   {
+   "id": "cw-a-christmas-carol-2026-12-05-great-lakes-ce",
+   "title": "A Christmas Carol",
+   "date": "2026-12-05",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.greatlakescfa.org/events/detail/a-christmas-carol-2026"
+  },
+  {
    "id": "cw-chris-calleja-2026-12-05-brandy-s-harbo",
    "title": "Chris Calleja",
    "date": "2026-12-05",
@@ -6567,6 +6725,15 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/2026/12/09/cheboygan-area-schools-holiday-choir-concert/"
+  },
+  {
+   "id": "cw-messiah-by-candlelight-2026-12-10-great-lakes-ce",
+   "title": "Messiah by Candlelight",
+   "date": "2026-12-10",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.greatlakescfa.org/events/detail/messiah-by-candlelight-2026"
   },
   {
    "id": "cw-2026-michigan-thespian-festival-2026-12-11-lansing",
@@ -6777,5 +6944,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 2.5
+ "tookSec": 6.2
 }
