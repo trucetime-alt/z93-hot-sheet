@@ -1,0 +1,1459 @@
+{
+ "weather": {
+  "temp": "30°",
+  "cond": "Mostly Cloudy",
+  "advisory": "No advisories",
+  "traffic": "W. Long Lake Rd tree trimming crews out; S. Airport flagger",
+  "high": "50°",
+  "low": "41°",
+  "tonight": "Mostly Cloudy",
+  "updated": "2026-12-02T04:02-05:00",
+  "source": [
+   "https://api.weather.gov/stations/KTVC/observations/latest",
+   "https://api.weather.gov/gridpoints/APX/30,46/forecast",
+   "https://api.weather.gov/alerts/active?zone=MIZ026"
+  ],
+  "advisory_detail": {
+   "active": false
+  },
+  "today": "Partly Sunny",
+  "icon": "cloudy",
+  "week": [
+   {
+    "day": "Tonight",
+    "date": "2026-12-02",
+    "high": null,
+    "low": 30,
+    "short": "Mostly Cloudy",
+    "icon": "cloudy",
+    "pop": 0
+   },
+   {
+    "day": "Wed",
+    "date": "2026-12-02",
+    "high": 50,
+    "low": 41,
+    "short": "Partly Sunny",
+    "icon": "partly",
+    "pop": 3
+   },
+   {
+    "day": "Thu",
+    "date": "2026-12-03",
+    "high": 52,
+    "low": 39,
+    "short": "Mostly Cloudy",
+    "icon": "cloudy",
+    "pop": 4
+   },
+   {
+    "day": "Fri",
+    "date": "2026-12-04",
+    "high": 51,
+    "low": 42,
+    "short": "Rain Showers",
+    "icon": "rain",
+    "pop": 99
+   },
+   {
+    "day": "Sat",
+    "date": "2026-12-05",
+    "high": 48,
+    "low": 35,
+    "short": "Mostly Cloudy",
+    "icon": "cloudy",
+    "pop": 5
+   },
+   {
+    "day": "Sun",
+    "date": "2026-12-06",
+    "high": 46,
+    "low": 34,
+    "short": "Chance Rain Showers",
+    "icon": "rain",
+    "pop": 44
+   },
+   {
+    "day": "Mon",
+    "date": "2026-12-07",
+    "high": 41,
+    "low": 29,
+    "short": "Slight Chance Rain And Snow Showers",
+    "icon": "mix",
+    "pop": 31
+   }
+  ],
+  "hourly": [
+   {
+    "t": "4 AM",
+    "temp": 31
+   },
+   {
+    "t": "5 AM",
+    "temp": 32
+   },
+   {
+    "t": "6 AM",
+    "temp": 33
+   },
+   {
+    "t": "7 AM",
+    "temp": 34
+   },
+   {
+    "t": "8 AM",
+    "temp": 35
+   },
+   {
+    "t": "9 AM",
+    "temp": 37
+   },
+   {
+    "t": "10 AM",
+    "temp": 39
+   },
+   {
+    "t": "11 AM",
+    "temp": 42
+   },
+   {
+    "t": "12 PM",
+    "temp": 45
+   },
+   {
+    "t": "1 PM",
+    "temp": 48
+   },
+   {
+    "t": "2 PM",
+    "temp": 50
+   },
+   {
+    "t": "3 PM",
+    "temp": 50
+   },
+   {
+    "t": "4 PM",
+    "temp": 50
+   },
+   {
+    "t": "5 PM",
+    "temp": 48
+   },
+   {
+    "t": "6 PM",
+    "temp": 46
+   },
+   {
+    "t": "7 PM",
+    "temp": 44
+   },
+   {
+    "t": "8 PM",
+    "temp": 43
+   },
+   {
+    "t": "9 PM",
+    "temp": 42
+   },
+   {
+    "t": "10 PM",
+    "temp": 42
+   }
+  ],
+  "wind": "S 5-10 mph (TC) · Bay S 15-25 kt",
+  "waves": "Bay 2 ft or less · Lake MI 2-4 ft (up to ~6), Small Craft Advisory 1 PM-7 AM Thu"
+ },
+ "promo-dance-party": {
+  "id": "promo-dance-party",
+  "title": "PROMO READ: 90s, 2K & TODAY DANCE PARTY",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: 90s, 2K & TODAY DANCE PARTY<br>📣 STATION READ (once per shift): \"Join AJ for the 90s, 2K and Today Dance Party at The Pub and North Bar every Saturday night! It's a double shot of dance with bangers from the 90s and 2000s at The Pub and today's hits at North Bar! Two bars, two vibes! One amazing Saturday night! It's Traverse City's hottest dance party, every Saturday night! Don't miss it!\"<br>🔁 LINER (optional): \"The songs you grew up with... and the songs you're obsessed with RIGHT NOW! Every Saturday at The Pub and North Bar!\"<br>🔁 LINER (optional): \"One night. Two bars. Zero excuses to stay home! It's the 90s, 2k & Today Dance Party!\"",
+  "notes": "Station read verbatim from station-hot-sheet-2026-11-23.txt (kill 12/31). Liners from promos/dance-party.md. Monday: no 'this Saturday' push (Fri/Sat only). Kill 12/31.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "c58c3ee6ca1b",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "promo-secret-santa": {
+  "id": "promo-secret-santa",
+  "title": "PROMO READ: Z93 SECRET SANTA",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: Z93 SECRET SANTA<br>📣 STATION READ (once per shift): \"Be a Secret Santa to somebody this Christmas by signing them up to win some amazing gifts from our merchant partners. Over a thousand dollars in prizes are up for grabs. Head over to Z93 Hits dot com and nominate somebody today!\"",
+  "notes": "Station read from station-hot-sheet-2026-11-23.txt (kill 12/10). Kill 12/10.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "bd41f27e0e20",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "promo-teacher": {
+  "id": "promo-teacher",
+  "title": "PROMO READ: Z93 TEACHER OF THE MONTH",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: Z93 TEACHER OF THE MONTH<br>📣 STATION READ (once per shift): \"Know a teacher who deserves recognition? Nominate them for the Z93 Teacher of the Month award at Z93 Hits dot com. Each month we'll choose a winner, highlight them on the air and award them with a prize package. We'll announce a winner on the third Thursday of each month.\"",
+  "notes": "Station read from station-hot-sheet-2026-11-23.txt (kill TBD).",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "27b82c05f637",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "promo-kurtz": {
+  "id": "promo-kurtz",
+  "title": "PROMO READ: KURTZ CAR STEREO 93-MINUTE PLAYLIST",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: KURTZ CAR STEREO 93-MINUTE PLAYLIST<br>📣 STATION READ (once per shift): \"Tune in and turn it up with Kurtz Car Stereo and Z93's 93-minute commercial-free playlist at 10:20, 2:20 and 6:20 every weekday.\"",
+  "notes": "Station read from station-hot-sheet-2026-11-23.txt (kill 12/31).",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "a7487be2d692",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "vibe": {
+  "id": "vibe",
+  "title": "Vibe Check",
+  "category": "5AM",
+  "type": "text",
+  "content": "SLOW JAM: LIFEHOUSE, \"YOU AND ME\" (2005)<br>• STAT: Top five on the Billboard Hot 100, certified gold by May 2005, and the No. 1 song on Billboard's list of the top Adult Pop Songs from 1996-2011.<br>• STORY: Jason Wade wrote it with producer Jude Cole, and they recorded it in John Alagia's house in Easton, Maryland, with the mixing board in the living room and the organ in the kitchen. Critics called it a tender, stripped-down love ballad, and it became a go-to wedding song, so much that they released an extended wedding version that July. It's soft, slow and warm, right for a mild, quiet December morning.<br>➜ TAKE: Fifty degrees in December and a slow song. Nobody tell winter we're enjoying this.<br>➜ BAIT: Text 231-929-4487: what was YOUR wedding song, or the one you'd pick now?<br>😂 JOKES: They recorded it with the organ in the kitchen. That's the most relatable recording studio ever. Mine has a treadmill holding laundry. / Every wedding from 2005 to 2009 played this song. Every single one. I DJ'd half of them.<br>🔗 You and Me (Lifehouse song) (Wikipedia, citing Billboard, RIAA, MTV): https://en.wikipedia.org/wiki/You_and_Me_(Lifehouse_song)<br><br>🚗 DRIVE TEASE: Mostly sunny and 33 to 34 degrees from 6 to 7 AM, light south wind around 5 mph (NWS hourly). Freezing early, then up to about 50 by 2 PM.<br><br>📅 THIS DAY: DEC. 2, 1993: SPACE SHUTTLE ENDEAVOUR LAUNCHES TO FIX HUBBLE<br>• On Dec. 2, 1993, Space Shuttle Endeavour launched on STS-61, the first mission to service the Hubble Space Telescope. Hubble had gone up in 1990 with a flawed mirror that made its pictures blurry. Over five back-to-back spacewalks totaling 35 and a half hours, astronauts installed corrective optics that NASA compares to eyeglasses, and brought Hubble's view into focus.<br>➜ TAKE: NASA flew up and gave a telescope a pair of glasses. And I still can't find my readers on top of my head.<br>😂 JOKES: Five spacewalks to fix one mirror. I've done fewer to fix my garage door opener. / Hubble needed glasses at three years old. Same as me in second grade, and nobody flew a shuttle out for me.<br>⚠️ FLAG: Clean.<br>🔗 Hubble Servicing Mission 1 (NASA): https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/<br><br>💡 FUN FACT: MICHAEL CAINE GOT HIS NAME FROM A MOVIE POSTER<br>• Michael Caine was born Maurice Micklewhite in South London. When he found out there was already an actor named Michael Scott working in the West End, he picked a new name off a poster for The Caine Mutiny, starring his idol Humphrey Bogart. In 2016 he finally changed it legally, because he was tired of handing over a passport that said Maurice Micklewhite at the airport.<br>➜ TAKE: If I'd picked my name off a poster, I'd be AJ Jurassic Park.<br>😂 JOKES: He named himself after a Bogart movie poster. Good thing he didn't walk past one for Ishtar. / Michael Caine changed his legal name in 2016 because of airport lines. That's the most relatable celebrity move ever.<br>⚠️ FLAG: Clean. Gentle; he died Tuesday.<br>🔗 Sir Michael Caine: Extraordinary life of an icon of British cinema (BBC News): https://www.bbc.com/news/articles/cqqnkze7xzwo<br><br>🌊 WIND & WAVES: Small Craft Advisory on the Lake Michigan side 1 PM today to 7 AM Thursday (gusts to 25 kt, waves up to ~6 ft). The bay stays 2 ft or less.<br><br>🎉 NATIONAL DAYS (Wed Dec 2; verified National Day Calendar + Days of the Year, ~3:55 AM ET)<br>• National Package Protection Day (National Day Calendar): Today's supercut theme. Seinfeld's Newman: 'When you control the mail, you control information.' Ace Ventura's 'I have a package for you.' Office bit + FB 3B.<br>• National Fritters Day (National Day Calendar + Days of the Year): Apple fritter vs. the glazed donut: which one wins the gas-station case? Call-in.<br>• National Special Education Day (National Day Calendar): Shout out special ed teachers and aides; ties to Teacher of the Month nominations. No bit.<br>• Global Make It More Day (National Day Calendar): 'Make it more' for the person in front of you: tip a little more, wave a little longer.<br>• National Mutt Day (Days of the Year): Ken Davis 'that's not a dog' bit (c03). Call-in: what's your mutt's best guess breed mix?<br>• Play Basketball Day (Days of the Year): Space Jam's 'Come on and slam' (Quad City DJ's). HS hoops season just tipped off Up North.<br>• Business of Popping Corn Day (Days of the Year): Charles Cretors built the popcorn machine business in 1885 (Days of the Year). Movie-theater butter vs. microwave.<br>• World Computer Literacy Day (Days of the Year): 'Have you tried turning it off and on again?' (The IT Crowd; used Nov 30 supercut, so talk only, no audio).<br>• National Build Joy Day (Days of the Year): Light mention.<br>• International Day for the Abolition of Slavery (UN): Acknowledge respectfully only; no bits.<br>👀 LOOK-AHEAD<br>• THU DEC 3: Make a Gift Day, National Green Bean Casserole Day, Let's Hug Day (Days of the Year, from Tuesday's check). Downtown TC Ladies' Night.<br>• FRI DEC 4: National Cookie Day is widely listed; Candle Day, National Dice Day (Days of the Year, from Tuesday's check). Hanukkah begins at sundown. Off the Charts day.<br>• SAT DEC 5: Boyne Valley Zonta Festival of Trees 4-6 PM; Dance Party at North Bar + The Pub.",
+  "notes": "Slow jam, drive tease, This Day, Fun Fact, national days + look-ahead.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-vibe-01",
+    "title": "SLOW JAM: You and Me",
+    "body": "SLOW JAM: You and Me<br>• Jason Wade wrote it with producer Jude Cole, and they recorded it in John Alagia's house in Easton, Maryland, with the mixing board in the living room and the organ in the kitchen. Critics called it a tender, stripped-down love ballad, and it became a go-to wedding song, so much that they released an extended wedding version that July. It's soft, slow and warm, right for a mild, quiet December morning.<br>➜ TAKE: Fifty degrees in December and a slow song. Nobody tell winter we're enjoying this.<br>➜ BAIT: Text 231-929-4487: what was YOUR wedding song, or the one you'd pick now?<br>😂 JOKES: They recorded it with the organ in the kitchen. That's the most relatable recording studio ever. Mine has a treadmill holding laundry. / Every wedding from 2005 to 2009 played this song. Every single one. I DJ'd half of them.<br>🔗 You and Me (Lifehouse song) (Wikipedia, citing Billboard, RIAA, MTV): https://en.wikipedia.org/wiki/You_and_Me_(Lifehouse_song)",
+    "recap": "",
+    "article_url": "https://en.wikipedia.org/wiki/You_and_Me_(Lifehouse_song)",
+    "article_title": "You and Me (Lifehouse song) (Wikipedia, citing Billboard, RIAA, MTV)",
+    "jokes": [
+     "They recorded it with the organ in the kitchen. That's the most relatable recording studio ever. Mine has a treadmill holding laundry.",
+     "Every wedding from 2005 to 2009 played this song. Every single one. I DJ'd half of them."
+    ],
+    "description": "SLOW JAM: You and Me • Jason Wade wrote it with producer Jude Cole, and they recorded it in John Alagia's house in Easton, Maryland, with the mixing board in the living room and the organ in the kitchen. Critics called it a tender, stripped-down love ballad, and it became a go-to wedding song, so much that they released an extended wedding version that July. It's soft, slow and warm, right for a mild, quiet December morning. ➜ TAKE: Fifty degrees in December and a slow song. Nobody tell winter we're enjoying this. ➜ BAIT: Text 231-929-4487: what was YOUR wedding song, or the one you'd pick now",
+    "summary": "SLOW JAM: You and Me • Jason Wade wrote it with producer Jude Cole, and they recorded it in John Alagia's house in Easton, Maryland, with the mixing board in the living room and the organ in the kitchen. Critics called it a tender, stripped-down love ballad, and it became a go-to wedding song, so mu",
+    "rank": 1,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-02-vibe-02",
+    "title": "DEC. 2, 1993: SPACE SHUTTLE ENDEAVOUR LAUNCHES TO FIX HUBBLE",
+    "body": "DEC. 2, 1993: SPACE SHUTTLE ENDEAVOUR LAUNCHES TO FIX HUBBLE<br>• On Dec. 2, 1993, Space Shuttle Endeavour launched on STS-61, the first mission to service the Hubble Space Telescope. Hubble had gone up in 1990 with a flawed mirror that made its pictures blurry. Over five back-to-back spacewalks totaling 35 and a half hours, astronauts installed corrective optics that NASA compares to eyeglasses, and brought Hubble's view into focus.<br>➜ TAKE: NASA flew up and gave a telescope a pair of glasses. And I still can't find my readers on top of my head.<br>😂 JOKES: Five spacewalks to fix one mirror. I've done fewer to fix my garage door opener. / Hubble needed glasses at three years old. Same as me in second grade, and nobody flew a shuttle out for me.<br>⚠️ FLAG: Clean.<br>🔗 Hubble Servicing Mission 1 (NASA): https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+    "recap": "",
+    "article_url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+    "article_title": "Hubble Servicing Mission 1 (NASA)",
+    "jokes": [
+     "Five spacewalks to fix one mirror. I've done fewer to fix my garage door opener.",
+     "Hubble needed glasses at three years old. Same as me in second grade, and nobody flew a shuttle out for me."
+    ],
+    "description": "DEC. 2, 1993: SPACE SHUTTLE ENDEAVOUR LAUNCHES TO FIX HUBBLE • On Dec. 2, 1993, Space Shuttle Endeavour launched on STS-61, the first mission to service the Hubble Space Telescope. Hubble had gone up in 1990 with a flawed mirror that made its pictures blurry. Over five back-to-back spacewalks totaling 35 and a half hours, astronauts installed corrective optics that NASA compares to eyeglasses, and brought Hubble's view into focus. ➜ TAKE: NASA flew up and gave a telescope a pair of glasses. And I still can't find my readers on top of my head. 😂 JOKES: Five spacewalks to fix one mirror. I've do",
+    "summary": "DEC. 2, 1993: SPACE SHUTTLE ENDEAVOUR LAUNCHES TO FIX HUBBLE • On Dec. 2, 1993, Space Shuttle Endeavour launched on STS-61, the first mission to service the Hubble Space Telescope. Hubble had gone up in 1990 with a flawed mirror that made its pictures blurry. Over five back-to-back spacewalks totali",
+    "rank": 2,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-vibe-03",
+    "title": "MICHAEL CAINE GOT HIS NAME FROM A MOVIE POSTER",
+    "body": "MICHAEL CAINE GOT HIS NAME FROM A MOVIE POSTER<br>• Michael Caine was born Maurice Micklewhite in South London. When he found out there was already an actor named Michael Scott working in the West End, he picked a new name off a poster for The Caine Mutiny, starring his idol Humphrey Bogart. In 2016 he finally changed it legally, because he was tired of handing over a passport that said Maurice Micklewhite at the airport.<br>➜ TAKE: If I'd picked my name off a poster, I'd be AJ Jurassic Park.<br>😂 JOKES: He named himself after a Bogart movie poster. Good thing he didn't walk past one for Ishtar. / Michael Caine changed his legal name in 2016 because of airport lines. That's the most relatable celebrity move ever.<br>⚠️ FLAG: Clean. Gentle; he died Tuesday.<br>🔗 Sir Michael Caine: Extraordinary life of an icon of British cinema (BBC News): https://www.bbc.com/news/articles/cqqnkze7xzwo",
+    "recap": "",
+    "article_url": "https://www.bbc.com/news/articles/cqqnkze7xzwo",
+    "article_title": "Sir Michael Caine: Extraordinary life of an icon of British cinema (BBC News)",
+    "jokes": [
+     "He named himself after a Bogart movie poster. Good thing he didn't walk past one for Ishtar.",
+     "Michael Caine changed his legal name in 2016 because of airport lines. That's the most relatable celebrity move ever."
+    ],
+    "description": "MICHAEL CAINE GOT HIS NAME FROM A MOVIE POSTER • Michael Caine was born Maurice Micklewhite in South London. When he found out there was already an actor named Michael Scott working in the West End, he picked a new name off a poster for The Caine Mutiny, starring his idol Humphrey Bogart. In 2016 he finally changed it legally, because he was tired of handing over a passport that said Maurice Micklewhite at the airport. ➜ TAKE: If I'd picked my name off a poster, I'd be AJ Jurassic Park. 😂 JOKES: He named himself after a Bogart movie poster. Good thing he didn't walk past one for Ishtar. / Mich",
+    "summary": "MICHAEL CAINE GOT HIS NAME FROM A MOVIE POSTER • Michael Caine was born Maurice Micklewhite in South London. When he found out there was already an actor named Michael Scott working in the West End, he picked a new name off a poster for The Caine Mutiny, starring his idol Humphrey Bogart. In 2016 he",
+    "rank": 3,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-02-vibe-04",
+    "title": "NATIONAL DAYS",
+    "body": "• National Package Protection Day (National Day Calendar): Today's supercut theme. Seinfeld's Newman: 'When you control the mail, you control information.' Ace Ventura's 'I have a package for you.' Office bit + FB 3B.<br>• National Fritters Day (National Day Calendar + Days of the Year): Apple fritter vs. the glazed donut: which one wins the gas-station case? Call-in.<br>• National Special Education Day (National Day Calendar): Shout out special ed teachers and aides; ties to Teacher of the Month nominations. No bit.<br>• Global Make It More Day (National Day Calendar): 'Make it more' for the person in front of you: tip a little more, wave a little longer.<br>• National Mutt Day (Days of the Year): Ken Davis 'that's not a dog' bit (c03). Call-in: what's your mutt's best guess breed mix?<br>• Play Basketball Day (Days of the Year): Space Jam's 'Come on and slam' (Quad City DJ's). HS hoops season just tipped off Up North.<br>• Business of Popping Corn Day (Days of the Year): Charles Cretors built the popcorn machine business in 1885 (Days of the Year). Movie-theater butter vs. microwave.<br>• World Computer Literacy Day (Days of the Year): 'Have you tried turning it off and on again?' (The IT Crowd; used Nov 30 supercut, so talk only, no audio).<br>• National Build Joy Day (Days of the Year): Light mention.<br>• International Day for the Abolition of Slavery (UN): Acknowledge respectfully only; no bits.",
+    "recap": "We ran through today's national days, led by National Package Protection Day.",
+    "article_url": "https://nationaldaycalendar.com/what-day-is-it",
+    "article_title": "What Day Is It (National Day Calendar); Days of the Year Dec 2",
+    "jokes": [],
+    "description": "• National Package Protection Day (National Day Calendar): Today's supercut theme. Seinfeld's Newman: 'When you control the mail, you control information.' Ace Ventura's 'I have a package for you.' Office bit + FB 3B. • National Fritters Day (National Day Calendar + Days of the Year): Apple fritter vs. the glazed donut: which one wins the gas-station case? Call-in. • National Special Education Day (National Day Calendar): Shout out special ed teachers and aides; ties to Teacher of the Month nominations. No bit. • Global Make It More Day (National Day Calendar): 'Make it more' for the person in",
+    "summary": "We ran through today's national days, led by National Package Protection Day.",
+    "rank": 4,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://en.wikipedia.org/wiki/You_and_Me_(Lifehouse_song)",
+  "article_title": "You and Me (Lifehouse song) (Wikipedia, citing Billboard, RIAA, MTV)",
+  "jokes": [
+   "They recorded it with the organ in the kitchen. That's the most relatable recording studio ever. Mine has a treadmill holding laundry.",
+   "Every wedding from 2005 to 2009 played this song. Every single one. I DJ'd half of them."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "0dff9652c092",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "mood": {
+  "id": "mood",
+  "title": "Mood Boost",
+  "category": "6AM",
+  "type": "text",
+  "content": "MOOD BOOST: JACK JOHNSON, \"UPSIDE DOWN\" (2006)<br>• STAT: No. 38 on the Billboard Hot 100 (his only US top-40 hit until 2010), No. 1 on Billboard's Adult Alternative chart, and certified Platinum in the US.<br>• STORY: Johnson wrote it for the 2006 Curious George movie, and it's the first track on the soundtrack Sing-A-Longs and Lullabies for the Film Curious George, out the same month the film hit theaters. It's three minutes of barefoot acoustic sunshine. A 50-degree December day in Northern Michigan is about as close to surf weather as we get.<br>➜ TAKE: High near 50 on Dec. 2. Today we're all Jack Johnson. Leave the parka in the closet.<br>➜ BAIT: Text 231-929-4487: what's the song that makes you feel like summer no matter the month?<br>😂 JOKES: Jack Johnson wrote this for a cartoon monkey and it's still more chill than I've been since 2006. / This song is so laid back it's technically still on the way to the studio.<br>⚠️ FLAG: Clean.<br>🔗 Upside Down (Jack Johnson song) (Wikipedia, citing Billboard, RIAA): https://en.wikipedia.org/wiki/Upside_Down_(Jack_Johnson_song)<br>🔊 No clip pairing; laid-back pick for a gray morning.",
+  "notes": "Laid-back 2000s pick (Truce's taste lane).",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-mood-01",
+    "title": "MOOD BOOST: Upside Down",
+    "body": "MOOD BOOST: JACK JOHNSON, \"UPSIDE DOWN\" (2006)<br>• STAT: No. 38 on the Billboard Hot 100 (his only US top-40 hit until 2010), No. 1 on Billboard's Adult Alternative chart, and certified Platinum in the US.<br>• STORY: Johnson wrote it for the 2006 Curious George movie, and it's the first track on the soundtrack Sing-A-Longs and Lullabies for the Film Curious George, out the same month the film hit theaters. It's three minutes of barefoot acoustic sunshine. A 50-degree December day in Northern Michigan is about as close to surf weather as we get.<br>➜ TAKE: High near 50 on Dec. 2. Today we're all Jack Johnson. Leave the parka in the closet.<br>➜ BAIT: Text 231-929-4487: what's the song that makes you feel like summer no matter the month?<br>😂 JOKES: Jack Johnson wrote this for a cartoon monkey and it's still more chill than I've been since 2006. / This song is so laid back it's technically still on the way to the studio.<br>⚠️ FLAG: Clean.<br>🔗 Upside Down (Jack Johnson song) (Wikipedia, citing Billboard, RIAA): https://en.wikipedia.org/wiki/Upside_Down_(Jack_Johnson_song)<br>🔊 No clip pairing; laid-back pick for a gray morning.",
+    "recap": "We played Jack Johnson's 'Upside Down' for a 50-degree December morning.",
+    "article_url": "https://en.wikipedia.org/wiki/Upside_Down_(Jack_Johnson_song)",
+    "article_title": "Upside Down (Jack Johnson song) (Wikipedia, citing Billboard, RIAA)",
+    "jokes": [
+     "Jack Johnson wrote this for a cartoon monkey and it's still more chill than I've been since 2006.",
+     "This song is so laid back it's technically still on the way to the studio."
+    ],
+    "description": "MOOD BOOST: JACK JOHNSON, \"UPSIDE DOWN\" (2006) • STAT: No. 38 on the Billboard Hot 100 (his only US top-40 hit until 2010), No. 1 on Billboard's Adult Alternative chart, and certified Platinum in the US. • STORY: Johnson wrote it for the 2006 Curious George movie, and it's the first track on the soundtrack Sing-A-Longs and Lullabies for the Film Curious George, out the same month the film hit theaters. It's three minutes of barefoot acoustic sunshine. A 50-degree December day in Northern Michigan is about as close to surf weather as we get. ➜ TAKE: High near 50 on Dec. 2. Today we're all Jack ",
+    "summary": "We played Jack Johnson's 'Upside Down' for a 50-degree December morning.",
+    "rank": 1,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://en.wikipedia.org/wiki/Upside_Down_(Jack_Johnson_song)",
+  "article_title": "Upside Down (Jack Johnson song) (Wikipedia, citing Billboard, RIAA)",
+  "jokes": [
+   "Jack Johnson wrote this for a cartoon monkey and it's still more chill than I've been since 2006.",
+   "This song is so laid back it's technically still on the way to the studio."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "b1aff4c3826e",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "buzz": {
+  "id": "buzz",
+  "title": "Daily Buzz",
+  "category": "7AM",
+  "type": "text",
+  "content": "⭐ WINNIE THE MOOSE IS HOME!<br>• Good news out of Northport: Winnie, the eight-foot fiberglass moose taken from S&J Landscaping on Sunday afternoon, is back home. The owners had asked whoever took him to bring him back or pay for him. UpNorthLive reports a tip led investigators to the moose, and he's been returned to his rightful owner. The business says it won't be filing criminal charges.<br>• Yesterday we put out the APB. Today, case closed, no charges, and Winnie's back on his spot just in time for the holidays.<br>• WHO: S&J Landscaping, Northport. WHAT: Stolen 8-foot fiberglass moose returned after a tip. WHERE: Northport, Leelanau County. WHY IT MATTERS: It was the most Up North whodunit of the year, and it got a happy ending.<br>• NOTE: Follow-up to Tuesday's top Buzz story.<br>➜ TAKE: Winnie went missing Sunday and came home Tuesday. That's the shortest moose vacation in Michigan history.<br>➜ BAIT: Text 231-929-4487: what's the most random thing you've ever 'borrowed' and given back?<br>😂 JOKES: Winnie's home, no charges filed. Somebody in Leelanau County just had the most awkward drop-off of their life. / He's back on his spot like nothing happened. Classic teenager move. Out all weekend, no explanation.<br>⚠️ FLAG: No names; business says no charges. Keep it light.<br>🔗 Missing 8-foot moose returns to its home in Northport (UpNorthLive): https://upnorthlive.com/news/local/missing-8-foot-moose-returns-to-its-home-in-northport<br>🕒 Published Tue Dec 1, 3:23 PM ET · checked 2026-12-02 ~4 AM ET<br><br>TWO HOURS ON THE BUS, EACH WAY<br>• Some Northern Michigan kids spend up to two hours on the school bus before the bell even rings. At Kalkaska Public Schools, about 600 students ride every day, and some routes run 50 miles just to get kids to school. Transportation director David Berg says the district just filled its driver shortage this week, but rural routes won't get shorter, because running buses at half capacity isn't affordable. McLaren Northern's Megan Smith says that kind of ride can cut into sleep and hurt focus, memory and test-taking.<br>• It's not just Kalkaska. Berg says other rural districts are in the same boat: 'If you drive down enough roads, you'll add up to 50 miles.'<br>• WHO: Kalkaska Public Schools; David Berg; McLaren Northern's Megan Smith. WHAT: Long rural bus routes, up to two hours. WHERE: Kalkaska County and rural Northern Michigan. WHY IT MATTERS: That's a four-hour round trip for some kids, and parents feel it at 6 AM.<br>➜ TAKE: Some kids up here put in a full commute before first hour. That's a CDL-level commitment at age eight.<br>➜ BAIT: Text 231-929-4487: how long was YOUR bus ride as a kid, and what did you do to survive it?<br>😂 JOKES: Two hours on the bus. By the time they get to school, half the kids have finished their homework and the other half have finished their lunch. / Back-of-the-bus kids on a 50-mile route have basically formed their own government.<br>🔗 Long bus rides leave some northern Michigan students on the road for hours (UpNorthLive): https://upnorthlive.com/news/local/long-bus-rides-leave-some-northern-michigan-students-on-the-road-for-hours-kalkaska-county<br>🕒 Published Tue Dec 1 (UpNorthLive, ~12 hours before build) · checked 2026-12-02 ~4 AM ET<br><br>OLD MISSION NEIGHBORHOOD: 'TWO YEARS IS LONG ENOUGH'<br>• A new 32-home neighborhood called Walnut Grove, off Center Road on the south end of Old Mission Peninsula, could get a green light from Peninsula Township planners at a special Dec. 17 meeting. The developers say they've worked with three different township planning directors since 2024 and redesigned the plan five times, at a cost in the hundreds of thousands of dollars. They're offering a public trail connector, a park and parking through the nearly 24-acre site under a planned unit development. If it stalls again, they say they'll switch to building 29 lots by right, which would drop the trail and park.<br>• The entrance alone changed several times: two entrances, then one, then back to two. Neighbors worry about a semi-blind curve on Center Road, which is MDOT's road.<br>• WHO: Walnut Grove Partners (Michael Orden), Peninsula Township Planning Commission. WHAT: 32-unit PUD up for review Dec. 17. WHERE: 6683 Center Rd, across from Port Mission Rd, Old Mission Peninsula. WHY IT MATTERS: It's a test of how hard it is to build housing up here, and Old Mission has strong opinions.<br>➜ TAKE: Two entrances, then one, then two again. That's not a site plan, that's me deciding where the couch goes.<br>➜ BAIT: Text 231-929-4487: what's the longest you've ever waited on a permit, a contractor or an HOA?<br>😂 JOKES: Three planning directors in two years. The developers have had more bosses than a summer intern at a cherry stand. / They redid the plans five times. My wife only made me move the Christmas tree three.<br>⚠️ FLAG: Development story: stick to the facts; don't take sides on approval.<br>🔗 Old Mission Development Headed Toward Potential Approval (The Ticker): https://www.traverseticker.com/news/old-mission-development-headed-toward-potential-approval/<br>🕒 Published Wed Dec 2 (The Ticker, Beth Milligan) · checked 2026-12-02 ~4 AM ET<br><br>BOYNE'S NEW ZONTA CLUB THROWS ITS FIRST FESTIVAL OF TREES<br>• A new women's group, the Boyne Valley Zonta Club, is launching in Charlevoix County, the first Zonta group for the area. Its first event is a Holiday Festival of Trees this Saturday, Dec. 5, from 4 to 6 PM at the Veterans Park pavilion in Boyne City. Trustee Jenny Clasman says 26 businesses across Boyne City, Boyne Falls and East Jordan decorated trees for the auction. The event is free, bidding starts at $20, and you're encouraged to bring an unopened board game for local families.<br>• Any tree that doesn't sell goes to the Women's Resource Center for families in crisis, so every tree finds a home either way.<br>• WHO: Boyne Valley Zonta Club; trustee Jenny Clasman. WHAT: First Holiday Festival of Trees; free; silent auction from $20. WHERE: Veterans Park pavilion, Boyne City; Sat Dec 5, 4-6 PM. WHY IT MATTERS: A brand-new group helping women and girls Up North, with a cheap way to land a decorated tree.<br>➜ TAKE: A fully decorated Christmas tree starting at twenty bucks? I spend that on replacement bulbs.<br>➜ BAIT: Text 231-929-4487: what's the best board game to donate, and which one starts fights at your house?<br>😂 JOKES: Bring a board game to donate. Just not Monopoly. Nobody needs that kind of conflict during the holidays. / Silent auction closes at 5:45 sharp, which means one guy in Boyne is going to be sprinting across the pavilion at 5:44.<br>⚠️ FLAG: Time, place, $20 bids and board-game ask from UpNorthLive + the club's AllEvents listing. Unsold trees to Women's Resource Center per club listing.<br>🔗 New Boyne Valley Zonta Group launches in Charlevoix County with first holiday event (UpNorthLive): https://upnorthlive.com/news/local/new-boyne-valley-zonta-group-launches-in-charlevoix-county-with-first-holiday-event<br>🕒 Published Tue Dec 1, 5:32 PM ET · checked 2026-12-02 ~4 AM ET<br><br>WHY MICHIGAN GAS COSTS MORE THAN THE NEIGHBORS<br>• If you drove out of state for Thanksgiving, you probably noticed gas was cheaper almost everywhere else in the Midwest. GasBuddy's Patrick De Haan says Michigan's average is still about 60 cents higher than a year ago, while Indiana sits around $2.77 thanks to a roughly 65-cent gas tax suspension that ends later this week. On Jan. 1, Michigan's inflation-adjusted fuel tax goes up 3.4 percent, from about 52 cents a gallon to 54, and that money goes to road repairs. As of Tuesday morning, Michigan's average was 4 cents above the national average.<br>• Indiana's bargain is about to disappear when its tax break ends this week, so the gap should shrink, from their side.<br>• WHO: GasBuddy's Patrick De Haan; Michigan Treasury. WHAT: Michigan gas pricier than neighbors; state fuel tax up 2 cents Jan. 1. WHERE: Statewide, including Northern Michigan. WHY IT MATTERS: Everybody fills up, and the tax bump hits Jan. 1.<br>➜ TAKE: Two more cents a gallon on New Year's Day. Happy New Year from the pump.<br>➜ BAIT: Text 231-929-4487: what's the cheapest gas you remember paying, and where?<br>😂 JOKES: Indiana had the cheapest gas in America. First time anybody's driven to Indiana on purpose. / Two cents more a gallon for road repairs. Fine, but I want my pothole on Garfield fixed first.<br>⚠️ FLAG: The article mentions the Iran conflict as a price factor; leave that out (avoid list). 🔊 CLIP c05.<br>🔗 Why Michigan drivers pay more for gas than neighboring states (UpNorthLive): https://upnorthlive.com/news/local/why-michigan-drivers-pay-more-for-gas-than-neighboring-states<br>🕒 Published Tue Dec 1, 6:17 PM ET (updated 8:03 PM) · checked 2026-12-02 ~4 AM ET<br><br>MICHAEL CAINE DIES AT 93<br>• Sir Michael Caine, the Oscar-winning actor whose career spanned more than 70 years and over 100 films, died Tuesday at his home in London at 93, surrounded by his family. He won Oscars for Hannah and Her Sisters and The Cider House Rules, and a whole generation knows him as Alfred in Christopher Nolan's Batman movies. He was born Maurice Micklewhite, and he took the name Caine from a poster for The Caine Mutiny, starring his idol Humphrey Bogart. For a lot of families, he's also the best Scrooge ever, in 1992's The Muppet Christmas Carol.<br>• The Muppets paid tribute, saying he brought 'Shakespearean precision to every scene, even while performing with a frog and a pig.'<br>➜ TAKE: Michael Caine played Scrooge opposite a frog and never once winked at the camera. That's an actor.<br>➜ BAIT: Text 231-929-4487: what's your favorite Michael Caine movie? Batman, Muppets, or something else?<br>😂 JOKES: He made over a hundred movies. Some were classics, some paid the rent, and he was honest about both. / He played Scrooge with a straight face next to Gonzo. I can't keep a straight face next to my uncle.<br>⚠️ FLAG: Death story: jokes are gentle and about his career, never about the death. Name origin and Muppets quote from BBC obituary https://www.bbc.com/news/articles/cqqnkze7xzwo<br>🔗 Michael Caine, the Oscar-winning actor whose career spanned nearly 8 decades, dies at 93 (AP); details also BBC obituary: https://apnews.com/article/michael-caine-dies-a6759cbcaa4a480988b97eb02ac94abd<br>🕒 Published Tue Dec 1 (AP; BBC obituary) · checked 2026-12-02 ~4 AM ET<br><br>WARREN BUFFETT DIES AT 96<br>• Warren Buffett, the 'Oracle of Omaha' who turned a dying textile mill called Berkshire Hathaway into one of the biggest companies in the world, died peacefully on Tuesday at 96, Berkshire Hathaway announced. He filed his first tax return at 13 and owed seven dollars, and he became a millionaire by 32. Berkshire came to own household names like Geico, See's Candies, and big stakes in Coca-Cola and American Express. He stayed famously frugal and gave most of his fortune to charity.<br>• His famous advice: be greedy when others are fearful, and fearful when others are greedy.<br>➜ TAKE: One of the richest men alive, and he still talked about tap-dancing to work like a kid with a paper route. Respect.<br>➜ BAIT: Text 231-929-4487: what's the best money advice anybody ever gave you?<br>😂 JOKES: He owed seven dollars on his first tax return at 13. At 13 I owed the library seven dollars, and I still owe it. / He said he tap-danced to work. I tap the snooze button. Similar energy.<br>⚠️ FLAG: Tax-return, nickname, Berkshire facts from NBC News clip c07 + AP.<br>🔗 Warren Buffett, Berkshire Hathaway's billionaire philanthropist, dies at 96 (AP): https://apnews.com/article/warren-buffett-dies-philanthropy-berkshire-hathaway-omaha-eb3d24dc3a4446eb853d72a21edd84e0<br>🕒 Published Tue Dec 1 (AP; Berkshire release dec0126) · checked 2026-12-02 ~4 AM ET",
+  "notes": "5 local + 2 national (Caine, Buffett); 4 bench below. Sources: UpNorthLive, The Ticker (Dec 2), 9&10 + Breaker's city pulse. Skipped per pulse: South Airport sewer re-air, M-119 Tunnel of Trees. Buzz score log: Winnie home 15 · Kalkaska bus rides 12 · gas + fuel tax 11 · Old Mission PUD 10 · Boyne Festival of Trees 9.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-buzz-01",
+    "title": "WINNIE THE MOOSE IS HOME!",
+    "body": "⭐ WINNIE THE MOOSE IS HOME!<br>• Good news out of Northport: Winnie, the eight-foot fiberglass moose taken from S&J Landscaping on Sunday afternoon, is back home. The owners had asked whoever took him to bring him back or pay for him. UpNorthLive reports a tip led investigators to the moose, and he's been returned to his rightful owner. The business says it won't be filing criminal charges.<br>• Yesterday we put out the APB. Today, case closed, no charges, and Winnie's back on his spot just in time for the holidays.<br>• WHO: S&J Landscaping, Northport. WHAT: Stolen 8-foot fiberglass moose returned after a tip. WHERE: Northport, Leelanau County. WHY IT MATTERS: It was the most Up North whodunit of the year, and it got a happy ending.<br>• NOTE: Follow-up to Tuesday's top Buzz story.<br>➜ TAKE: Winnie went missing Sunday and came home Tuesday. That's the shortest moose vacation in Michigan history.<br>➜ BAIT: Text 231-929-4487: what's the most random thing you've ever 'borrowed' and given back?<br>😂 JOKES: Winnie's home, no charges filed. Somebody in Leelanau County just had the most awkward drop-off of their life. / He's back on his spot like nothing happened. Classic teenager move. Out all weekend, no explanation.<br>⚠️ FLAG: No names; business says no charges. Keep it light.<br>🔗 Missing 8-foot moose returns to its home in Northport (UpNorthLive): https://upnorthlive.com/news/local/missing-8-foot-moose-returns-to-its-home-in-northport<br>🕒 Published Tue Dec 1, 3:23 PM ET · checked 2026-12-02 ~4 AM ET",
+    "recap": "We celebrated Winnie the eight-foot fiberglass moose coming home to Northport after a tip, with no charges filed.",
+    "article_url": "https://upnorthlive.com/news/local/missing-8-foot-moose-returns-to-its-home-in-northport",
+    "article_title": "Missing 8-foot moose returns to its home in Northport (UpNorthLive)",
+    "jokes": [
+     "Winnie's home, no charges filed. Somebody in Leelanau County just had the most awkward drop-off of their life.",
+     "He's back on his spot like nothing happened. Classic teenager move. Out all weekend, no explanation."
+    ],
+    "published": "Tue Dec 1, 3:23 PM ET",
+    "top": true,
+    "description": "⭐ WINNIE THE MOOSE IS HOME! • Good news out of Northport: Winnie, the eight-foot fiberglass moose taken from S&J Landscaping on Sunday afternoon, is back home. The owners had asked whoever took him to bring him back or pay for him. UpNorthLive reports a tip led investigators to the moose, and he's been returned to his rightful owner. The business says it won't be filing criminal charges. • Yesterday we put out the APB. Today, case closed, no charges, and Winnie's back on his spot just in time for the holidays. • WHO: S&J Landscaping, Northport. WHAT: Stolen 8-foot fiberglass moose returned aft",
+    "summary": "We celebrated Winnie the eight-foot fiberglass moose coming home to Northport after a tip, with no charges filed.",
+    "rank": 1,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-buzz-02",
+    "title": "TWO HOURS ON THE BUS, EACH WAY",
+    "body": "TWO HOURS ON THE BUS, EACH WAY<br>• Some Northern Michigan kids spend up to two hours on the school bus before the bell even rings. At Kalkaska Public Schools, about 600 students ride every day, and some routes run 50 miles just to get kids to school. Transportation director David Berg says the district just filled its driver shortage this week, but rural routes won't get shorter, because running buses at half capacity isn't affordable. McLaren Northern's Megan Smith says that kind of ride can cut into sleep and hurt focus, memory and test-taking.<br>• It's not just Kalkaska. Berg says other rural districts are in the same boat: 'If you drive down enough roads, you'll add up to 50 miles.'<br>• WHO: Kalkaska Public Schools; David Berg; McLaren Northern's Megan Smith. WHAT: Long rural bus routes, up to two hours. WHERE: Kalkaska County and rural Northern Michigan. WHY IT MATTERS: That's a four-hour round trip for some kids, and parents feel it at 6 AM.<br>➜ TAKE: Some kids up here put in a full commute before first hour. That's a CDL-level commitment at age eight.<br>➜ BAIT: Text 231-929-4487: how long was YOUR bus ride as a kid, and what did you do to survive it?<br>😂 JOKES: Two hours on the bus. By the time they get to school, half the kids have finished their homework and the other half have finished their lunch. / Back-of-the-bus kids on a 50-mile route have basically formed their own government.<br>🔗 Long bus rides leave some northern Michigan students on the road for hours (UpNorthLive): https://upnorthlive.com/news/local/long-bus-rides-leave-some-northern-michigan-students-on-the-road-for-hours-kalkaska-county<br>🕒 Published Tue Dec 1 (UpNorthLive, ~12 hours before build) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We talked about Kalkaska kids riding the bus up to two hours each way on 50-mile rural routes.",
+    "article_url": "https://upnorthlive.com/news/local/long-bus-rides-leave-some-northern-michigan-students-on-the-road-for-hours-kalkaska-county",
+    "article_title": "Long bus rides leave some northern Michigan students on the road for hours (UpNorthLive)",
+    "jokes": [
+     "Two hours on the bus. By the time they get to school, half the kids have finished their homework and the other half have finished their lunch.",
+     "Back-of-the-bus kids on a 50-mile route have basically formed their own government."
+    ],
+    "published": "Tue Dec 1 (UpNorthLive, ~12 hours before build)",
+    "description": "TWO HOURS ON THE BUS, EACH WAY • Some Northern Michigan kids spend up to two hours on the school bus before the bell even rings. At Kalkaska Public Schools, about 600 students ride every day, and some routes run 50 miles just to get kids to school. Transportation director David Berg says the district just filled its driver shortage this week, but rural routes won't get shorter, because running buses at half capacity isn't affordable. McLaren Northern's Megan Smith says that kind of ride can cut into sleep and hurt focus, memory and test-taking. • It's not just Kalkaska. Berg says other rural d",
+    "summary": "We talked about Kalkaska kids riding the bus up to two hours each way on 50-mile rural routes.",
+    "rank": 2,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-buzz-03",
+    "title": "OLD MISSION NEIGHBORHOOD: 'TWO YEARS IS LONG ENOUGH'",
+    "body": "OLD MISSION NEIGHBORHOOD: 'TWO YEARS IS LONG ENOUGH'<br>• A new 32-home neighborhood called Walnut Grove, off Center Road on the south end of Old Mission Peninsula, could get a green light from Peninsula Township planners at a special Dec. 17 meeting. The developers say they've worked with three different township planning directors since 2024 and redesigned the plan five times, at a cost in the hundreds of thousands of dollars. They're offering a public trail connector, a park and parking through the nearly 24-acre site under a planned unit development. If it stalls again, they say they'll switch to building 29 lots by right, which would drop the trail and park.<br>• The entrance alone changed several times: two entrances, then one, then back to two. Neighbors worry about a semi-blind curve on Center Road, which is MDOT's road.<br>• WHO: Walnut Grove Partners (Michael Orden), Peninsula Township Planning Commission. WHAT: 32-unit PUD up for review Dec. 17. WHERE: 6683 Center Rd, across from Port Mission Rd, Old Mission Peninsula. WHY IT MATTERS: It's a test of how hard it is to build housing up here, and Old Mission has strong opinions.<br>➜ TAKE: Two entrances, then one, then two again. That's not a site plan, that's me deciding where the couch goes.<br>➜ BAIT: Text 231-929-4487: what's the longest you've ever waited on a permit, a contractor or an HOA?<br>😂 JOKES: Three planning directors in two years. The developers have had more bosses than a summer intern at a cherry stand. / They redid the plans five times. My wife only made me move the Christmas tree three.<br>⚠️ FLAG: Development story: stick to the facts; don't take sides on approval.<br>🔗 Old Mission Development Headed Toward Potential Approval (The Ticker): https://www.traverseticker.com/news/old-mission-development-headed-toward-potential-approval/<br>🕒 Published Wed Dec 2 (The Ticker, Beth Milligan) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We told you about the 32-home Walnut Grove plan on Old Mission and its special Dec. 17 planning meeting.",
+    "article_url": "https://www.traverseticker.com/news/old-mission-development-headed-toward-potential-approval/",
+    "article_title": "Old Mission Development Headed Toward Potential Approval (The Ticker)",
+    "jokes": [
+     "Three planning directors in two years. The developers have had more bosses than a summer intern at a cherry stand.",
+     "They redid the plans five times. My wife only made me move the Christmas tree three."
+    ],
+    "published": "Wed Dec 2 (The Ticker, Beth Milligan)",
+    "description": "OLD MISSION NEIGHBORHOOD: 'TWO YEARS IS LONG ENOUGH' • A new 32-home neighborhood called Walnut Grove, off Center Road on the south end of Old Mission Peninsula, could get a green light from Peninsula Township planners at a special Dec. 17 meeting. The developers say they've worked with three different township planning directors since 2024 and redesigned the plan five times, at a cost in the hundreds of thousands of dollars. They're offering a public trail connector, a park and parking through the nearly 24-acre site under a planned unit development. If it stalls again, they say they'll switc",
+    "summary": "We told you about the 32-home Walnut Grove plan on Old Mission and its special Dec. 17 planning meeting.",
+    "rank": 4,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-02-buzz-04",
+    "title": "BOYNE'S NEW ZONTA CLUB THROWS ITS FIRST FESTIVAL OF TREES",
+    "body": "BOYNE'S NEW ZONTA CLUB THROWS ITS FIRST FESTIVAL OF TREES<br>• A new women's group, the Boyne Valley Zonta Club, is launching in Charlevoix County, the first Zonta group for the area. Its first event is a Holiday Festival of Trees this Saturday, Dec. 5, from 4 to 6 PM at the Veterans Park pavilion in Boyne City. Trustee Jenny Clasman says 26 businesses across Boyne City, Boyne Falls and East Jordan decorated trees for the auction. The event is free, bidding starts at $20, and you're encouraged to bring an unopened board game for local families.<br>• Any tree that doesn't sell goes to the Women's Resource Center for families in crisis, so every tree finds a home either way.<br>• WHO: Boyne Valley Zonta Club; trustee Jenny Clasman. WHAT: First Holiday Festival of Trees; free; silent auction from $20. WHERE: Veterans Park pavilion, Boyne City; Sat Dec 5, 4-6 PM. WHY IT MATTERS: A brand-new group helping women and girls Up North, with a cheap way to land a decorated tree.<br>➜ TAKE: A fully decorated Christmas tree starting at twenty bucks? I spend that on replacement bulbs.<br>➜ BAIT: Text 231-929-4487: what's the best board game to donate, and which one starts fights at your house?<br>😂 JOKES: Bring a board game to donate. Just not Monopoly. Nobody needs that kind of conflict during the holidays. / Silent auction closes at 5:45 sharp, which means one guy in Boyne is going to be sprinting across the pavilion at 5:44.<br>⚠️ FLAG: Time, place, $20 bids and board-game ask from UpNorthLive + the club's AllEvents listing. Unsold trees to Women's Resource Center per club listing.<br>🔗 New Boyne Valley Zonta Group launches in Charlevoix County with first holiday event (UpNorthLive): https://upnorthlive.com/news/local/new-boyne-valley-zonta-group-launches-in-charlevoix-county-with-first-holiday-event<br>🕒 Published Tue Dec 1, 5:32 PM ET · checked 2026-12-02 ~4 AM ET",
+    "recap": "We plugged Boyne Valley Zonta's first Festival of Trees, Saturday 4 to 6 at the Veterans Park pavilion in Boyne City.",
+    "article_url": "https://upnorthlive.com/news/local/new-boyne-valley-zonta-group-launches-in-charlevoix-county-with-first-holiday-event",
+    "article_title": "New Boyne Valley Zonta Group launches in Charlevoix County with first holiday event (UpNorthLive)",
+    "jokes": [
+     "Bring a board game to donate. Just not Monopoly. Nobody needs that kind of conflict during the holidays.",
+     "Silent auction closes at 5:45 sharp, which means one guy in Boyne is going to be sprinting across the pavilion at 5:44."
+    ],
+    "published": "Tue Dec 1, 5:32 PM ET",
+    "description": "BOYNE'S NEW ZONTA CLUB THROWS ITS FIRST FESTIVAL OF TREES • A new women's group, the Boyne Valley Zonta Club, is launching in Charlevoix County, the first Zonta group for the area. Its first event is a Holiday Festival of Trees this Saturday, Dec. 5, from 4 to 6 PM at the Veterans Park pavilion in Boyne City. Trustee Jenny Clasman says 26 businesses across Boyne City, Boyne Falls and East Jordan decorated trees for the auction. The event is free, bidding starts at $20, and you're encouraged to bring an unopened board game for local families. • Any tree that doesn't sell goes to the Women's Res",
+    "summary": "We plugged Boyne Valley Zonta's first Festival of Trees, Saturday 4 to 6 at the Veterans Park pavilion in Boyne City.",
+    "rank": 3,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-buzz-05",
+    "title": "WHY MICHIGAN GAS COSTS MORE THAN THE NEIGHBORS",
+    "body": "WHY MICHIGAN GAS COSTS MORE THAN THE NEIGHBORS<br>• If you drove out of state for Thanksgiving, you probably noticed gas was cheaper almost everywhere else in the Midwest. GasBuddy's Patrick De Haan says Michigan's average is still about 60 cents higher than a year ago, while Indiana sits around $2.77 thanks to a roughly 65-cent gas tax suspension that ends later this week. On Jan. 1, Michigan's inflation-adjusted fuel tax goes up 3.4 percent, from about 52 cents a gallon to 54, and that money goes to road repairs. As of Tuesday morning, Michigan's average was 4 cents above the national average.<br>• Indiana's bargain is about to disappear when its tax break ends this week, so the gap should shrink, from their side.<br>• WHO: GasBuddy's Patrick De Haan; Michigan Treasury. WHAT: Michigan gas pricier than neighbors; state fuel tax up 2 cents Jan. 1. WHERE: Statewide, including Northern Michigan. WHY IT MATTERS: Everybody fills up, and the tax bump hits Jan. 1.<br>➜ TAKE: Two more cents a gallon on New Year's Day. Happy New Year from the pump.<br>➜ BAIT: Text 231-929-4487: what's the cheapest gas you remember paying, and where?<br>😂 JOKES: Indiana had the cheapest gas in America. First time anybody's driven to Indiana on purpose. / Two cents more a gallon for road repairs. Fine, but I want my pothole on Garfield fixed first.<br>⚠️ FLAG: The article mentions the Iran conflict as a price factor; leave that out (avoid list). 🔊 CLIP c05.<br>🔗 Why Michigan drivers pay more for gas than neighboring states (UpNorthLive): https://upnorthlive.com/news/local/why-michigan-drivers-pay-more-for-gas-than-neighboring-states<br>🕒 Published Tue Dec 1, 6:17 PM ET (updated 8:03 PM) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We explained why Michigan gas costs more than our neighbors and the 2-cent fuel tax bump coming Jan. 1.",
+    "article_url": "https://upnorthlive.com/news/local/why-michigan-drivers-pay-more-for-gas-than-neighboring-states",
+    "article_title": "Why Michigan drivers pay more for gas than neighboring states (UpNorthLive)",
+    "jokes": [
+     "Indiana had the cheapest gas in America. First time anybody's driven to Indiana on purpose.",
+     "Two cents more a gallon for road repairs. Fine, but I want my pothole on Garfield fixed first."
+    ],
+    "published": "Tue Dec 1, 6:17 PM ET (updated 8:03 PM)",
+    "description": "WHY MICHIGAN GAS COSTS MORE THAN THE NEIGHBORS • If you drove out of state for Thanksgiving, you probably noticed gas was cheaper almost everywhere else in the Midwest. GasBuddy's Patrick De Haan says Michigan's average is still about 60 cents higher than a year ago, while Indiana sits around $2.77 thanks to a roughly 65-cent gas tax suspension that ends later this week. On Jan. 1, Michigan's inflation-adjusted fuel tax goes up 3.4 percent, from about 52 cents a gallon to 54, and that money goes to road repairs. As of Tuesday morning, Michigan's average was 4 cents above the national average. ",
+    "summary": "We explained why Michigan gas costs more than our neighbors and the 2-cent fuel tax bump coming Jan. 1.",
+    "rank": 5,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-buzz-n1",
+    "title": "MICHAEL CAINE DIES AT 93",
+    "body": "MICHAEL CAINE DIES AT 93<br>• Sir Michael Caine, the Oscar-winning actor whose career spanned more than 70 years and over 100 films, died Tuesday at his home in London at 93, surrounded by his family. He won Oscars for Hannah and Her Sisters and The Cider House Rules, and a whole generation knows him as Alfred in Christopher Nolan's Batman movies. He was born Maurice Micklewhite, and he took the name Caine from a poster for The Caine Mutiny, starring his idol Humphrey Bogart. For a lot of families, he's also the best Scrooge ever, in 1992's The Muppet Christmas Carol.<br>• The Muppets paid tribute, saying he brought 'Shakespearean precision to every scene, even while performing with a frog and a pig.'<br>➜ TAKE: Michael Caine played Scrooge opposite a frog and never once winked at the camera. That's an actor.<br>➜ BAIT: Text 231-929-4487: what's your favorite Michael Caine movie? Batman, Muppets, or something else?<br>😂 JOKES: He made over a hundred movies. Some were classics, some paid the rent, and he was honest about both. / He played Scrooge with a straight face next to Gonzo. I can't keep a straight face next to my uncle.<br>⚠️ FLAG: Death story: jokes are gentle and about his career, never about the death. Name origin and Muppets quote from BBC obituary https://www.bbc.com/news/articles/cqqnkze7xzwo<br>🔗 Michael Caine, the Oscar-winning actor whose career spanned nearly 8 decades, dies at 93 (AP); details also BBC obituary: https://apnews.com/article/michael-caine-dies-a6759cbcaa4a480988b97eb02ac94abd<br>🕒 Published Tue Dec 1 (AP; BBC obituary) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We remembered Sir Michael Caine, dead at 93, from Alfred to the best Muppet Scrooge ever. 🔊 CLIP c01.",
+    "article_url": "https://apnews.com/article/michael-caine-dies-a6759cbcaa4a480988b97eb02ac94abd",
+    "article_title": "Michael Caine, the Oscar-winning actor whose career spanned nearly 8 decades, dies at 93 (AP); details also BBC obituary",
+    "jokes": [
+     "He made over a hundred movies. Some were classics, some paid the rent, and he was honest about both.",
+     "He played Scrooge with a straight face next to Gonzo. I can't keep a straight face next to my uncle."
+    ],
+    "published": "Tue Dec 1 (AP; BBC obituary)",
+    "description": "MICHAEL CAINE DIES AT 93 • Sir Michael Caine, the Oscar-winning actor whose career spanned more than 70 years and over 100 films, died Tuesday at his home in London at 93, surrounded by his family. He won Oscars for Hannah and Her Sisters and The Cider House Rules, and a whole generation knows him as Alfred in Christopher Nolan's Batman movies. He was born Maurice Micklewhite, and he took the name Caine from a poster for The Caine Mutiny, starring his idol Humphrey Bogart. For a lot of families, he's also the best Scrooge ever, in 1992's The Muppet Christmas Carol. • The Muppets paid tribute, ",
+    "summary": "We remembered Sir Michael Caine, dead at 93, from Alfred to the best Muppet Scrooge ever. 🔊 CLIP c01.",
+    "rank": 6,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-buzz-n2",
+    "title": "WARREN BUFFETT DIES AT 96",
+    "body": "WARREN BUFFETT DIES AT 96<br>• Warren Buffett, the 'Oracle of Omaha' who turned a dying textile mill called Berkshire Hathaway into one of the biggest companies in the world, died peacefully on Tuesday at 96, Berkshire Hathaway announced. He filed his first tax return at 13 and owed seven dollars, and he became a millionaire by 32. Berkshire came to own household names like Geico, See's Candies, and big stakes in Coca-Cola and American Express. He stayed famously frugal and gave most of his fortune to charity.<br>• His famous advice: be greedy when others are fearful, and fearful when others are greedy.<br>➜ TAKE: One of the richest men alive, and he still talked about tap-dancing to work like a kid with a paper route. Respect.<br>➜ BAIT: Text 231-929-4487: what's the best money advice anybody ever gave you?<br>😂 JOKES: He owed seven dollars on his first tax return at 13. At 13 I owed the library seven dollars, and I still owe it. / He said he tap-danced to work. I tap the snooze button. Similar energy.<br>⚠️ FLAG: Tax-return, nickname, Berkshire facts from NBC News clip c07 + AP.<br>🔗 Warren Buffett, Berkshire Hathaway's billionaire philanthropist, dies at 96 (AP): https://apnews.com/article/warren-buffett-dies-philanthropy-berkshire-hathaway-omaha-eb3d24dc3a4446eb853d72a21edd84e0<br>🕒 Published Tue Dec 1 (AP; Berkshire release dec0126) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We noted Warren Buffett, the Oracle of Omaha, died at 96. 🔊 CLIP c07.",
+    "article_url": "https://apnews.com/article/warren-buffett-dies-philanthropy-berkshire-hathaway-omaha-eb3d24dc3a4446eb853d72a21edd84e0",
+    "article_title": "Warren Buffett, Berkshire Hathaway's billionaire philanthropist, dies at 96 (AP)",
+    "jokes": [
+     "He owed seven dollars on his first tax return at 13. At 13 I owed the library seven dollars, and I still owe it.",
+     "He said he tap-danced to work. I tap the snooze button. Similar energy."
+    ],
+    "published": "Tue Dec 1 (AP; Berkshire release dec0126)",
+    "description": "WARREN BUFFETT DIES AT 96 • Warren Buffett, the 'Oracle of Omaha' who turned a dying textile mill called Berkshire Hathaway into one of the biggest companies in the world, died peacefully on Tuesday at 96, Berkshire Hathaway announced. He filed his first tax return at 13 and owed seven dollars, and he became a millionaire by 32. Berkshire came to own household names like Geico, See's Candies, and big stakes in Coca-Cola and American Express. He stayed famously frugal and gave most of his fortune to charity. • His famous advice: be greedy when others are fearful, and fearful when others are gre",
+    "summary": "We noted Warren Buffett, the Oracle of Omaha, died at 96. 🔊 CLIP c07.",
+    "rank": 7,
+    "verify": "Confirmed"
+   }
+  ],
+  "article_url": "https://upnorthlive.com/news/local/missing-8-foot-moose-returns-to-its-home-in-northport",
+  "article_title": "Missing 8-foot moose returns to its home in Northport (UpNorthLive)",
+  "jokes": [
+   "Winnie's home, no charges filed. Somebody in Leelanau County just had the most awkward drop-off of their life.",
+   "He's back on his spot like nothing happened. Classic teenager move. Out all weekend, no explanation."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "localBench": [
+   {
+    "id": "2026-12-02-bench-01",
+    "title": "DOWNTOWN TC LADIES' NIGHT IS THURSDAY",
+    "body": "DOWNTOWN TC LADIES' NIGHT IS THURSDAY<br>• The Downtown Development Authority is running a December series of holiday shopping nights downtown, with extended hours, discounts, giveaways and refreshments. It starts with Ladies' Night on Thursday, Dec. 3, then Men's Night on Dec. 10, and wraps with 'Wrap It Up' on Dec. 18. Slip Vintage owner Katie Asher, secretary of the downtown merchants group, calls it 'our last hurrah until May' because sales take a nosedive after the holidays.<br>➜ TAKE: Ladies' Night is Thursday, Men's Night is the 10th, and Wrap It Up on the 18th is for all of us who start shopping on the 18th.<br>➜ BAIT: Text 231-929-4487: are you a list shopper or a 'wander downtown and hope' shopper?<br>😂 JOKES: Men's Night is a week later, which is exactly how men shop. A week later. / Wrap It Up on Dec. 18. My official start date for Christmas shopping, every year.<br>⚠️ FLAG: Business names fine on air, off FB art.<br>🔗 Downtown Traverse City holiday events will feature special discounts and unique shopping experiences (9&10 News): https://www.9and10news.com/2026/11/30/downtown-traverse-city-holiday-events-will-feature-special-discounts-and-unique-shopping-experiences/<br>🕒 Published Mon Nov 30, 6:33 PM ET · checked 2026-12-02 ~4 AM ET",
+    "recap": "We plugged downtown TC's Ladies' Night Thursday, Men's Night Dec. 10 and Wrap It Up Dec. 18.",
+    "article_url": "https://www.9and10news.com/2026/11/30/downtown-traverse-city-holiday-events-will-feature-special-discounts-and-unique-shopping-experiences/",
+    "article_title": "Downtown Traverse City holiday events will feature special discounts and unique shopping experiences (9&10 News)",
+    "jokes": [
+     "Men's Night is a week later, which is exactly how men shop. A week later.",
+     "Wrap It Up on Dec. 18. My official start date for Christmas shopping, every year."
+    ],
+    "published": "Mon Nov 30, 6:33 PM ET",
+    "description": "DOWNTOWN TC LADIES' NIGHT IS THURSDAY • The Downtown Development Authority is running a December series of holiday shopping nights downtown, with extended hours, discounts, giveaways and refreshments. It starts with Ladies' Night on Thursday, Dec. 3, then Men's Night on Dec. 10, and wraps with 'Wrap It Up' on Dec. 18. Slip Vintage owner Katie Asher, secretary of the downtown merchants group, calls it 'our last hurrah until May' because sales take a nosedive after the holidays. ➜ TAKE: Ladies' Night is Thursday, Men's Night is the 10th, and Wrap It Up on the 18th is for all of us who start shop",
+    "summary": "We plugged downtown TC's Ladies' Night Thursday, Men's Night Dec. 10 and Wrap It Up Dec. 18."
+   },
+   {
+    "id": "2026-12-02-bench-02",
+    "title": "GRANDPARENTS RAISING GRANDKIDS CAN GET FREE HELP",
+    "body": "GRANDPARENTS RAISING GRANDKIDS CAN GET FREE HELP<br>• The Area Agency on Aging of Northwest Michigan is offering free support to grandparents and other relatives 55 and older who are raising a child full time. The Kinship Care Program can cover things like tutoring, clothing, music lessons, camps and school supplies. It covers ten counties, including Grand Traverse, Leelanau, Benzie, Antrim, Kalkaska and Wexford. Info at 231-947-8920 or aaanm.org/kinship.<br>➜ TAKE: Grandparents who step up to raise the grandkids deserve a medal. This is at least some music lessons and new sneakers.<br>😂 JOKES: Grandma raising a teenager at 70 deserves a parade, not paperwork. Good news, the paperwork's short. / Music lessons covered. Grandpa, you're about to hear a lot of recorder.<br>🔗 Grandparents and relatives in Northwest Michigan can get free childcare support (9&10 News): https://www.9and10news.com/2026/11/30/grandparents-and-relatives-in-northwest-michigan-can-get-free-childcare-support/<br>🕒 Published Mon Nov 30, 9:36 AM ET · checked 2026-12-02 ~4 AM ET",
+    "recap": "We shared the free Kinship Care help for grandparents raising grandkids in ten northern counties.",
+    "article_url": "https://www.9and10news.com/2026/11/30/grandparents-and-relatives-in-northwest-michigan-can-get-free-childcare-support/",
+    "article_title": "Grandparents and relatives in Northwest Michigan can get free childcare support (9&10 News)",
+    "jokes": [
+     "Grandma raising a teenager at 70 deserves a parade, not paperwork. Good news, the paperwork's short.",
+     "Music lessons covered. Grandpa, you're about to hear a lot of recorder."
+    ],
+    "published": "Mon Nov 30, 9:36 AM ET",
+    "description": "GRANDPARENTS RAISING GRANDKIDS CAN GET FREE HELP • The Area Agency on Aging of Northwest Michigan is offering free support to grandparents and other relatives 55 and older who are raising a child full time. The Kinship Care Program can cover things like tutoring, clothing, music lessons, camps and school supplies. It covers ten counties, including Grand Traverse, Leelanau, Benzie, Antrim, Kalkaska and Wexford. Info at 231-947-8920 or aaanm.org/kinship. ➜ TAKE: Grandparents who step up to raise the grandkids deserve a medal. This is at least some music lessons and new sneakers. 😂 JOKES: Grandma",
+    "summary": "We shared the free Kinship Care help for grandparents raising grandkids in ten northern counties."
+   },
+   {
+    "id": "2026-12-02-bench-03",
+    "title": "TC WEST QB BRAYDEN TILLMAN COMMITS TO WISCONSIN",
+    "body": "TC WEST QB BRAYDEN TILLMAN COMMITS TO WISCONSIN<br>• Traverse City West four-star quarterback Brayden Tillman announced Monday night on X that he's committed to the University of Wisconsin. The 6-foot-4 junior had 13 Division I offers, including Michigan, Michigan State, Illinois and Purdue, per 247Sports. MaxPreps has him at 2,350 passing yards and 25 touchdowns against six interceptions this season, plus 441 rushing yards and five more scores.<br>➜ TAKE: A four-star QB out of TC West going Big Ten. That's huge for Up North football.<br>➜ BAIT: Text 231-929-4487: Titans fans, send your shout-out for Brayden.<br>😂 JOKES: Wisconsin got a quarterback and Traverse City got bragging rights. Fair trade. / He'll love Madison. It's like Traverse City with more cheese and fewer cherries.<br>⚠️ FLAG: Two days old; bench. A junior, so this is a commitment, not a signing.<br>🔗 TC West quarterback Brayden Tillman commits to University of Wisconsin (9&10 News): https://www.9and10news.com/2026/11/30/tc-west-quarterback-brayden-tillman-commits-to-university-of-wisconsin-to-continue-his-career/<br>🕒 Published Mon Nov 30, 7:42 PM ET (updated 8:30 PM) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We congratulated TC West QB Brayden Tillman on committing to Wisconsin.",
+    "article_url": "https://www.9and10news.com/2026/11/30/tc-west-quarterback-brayden-tillman-commits-to-university-of-wisconsin-to-continue-his-career/",
+    "article_title": "TC West quarterback Brayden Tillman commits to University of Wisconsin (9&10 News)",
+    "jokes": [
+     "Wisconsin got a quarterback and Traverse City got bragging rights. Fair trade.",
+     "He'll love Madison. It's like Traverse City with more cheese and fewer cherries."
+    ],
+    "published": "Mon Nov 30, 7:42 PM ET (updated 8:30 PM)",
+    "description": "TC WEST QB BRAYDEN TILLMAN COMMITS TO WISCONSIN • Traverse City West four-star quarterback Brayden Tillman announced Monday night on X that he's committed to the University of Wisconsin. The 6-foot-4 junior had 13 Division I offers, including Michigan, Michigan State, Illinois and Purdue, per 247Sports. MaxPreps has him at 2,350 passing yards and 25 touchdowns against six interceptions this season, plus 441 rushing yards and five more scores. ➜ TAKE: A four-star QB out of TC West going Big Ten. That's huge for Up North football. ➜ BAIT: Text 231-929-4487: Titans fans, send your shout-out for B",
+    "summary": "We congratulated TC West QB Brayden Tillman on committing to Wisconsin."
+   },
+   {
+    "id": "2026-12-02-bench-04",
+    "title": "RECORD 126,000 MICHIGAN STUDENTS FLAGGED FOR AP POTENTIAL",
+    "body": "RECORD 126,000 MICHIGAN STUDENTS FLAGGED FOR AP POTENTIAL<br>• The Michigan Department of Education is mailing letters to the families of a record 126,231 students who are likely to score a 3 or better on certain Advanced Placement exams, based on their PSAT 8/9 or PSAT 10 results. A 3 or higher can earn college credit while still in high school. The idea is to get more kids into tougher classes they might not have signed up for.<br>➜ TAKE: Parents, if a letter from the state shows up, open it. It's not a bill, it's a brag.<br>➜ BAIT: Text 231-929-4487: did you take an AP class, and did it actually get you college credit?<br>😂 JOKES: A letter from the state that's GOOD news. Frame it. It may never happen again. / College credit in high school. That's the only buy-now-pay-less deal I fully support.<br>⚠️ FLAG: Statewide, not local-only.<br>🔗 Parents of Over 126,000 Students to Get Letters About Potential for Advanced Placement Success (Michigan Department of Education): https://www.michigan.gov/mde/news-and-information/press-releases/2026/11/30/potential-for-advanced-placement-success<br>🕒 Published Mon Nov 30 (MDE release; UpNorthLive/WWMT Dec 1) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We gave parents a heads-up about the state's AP Potential letters going to a record 126,231 students.",
+    "article_url": "https://www.michigan.gov/mde/news-and-information/press-releases/2026/11/30/potential-for-advanced-placement-success",
+    "article_title": "Parents of Over 126,000 Students to Get Letters About Potential for Advanced Placement Success (Michigan Department of Education)",
+    "jokes": [
+     "A letter from the state that's GOOD news. Frame it. It may never happen again.",
+     "College credit in high school. That's the only buy-now-pay-less deal I fully support."
+    ],
+    "published": "Mon Nov 30 (MDE release; UpNorthLive/WWMT Dec 1)",
+    "description": "RECORD 126,000 MICHIGAN STUDENTS FLAGGED FOR AP POTENTIAL • The Michigan Department of Education is mailing letters to the families of a record 126,231 students who are likely to score a 3 or better on certain Advanced Placement exams, based on their PSAT 8/9 or PSAT 10 results. A 3 or higher can earn college credit while still in high school. The idea is to get more kids into tougher classes they might not have signed up for. ➜ TAKE: Parents, if a letter from the state shows up, open it. It's not a bill, it's a brag. ➜ BAIT: Text 231-929-4487: did you take an AP class, and did it actually get",
+    "summary": "We gave parents a heads-up about the state's AP Potential letters going to a record 126,231 students."
+   }
+  ],
+  "as_of_src": "file",
+  "as_of_sig": "444c3292ff45",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "sports": {
+  "id": "sports",
+  "title": "Sports",
+  "category": "Sports",
+  "type": "text",
+  "content": "RED WINGS DROP ONE TO CALGARY, 3-1<br>• The Red Wings lost 3-1 to the Calgary Flames Tuesday night at Little Caesars Arena. Calgary scored 36 seconds in, Emmitt Finnie got Detroit's only goal on a power play late in the first, and Joel Farabee iced it with an empty-netter.<br>• Detroit outshot Calgary 30-17, including 21-7 over the last two periods, but couldn't beat Devin Cooley (29 saves). Wings are 10-14-3 and have lost nine of their last 12.<br>🔗 Cooley makes 29 saves, Flames hold off Red Wings (NHL.com): https://www.nhl.com/news/calgary-flames-detroit-red-wings-game-recap-december-1-2026<br>😂 JOKES: Thirty shots to seventeen and still lost. That's like doing all the dishes and your spouse only noticing the one pan you skipped. / Calgary scored 36 seconds in. Some of us hadn't even found our seats or our nachos.",
+  "notes": "Wednesday: no weekend recap. Last night's Red Wings score only (genuinely new). Tonight's Detroit schedule and HS hoops scores were not checked in this pass. Also trending on UpNorthLive: Josh Sellers stepping down as TC St. Francis football coach (headline only, story not opened; verify before air).",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-sports-01",
+    "title": "RED WINGS DROP ONE TO CALGARY, 3-1",
+    "body": "RED WINGS DROP ONE TO CALGARY, 3-1<br>• The Red Wings lost 3-1 to the Calgary Flames Tuesday night at Little Caesars Arena. Calgary scored 36 seconds in, Emmitt Finnie got Detroit's only goal on a power play late in the first, and Joel Farabee iced it with an empty-netter.<br>• Detroit outshot Calgary 30-17, including 21-7 over the last two periods, but couldn't beat Devin Cooley (29 saves). Wings are 10-14-3 and have lost nine of their last 12.<br>🔗 Cooley makes 29 saves, Flames hold off Red Wings (NHL.com): https://www.nhl.com/news/calgary-flames-detroit-red-wings-game-recap-december-1-2026",
+    "recap": "",
+    "article_url": "https://www.nhl.com/news/calgary-flames-detroit-red-wings-game-recap-december-1-2026",
+    "article_title": "Cooley makes 29 saves, Flames hold off Red Wings (NHL.com)",
+    "jokes": [],
+    "description": "RED WINGS DROP ONE TO CALGARY, 3-1 • The Red Wings lost 3-1 to the Calgary Flames Tuesday night at Little Caesars Arena. Calgary scored 36 seconds in, Emmitt Finnie got Detroit's only goal on a power play late in the first, and Joel Farabee iced it with an empty-netter. • Detroit outshot Calgary 30-17, including 21-7 over the last two periods, but couldn't beat Devin Cooley (29 saves). Wings are 10-14-3 and have lost nine of their last 12. 🔗 Cooley makes 29 saves, Flames hold off Red Wings (NHL.com): https://www.nhl.com/news/calgary-flames-detroit-red-wings-game-recap-december-1-2026",
+    "summary": "RED WINGS DROP ONE TO CALGARY, 3-1 • The Red Wings lost 3-1 to the Calgary Flames Tuesday night at Little Caesars Arena. Calgary scored 36 seconds in, Emmitt Finnie got Detroit's only goal on a power play late in the first, and Joel Farabee iced it with an empty-netter. • Detroit outshot Calgary 30-",
+    "rank": 1,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.nhl.com/news/calgary-flames-detroit-red-wings-game-recap-december-1-2026",
+  "article_title": "Cooley makes 29 saves, Flames hold off Red Wings (NHL.com)",
+  "jokes": [
+   "Thirty shots to seventeen and still lost. That's like doing all the dishes and your spouse only noticing the one pan you skipped.",
+   "Calgary scored 36 seconds in. Some of us hadn't even found our seats or our nachos."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "3ce9f1300c0d",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "events": {
+  "id": "events",
+  "title": "Events",
+  "category": "Daily",
+  "type": "text",
+  "content": "GT COUNTY COMMISSION: HOME SHARE PILOT + 2027 BUDGET<br>• Today, Wed Dec 2, 9 AM (The Ticker). Home Share was Tuesday's Buzz; the vote is today.<br>🔗 https://www.traverseticker.com/news/county-commissioners-to-consider-senior-housing-program-budget-approval-foia-updates/<br><br>RECESS OF GIVING<br>• Tonight at Ford Insurance (The Ticker). Recess of Giving was on Monday's office/school list, so mention only.<br>🔗 https://www.traverseticker.com/news/<br><br>DOWNTOWN TC LADIES' NIGHT<br>• Thu Dec 3 (DDA); Men's Night Dec 10; Wrap It Up Dec 18 (9&10).<br>🔗 https://www.9and10news.com/2026/11/30/downtown-traverse-city-holiday-events-will-feature-special-discounts-and-unique-shopping-experiences/<br><br>BOYNE VALLEY ZONTA FESTIVAL OF TREES<br>• Sat Dec 5, 4-6 PM, Veterans Park pavilion, Boyne City; free; bids from $20.<br>🔗 https://upnorthlive.com/news/local/new-boyne-valley-zonta-group-launches-in-charlevoix-county-with-first-holiday-event<br><br>OLD MISSION WALNUT GROVE: SPECIAL PLANNING MEETING<br>• Thu Dec 17, Peninsula Township Planning Commission.<br>🔗 https://www.traverseticker.com/news/old-mission-development-headed-toward-potential-approval/<br>",
+  "notes": "Community listings; business names OK on air, never on FB art.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-events-01",
+    "title": "GT COUNTY COMMISSION: HOME SHARE PILOT + 2027 BUDGET",
+    "body": "GT COUNTY COMMISSION: HOME SHARE PILOT + 2027 BUDGET<br>• Today, Wed Dec 2, 9 AM (The Ticker). Home Share was Tuesday's Buzz; the vote is today.",
+    "recap": "We plugged Gt County Commission: Home Share Pilot + 2027 Budget.",
+    "article_url": "https://www.traverseticker.com/news/county-commissioners-to-consider-senior-housing-program-budget-approval-foia-updates/",
+    "article_title": "GT COUNTY COMMISSION: HOME SHARE PILOT + 2027 BUDGET",
+    "jokes": [],
+    "description": "GT COUNTY COMMISSION: HOME SHARE PILOT + 2027 BUDGET • Today, Wed Dec 2, 9 AM (The Ticker). Home Share was Tuesday's Buzz; the vote is today.",
+    "summary": "We plugged Gt County Commission: Home Share Pilot + 2027 Budget.",
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-02-events-02",
+    "title": "RECESS OF GIVING",
+    "body": "RECESS OF GIVING<br>• Tonight at Ford Insurance (The Ticker). Recess of Giving was on Monday's office/school list, so mention only.",
+    "recap": "We plugged Recess Of Giving.",
+    "article_url": "https://www.traverseticker.com/news/",
+    "article_title": "RECESS OF GIVING",
+    "jokes": [],
+    "description": "RECESS OF GIVING • Tonight at Ford Insurance (The Ticker). Recess of Giving was on Monday's office/school list, so mention only.",
+    "summary": "We plugged Recess Of Giving.",
+    "rank": 3,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-02-events-03",
+    "title": "DOWNTOWN TC LADIES' NIGHT",
+    "body": "DOWNTOWN TC LADIES' NIGHT<br>• Thu Dec 3 (DDA); Men's Night Dec 10; Wrap It Up Dec 18 (9&10).",
+    "recap": "We plugged Downtown Tc Ladies' Night.",
+    "article_url": "https://www.9and10news.com/2026/11/30/downtown-traverse-city-holiday-events-will-feature-special-discounts-and-unique-shopping-experiences/",
+    "article_title": "DOWNTOWN TC LADIES' NIGHT",
+    "jokes": [],
+    "description": "DOWNTOWN TC LADIES' NIGHT • Thu Dec 3 (DDA); Men's Night Dec 10; Wrap It Up Dec 18 (9&10).",
+    "summary": "We plugged Downtown Tc Ladies' Night.",
+    "rank": 4,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-events-04",
+    "title": "BOYNE VALLEY ZONTA FESTIVAL OF TREES",
+    "body": "BOYNE VALLEY ZONTA FESTIVAL OF TREES<br>• Sat Dec 5, 4-6 PM, Veterans Park pavilion, Boyne City; free; bids from $20.",
+    "recap": "We plugged Boyne Valley Zonta Festival Of Trees.",
+    "article_url": "https://upnorthlive.com/news/local/new-boyne-valley-zonta-group-launches-in-charlevoix-county-with-first-holiday-event",
+    "article_title": "BOYNE VALLEY ZONTA FESTIVAL OF TREES",
+    "jokes": [],
+    "description": "BOYNE VALLEY ZONTA FESTIVAL OF TREES • Sat Dec 5, 4-6 PM, Veterans Park pavilion, Boyne City; free; bids from $20.",
+    "summary": "We plugged Boyne Valley Zonta Festival Of Trees.",
+    "rank": 1,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-events-05",
+    "title": "OLD MISSION WALNUT GROVE: SPECIAL PLANNING MEETING",
+    "body": "OLD MISSION WALNUT GROVE: SPECIAL PLANNING MEETING<br>• Thu Dec 17, Peninsula Township Planning Commission.",
+    "recap": "We plugged Old Mission Walnut Grove: Special Planning Meeting.",
+    "article_url": "https://www.traverseticker.com/news/old-mission-development-headed-toward-potential-approval/",
+    "article_title": "OLD MISSION WALNUT GROVE: SPECIAL PLANNING MEETING",
+    "jokes": [],
+    "description": "OLD MISSION WALNUT GROVE: SPECIAL PLANNING MEETING • Thu Dec 17, Peninsula Township Planning Commission.",
+    "summary": "We plugged Old Mission Walnut Grove: Special Planning Meeting.",
+    "rank": 5,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.traverseticker.com/news/county-commissioners-to-consider-senior-housing-program-budget-approval-foia-updates/",
+  "article_title": "GT COUNTY COMMISSION: HOME SHARE PILOT + 2027 BUDGET",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "a9f3cb7fe7b7",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "gta6": {
+  "id": "gta6",
+  "title": "GTA 6 Watch",
+  "category": "Daily",
+  "type": "text",
+  "content": "🎮 GTA 6 WATCH: YES, NEWS TODAY<br>• CONFIRMED: Players already found a NEW way into GTA 6's hidden first-person view after Rockstar's patch closed the old trick; the new one uses your phone inside one of your garages (Destructoid, Dec 1, 4:17 PM ET). (https://www.destructoid.com/rockstar-fixed-gta-6-first-person-glitch-players-already-new-method/)<br>• CONFIRMED: One player, Gabriel Harry, finished what looks like the first fully NONLETHAL run of GTA 6: full story, zero kills, about 45 hours (Polygon, Dec 1, 4:11 PM ET). (https://www.polygon.com/gta-6-nonlethal-playthrough-interview/)<br>• CONFIRMED: No DLC or online mode announced. Rockstar's design VP Stephen Donkin told Kotaku 'a few areas on the map' give them 'options in the future,' and the casinos you can't enter stay closed for now (EndGameTools roundup, Dec 1). (https://endgametools.com/en/gta-6/news/gta-6-dlc)<br>➜ TAKE: Somebody beat Grand Theft Auto without hurting a single person. That's the most Midwestern speedrun ever.<br>😂 JOKES: A no-kill run of GTA 6. Next he's going to try a no-honk run of the Front Street roundabout. / Rockstar patched first-person view and players found a way back in within hours. That's my kids and the Wi-Fi password.",
+  "notes": "All confirmed reporting from Dec 1 (Destructoid, Polygon, Kotaku via EndGameTools). No new official Rockstar Newswire post found; no rumors used.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-gta-01",
+    "title": "CONFIRMED:  Players already found a NEW way into GTA 6's hidden first-person view",
+    "body": "CONFIRMED: Players already found a NEW way into GTA 6's hidden first-person view after Rockstar's patch closed the old trick; the new one uses your phone inside one of your garages (Destructoid, Dec 1, 4:17 PM ET).",
+    "recap": "",
+    "article_url": "https://www.destructoid.com/rockstar-fixed-gta-6-first-person-glitch-players-already-new-method/",
+    "article_title": "",
+    "jokes": [],
+    "description": "CONFIRMED: Players already found a NEW way into GTA 6's hidden first-person view after Rockstar's patch closed the old trick; the new one uses your phone inside one of your garages (Destructoid, Dec 1, 4:17 PM ET).",
+    "summary": "CONFIRMED: Players already found a NEW way into GTA 6's hidden first-person view after Rockstar's patch closed the old trick; the new one uses your phone inside one of your garages (Destructoid, Dec 1, 4:17 PM ET).",
+    "rank": 1,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-02-gta-02",
+    "title": "CONFIRMED:  One player, Gabriel Harry, finished what looks like the first fully N",
+    "body": "CONFIRMED: One player, Gabriel Harry, finished what looks like the first fully NONLETHAL run of GTA 6: full story, zero kills, about 45 hours (Polygon, Dec 1, 4:11 PM ET).",
+    "recap": "",
+    "article_url": "https://www.polygon.com/gta-6-nonlethal-playthrough-interview/",
+    "article_title": "",
+    "jokes": [],
+    "description": "CONFIRMED: One player, Gabriel Harry, finished what looks like the first fully NONLETHAL run of GTA 6: full story, zero kills, about 45 hours (Polygon, Dec 1, 4:11 PM ET).",
+    "summary": "CONFIRMED: One player, Gabriel Harry, finished what looks like the first fully NONLETHAL run of GTA 6: full story, zero kills, about 45 hours (Polygon, Dec 1, 4:11 PM ET).",
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-02-gta-03",
+    "title": "CONFIRMED:  No DLC or online mode announced. Rockstar's design VP Stephen Donkin ",
+    "body": "CONFIRMED: No DLC or online mode announced. Rockstar's design VP Stephen Donkin told Kotaku 'a few areas on the map' give them 'options in the future,' and the casinos you can't enter stay closed for now (EndGameTools roundup, Dec 1).",
+    "recap": "",
+    "article_url": "https://endgametools.com/en/gta-6/news/gta-6-dlc",
+    "article_title": "",
+    "jokes": [],
+    "description": "CONFIRMED: No DLC or online mode announced. Rockstar's design VP Stephen Donkin told Kotaku 'a few areas on the map' give them 'options in the future,' and the casinos you can't enter stay closed for now (EndGameTools roundup, Dec 1).",
+    "summary": "CONFIRMED: No DLC or online mode announced. Rockstar's design VP Stephen Donkin told Kotaku 'a few areas on the map' give them 'options in the future,' and the casinos you can't enter stay closed for now (EndGameTools roundup, Dec 1).",
+    "rank": 3,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.destructoid.com/rockstar-fixed-gta-6-first-person-glitch-players-already-new-method/",
+  "article_title": "Destructoid",
+  "jokes": [
+   "A no-kill run of GTA 6. Next he's going to try a no-honk run of the Front Street roundabout.",
+   "Rockstar patched first-person view and players found a way back in within hours. That's my kids and the Wi-Fi password."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "cbf73ef68567",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "lifestyle": {
+  "id": "lifestyle",
+  "title": "Lifestyle",
+  "category": "8AM",
+  "type": "text",
+  "content": "THE 'GROCERY BUDGET' NOW INCLUDES GAS<br>• GasBuddy's Patrick De Haan says Michigan gas is still about 60 cents a gallon above a year ago, and he expects pump prices to hold in the mid to upper three-dollar range for the next couple of months. On top of that, Michigan's inflation-adjusted fuel tax goes from about 52 cents to 54 cents a gallon on Jan. 1. For families doing December on a budget, that's the line item nobody puts on the Christmas list.<br>• LOCAL ANGLE: Up North, everything's a drive: practices, the store, Grandma's. Two cents doesn't sound like much until you're filling up a minivan four times before Christmas.<br>➜ TAKE: Gas, groceries, gifts. December is just three G's of stress.<br>➜ BAIT: Text 231-929-4487: what's your best trick for saving on gas? Costco run, app, cousin who knows a guy?<br>😂 JOKES: Mid-to-upper three dollars for a couple months. That's not a forecast, that's a hostage situation. / I don't need a fuel rewards card. I need a fuel apology card.<br>⚠️ FLAG: Same source as Buzz #5; use one or the other on air.<br>🔗 Why Michigan drivers pay more for gas than neighboring states (UpNorthLive): https://upnorthlive.com/news/local/why-michigan-drivers-pay-more-for-gas-than-neighboring-states<br>🕒 Published Tue Dec 1, 6:17 PM ET · checked 2026-12-02 ~4 AM ET",
+  "notes": "",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-life-01",
+    "title": "THE 'GROCERY BUDGET' NOW INCLUDES GAS",
+    "body": "THE 'GROCERY BUDGET' NOW INCLUDES GAS<br>• GasBuddy's Patrick De Haan says Michigan gas is still about 60 cents a gallon above a year ago, and he expects pump prices to hold in the mid to upper three-dollar range for the next couple of months. On top of that, Michigan's inflation-adjusted fuel tax goes from about 52 cents to 54 cents a gallon on Jan. 1. For families doing December on a budget, that's the line item nobody puts on the Christmas list.<br>• LOCAL ANGLE: Up North, everything's a drive: practices, the store, Grandma's. Two cents doesn't sound like much until you're filling up a minivan four times before Christmas.<br>➜ TAKE: Gas, groceries, gifts. December is just three G's of stress.<br>➜ BAIT: Text 231-929-4487: what's your best trick for saving on gas? Costco run, app, cousin who knows a guy?<br>😂 JOKES: Mid-to-upper three dollars for a couple months. That's not a forecast, that's a hostage situation. / I don't need a fuel rewards card. I need a fuel apology card.<br>⚠️ FLAG: Same source as Buzz #5; use one or the other on air.<br>🔗 Why Michigan drivers pay more for gas than neighboring states (UpNorthLive): https://upnorthlive.com/news/local/why-michigan-drivers-pay-more-for-gas-than-neighboring-states<br>🕒 Published Tue Dec 1, 6:17 PM ET · checked 2026-12-02 ~4 AM ET",
+    "recap": "We talked holiday budgets and the gas bump coming Jan. 1.",
+    "article_url": "https://upnorthlive.com/news/local/why-michigan-drivers-pay-more-for-gas-than-neighboring-states",
+    "article_title": "Why Michigan drivers pay more for gas than neighboring states (UpNorthLive)",
+    "jokes": [
+     "Mid-to-upper three dollars for a couple months. That's not a forecast, that's a hostage situation.",
+     "I don't need a fuel rewards card. I need a fuel apology card."
+    ],
+    "published": "Tue Dec 1, 6:17 PM ET",
+    "description": "THE 'GROCERY BUDGET' NOW INCLUDES GAS • GasBuddy's Patrick De Haan says Michigan gas is still about 60 cents a gallon above a year ago, and he expects pump prices to hold in the mid to upper three-dollar range for the next couple of months. On top of that, Michigan's inflation-adjusted fuel tax goes from about 52 cents to 54 cents a gallon on Jan. 1. For families doing December on a budget, that's the line item nobody puts on the Christmas list. • LOCAL ANGLE: Up North, everything's a drive: practices, the store, Grandma's. Two cents doesn't sound like much until you're filling up a minivan fo",
+    "summary": "We talked holiday budgets and the gas bump coming Jan. 1.",
+    "rank": 1,
+    "verify": "Confirmed"
+   }
+  ],
+  "article_url": "https://upnorthlive.com/news/local/why-michigan-drivers-pay-more-for-gas-than-neighboring-states",
+  "article_title": "Why Michigan drivers pay more for gas than neighboring states (UpNorthLive)",
+  "jokes": [
+   "Mid-to-upper three dollars for a couple months. That's not a forecast, that's a hostage situation.",
+   "I don't need a fuel rewards card. I need a fuel apology card."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "679f29acc95b",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "officeschool": {
+  "id": "officeschool",
+  "title": "Office & School",
+  "category": "8AM",
+  "type": "text",
+  "content": "OFFICE: THE COWORKER WHO GOT THE UPGRADE<br>• A California dad went viral after Alaska Airlines upgraded him to first class on a Thanksgiving flight to Hawaii while his wife and three kids sat in coach, and he posted a gleeful mai tai photo. The internet roasted him, but his wife told Inside Edition she wasn't mad, because he flies for work all the time and earned it. They say once the flight took off, the crew wouldn't let them switch seats.<br>➜ TAKE: Office version: the boss gets the corner office and you get the chair with the wobbly wheel. Do you say something?<br>➜ BAIT: Text 231-929-4487: you get bumped to first class and your family's in coach. Do you take it?<br>😂 JOKES: His wife says she's not mad. Which, in marriage language, means he's carrying every bag for the rest of the trip. / He posted a photo of his feet in first class. That's a crime against everyone in rows 2 through 30.<br>🔗 Dad Celebrates First Class Airline Upgrade While Wife and Kids Are Stuck in Economy in Viral Post (People): https://people.com/dad-celebrates-first-class-airline-upgrade-while-wife-and-kids-are-in-back-of-the-bus-12289856<br>🕒 Published Late Nov 2026 (People; NY Post Nov 29) · checked 2026-12-02 ~4 AM ET<br><br>OFFICE: THE PACKAGE ROOM AT WORK<br>• Today is National Package Protection Day on National Day Calendar, and UpNorthLive is asking listeners how they protect deliveries from porch pirates. A lot of people solve it by shipping gifts to work. Which means somewhere up north, a front desk right now is buried in boxes that say 'DO NOT OPEN, IT'S FOR MY WIFE.'<br>➜ TAKE: If your desk looks like a UPS hub in December, you're the office Santa's elf and nobody voted on it.<br>➜ BAIT: Text 231-929-4487: do you ship your Christmas gifts to work? What's the most obvious package you ever got there?<br>😂 JOKES: Nothing builds office trust like a box with a big picture of a massager on the side. / The receptionist knows what everybody's getting for Christmas, and she's taking it to her grave.<br>⚠️ FLAG: Listener-question bit built on the UpNorthLive poll + National Day Calendar listing; 'ship to work' is the bit, not a statistic.<br>🔗 Poll: What's your strategy for protecting packages from porch pirates? (UpNorthLive): https://upnorthlive.com/news/local/poll-whats-your-strategy-for-protecting-packages-from-porch-pirates<br>🕒 Published Tue Dec 1 (UpNorthLive poll) · checked 2026-12-02 ~4 AM ET<br><br>SCHOOL: WHAT DO YOU DO ON A TWO-HOUR BUS RIDE?<br>• UpNorthLive is asking parents how long their kids are on the school bus, after a story on Kalkaska routes that run up to two hours and 50 miles. Some kids are up two hours before the bell. That's a lot of time for a kid with a backpack and no Wi-Fi.<br>➜ TAKE: Two hours is enough time to read a book, finish homework, or start a full-scale rivalry with row nine.<br>➜ BAIT: Text 231-929-4487: parents, how long is your kid's ride, and what do they do the whole time?<br>😂 JOKES: My bus ride growing up was 20 minutes and I still learned three words I couldn't say at home. / On a two-hour ride the bus driver isn't a driver anymore, they're basically your homeroom teacher.<br>⚠️ FLAG: Listener bit off the UpNorthLive poll; pairs with Buzz #2.<br>🔗 Poll: How long is your child on the school bus? (UpNorthLive): https://upnorthlive.com/news/local/poll-how-long-is-your-child-on-the-school-bus<br>🕒 Published Tue Dec 1 (UpNorthLive poll) · checked 2026-12-02 ~4 AM ET<br><br>SCHOOL: THE LETTER THAT SAYS YOUR KID'S SMART<br>• Michigan is mailing letters to families of a record 126,231 students flagged as likely to score a 3 or better on AP exams, based on their PSAT 8/9 or PSAT 10 scores. A 3 or higher can earn college credit. The state wants more kids taking tougher classes.<br>➜ TAKE: A letter that says your kid's smarter than you thought. Put it on the fridge and leave it there till they graduate.<br>➜ BAIT: Text 231-929-4487: what's the best thing a teacher ever told you about your kid, or about you?<br>😂 JOKES: The kid's going to read that letter and immediately ask for a raise in allowance. / AP Potential. In my house growing up, my potential came in a note that said 'talks too much.'<br>🔗 Parents of Over 126,000 Students to Get Letters About Potential for Advanced Placement Success (Michigan Department of Education): https://www.michigan.gov/mde/news-and-information/press-releases/2026/11/30/potential-for-advanced-placement-success<br>🕒 Published Mon Nov 30 (MDE) · checked 2026-12-02 ~4 AM ET",
+  "notes": "",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-os-01",
+    "title": "OFFICE: THE COWORKER WHO GOT THE UPGRADE",
+    "body": "OFFICE: THE COWORKER WHO GOT THE UPGRADE<br>• A California dad went viral after Alaska Airlines upgraded him to first class on a Thanksgiving flight to Hawaii while his wife and three kids sat in coach, and he posted a gleeful mai tai photo. The internet roasted him, but his wife told Inside Edition she wasn't mad, because he flies for work all the time and earned it. They say once the flight took off, the crew wouldn't let them switch seats.<br>➜ TAKE: Office version: the boss gets the corner office and you get the chair with the wobbly wheel. Do you say something?<br>➜ BAIT: Text 231-929-4487: you get bumped to first class and your family's in coach. Do you take it?<br>😂 JOKES: His wife says she's not mad. Which, in marriage language, means he's carrying every bag for the rest of the trip. / He posted a photo of his feet in first class. That's a crime against everyone in rows 2 through 30.<br>🔗 Dad Celebrates First Class Airline Upgrade While Wife and Kids Are Stuck in Economy in Viral Post (People): https://people.com/dad-celebrates-first-class-airline-upgrade-while-wife-and-kids-are-in-back-of-the-bus-12289856<br>🕒 Published Late Nov 2026 (People; NY Post Nov 29) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We debated the dad who took the first-class upgrade while his family flew coach. 🔊 CLIP c08.",
+    "article_url": "https://people.com/dad-celebrates-first-class-airline-upgrade-while-wife-and-kids-are-in-back-of-the-bus-12289856",
+    "article_title": "Dad Celebrates First Class Airline Upgrade While Wife and Kids Are Stuck in Economy in Viral Post (People)",
+    "jokes": [
+     "His wife says she's not mad. Which, in marriage language, means he's carrying every bag for the rest of the trip.",
+     "He posted a photo of his feet in first class. That's a crime against everyone in rows 2 through 30."
+    ],
+    "published": "Late Nov 2026 (People; NY Post Nov 29)",
+    "description": "OFFICE: THE COWORKER WHO GOT THE UPGRADE • A California dad went viral after Alaska Airlines upgraded him to first class on a Thanksgiving flight to Hawaii while his wife and three kids sat in coach, and he posted a gleeful mai tai photo. The internet roasted him, but his wife told Inside Edition she wasn't mad, because he flies for work all the time and earned it. They say once the flight took off, the crew wouldn't let them switch seats. ➜ TAKE: Office version: the boss gets the corner office and you get the chair with the wobbly wheel. Do you say something? ➜ BAIT: Text 231-929-4487: you ge",
+    "summary": "We debated the dad who took the first-class upgrade while his family flew coach. 🔊 CLIP c08.",
+    "rank": 3,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-02-os-02",
+    "title": "OFFICE: THE PACKAGE ROOM AT WORK",
+    "body": "OFFICE: THE PACKAGE ROOM AT WORK<br>• Today is National Package Protection Day on National Day Calendar, and UpNorthLive is asking listeners how they protect deliveries from porch pirates. A lot of people solve it by shipping gifts to work. Which means somewhere up north, a front desk right now is buried in boxes that say 'DO NOT OPEN, IT'S FOR MY WIFE.'<br>➜ TAKE: If your desk looks like a UPS hub in December, you're the office Santa's elf and nobody voted on it.<br>➜ BAIT: Text 231-929-4487: do you ship your Christmas gifts to work? What's the most obvious package you ever got there?<br>😂 JOKES: Nothing builds office trust like a box with a big picture of a massager on the side. / The receptionist knows what everybody's getting for Christmas, and she's taking it to her grave.<br>⚠️ FLAG: Listener-question bit built on the UpNorthLive poll + National Day Calendar listing; 'ship to work' is the bit, not a statistic.<br>🔗 Poll: What's your strategy for protecting packages from porch pirates? (UpNorthLive): https://upnorthlive.com/news/local/poll-whats-your-strategy-for-protecting-packages-from-porch-pirates<br>🕒 Published Tue Dec 1 (UpNorthLive poll) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We asked who ships their Christmas gifts to work on National Package Protection Day.",
+    "article_url": "https://upnorthlive.com/news/local/poll-whats-your-strategy-for-protecting-packages-from-porch-pirates",
+    "article_title": "Poll: What's your strategy for protecting packages from porch pirates? (UpNorthLive)",
+    "jokes": [
+     "Nothing builds office trust like a box with a big picture of a massager on the side.",
+     "The receptionist knows what everybody's getting for Christmas, and she's taking it to her grave."
+    ],
+    "published": "Tue Dec 1 (UpNorthLive poll)",
+    "description": "OFFICE: THE PACKAGE ROOM AT WORK • Today is National Package Protection Day on National Day Calendar, and UpNorthLive is asking listeners how they protect deliveries from porch pirates. A lot of people solve it by shipping gifts to work. Which means somewhere up north, a front desk right now is buried in boxes that say 'DO NOT OPEN, IT'S FOR MY WIFE.' ➜ TAKE: If your desk looks like a UPS hub in December, you're the office Santa's elf and nobody voted on it. ➜ BAIT: Text 231-929-4487: do you ship your Christmas gifts to work? What's the most obvious package you ever got there? 😂 JOKES: Nothing",
+    "summary": "We asked who ships their Christmas gifts to work on National Package Protection Day.",
+    "rank": 1,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-os-03",
+    "title": "SCHOOL: WHAT DO YOU DO ON A TWO-HOUR BUS RIDE?",
+    "body": "SCHOOL: WHAT DO YOU DO ON A TWO-HOUR BUS RIDE?<br>• UpNorthLive is asking parents how long their kids are on the school bus, after a story on Kalkaska routes that run up to two hours and 50 miles. Some kids are up two hours before the bell. That's a lot of time for a kid with a backpack and no Wi-Fi.<br>➜ TAKE: Two hours is enough time to read a book, finish homework, or start a full-scale rivalry with row nine.<br>➜ BAIT: Text 231-929-4487: parents, how long is your kid's ride, and what do they do the whole time?<br>😂 JOKES: My bus ride growing up was 20 minutes and I still learned three words I couldn't say at home. / On a two-hour ride the bus driver isn't a driver anymore, they're basically your homeroom teacher.<br>⚠️ FLAG: Listener bit off the UpNorthLive poll; pairs with Buzz #2.<br>🔗 Poll: How long is your child on the school bus? (UpNorthLive): https://upnorthlive.com/news/local/poll-how-long-is-your-child-on-the-school-bus<br>🕒 Published Tue Dec 1 (UpNorthLive poll) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We asked parents how long their kids ride the bus and how they survive it.",
+    "article_url": "https://upnorthlive.com/news/local/poll-how-long-is-your-child-on-the-school-bus",
+    "article_title": "Poll: How long is your child on the school bus? (UpNorthLive)",
+    "jokes": [
+     "My bus ride growing up was 20 minutes and I still learned three words I couldn't say at home.",
+     "On a two-hour ride the bus driver isn't a driver anymore, they're basically your homeroom teacher."
+    ],
+    "published": "Tue Dec 1 (UpNorthLive poll)",
+    "description": "SCHOOL: WHAT DO YOU DO ON A TWO-HOUR BUS RIDE? • UpNorthLive is asking parents how long their kids are on the school bus, after a story on Kalkaska routes that run up to two hours and 50 miles. Some kids are up two hours before the bell. That's a lot of time for a kid with a backpack and no Wi-Fi. ➜ TAKE: Two hours is enough time to read a book, finish homework, or start a full-scale rivalry with row nine. ➜ BAIT: Text 231-929-4487: parents, how long is your kid's ride, and what do they do the whole time? 😂 JOKES: My bus ride growing up was 20 minutes and I still learned three words I couldn't",
+    "summary": "We asked parents how long their kids ride the bus and how they survive it.",
+    "rank": 2,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-02-os-04",
+    "title": "SCHOOL: THE LETTER THAT SAYS YOUR KID'S SMART",
+    "body": "SCHOOL: THE LETTER THAT SAYS YOUR KID'S SMART<br>• Michigan is mailing letters to families of a record 126,231 students flagged as likely to score a 3 or better on AP exams, based on their PSAT 8/9 or PSAT 10 scores. A 3 or higher can earn college credit. The state wants more kids taking tougher classes.<br>➜ TAKE: A letter that says your kid's smarter than you thought. Put it on the fridge and leave it there till they graduate.<br>➜ BAIT: Text 231-929-4487: what's the best thing a teacher ever told you about your kid, or about you?<br>😂 JOKES: The kid's going to read that letter and immediately ask for a raise in allowance. / AP Potential. In my house growing up, my potential came in a note that said 'talks too much.'<br>🔗 Parents of Over 126,000 Students to Get Letters About Potential for Advanced Placement Success (Michigan Department of Education): https://www.michigan.gov/mde/news-and-information/press-releases/2026/11/30/potential-for-advanced-placement-success<br>🕒 Published Mon Nov 30 (MDE) · checked 2026-12-02 ~4 AM ET",
+    "recap": "We talked about the state's AP Potential letters and the best thing a teacher ever told you.",
+    "article_url": "https://www.michigan.gov/mde/news-and-information/press-releases/2026/11/30/potential-for-advanced-placement-success",
+    "article_title": "Parents of Over 126,000 Students to Get Letters About Potential for Advanced Placement Success (Michigan Department of Education)",
+    "jokes": [
+     "The kid's going to read that letter and immediately ask for a raise in allowance.",
+     "AP Potential. In my house growing up, my potential came in a note that said 'talks too much.'"
+    ],
+    "published": "Mon Nov 30 (MDE)",
+    "description": "SCHOOL: THE LETTER THAT SAYS YOUR KID'S SMART • Michigan is mailing letters to families of a record 126,231 students flagged as likely to score a 3 or better on AP exams, based on their PSAT 8/9 or PSAT 10 scores. A 3 or higher can earn college credit. The state wants more kids taking tougher classes. ➜ TAKE: A letter that says your kid's smarter than you thought. Put it on the fridge and leave it there till they graduate. ➜ BAIT: Text 231-929-4487: what's the best thing a teacher ever told you about your kid, or about you? 😂 JOKES: The kid's going to read that letter and immediately ask for a",
+    "summary": "We talked about the state's AP Potential letters and the best thing a teacher ever told you.",
+    "rank": 4,
+    "verify": "Confirmed"
+   }
+  ],
+  "article_url": "https://people.com/dad-celebrates-first-class-airline-upgrade-while-wife-and-kids-are-in-back-of-the-bus-12289856",
+  "article_title": "Dad Celebrates First Class Airline Upgrade While Wife and Kids Are Stuck in Economy in Viral Post (People)",
+  "jokes": [
+   "His wife says she's not mad. Which, in marriage language, means he's carrying every bag for the rest of the trip.",
+   "He posted a photo of his feet in first class. That's a crime against everyone in rows 2 through 30."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "d886b6cff609",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "mental": {
+  "id": "mental",
+  "title": "Mental Health Minute",
+  "category": "8AM",
+  "type": "text",
+  "content": "SAY 'I'M EXCITED'<br><br>Here's one for the drive. December stacks up the stuff that makes your stomach flip: the holiday party, the big meeting, the family dinner, the hard phone call. When we feel that flutter, almost all of us tell ourselves the same thing, calm down. A Harvard Business School researcher, Alison Wood Brooks, tested something different. Before people sang karaoke, gave a speech or did math under pressure, she had some of them say out loud, I am excited. Those people felt more excited and actually performed better than the ones who tried to calm down. Here's the thinking. Nerves and excitement feel almost the same in your body, fast heart, buzzing energy, so instead of fighting that feeling, you give it a better name. So today, in the car before whatever's got you wound up, say it out loud, just once. I'm excited. It's not lying to yourself, it's pointing all that energy in a direction that helps. And if your thing goes well today, text me at 231-929-4487. I want to hear about it.<br><br>📚 Evidence: Get excited: reappraising pre-performance anxiety as excitement (Brooks, J Exp Psychol Gen 2014, PubMed): https://pubmed.ncbi.nlm.nih.gov/24364682/<br>⚠️ FLAG: Lab studies (karaoke, public speaking, math) on performance anxiety, not a treatment; no clinical claims. Solo, car-friendly, works for married folks and anyone with a nerve-wracking thing today. Not a shopping tip.",
+  "notes": "New move: reappraise nerves as excitement (Brooks 2014). Not in week-used (different from Two Sighs, Name It, Ask Yourself By Name).",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-mental-01",
+    "title": "Say 'I'm Excited'",
+    "body": "SAY 'I'M EXCITED'<br><br>Here's one for the drive. December stacks up the stuff that makes your stomach flip: the holiday party, the big meeting, the family dinner, the hard phone call. When we feel that flutter, almost all of us tell ourselves the same thing, calm down. A Harvard Business School researcher, Alison Wood Brooks, tested something different. Before people sang karaoke, gave a speech or did math under pressure, she had some of them say out loud, I am excited. Those people felt more excited and actually performed better than the ones who tried to calm down. Here's the thinking. Nerves and excitement feel almost the same in your body, fast heart, buzzing energy, so instead of fighting that feeling, you give it a better name. So today, in the car before whatever's got you wound up, say it out loud, just once. I'm excited. It's not lying to yourself, it's pointing all that energy in a direction that helps. And if your thing goes well today, text me at 231-929-4487. I want to hear about it.<br><br>📚 Evidence: Get excited: reappraising pre-performance anxiety as excitement (Brooks, J Exp Psychol Gen 2014, PubMed): https://pubmed.ncbi.nlm.nih.gov/24364682/<br>⚠️ FLAG: Lab studies (karaoke, public speaking, math) on performance anxiety, not a treatment; no clinical claims. Solo, car-friendly, works for married folks and anyone with a nerve-wracking thing today. Not a shopping tip.",
+    "recap": "Our Mental Health Minute: before something nerve-wracking, say 'I'm excited' out loud to point the energy somewhere useful.",
+    "article_url": "https://pubmed.ncbi.nlm.nih.gov/24364682/",
+    "article_title": "Get excited: reappraising pre-performance anxiety as excitement (Brooks, J Exp Psychol Gen 2014, PubMed)",
+    "jokes": [],
+    "description": "SAY 'I'M EXCITED'  Here's one for the drive. December stacks up the stuff that makes your stomach flip: the holiday party, the big meeting, the family dinner, the hard phone call. When we feel that flutter, almost all of us tell ourselves the same thing, calm down. A Harvard Business School researcher, Alison Wood Brooks, tested something different. Before people sang karaoke, gave a speech or did math under pressure, she had some of them say out loud, I am excited. Those people felt more excited and actually performed better than the ones who tried to calm down. Here's the thinking. Nerves an",
+    "summary": "Our Mental Health Minute: before something nerve-wracking, say 'I'm excited' out loud to point the energy somewhere useful.",
+    "rank": 1,
+    "verify": "Confirmed"
+   }
+  ],
+  "article_url": "https://pubmed.ncbi.nlm.nih.gov/24364682/",
+  "article_title": "Get excited: reappraising pre-performance anxiety as excitement (Brooks, J Exp Psychol Gen 2014, PubMed)",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "e6c3cd7c254b",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "verse": {
+  "id": "verse",
+  "title": "Verse Reverse",
+  "category": "9AM",
+  "type": "text",
+  "content": "",
+  "notes": "Not built today.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "a1687280ac7d",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "flash": {
+  "id": "flash",
+  "title": "Flashback",
+  "category": "9AM",
+  "type": "text",
+  "content": "MICHAEL CAINE, MADNESS<br>• Released: 1984 (single, Jan. 30, 1984, lead single from Keep Moving)<br>• Chart peaks: UK Singles No. 11 (eight weeks on the chart); it ended Madness's run of six straight UK top 10s. Not a US chart hit.<br>🎤 SONG STORY: Madness named it after Michael Caine and he recorded the 'I am Michael Caine' lines just for it. He turned them down at first, until his younger daughter told him how popular the band was (Wikipedia, citing The Guardian and the BBC obituary).<br>😂 JOKES: Michael Caine said no to a pop song until his kid told him the band was cool. Every dad on earth has lived that exact moment. / The hook is just him saying his own name. That's my whole voicemail greeting.<br>🔗 Michael Caine (song) (Wikipedia, citing Official Charts, The Guardian): https://en.wikipedia.org/wiki/Michael_Caine_(song)<br>⚠️ FLAG: Mid-80s (1984), a stretch of the late-80s/early-90s lane, picked for the tribute tie. Lyrics are about a police informant; play a short bit or just the hook.",
+  "notes": "Backup pick (no flashback-request file today). Requester blank until a listener calls.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-flash-01",
+    "title": "MICHAEL CAINE, MADNESS",
+    "body": "MICHAEL CAINE, MADNESS<br>• Released: 1984 (single, Jan. 30, 1984, lead single from Keep Moving)<br>• Chart peaks: UK Singles No. 11 (eight weeks on the chart); it ended Madness's run of six straight UK top 10s. Not a US chart hit.<br>🎤 SONG STORY: Madness named it after Michael Caine and he recorded the 'I am Michael Caine' lines just for it. He turned them down at first, until his younger daughter told him how popular the band was (Wikipedia, citing The Guardian and the BBC obituary).<br>😂 JOKES: Michael Caine said no to a pop song until his kid told him the band was cool. Every dad on earth has lived that exact moment. / The hook is just him saying his own name. That's my whole voicemail greeting.<br>🔗 Michael Caine (song) (Wikipedia, citing Official Charts, The Guardian): https://en.wikipedia.org/wiki/Michael_Caine_(song)<br>⚠️ FLAG: Mid-80s (1984), a stretch of the late-80s/early-90s lane, picked for the tribute tie. Lyrics are about a police informant; play a short bit or just the hook.",
+    "recap": "We flashed back to Madness's 'Michael Caine,' with Caine himself on the hook.",
+    "article_url": "https://en.wikipedia.org/wiki/Michael_Caine_(song)",
+    "article_title": "Michael Caine (song) (Wikipedia, citing Official Charts, The Guardian)",
+    "jokes": [
+     "Michael Caine said no to a pop song until his kid told him the band was cool. Every dad on earth has lived that exact moment.",
+     "The hook is just him saying his own name. That's my whole voicemail greeting."
+    ],
+    "description": "MICHAEL CAINE, MADNESS • Released: 1984 (single, Jan. 30, 1984, lead single from Keep Moving) • Chart peaks: UK Singles No. 11 (eight weeks on the chart); it ended Madness's run of six straight UK top 10s. Not a US chart hit. 🎤 SONG STORY: Madness named it after Michael Caine and he recorded the 'I am Michael Caine' lines just for it. He turned them down at first, until his younger daughter told him how popular the band was (Wikipedia, citing The Guardian and the BBC obituary). 😂 JOKES: Michael Caine said no to a pop song until his kid told him the band was cool. Every dad on earth has lived t",
+    "summary": "We flashed back to Madness's 'Michael Caine,' with Caine himself on the hook.",
+    "rank": 1,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://en.wikipedia.org/wiki/Michael_Caine_(song)",
+  "article_title": "Michael Caine (song) (Wikipedia, citing Official Charts, The Guardian)",
+  "jokes": [
+   "Michael Caine said no to a pop song until his kid told him the band was cool. Every dad on earth has lived that exact moment.",
+   "The hook is just him saying his own name. That's my whole voicemail greeting."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "requester": "",
+  "song": "Michael Caine",
+  "artist": "Madness",
+  "single_year": "1984 (single, Jan. 30, 1984, lead single from Keep Moving)",
+  "chart_records": [
+   "UK Singles No. 11 (eight weeks on the chart); it ended Madness's run of six straight UK top 10s. Not a US chart hit."
+  ],
+  "origin": "Madness named it after Michael Caine and he recorded the 'I am Michael Caine' lines just for it. He turned them down at first, until his younger daughter told him how popular the band was (Wikipedia, citing The Guardian and the BBC obituary).",
+  "song_story": "Madness named it after Michael Caine and he recorded the 'I am Michael Caine' lines just for it. He turned them down at first, until his younger daughter told him how popular the band was (Wikipedia, citing The Guardian and the BBC obituary).",
+  "song_story_source": "Wikipedia 'Michael Caine (song)' https://en.wikipedia.org/wiki/Michael_Caine_(song)",
+  "as_of_src": "file",
+  "as_of_sig": "8af6556607a1",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "cross": {
+  "id": "cross",
+  "title": "Cross Talk",
+  "category": "9AM",
+  "type": "text",
+  "content": "CROSS TALK: THE GIFTS YOU SHIP TO WORK<br>• It's National Package Protection Day (National Day Calendar), and UpNorthLive is literally polling people on porch pirates.<br>• Everybody has a strategy: ship it to work, ship it to Mom's, or sprint to the porch the second the doorbell camera dings.<br>PROMPT 1: Where do you ship the Christmas gifts so nobody finds them?<br>PROMPT 2: What's the most obvious box that ever showed up at your house?<br>PROMPT 3: Doorbell camera people: what's the weirdest thing you caught on it?<br>📞 Text/call 231-929-4487<br>🔗 National Day Calendar: https://nationaldaycalendar.com/what-day-is-it",
+  "notes": "",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-02-cross-01",
+    "title": "CROSS TALK: THE GIFTS YOU SHIP TO WORK",
+    "body": "CROSS TALK: THE GIFTS YOU SHIP TO WORK<br>• It's National Package Protection Day (National Day Calendar), and UpNorthLive is literally polling people on porch pirates.<br>• Everybody has a strategy: ship it to work, ship it to Mom's, or sprint to the porch the second the doorbell camera dings.<br>PROMPT 1: Where do you ship the Christmas gifts so nobody finds them?<br>PROMPT 2: What's the most obvious box that ever showed up at your house?<br>PROMPT 3: Doorbell camera people: what's the weirdest thing you caught on it?<br>📞 Text/call 231-929-4487<br>🔗 National Day Calendar: https://nationaldaycalendar.com/what-day-is-it",
+    "recap": "Courtney asked where everybody hides the Christmas packages on Package Protection Day.",
+    "article_url": "https://nationaldaycalendar.com/what-day-is-it",
+    "article_title": "What Day Is It (National Day Calendar)",
+    "jokes": [
+     "Shipping gifts to work is a great plan until the box says what it is in giant letters on the side.",
+     "My doorbell camera has caught two porch pirates and four hundred moths."
+    ],
+    "description": "CROSS TALK: THE GIFTS YOU SHIP TO WORK • It's National Package Protection Day (National Day Calendar), and UpNorthLive is literally polling people on porch pirates. • Everybody has a strategy: ship it to work, ship it to Mom's, or sprint to the porch the second the doorbell camera dings. PROMPT 1: Where do you ship the Christmas gifts so nobody finds them? PROMPT 2: What's the most obvious box that ever showed up at your house? PROMPT 3: Doorbell camera people: what's the weirdest thing you caught on it? 📞 Text/call 231-929-4487 🔗 National Day Calendar: https://nationaldaycalendar.com/what-day",
+    "summary": "Courtney asked where everybody hides the Christmas packages on Package Protection Day.",
+    "rank": 1,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://nationaldaycalendar.com/what-day-is-it",
+  "article_title": "What Day Is It (National Day Calendar)",
+  "jokes": [
+   "Shipping gifts to work is a great plan until the box says what it is in giant letters on the side.",
+   "My doorbell camera has caught two porch pirates and four hundred moths."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "5ddeeb3b90f9",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "clips": {
+  "id": "clips",
+  "title": "Trending Audio",
+  "category": "Clips",
+  "type": "text",
+  "content": "10 of 10 clips today + supercut, all new audio, 0 repeats (news 4: c01 c05 c06 c07 · late-night/stand-up 3: c02 c03 c04 · buffer 3: c08 c09 c10) · all READY by ~4:06 AM ET<br><br>SHOW OPENER SUPERCUT: PACKAGE PROTECTION DAY, SPECIAL DELIVERY · SHOW OPENER SUPERCUT<br>🎙️ SET UP: No set-up. Dry, no bed. Bites in order: (1) Futurama, Professor Farnsworth: 'Good news, everyone. We've got a very special delivery today.' (YouTube YRCzEqkCoiM, fan compilation, 48.6-52.3); (2) Ace Ventura: 'I have a package for you.' (3) 'Sounds broken.' (4) 'Most likely, sir. I'll bet it was something nice though.' (YouTube 7YrpmZFixp0, film clip upload); (5) Seinfeld, Newman: 'When you control the mail, you control information.' (YouTube Rg_4z2adv6Q); (6) Home Alone: 'Keep the change, ya filthy animal.' (YouTube C6FLPAMzBGQ). Ends on 'filthy animal' straight into 'Showtime.'<br>🔈 AUDIO SOURCE: Fan/film-clip uploads of Futurama (Fox/Comedy Central), Ace Ventura (Warner Bros.), Seinfeld (NBC/Sony), Home Alone (20th Century)<br>🔊 IN: Farnsworth: \"Good news, everyone.\"<br>OUT: \"Keep the change, ya filthy animal.\"<br>~0:16 · PLAY · READY<br>➜ WHY: National Package Protection Day (National Day Calendar) + UpNorthLive's porch-pirate poll.<br>⚠️ FLAG: Short at ~16 s (rule allows up to ~30; clean joins beat length). All bites from fan/film-clip uploads, no official clips found fast. 'Filthy animal' is the classic line, radio-clean. Home Alone source line just before it has 'get the hell out' and 'pump your guts full of lead': NOT in the cut. Supercut bites 1-6 new, none in earlier sheets.<br>📁 /workspace/morning-rush/clips/2026-12-02/c00-opener-supercut.mp3<br>🔗 https://www.youtube.com/watch?v=YRCzEqkCoiM<br>🔗 https://www.youtube.com/watch?v=7YrpmZFixp0<br>🔗 https://www.youtube.com/watch?v=Rg_4z2adv6Q<br>🔗 https://www.youtube.com/watch?v=C6FLPAMzBGQ<br><br>FALLON: PANTONE'S COLOR OF THE YEAR · FIRST HALF HOUR: LATE-NIGHT<br>🎙️ SET UP: Pantone just announced its color of the year, and Jimmy Fallon was not impressed. \"Here's the top of Fallon's monologue from last night.\"<br>🔈 AUDIO SOURCE: The Tonight Show Starring Jimmy Fallon (NBC) official YouTube V5YbgVwkWvU, 8.5-36.9. Credit: 'The Tonight Show on NBC.'<br>🔊 IN: \"Guys, big news day today.\"<br>OUT: \"Yeah, okay, perfect.\"<br>~0:29 · PLAY · READY<br>➜ WHY: Clean, light, no politics. TALK-OVER into a color-of-the-year bit. PLAY.<br>⚠️ FLAG: Listen once: whisper heard 'Listerine breast strip'; the joke is 'Listerine breath strip.' Short (~29 s): the rest of the monologue was political (Trump rug, Schumer, Biden audiobook, Don Jr.) or innuendo (the Dune 'Doomsday' name riff), so it's out.<br>📁 /workspace/morning-rush/clips/2026-12-02/c02-late-night-fallon-pantone.mp3<br>🔗 https://www.youtube.com/watch?v=V5YbgVwkWvU<br><br>KEN DAVIS: A YORKIE IS NOT A DOG · FIRST HALF HOUR: STAND-UP<br>🎙️ SET UP: It's National Mutt Day, so let's settle what counts as a real dog. \"Here's Ken Davis on Dry Bar Comedy.\"<br>🔈 AUDIO SOURCE: Dry Bar Comedy official YouTube tjPjsbp9fAw, 301.0-397.7. Credit: 'Dry Bar Comedy.'<br>🔊 IN: \"Who has a dog?\"<br>OUT: \"Go to a Yorkie place.\"<br>~1:38 · PLAY · READY<br>➜ WHY: National Mutt Day tie (Days of the Year); dog owners will call in. PLAY.<br>⚠️ FLAG: Long (~1:38): run it or fade after the Yorkie sign joke (~0:45). Mild lines: 'when you drink too much and go Yorkie' and a 'political dog, sits by the border' pun on Border Collie. No swearing. Truce's call.<br>📁 /workspace/morning-rush/clips/2026-12-02/c03-standup-ken-davis-real-dogs.mp3<br>🔗 https://www.youtube.com/watch?v=tjPjsbp9fAw<br><br>DUSTIN NICKERSON: SLEEP AFTER 30 · STAND-UP: BACKUP<br>🎙️ SET UP: Anybody else lie down exhausted and then your brain decides it's meeting time? \"Dustin Nickerson on Dry Bar Comedy.\"<br>🔈 AUDIO SOURCE: Dry Bar Comedy official YouTube rpxXmvvQXdA, 330.8-407.6 (+1 s tail). Credit: 'Dustin Nickerson, Dry Bar Comedy.'<br>🔊 IN: \"And sleep is one of those things that changes as you get older.\"<br>OUT: \"...whatever goblin got a hold of me last night.\"<br>~1:18 · PLAY · READY<br>➜ WHY: Relatable, clean, ~1:18. Ties to the 'I'm excited' Mental Health Minute and anybody up at 5 AM. PLAY.<br>⚠️ FLAG: Clean (Dry Bar is clean by design). One 'you have to go pee' line, harmless.<br>📁 /workspace/morning-rush/clips/2026-12-02/c04-standup-dustin-nickerson-sleep.mp3<br>🔗 https://www.youtube.com/watch?v=rpxXmvvQXdA<br><br>INSIDE EDITION: DAD FLIES FIRST CLASS, FAMILY IN COACH · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: A California dad got upgraded to first class on a Thanksgiving flight to Hawaii while his wife and three kids sat in coach, and he posted about it. \"Inside Edition talked to the couple.\"<br>🔈 AUDIO SOURCE: Inside Edition official YouTube 6st7Euc0wOs, 0.0-25.5 + 29.3-106.7 (two-piece stitch). Credit: 'Inside Edition.'<br>🔊 IN: \"He's the husband facing brutal social media backlash...\"<br>OUT: \"Nobody's mad.\"<br>~1:43 · PLAY · READY<br>➜ WHY: Perfect call-in debate: do you take the seat? Pairs with the office bit. PLAY.<br>⚠️ FLAG: Cut removes the troll comment 'when your wife cheats on you' at ~0:26. Still contains read-aloud comments 'Mike, you're a jerk' and 'Enjoy divorce.' Wife mentions 'my second toe' (harmless). ~1:43, long; fade after 'Absolutely' (~1:05) if tight.<br>📁 /workspace/morning-rush/clips/2026-12-02/c08-inside-edition-first-class-dad.mp3<br>🔗 https://www.youtube.com/watch?v=6st7Euc0wOs<br><br>TODAY: COUPLE 'ADOPTS' THEIR 87-YEAR-OLD NEIGHBOR · BUFFER: PETS & FAMILY<br>🎙️ SET UP: A couple in their neighborhood decided their 87-year-old neighbor, Delmar, wasn't going to spend the holidays alone. They even did a family Thanksgiving photo shoot. \"TODAY has the story that's got millions of views.\"<br>🔈 AUDIO SOURCE: TODAY (NBC) official YouTube aEQynnOWX4w, 1.8-66.4. Credit: 'NBC's TODAY.'<br>🔊 IN: \"I want to introduce you to a couple...\"<br>OUT: \"Connection.\"<br>~1:05 · PLAY · READY<br>➜ WHY: Feel-good, family, holiday kindness. PLAY.<br>⚠️ FLAG: Clean. Anchors say 'over 50 million views'; TODAY's article says about 48 million. Say 'millions.'<br>📁 /workspace/morning-rush/clips/2026-12-02/c09-today-couple-adopts-87-year-old-neighbor.mp3<br>🔗 https://www.youtube.com/watch?v=aEQynnOWX4w<br><br>INSIDE EDITION: TWO NEIGHBORS TRACK DOWN AN 80-YEAR-OLD'S STOLEN DELI VAN · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: Somebody stole the delivery van from an 80-year-old Philly deli owner who's run his shop for almost 50 years. So two regulars went and found it. \"Inside Edition has the chase.\"<br>🔈 AUDIO SOURCE: Inside Edition official YouTube Nqht0oNqbvg, 40.3-97.2. Credit: 'Inside Edition.'<br>🔊 IN: \"When the surveillance video was posted on social media...\"<br>OUT: \"Driving it straight back to Gus.\"<br>~0:57 · PLAY · READY<br>➜ WHY: Pairs with Winnie the moose: stolen thing comes home. Neighbors-look-out-for-each-other energy. PLAY.<br>⚠️ FLAG: Theft story, no injuries; thief fled, not named. Clean.<br>📁 /workspace/morning-rush/clips/2026-12-02/c10-inside-edition-neighbors-return-stolen-deli-van.mp3<br>🔗 https://www.youtube.com/watch?v=Nqht0oNqbvg",
+  "notes": "Supercut ~16 s (short but clean). c02 Fallon is short (~29 s) because the rest of the monologue was political; Kimmel monologue download stalled. Links in each clip body. ⚠️ FLAG lines in each clip.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:02-05:00",
+  "summary": "10 of 10 clips today + supercut, all new audio, 0 repeats (news 4: c01 c05 c06 c07 · late-night/stand-up 3: c02 c03 c04 · buffer 3: c08 c09 c10) · all READY by ~4:06 AM ET",
+  "clips": [
+   {
+    "id": "2026-12-02-c00",
+    "slot": "SHOW OPENER SUPERCUT",
+    "title": "SHOW OPENER SUPERCUT: PACKAGE PROTECTION DAY, SPECIAL DELIVERY",
+    "body": "SHOW OPENER SUPERCUT: PACKAGE PROTECTION DAY, SPECIAL DELIVERY · SHOW OPENER SUPERCUT<br>🎙️ SET UP: No set-up. Dry, no bed. Bites in order: (1) Futurama, Professor Farnsworth: 'Good news, everyone. We've got a very special delivery today.' (YouTube YRCzEqkCoiM, fan compilation, 48.6-52.3); (2) Ace Ventura: 'I have a package for you.' (3) 'Sounds broken.' (4) 'Most likely, sir. I'll bet it was something nice though.' (YouTube 7YrpmZFixp0, film clip upload); (5) Seinfeld, Newman: 'When you control the mail, you control information.' (YouTube Rg_4z2adv6Q); (6) Home Alone: 'Keep the change, ya filthy animal.' (YouTube C6FLPAMzBGQ). Ends on 'filthy animal' straight into 'Showtime.'<br>🔈 AUDIO SOURCE: Fan/film-clip uploads of Futurama (Fox/Comedy Central), Ace Ventura (Warner Bros.), Seinfeld (NBC/Sony), Home Alone (20th Century)<br>🔊 IN: Farnsworth: \"Good news, everyone.\"<br>OUT: \"Keep the change, ya filthy animal.\"<br>~0:16 · PLAY · READY<br>➜ WHY: National Package Protection Day (National Day Calendar) + UpNorthLive's porch-pirate poll.<br>⚠️ FLAG: Short at ~16 s (rule allows up to ~30; clean joins beat length). All bites from fan/film-clip uploads, no official clips found fast. 'Filthy animal' is the classic line, radio-clean. Home Alone source line just before it has 'get the hell out' and 'pump your guts full of lead': NOT in the cut. Supercut bites 1-6 new, none in earlier sheets.<br>📁 /workspace/morning-rush/clips/2026-12-02/c00-opener-supercut.mp3<br>🔗 https://www.youtube.com/watch?v=YRCzEqkCoiM<br>🔗 https://www.youtube.com/watch?v=7YrpmZFixp0<br>🔗 https://www.youtube.com/watch?v=Rg_4z2adv6Q<br>🔗 https://www.youtube.com/watch?v=C6FLPAMzBGQ",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c00-opener-supercut.mp3",
+    "file": "c00-opener-supercut.mp3",
+    "ready": true,
+    "duration_sec": 16.0,
+    "duration": "0:16",
+    "secs": 16,
+    "kind": "supercut",
+    "performer": "Billy West (Futurama); Jim Carrey (Ace Ventura); Wayne Knight (Seinfeld); Home Alone ('Angels with Filthy Souls')"
+   },
+   {
+    "id": "2026-12-02-c01",
+    "slot": "TRENDING AUDIO",
+    "title": "C01 NBC MICHAEL CAINE TRIBUTE",
+    "body": "C01 NBC MICHAEL CAINE TRIBUTE · TRENDING AUDIO",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c01-nbc-michael-caine-tribute.mp3",
+    "file": "c01-nbc-michael-caine-tribute.mp3",
+    "ready": true,
+    "duration_sec": 77.9,
+    "duration": "1:18",
+    "secs": 78,
+    "kind": "news"
+   },
+   {
+    "id": "2026-12-02-c02",
+    "slot": "FIRST HALF HOUR: LATE-NIGHT",
+    "title": "Fallon: Pantone's color of the year",
+    "body": "FALLON: PANTONE'S COLOR OF THE YEAR · FIRST HALF HOUR: LATE-NIGHT<br>🎙️ SET UP: Pantone just announced its color of the year, and Jimmy Fallon was not impressed. \"Here's the top of Fallon's monologue from last night.\"<br>🔈 AUDIO SOURCE: The Tonight Show Starring Jimmy Fallon (NBC) official YouTube V5YbgVwkWvU, 8.5-36.9. Credit: 'The Tonight Show on NBC.'<br>🔊 IN: \"Guys, big news day today.\"<br>OUT: \"Yeah, okay, perfect.\"<br>~0:29 · PLAY · READY<br>➜ WHY: Clean, light, no politics. TALK-OVER into a color-of-the-year bit. PLAY.<br>⚠️ FLAG: Listen once: whisper heard 'Listerine breast strip'; the joke is 'Listerine breath strip.' Short (~29 s): the rest of the monologue was political (Trump rug, Schumer, Biden audiobook, Don Jr.) or innuendo (the Dune 'Doomsday' name riff), so it's out.<br>📁 /workspace/morning-rush/clips/2026-12-02/c02-late-night-fallon-pantone.mp3<br>🔗 https://www.youtube.com/watch?v=V5YbgVwkWvU",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c02-late-night-fallon-pantone.mp3",
+    "file": "c02-late-night-fallon-pantone.mp3",
+    "ready": true,
+    "duration_sec": 29.4,
+    "duration": "0:29",
+    "secs": 29,
+    "kind": "comedy",
+    "performer": "Jimmy Fallon"
+   },
+   {
+    "id": "2026-12-02-c03",
+    "slot": "FIRST HALF HOUR: STAND-UP",
+    "title": "Ken Davis: a Yorkie is not a dog",
+    "body": "KEN DAVIS: A YORKIE IS NOT A DOG · FIRST HALF HOUR: STAND-UP<br>🎙️ SET UP: It's National Mutt Day, so let's settle what counts as a real dog. \"Here's Ken Davis on Dry Bar Comedy.\"<br>🔈 AUDIO SOURCE: Dry Bar Comedy official YouTube tjPjsbp9fAw, 301.0-397.7. Credit: 'Dry Bar Comedy.'<br>🔊 IN: \"Who has a dog?\"<br>OUT: \"Go to a Yorkie place.\"<br>~1:38 · PLAY · READY<br>➜ WHY: National Mutt Day tie (Days of the Year); dog owners will call in. PLAY.<br>⚠️ FLAG: Long (~1:38): run it or fade after the Yorkie sign joke (~0:45). Mild lines: 'when you drink too much and go Yorkie' and a 'political dog, sits by the border' pun on Border Collie. No swearing. Truce's call.<br>📁 /workspace/morning-rush/clips/2026-12-02/c03-standup-ken-davis-real-dogs.mp3<br>🔗 https://www.youtube.com/watch?v=tjPjsbp9fAw",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c03-standup-ken-davis-real-dogs.mp3",
+    "file": "c03-standup-ken-davis-real-dogs.mp3",
+    "ready": true,
+    "duration_sec": 97.9,
+    "duration": "1:38",
+    "secs": 98,
+    "kind": "comedy",
+    "performer": "Ken Davis"
+   },
+   {
+    "id": "2026-12-02-c04",
+    "slot": "STAND-UP: BACKUP",
+    "title": "Dustin Nickerson: sleep after 30",
+    "body": "DUSTIN NICKERSON: SLEEP AFTER 30 · STAND-UP: BACKUP<br>🎙️ SET UP: Anybody else lie down exhausted and then your brain decides it's meeting time? \"Dustin Nickerson on Dry Bar Comedy.\"<br>🔈 AUDIO SOURCE: Dry Bar Comedy official YouTube rpxXmvvQXdA, 330.8-407.6 (+1 s tail). Credit: 'Dustin Nickerson, Dry Bar Comedy.'<br>🔊 IN: \"And sleep is one of those things that changes as you get older.\"<br>OUT: \"...whatever goblin got a hold of me last night.\"<br>~1:18 · PLAY · READY<br>➜ WHY: Relatable, clean, ~1:18. Ties to the 'I'm excited' Mental Health Minute and anybody up at 5 AM. PLAY.<br>⚠️ FLAG: Clean (Dry Bar is clean by design). One 'you have to go pee' line, harmless.<br>📁 /workspace/morning-rush/clips/2026-12-02/c04-standup-dustin-nickerson-sleep.mp3<br>🔗 https://www.youtube.com/watch?v=rpxXmvvQXdA",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c04-standup-dustin-nickerson-sleep.mp3",
+    "file": "c04-standup-dustin-nickerson-sleep.mp3",
+    "ready": true,
+    "duration_sec": 78.0,
+    "duration": "1:18",
+    "secs": 78,
+    "kind": "comedy",
+    "performer": "Dustin Nickerson"
+   },
+   {
+    "id": "2026-12-02-c05",
+    "slot": "TRENDING AUDIO",
+    "title": "C05 UPNORTHLIVE MICHIGAN GAS PRICES",
+    "body": "C05 UPNORTHLIVE MICHIGAN GAS PRICES · TRENDING AUDIO",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c05-upnorthlive-michigan-gas-prices.mp3",
+    "file": "c05-upnorthlive-michigan-gas-prices.mp3",
+    "ready": true,
+    "duration_sec": 46.1,
+    "duration": "0:46",
+    "secs": 46,
+    "kind": "trending"
+   },
+   {
+    "id": "2026-12-02-c06",
+    "slot": "TRENDING AUDIO",
+    "title": "C06 TODAY GOSLING STARFIGHTER TRAILER",
+    "body": "C06 TODAY GOSLING STARFIGHTER TRAILER · TRENDING AUDIO",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c06-today-gosling-starfighter-trailer.mp3",
+    "file": "c06-today-gosling-starfighter-trailer.mp3",
+    "ready": true,
+    "duration_sec": 49.9,
+    "duration": "0:50",
+    "secs": 50,
+    "kind": "trending"
+   },
+   {
+    "id": "2026-12-02-c07",
+    "slot": "TRENDING AUDIO",
+    "title": "C07 NBC WARREN BUFFETT DIES AT 96",
+    "body": "C07 NBC WARREN BUFFETT DIES AT 96 · TRENDING AUDIO",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c07-nbc-warren-buffett-dies-at-96.mp3",
+    "file": "c07-nbc-warren-buffett-dies-at-96.mp3",
+    "ready": true,
+    "duration_sec": 28.9,
+    "duration": "0:29",
+    "secs": 29,
+    "kind": "news"
+   },
+   {
+    "id": "2026-12-02-c08",
+    "slot": "BUFFER: NEWSY VIRAL",
+    "title": "Inside Edition: dad flies first class, family in coach",
+    "body": "INSIDE EDITION: DAD FLIES FIRST CLASS, FAMILY IN COACH · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: A California dad got upgraded to first class on a Thanksgiving flight to Hawaii while his wife and three kids sat in coach, and he posted about it. \"Inside Edition talked to the couple.\"<br>🔈 AUDIO SOURCE: Inside Edition official YouTube 6st7Euc0wOs, 0.0-25.5 + 29.3-106.7 (two-piece stitch). Credit: 'Inside Edition.'<br>🔊 IN: \"He's the husband facing brutal social media backlash...\"<br>OUT: \"Nobody's mad.\"<br>~1:43 · PLAY · READY<br>➜ WHY: Perfect call-in debate: do you take the seat? Pairs with the office bit. PLAY.<br>⚠️ FLAG: Cut removes the troll comment 'when your wife cheats on you' at ~0:26. Still contains read-aloud comments 'Mike, you're a jerk' and 'Enjoy divorce.' Wife mentions 'my second toe' (harmless). ~1:43, long; fade after 'Absolutely' (~1:05) if tight.<br>📁 /workspace/morning-rush/clips/2026-12-02/c08-inside-edition-first-class-dad.mp3<br>🔗 https://www.youtube.com/watch?v=6st7Euc0wOs",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c08-inside-edition-first-class-dad.mp3",
+    "file": "c08-inside-edition-first-class-dad.mp3",
+    "ready": true,
+    "duration_sec": 103.1,
+    "duration": "1:43",
+    "secs": 103,
+    "kind": "buffer"
+   },
+   {
+    "id": "2026-12-02-c09",
+    "slot": "BUFFER: PETS & FAMILY",
+    "title": "TODAY: couple 'adopts' their 87-year-old neighbor",
+    "body": "TODAY: COUPLE 'ADOPTS' THEIR 87-YEAR-OLD NEIGHBOR · BUFFER: PETS & FAMILY<br>🎙️ SET UP: A couple in their neighborhood decided their 87-year-old neighbor, Delmar, wasn't going to spend the holidays alone. They even did a family Thanksgiving photo shoot. \"TODAY has the story that's got millions of views.\"<br>🔈 AUDIO SOURCE: TODAY (NBC) official YouTube aEQynnOWX4w, 1.8-66.4. Credit: 'NBC's TODAY.'<br>🔊 IN: \"I want to introduce you to a couple...\"<br>OUT: \"Connection.\"<br>~1:05 · PLAY · READY<br>➜ WHY: Feel-good, family, holiday kindness. PLAY.<br>⚠️ FLAG: Clean. Anchors say 'over 50 million views'; TODAY's article says about 48 million. Say 'millions.'<br>📁 /workspace/morning-rush/clips/2026-12-02/c09-today-couple-adopts-87-year-old-neighbor.mp3<br>🔗 https://www.youtube.com/watch?v=aEQynnOWX4w",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c09-today-couple-adopts-87-year-old-neighbor.mp3",
+    "file": "c09-today-couple-adopts-87-year-old-neighbor.mp3",
+    "ready": true,
+    "duration_sec": 64.8,
+    "duration": "1:05",
+    "secs": 65,
+    "kind": "buffer"
+   },
+   {
+    "id": "2026-12-02-c10",
+    "slot": "BUFFER: NEWSY VIRAL",
+    "title": "Inside Edition: two neighbors track down an 80-year-old's stolen deli van",
+    "body": "INSIDE EDITION: TWO NEIGHBORS TRACK DOWN AN 80-YEAR-OLD'S STOLEN DELI VAN · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: Somebody stole the delivery van from an 80-year-old Philly deli owner who's run his shop for almost 50 years. So two regulars went and found it. \"Inside Edition has the chase.\"<br>🔈 AUDIO SOURCE: Inside Edition official YouTube Nqht0oNqbvg, 40.3-97.2. Credit: 'Inside Edition.'<br>🔊 IN: \"When the surveillance video was posted on social media...\"<br>OUT: \"Driving it straight back to Gus.\"<br>~0:57 · PLAY · READY<br>➜ WHY: Pairs with Winnie the moose: stolen thing comes home. Neighbors-look-out-for-each-other energy. PLAY.<br>⚠️ FLAG: Theft story, no injuries; thief fled, not named. Clean.<br>📁 /workspace/morning-rush/clips/2026-12-02/c10-inside-edition-neighbors-return-stolen-deli-van.mp3<br>🔗 https://www.youtube.com/watch?v=Nqht0oNqbvg",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c10-inside-edition-neighbors-return-stolen-deli-van.mp3",
+    "file": "c10-inside-edition-neighbors-return-stolen-deli-van.mp3",
+    "ready": true,
+    "duration_sec": 57.1,
+    "duration": "0:57",
+    "secs": 57,
+    "kind": "buffer"
+   }
+  ],
+  "as_of_src": "file",
+  "as_of_sig": "fdcdd0202bde",
+  "stale_after": "2026-12-02T16:02-05:00"
+ },
+ "newsclips": {
+  "id": "newsclips",
+  "title": "News Audio",
+  "category": "Clips",
+  "type": "text",
+  "content": "NBC NEWS: MICHAEL CAINE, 1933-2026 · SUPER-CLIP 6 AM<br>🎙️ SET UP: Sir Michael Caine died Tuesday at home in London at 93. Two Oscars, more than 100 movies, Alfred to Batman and Scrooge to the Muppets. \"NBC News looked back at a legend, and you'll hear him first.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube zSDPu_tIvxM, 0.0-27.8 + 82.0-131.5 (two-piece stitch, 80 ms crossfade). Credit: 'NBC News.'<br>🔊 IN: \"Some men just want to watch the world burn.\"<br>OUT: \"God bless us, every one.\"<br>~1:18 · PLAY · READY<br>➜ WHY: Biggest celebrity story of the morning; opens on movie lines and ends on The Muppet Christmas Carol in December. PLAY.<br>⚠️ FLAG: Opens on the Dark Knight line 'Some men just want to watch the world burn' (Alfred quote, not violent in context). Reporter sign-off cut. Mike Myers and Sandra Bullock tributes paraphrased by the narrator. Clean.<br>📁 /workspace/morning-rush/clips/2026-12-02/c01-nbc-michael-caine-tribute.mp3<br>🔗 https://www.youtube.com/watch?v=zSDPu_tIvxM<br><br>UPNORTHLIVE: WHY MICHIGAN GAS COSTS MORE THAN THE NEIGHBORS · NEWS<br>🎙️ SET UP: If you drove out of state for Thanksgiving, gas was cheaper almost everywhere else. And Jan. 1 the state fuel tax goes up two cents. \"UpNorthLive's Marc Schollett explains why.\"<br>🔈 AUDIO SOURCE: UpNorthLive / WPBN official YouTube NtjYEhwcSdo, 0.0-46.0. Credit: 'UpNorthLive, WPBN.' Another station: get their OK before playing it straight, or talk over it.<br>🔊 IN: \"Well, if you've traveled out of state by car this Thanksgiving holiday...\"<br>OUT: \"...about a 65 cent a gallon gas tax suspension.\"<br>~0:46 · PLAY · READY<br>➜ WHY: Local, pocketbook, pairs with Buzz #5 and Lifestyle. TALK-OVER or PLAY with OK.<br>⚠️ FLAG: Another station's audio: get their OK or talk over it. Cut stops before the Iran-war line (avoid list). Clean.<br>📁 /workspace/morning-rush/clips/2026-12-02/c05-upnorthlive-michigan-gas-prices.mp3<br>🔗 https://www.youtube.com/watch?v=NtjYEhwcSdo<br><br>TODAY: RYAN GOSLING'S 'STAR WARS: STARFIGHTER' FIRST LOOK · NEWS<br>🎙️ SET UP: The first trailer for Star Wars: Starfighter is out, with Ryan Gosling as a rogue pilot. \"TODAY played the first look, and you'll hear Gosling.\"<br>🔈 AUDIO SOURCE: TODAY (NBC) official YouTube 1S9TIldxNB8, 0.0-49.8. Credit: 'NBC's TODAY.'<br>🔊 IN: \"First up, Ryan Gosling...\"<br>OUT: \"Star Wars: Starfighter hits theaters next May.\"<br>~0:50 · PLAY · READY<br>➜ WHY: Pop-culture news for Courtney's Hollywood segment too. PLAY.<br>⚠️ FLAG: Clean. Trailer dialogue is short; anchors talk over the rest.<br>📁 /workspace/morning-rush/clips/2026-12-02/c06-today-gosling-starfighter-trailer.mp3<br>🔗 https://www.youtube.com/watch?v=1S9TIldxNB8<br><br>NBC NEWS: WARREN BUFFETT DIES AT 96 · NEWS<br>🎙️ SET UP: Warren Buffett, the Oracle of Omaha, died Tuesday at 96. \"NBC News opens with Buffett in his own words.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube d7jM7xUGqKw, 0.0-28.8. Credit: 'NBC News.'<br>🔊 IN: \"Warren Buffett was a humble billionaire...\"<br>OUT: \"I owed seven dollars.\"<br>~0:29 · PLAY · READY<br>➜ WHY: Big national death story with a warm, funny button (his first tax return). PLAY.<br>⚠️ FLAG: Clean.<br>📁 /workspace/morning-rush/clips/2026-12-02/c07-nbc-warren-buffett-dies-at-96.mp3<br>🔗 https://www.youtube.com/watch?v=d7jM7xUGqKw",
+  "notes": "Links in each clip body (AUDIO SOURCE). Super-clip c01 is a news clip, so it sits here.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:25-05:00",
+  "clips": [
+   {
+    "id": "2026-12-02-c01",
+    "slot": "SUPER-CLIP 6 AM",
+    "title": "NBC News: Michael Caine, 1933-2026",
+    "body": "NBC NEWS: MICHAEL CAINE, 1933-2026 · SUPER-CLIP 6 AM<br>🎙️ SET UP: Sir Michael Caine died Tuesday at home in London at 93. Two Oscars, more than 100 movies, Alfred to Batman and Scrooge to the Muppets. \"NBC News looked back at a legend, and you'll hear him first.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube zSDPu_tIvxM, 0.0-27.8 + 82.0-131.5 (two-piece stitch, 80 ms crossfade). Credit: 'NBC News.'<br>🔊 IN: \"Some men just want to watch the world burn.\"<br>OUT: \"God bless us, every one.\"<br>~1:18 · PLAY · READY<br>➜ WHY: Biggest celebrity story of the morning; opens on movie lines and ends on The Muppet Christmas Carol in December. PLAY.<br>⚠️ FLAG: Opens on the Dark Knight line 'Some men just want to watch the world burn' (Alfred quote, not violent in context). Reporter sign-off cut. Mike Myers and Sandra Bullock tributes paraphrased by the narrator. Clean.<br>📁 /workspace/morning-rush/clips/2026-12-02/c01-nbc-michael-caine-tribute.mp3<br>🔗 https://www.youtube.com/watch?v=zSDPu_tIvxM",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c01-nbc-michael-caine-tribute.mp3",
+    "file": "c01-nbc-michael-caine-tribute.mp3",
+    "ready": true,
+    "duration_sec": 77.9,
+    "duration": "1:18",
+    "secs": 78,
+    "kind": "news"
+   },
+   {
+    "id": "2026-12-02-c05",
+    "slot": "NEWS",
+    "title": "UpNorthLive: why Michigan gas costs more than the neighbors",
+    "body": "UPNORTHLIVE: WHY MICHIGAN GAS COSTS MORE THAN THE NEIGHBORS · NEWS<br>🎙️ SET UP: If you drove out of state for Thanksgiving, gas was cheaper almost everywhere else. And Jan. 1 the state fuel tax goes up two cents. \"UpNorthLive's Marc Schollett explains why.\"<br>🔈 AUDIO SOURCE: UpNorthLive / WPBN official YouTube NtjYEhwcSdo, 0.0-46.0. Credit: 'UpNorthLive, WPBN.' Another station: get their OK before playing it straight, or talk over it.<br>🔊 IN: \"Well, if you've traveled out of state by car this Thanksgiving holiday...\"<br>OUT: \"...about a 65 cent a gallon gas tax suspension.\"<br>~0:46 · PLAY · READY<br>➜ WHY: Local, pocketbook, pairs with Buzz #5 and Lifestyle. TALK-OVER or PLAY with OK.<br>⚠️ FLAG: Another station's audio: get their OK or talk over it. Cut stops before the Iran-war line (avoid list). Clean.<br>📁 /workspace/morning-rush/clips/2026-12-02/c05-upnorthlive-michigan-gas-prices.mp3<br>🔗 https://www.youtube.com/watch?v=NtjYEhwcSdo",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c05-upnorthlive-michigan-gas-prices.mp3",
+    "file": "c05-upnorthlive-michigan-gas-prices.mp3",
+    "ready": true,
+    "duration_sec": 46.1,
+    "duration": "0:46",
+    "secs": 46,
+    "kind": "news"
+   },
+   {
+    "id": "2026-12-02-c06",
+    "slot": "NEWS",
+    "title": "TODAY: Ryan Gosling's 'Star Wars: Starfighter' first look",
+    "body": "TODAY: RYAN GOSLING'S 'STAR WARS: STARFIGHTER' FIRST LOOK · NEWS<br>🎙️ SET UP: The first trailer for Star Wars: Starfighter is out, with Ryan Gosling as a rogue pilot. \"TODAY played the first look, and you'll hear Gosling.\"<br>🔈 AUDIO SOURCE: TODAY (NBC) official YouTube 1S9TIldxNB8, 0.0-49.8. Credit: 'NBC's TODAY.'<br>🔊 IN: \"First up, Ryan Gosling...\"<br>OUT: \"Star Wars: Starfighter hits theaters next May.\"<br>~0:50 · PLAY · READY<br>➜ WHY: Pop-culture news for Courtney's Hollywood segment too. PLAY.<br>⚠️ FLAG: Clean. Trailer dialogue is short; anchors talk over the rest.<br>📁 /workspace/morning-rush/clips/2026-12-02/c06-today-gosling-starfighter-trailer.mp3<br>🔗 https://www.youtube.com/watch?v=1S9TIldxNB8",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c06-today-gosling-starfighter-trailer.mp3",
+    "file": "c06-today-gosling-starfighter-trailer.mp3",
+    "ready": true,
+    "duration_sec": 49.9,
+    "duration": "0:50",
+    "secs": 50,
+    "kind": "news"
+   },
+   {
+    "id": "2026-12-02-c07",
+    "slot": "NEWS",
+    "title": "NBC News: Warren Buffett dies at 96",
+    "body": "NBC NEWS: WARREN BUFFETT DIES AT 96 · NEWS<br>🎙️ SET UP: Warren Buffett, the Oracle of Omaha, died Tuesday at 96. \"NBC News opens with Buffett in his own words.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube d7jM7xUGqKw, 0.0-28.8. Credit: 'NBC News.'<br>🔊 IN: \"Warren Buffett was a humble billionaire...\"<br>OUT: \"I owed seven dollars.\"<br>~0:29 · PLAY · READY<br>➜ WHY: Big national death story with a warm, funny button (his first tax return). PLAY.<br>⚠️ FLAG: Clean.<br>📁 /workspace/morning-rush/clips/2026-12-02/c07-nbc-warren-buffett-dies-at-96.mp3<br>🔗 https://www.youtube.com/watch?v=d7jM7xUGqKw",
+    "audio": "/workspace/morning-rush/clips/2026-12-02/c07-nbc-warren-buffett-dies-at-96.mp3",
+    "file": "c07-nbc-warren-buffett-dies-at-96.mp3",
+    "ready": true,
+    "duration_sec": 28.9,
+    "duration": "0:29",
+    "secs": 29,
+    "kind": "news"
+   }
+  ]
+ },
+ "fb": {
+  "id": "fb",
+  "title": "Facebook Drafts",
+  "category": "FB",
+  "type": "text",
+  "content": "1A · WINNIE IS HOME!<br>Winnie is HOME! 🫎🎉 The 8-foot fiberglass moose that went missing from Northport Sunday is back where he belongs. A tip led to his return, and the owners say no charges.<br>What's the best happy ending you've heard this week? 💛<br>#Northport #LeelanauCounty #UpNorth #TraverseCity #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-02/fb1a-winnie-is-home.png<br>📝 Photo: WPBN/UpNorthLive (og image of the article). Business name kept off the art.<br><br>1B · UP TO 2 HOURS ON THE BUS<br>Some Northern Michigan kids ride the school bus up to TWO HOURS each way. 🚌 In Kalkaska, some routes run 50 miles just to get to school.<br>Parents: how long is your kid's ride? ⏰<br>#SchoolBus #Kalkaska #NorthernMichigan #MomLife #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-02/fb1b-two-hour-bus-ride.png<br>📝 Photo: WPBN/UpNorthLive (og image of the article).<br><br>2A · FESTIVAL OF TREES, BOYNE CITY<br>Boyne Valley's brand-new Zonta Club is throwing its first Holiday Festival of Trees this Saturday, 4-6 PM at the Veterans Park pavilion. 🎄 It's free, bids on decorated trees start at $20, and they're asking you to bring an unopened board game for local families. 🎲<br>Who's going? 🙋<br>#BoyneCity #FestivalOfTrees #CharlevoixCounty #UpNorth #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-02/fb2a-boyne-festival-of-trees.png<br>📝 Clean text card; the article photo shows a business's cans, so no photo (unpaid-business rule).<br><br>2B · LADIES' NIGHT THURSDAY<br>Downtown Traverse City's holiday shopping nights start THURSDAY with Ladies' Night 🛍️✨ Men's Night is Dec. 10, and Wrap It Up is Dec. 18.<br>Who's your shopping buddy? Tag them! 👯<br>#TraverseCity #DowntownTC #ShopLocal #LadiesNight #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-02/fb2b-downtown-ladies-night.png<br>📝 Clean text card; no shop names on the art.<br><br>3A · THE BEST SCROOGE EVER?<br>Rest easy, Sir Michael Caine. 💛 For a lot of us, he'll always be Scrooge in The Muppet Christmas Carol (1992).<br>What's the Christmas movie you've watched the most since you were a kid? 🎬<br>#MichaelCaine #MuppetChristmasCarol #ChristmasMovies #Throwback #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-02/fb3a-best-scrooge-ever.png<br>📝 Clean text card; no photo of Caine (rights).<br><br>3B · ALLOW 6-8 WEEKS FOR DELIVERY<br>Remember 'allow 6-8 weeks for delivery'? 📦 Now it shows up the same day, and today is National Package Protection Day.<br>What did you mail-order as a kid? Sea-Monkeys? A cereal-box prize? 😂<br>#90sKid #Throwback #PackageProtectionDay #Nostalgia #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-02/fb3b-allow-6-8-weeks.png<br>📝 Clean text card.",
+  "notes": "Drafts only. Art per STYLE.md, official Z93 logo, no unpaid businesses on art.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-02T04:25-05:00"
+ },
+ "courtney": {
+  "songBattle": [
+   {
+    "id": "court-sb-01",
+    "battleTitle": "Sunny Side of December",
+    "a": {
+     "title": "Upside Down",
+     "artist": "Jack Johnson"
+    },
+    "b": {
+     "title": "Banana Pancakes",
+     "artist": "Jack Johnson"
+    },
+    "angle": "50 degrees in December: which Jack Johnson song is the better fake summer?"
+   },
+   {
+    "id": "court-sb-02",
+    "battleTitle": "Gosling vs. the Galaxy",
+    "a": {
+     "title": "I'm Just Ken",
+     "artist": "Ryan Gosling"
+    },
+    "b": {
+     "title": "Barbie World",
+     "artist": "Nicki Minaj & Ice Spice (with Aqua)"
+    },
+    "angle": "Ryan Gosling's Starfighter trailer just dropped. Before he was a space pilot he was Ken: Ken's song or Barbie's?"
+   }
+  ],
+  "hollywood": [
+   {
+    "id": "court-hw-01",
+    "headline": "Sir Michael Caine dies at 93",
+    "summary": "Michael Caine died Tuesday at home in London, surrounded by family. He made more than 100 films in 70 years, won two Oscars, and played Alfred in the Dark Knight trilogy and Scrooge in The Muppet Christmas Carol.",
+    "as_of": "2026-12-01T18:00-05:00",
+    "article_url": "https://apnews.com/article/michael-caine-dies-a6759cbcaa4a480988b97eb02ac94abd",
+    "article_title": "Michael Caine dies at 93 (AP)",
+    "jokes": [
+     "The Muppets said he brought Shakespearean precision while acting with a frog and a pig. Name a better review.",
+     "He took his stage name off a movie poster. Honestly, legend behavior."
+    ]
+   },
+   {
+    "id": "court-hw-02",
+    "headline": "Ryan Gosling's 'Star Wars: Starfighter' trailer is here",
+    "summary": "The first teaser for Star Wars: Starfighter dropped Nov. 30, with Ryan Gosling as a rogue pilot set five years after The Rise of Skywalker. Shawn Levy directs, and it opens May 28, 2027.",
+    "as_of": "2026-11-30T12:00-05:00",
+    "article_url": "https://www.starwars.com/news/star-wars-starfighter-trailer",
+    "article_title": "Star Wars: Starfighter - Trailer and Poster (StarWars.com)",
+    "jokes": [
+     "Ryan Gosling went from Ken to space pilot. Somewhere Barbie is updating her LinkedIn.",
+     "Seven words no man wants to hear: 'My mom sent me to find you.' The trailer gets it."
+    ]
+   },
+   {
+    "id": "court-hw-03",
+    "headline": "Zendaya on Kimmel: Dune's end and a giant hotel spider",
+    "summary": "Zendaya stopped by Jimmy Kimmel Live talking about Dune coming to an end, her Dancing with the Stars loss and a huge spider in her hotel room (episode title, ABC/Kimmel YouTube). Fallon joked Monday that Dune: Part Three and Avengers: Doomsday open the same weekend in a couple of weeks.",
+    "as_of": "2026-12-01T23:59-05:00",
+    "article_url": "https://www.youtube.com/watch?v=2GT5gwKhFg4",
+    "article_title": "Zendaya on Dune Coming to an End, Dancing with the Stars Loss & Huge Spider in Hotel Room (Jimmy Kimmel Live)",
+    "jokes": [
+     "Zendaya can face a sandworm but a hotel spider? That's where she draws the line. Same.",
+     "Dune ending and a spider in the room. Rough week for Zendaya, still a better week than mine."
+    ]
+   }
+  ],
+  "studioLine": [
+   {
+    "id": "court-sl-01",
+    "question": "Michael Caine: Alfred, Scrooge, or something else? What's your favorite role?",
+    "followup": "Did you watch The Muppet Christmas Carol growing up?"
+   },
+   {
+    "id": "court-sl-02",
+    "question": "First class upgrade, family in coach: do you take the seat?",
+    "followup": "Would your spouse actually be fine with it?"
+   },
+   {
+    "id": "court-sl-03",
+    "question": "Where do you hide the Christmas packages?",
+    "followup": "Has anybody ever found theirs early?"
+   }
+  ],
+  "clips": [
+   {
+    "file": "/workspace/morning-rush/clips/2026-12-02/c06-today-gosling-starfighter-trailer.mp3",
+    "title": "TODAY: Ryan Gosling's Starfighter first look",
+    "duration": "0:50",
+    "pointer": "2026-12-02-c06",
+    "secs": 50,
+    "duration_sec": 50.0
+   }
+  ]
+ },
+ "callie": {
+  "songInHead": [
+   {
+    "id": "callie-sh-01",
+    "title": "Upside Down",
+    "artist": "Jack Johnson",
+    "hook": "50 degrees in December, so it's barefoot-acoustic weather in your head all day.",
+    "article_url": "https://en.wikipedia.org/wiki/Upside_Down_(Jack_Johnson_song)"
+   }
+  ],
+  "teaParty": [
+   {
+    "id": "callie-tp-01",
+    "headline": "Sir Michael Caine dies at 93",
+    "summary": "Michael Caine died Tuesday at home in London, surrounded by family. He made more than 100 films in 70 years, won two Oscars, and played Alfred in the Dark Knight trilogy and Scrooge in The Muppet Christmas Carol.",
+    "article_url": "https://apnews.com/article/michael-caine-dies-a6759cbcaa4a480988b97eb02ac94abd",
+    "article_title": "Michael Caine dies at 93 (AP)",
+    "jokes": [
+     "The Muppets said he brought Shakespearean precision while acting with a frog and a pig. Name a better review.",
+     "He took his stage name off a movie poster. Honestly, legend behavior."
+    ]
+   },
+   {
+    "id": "callie-tp-02",
+    "headline": "Ryan Gosling's 'Star Wars: Starfighter' trailer is here",
+    "summary": "The first teaser for Star Wars: Starfighter dropped Nov. 30, with Ryan Gosling as a rogue pilot set five years after The Rise of Skywalker. Shawn Levy directs, and it opens May 28, 2027.",
+    "article_url": "https://www.starwars.com/news/star-wars-starfighter-trailer",
+    "article_title": "Star Wars: Starfighter - Trailer and Poster (StarWars.com)",
+    "jokes": [
+     "Ryan Gosling went from Ken to space pilot. Somewhere Barbie is updating her LinkedIn.",
+     "Seven words no man wants to hear: 'My mom sent me to find you.' The trailer gets it."
+    ]
+   },
+   {
+    "id": "callie-tp-03",
+    "headline": "Zendaya on Kimmel: Dune's end and a giant hotel spider",
+    "summary": "Zendaya stopped by Jimmy Kimmel Live talking about Dune coming to an end, her Dancing with the Stars loss and a huge spider in her hotel room (episode title, ABC/Kimmel YouTube). Fallon joked Monday that Dune: Part Three and Avengers: Doomsday open the same weekend in a couple of weeks.",
+    "article_url": "https://www.youtube.com/watch?v=2GT5gwKhFg4",
+    "article_title": "Zendaya on Dune Coming to an End, Dancing with the Stars Loss & Huge Spider in Hotel Room (Jimmy Kimmel Live)",
+    "jokes": [
+     "Zendaya can face a sandworm but a hotel spider? That's where she draws the line. Same.",
+     "Dune ending and a spider in the room. Rough week for Zendaya, still a better week than mine."
+    ]
+   }
+  ],
+  "trendingAudio": [
+   {
+    "id": "callie-ta-01",
+    "title": "TODAY: couple adopts their 87-year-old neighbor",
+    "pointer": "2026-12-02-c09"
+   }
+  ],
+  "events": [
+   {
+    "id": "callie-ev-01",
+    "title": "GT COUNTY COMMISSION: HOME SHARE PILOT + 2027 BUDGET",
+    "detail": "Today, Wed Dec 2, 9 AM (The Ticker). Home Share was Tuesday's Buzz; the vote is today.",
+    "article_url": "https://www.traverseticker.com/news/county-commissioners-to-consider-senior-housing-program-budget-approval-foia-updates/"
+   },
+   {
+    "id": "callie-ev-02",
+    "title": "RECESS OF GIVING",
+    "detail": "Tonight at Ford Insurance (The Ticker). Recess of Giving was on Monday's office/school list, so mention only.",
+    "article_url": "https://www.traverseticker.com/news/"
+   },
+   {
+    "id": "callie-ev-03",
+    "title": "DOWNTOWN TC LADIES' NIGHT",
+    "detail": "Thu Dec 3 (DDA); Men's Night Dec 10; Wrap It Up Dec 18 (9&10).",
+    "article_url": "https://www.9and10news.com/2026/11/30/downtown-traverse-city-holiday-events-will-feature-special-discounts-and-unique-shopping-experiences/"
+   }
+  ],
+  "fbDrafts": [
+   {
+    "id": "callie-fb-01",
+    "pointer": "fb",
+    "title": "1A Winnie is home!"
+   }
+  ],
+  "liners": [],
+  "lifestyle": [
+   {
+    "id": "callie-ls-01",
+    "pointer": "2026-12-02-life-01"
+   }
+  ],
+  "localBuzz": [
+   {
+    "id": "callie-lb-01",
+    "pointer": "2026-12-02-buzz-01"
+   }
+  ],
+  "officeSchool": [
+   {
+    "id": "callie-os-01",
+    "pointer": "2026-12-02-os-01"
+   }
+  ]
+ },
+ "_normalized": {
+  "version": 1,
+  "stale_hours": 12
+ }
+}

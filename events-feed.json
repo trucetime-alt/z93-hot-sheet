@@ -1,10 +1,10 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-01T13:01:45-05:00",
- "today": "2026-12-01",
+ "updated": "2026-12-02T04:05:25-05:00",
+ "today": "2026-12-02",
  "horizonDays": 60,
- "horizonEnd": "2027-01-29",
+ "horizonEnd": "2027-01-30",
  "types": [
   "Giveaway",
   "Contest",
@@ -14,10 +14,10 @@
   "Community"
  ],
  "counts": {
-  "items": 207,
+  "items": 206,
   "bySource": {
-   "z93-giveaways": 11,
-   "northern-express": 171,
+   "z93-giveaways": 9,
+   "northern-express": 172,
    "fillmore": 7,
    "little-river": 3,
    "glca": 2,
@@ -29,13 +29,13 @@
    "city-opera-house": 3
   },
   "byType": {
-   "Giveaway": 5,
-   "Community": 111,
-   "Concert": 91
+   "Giveaway": 4,
+   "Community": 113,
+   "Concert": 89
   },
   "news": 20,
-  "flagged": 59,
-  "newSinceYesterday": 30
+  "flagged": 58,
+  "newSinceYesterday": 28
  },
  "sources": {
   "ticketmaster": {
@@ -44,18 +44,18 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 58,
+   "count": 57,
    "file": "concerts.json",
-   "updated": "2026-12-01T12:59:39-05:00"
+   "updated": "2026-12-02T04:05:10-05:00"
   },
   "giveaways": {
    "status": "ok",
-   "count": 5,
+   "count": 4,
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json"
   },
   "secretSanta": {
    "status": "ok",
-   "count": 6,
+   "count": 5,
    "days": [
     "2026-11-30",
     "2026-12-01",
@@ -82,8 +82,8 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 771,
-    "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-01/2027-01-29/"
+    "count": 758,
+    "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-02/2027-01-30/"
    },
    "news": {
     "status": "ok",
@@ -91,20 +91,20 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 16,
-    "cached": 144,
+    "fetchedThisRun": 7,
+    "cached": 151,
     "max": 40
    },
-   "calendarSeries": 146
+   "calendarSeries": 147
   }
  },
  "items": [
   {
-   "id": "gv-jonas-brothers-2026-12-01",
+   "id": "gv-jonas-brothers-2026-12-02",
    "type": "Giveaway",
    "group": "z93",
    "title": "Jonas Brothers giveaway",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "time": "07:00",
    "activations": [
     "07:00",
@@ -140,7 +140,7 @@
    "tag": "giving",
    "group": "community",
    "title": "Buy One, Give One Sock Campaign",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "time": "08:00",
    "where": "",
    "who": "Listed by Northern Express",
@@ -148,7 +148,7 @@
    "desc": "East Jordan sock company, Socks Kick, teams up with Project Feed the Kids in TC for a Buy One, Give One sock campaign. Celebrate Socktober. For $10, customers get a pair of high-quality wool socks in a mystery color & design. For every pair purchased, Socks Kick donates another pair to Project Feed the Kids. Purchase at web site.",
    "category": "Benefit/Charity",
    "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/buy-one-give-one-sock-campaign/",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/buy-one-give-one-sock-campaign/",
    "moreUrl": "https://www.sockskick.com/products/giving-socks-buy-1-donate-1",
    "sources": [
     "northern-express"
@@ -157,7 +157,7 @@
     "all"
    ],
    "series": {
-    "dates": 25,
+    "dates": 24,
     "through": "2026-12-25"
    },
    "endDate": "2026-12-25",
@@ -172,7 +172,7 @@
    "tag": "arts",
    "group": "community",
    "title": "At Least A Dozen Friends",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "time": "09:00",
    "where": "Glen Arbor Arts Center, Lobby Gallery",
    "who": "Listed by Northern Express",
@@ -180,7 +180,7 @@
    "desc": "Margo Burian is known as a painter of quiet, atmospheric landscapes, waterscapes, farmsteads, & rowboats hitched to old docks. Over the years she has been developing a body of work based on collage, image transfer, & mixed media. Her exhibit runs Sept. 3 - Dec. 17. See web site for hours.",
    "category": "Art",
    "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/at-least-a-dozen-friends/",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/at-least-a-dozen-friends/",
    "moreUrl": "https://glenarborart.org/product/exhibit-at-least-a-dozen-friends/",
    "sources": [
     "northern-express"
@@ -189,7 +189,7 @@
     "all"
    ],
    "series": {
-    "dates": 17,
+    "dates": 16,
     "through": "2026-12-17"
    },
    "endDate": "2026-12-17",
@@ -204,7 +204,7 @@
    "tag": "arts",
    "group": "community",
    "title": "Small Works Holiday Exhibit",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "time": "09:00",
    "where": "Glen Arbor Arts Center",
    "who": "Listed by Northern Express",
@@ -212,7 +212,7 @@
    "desc": "An annual showcase of 2D + 3D work, $150 or less, running Nov. 5 - Dec. 17. Featuring more than 100 works of art, 12 x 12 or smaller, by 25 artists working in glass, mixed media, collage, needlework, paper, paint, clay, & photography. See web site for hours.",
    "category": "Art",
    "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/small-works-holiday-exhibit-1/",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/small-works-holiday-exhibit-1/",
    "moreUrl": "https://glenarborart.org/",
    "sources": [
     "northern-express"
@@ -221,697 +221,10 @@
     "all"
    ],
    "series": {
-    "dates": 17,
+    "dates": 16,
     "through": "2026-12-17"
    },
    "endDate": "2026-12-17",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "gv-secret-santa-2026-12-01",
-   "type": "Community",
-   "group": "z93",
-   "title": "Secret Santa announcement",
-   "date": "2026-12-01",
-   "time": "09:30",
-   "activations": [],
-   "how": "Listeners nominate someone at Z93 Hits dot com",
-   "where": "On air · Cross Talk",
-   "who": "AJ + Courtney",
-   "why": "Today's prize: Holiday Campground, Free Weekend of Camping. All winners also get a Two on the Town 2027 discount card.",
-   "desc": "Holiday Campground, Free Weekend of Camping — All winners also get a Two on the Town 2027 discount card. — From Courtney Rehmer, Nov 16, and AJ's full sheet. AJ and Courtney use the Cross Talk segment at 9:30 to announce it and maybe call the daily winner. Runs weekdays Monday Nov 30 through Tuesday Dec 8. Daily prizes: Mon 11/30 J&S Hamburg (S. Airport and Kingsley), $150 gift card (winner picked — do not show a name or phone); Tue 12/1 Holiday Campground, Free Weekend of Camping; Wed 12/2 Wagner Farms, $200 gift card; Thu 12/3 Mikowski's Meat Market & Deli, $150 gift card; Fri 12/4 Crystal Mountain Resort, $100 gift card; Mon 12/7 Magnum Hospitality, $100 gift card; Tue 12/8 Shanty Creek Resort, One Night Stay. All winners also get a Two on the Town 2027 discount card.",
-   "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
-   "sources": [
-    "z93-giveaways"
-   ],
-   "shifts": [
-    "truce",
-    "courtney"
-   ],
-   "owner": "AJ + Courtney",
-   "ownerEditable": true,
-   "seriesId": "gv-secret-santa",
-   "series": {
-    "day": 2,
-    "of": 7,
-    "ends": "2026-12-08"
-   },
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-the-long-moment-polaroids-and-solargraphs-by-rahcel-winslow",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "The Long Moment: Polaroids & Solargraphs by Rachel Winslow",
-   "date": "2026-12-01",
-   "time": "09:30",
-   "where": "Leelanau Twp. Library, Northport",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "Rachel uses analog processes (light sensitive film & paper, vintage & pinhole cameras, etc.) to create atmospheric images of otherworldly proportions. Her exhibition, \"The Long Moment,\" brings together a selection of Polaroids & Solargraphs that portray life’s colors & tones at the crossroads between the imagined & real. The artist's reception to meet Rachel & see her photographs is Oct. 15 from 6-8pm. The exhibition runs through Feb. 15. Closed on Sundays. See web site for hours.",
-   "category": "Art",
-   "price": "Free",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/the-long-moment-polaroids-and-solargraphs-by-rahcel-winslow/",
-   "moreUrl": "https://www.leelanautownshiplibrary.org/team-1",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 60,
-    "through": "2027-01-29"
-   },
-   "endDate": "2027-01-29",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-2026-holiday-bazaar",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "2026 Holiday Bazaar",
-   "date": "2026-12-01",
-   "time": "10:00",
-   "where": "Crooked Tree Arts Center, Bonfield & Gilbert Galleries, Petoskey",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "A showcase of original art available for purchase. Knits, jewelry, pottery, ceramics, notecards, prints, ornaments & more. Runs Nov. 13 - Dec. 17. See web site for hours.",
-   "category": "Other",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/2026-holiday-bazaar/",
-   "moreUrl": "https://www.crookedtree.org/events-and-exhibitions/exhibits/holiday-bazaar-2026.html",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 17,
-    "through": "2026-12-17"
-   },
-   "endDate": "2026-12-17",
-   "links": [
-    "https://www.northernexpress.com/calendar/2026/12/01/merry-marketplace-2026-holiday-gift-shop/"
-   ],
-   "dupMerged": 1,
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-annual-winter-member-exhibition",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "Annual Winter Member Exhibition",
-   "date": "2026-12-01",
-   "time": "10:00",
-   "where": "Oliver Art Center, Frankfort",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "Featuring original artwork in all media from more than 80 local & regional artists. Runs Nov. 21 - Jan. 8. Tues.-Sat.: 10am-4pm; Sun.: noon-4pm; closed Mondays.",
-   "category": "Art",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/annual-winter-member-exhibition-1/",
-   "moreUrl": "http://www.oliverart.org",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 39,
-    "through": "2027-01-08"
-   },
-   "endDate": "2027-01-08",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-east-jordan-gardens-club-annual-mitten-trees",
-   "type": "Community",
-   "tag": "giving",
-   "group": "community",
-   "title": "East Jordan Garden's Club Annual Mitten Trees",
-   "date": "2026-12-01",
-   "time": "10:00",
-   "where": "East Jordan banks & credit unions",
-   "who": "Listed by Northern Express",
-   "why": "Community giving: easy feel-good mention.",
-   "desc": "Please donate mittens, socks, hats, scarves & slippers towards the end of Nov. Collection deadline is Dec. 15. This is a joint project with East Jordan Garden Club & Care and Share.",
-   "category": "Benefit/Charity",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/east-jordan-gardens-club-annual-mitten-trees/",
-   "moreUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 15,
-    "through": "2026-12-15"
-   },
-   "endDate": "2026-12-15",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-ekphrastic-iii",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "Ekphrastic III",
-   "date": "2026-12-01",
-   "time": "10:00",
-   "where": "Crooked Tree Arts Center, Carnegie Galleries, TC",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "Following in the footsteps of the Ekphrastic I & II, this exhibit brings together writers & artists in a creative, collaborative atmosphere. Thought provoking pieces of work are displayed alongside writings inspired by them. An Ekphrastic Reading will be held Fri., Dec. 11 from 5:30-7pm. Exhibit runs Nov. 24 - Dec. 18. See web site for hours.",
-   "category": "Art",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/ekphrastic-iii/",
-   "moreUrl": "https://www.crookedtree.org/events-and-exhibitions/exhibits/ekphrastic-iii.html",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 18,
-    "through": "2026-12-18"
-   },
-   "endDate": "2026-12-18",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-keeping-kids-warm-this-winter",
-   "type": "Community",
-   "tag": "giving",
-   "group": "community",
-   "title": "Keeping Kids Warm this Winter",
-   "date": "2026-12-01",
-   "time": "10:00",
-   "where": "Church of the Straits, Mackinaw City",
-   "who": "Listed by Northern Express",
-   "why": "Community giving: easy feel-good mention.",
-   "desc": "C.O.T.S. youth group is now accepting monetary donations along with new winter coats, boots, snow pants & socks. Donation end date is Dec. 18.",
-   "category": "Benefit/Charity",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/keeping-kids-warm-this-winter/",
-   "moreUrl": "https://churchofthestraits.com/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 18,
-    "through": "2026-12-18"
-   },
-   "endDate": "2026-12-18",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-strolling-lights-festival",
-   "type": "Community",
-   "tag": "giving",
-   "group": "community",
-   "title": "Strolling Lights Festival",
-   "date": "2026-12-01",
-   "time": "10:00",
-   "where": "The Crystal River Outfitters Recreational District, M22, Glen Arbor",
-   "who": "Listed by Northern Express",
-   "why": "Community giving: easy feel-good mention.",
-   "desc": "Families, groups or individuals have purchased trees & decorated them to benefit Leelanau Investing for Teens (LIFT). They will be on display & can be viewed Thanksgiving weekend through New Years.",
-   "category": "Benefit/Charity",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/strolling-lights-festival-1/",
-   "moreUrl": "https://crystalriveroutfitters.com",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 32,
-    "through": "2027-01-01"
-   },
-   "endDate": "2027-01-01",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-winter-market-at-oliver-art-center",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "Winter Market",
-   "date": "2026-12-01",
-   "time": "10:00",
-   "where": "Oliver Art Center, Fisher Room, Frankfort",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "Featuring a collection of handmade gift items from a wide range of Michigan-based artists. Runs Nov. 6 - Dec. 24. Hours: Tues.-Sat.: 10am-4pm; Sun.: noon-4pm; closed Mon.",
-   "category": "Art",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/winter-market-at-oliver-art-center/",
-   "moreUrl": "http://www.oliverart.org",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 24,
-    "through": "2026-12-24"
-   },
-   "endDate": "2026-12-24",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-darryl-brown-bubbles-of-love",
-   "type": "Community",
-   "tag": "holiday",
-   "group": "community",
-   "title": "Darryl Brown: \"Bubbles of Love",
-   "date": "2026-12-01",
-   "time": "11:00",
-   "where": "Dennos Museum Center, NMC, TC",
-   "who": "Listed by Northern Express",
-   "why": "Holiday happening listeners ask about.",
-   "desc": "A dreamscape of both primitive & modern juxtaposed color & a whimsical journey that blends Atavistic Animism with a pure discovery in the moment & from different angles. Runs Sept. 24, 2026 - March 28, 2027. Open Tues. through Sun., 11am-4pm. Closed Mondays & major holidays. Daryl Brown Artist Talk will be held Fri., Nov. 13 at 4pm (SOLD OUT).",
-   "category": "Art",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/darryl-brown-bubbles-of-love/",
-   "moreUrl": "https://www.dennosmuseum.org/art/upcoming-exhibitions/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 60,
-    "through": "2027-01-29"
-   },
-   "endDate": "2027-01-29",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-drawing-to-motion-contemporary-inuit-art-from-the-dennos-mus",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "Drawing to Motion: Contemporary Inuit Art From The Dennos Museum",
-   "date": "2026-12-01",
-   "time": "11:00",
-   "where": "Dennos Museum Center, NMC, TC",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "From spiritual & physical transformations to modes of transportation & scenes of daily life, this exhibition provides an intimate view into the hand-drawn & animated-by-hand world of Inuit artists from the late 20th & early 21st centuries. Runs Sept. 24, 2026 - May 30, 2027. Open Tues. through Sun., 11am-4pm. Closed Mondays & major holidays.",
-   "category": "Art",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/drawing-to-motion-contemporary-inuit-art-from-the-dennos-museum/",
-   "moreUrl": "https://www.dennosmuseum.org/art/upcoming-exhibitions/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 60,
-    "through": "2027-01-29"
-   },
-   "endDate": "2027-01-29",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-full-circle-waste-plastic-transformations",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "Full Circle: Waste Plastic Transformations",
-   "date": "2026-12-01",
-   "time": "11:00",
-   "where": "Dennos Museum Center, NMC, TC",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "TC raised artist Simon Anton returns to the area with a body of sculpture & design objects built over the last 12 years at his Detroit Studio for his solo exhibit. Anton uses plastic sourced from Detroit neighborhoods, factory waste & the automotive industry. Runs Aug. 28, 2026 - Aug. 8, 2027. An Artist Talk will be held on Aug. 28 from 5-6:30pm, followed by a reception from 6:30-8pm, & Silent Disco Dance Party from 8-11pm. Dennos Museum Center is open Tues. through Sun., 11am-4pm; closed Mondays.",
-   "category": "Art",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/full-circle-waste-plastic-transformations/",
-   "moreUrl": "https://www.dennosmuseum.org/art/upcoming-exhibitions/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 60,
-    "through": "2027-01-29"
-   },
-   "endDate": "2027-01-29",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-holiday-artists-market",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "Holiday Artists Market",
-   "date": "2026-12-01",
-   "time": "11:00",
-   "where": "Charlevoix Circle of Arts",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "Featuring original artwork, handcrafted gifts, & specialty goods from Michigan artists & makers. An opening reception will be held Nov. 20 from 5-7pm. The market runs Nov. 20 - Dec. 30. See web site for hours.",
-   "category": "Art",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/holiday-artists-market-2/",
-   "moreUrl": "https://www.charlevoixcircle.org/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 30,
-    "through": "2026-12-30"
-   },
-   "endDate": "2026-12-30",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-material-world-ten-women",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "Material World: Ten Women",
-   "date": "2026-12-01",
-   "time": "11:00",
-   "where": "Dennos Museum Center, NMC, TC",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "An invitational exhibition organized by the Muskegon Museum of Art, featuring women artists working with non-traditional materials or using traditional materials in non-traditional ways. Many of the works use found objects common to the everyday household, or bring elements from nature into inside spaces. Runs Sept. 24, 2026 - Jan. 3, 2027. Open Tues. through Sun., 11am-4pm. Closed on Mondays & major holidays.",
-   "category": "Art",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/material-world-ten-women/",
-   "moreUrl": "https://www.dennosmuseum.org/art/upcoming-exhibitions/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 34,
-    "through": "2027-01-03"
-   },
-   "endDate": "2027-01-03",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-pop-up-fundraiser",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "Pop Up Fundraiser",
-   "date": "2026-12-01",
-   "time": "14:00",
-   "where": "The Fitting Room, TruFit Trouser Bldg., TC",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "A world traveler with deep connections to Nepal, Carol Davis & artist Glenn Wolff are having a Pop Up Show & Market of decorative clothing & jewelry from around the globe, & Wolff's art as a flood relief fundraiser for Nepal. Hours: Wed-Fri, 2-7pm; Sat & Sun, noon-5pm through Dec 30.",
-   "category": "Benefit/Charity",
-   "price": "Free",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/pop-up-fundraiser/",
-   "moreUrl": "http://www.glennwolff.com",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "series": {
-    "dates": 30,
-    "through": "2026-12-30"
-   },
-   "endDate": "2026-12-30",
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-happy-hour-for-tart-trails",
-   "type": "Community",
-   "tag": "arts",
-   "group": "community",
-   "title": "Happy Hour for TART Trails",
-   "date": "2026-12-01",
-   "time": "16:30",
-   "where": "Nocturnal Bloom Brewing, TC",
-   "who": "Listed by Northern Express",
-   "why": "Arts happening worth a quick mention.",
-   "desc": "Support TART Trails this Giving Tuesday at Nocturnal Bloom Brewing where $1 from every pint will be donated to the trails! Timber Ridge will match up to $10,000 of donations to TART Trails made in recognition of Giving Tuesday. Any donation made to TART Trails in person or online on Dec. 1 is part of the match.",
-   "category": "Benefit/Charity",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/happy-hour-for-tart-trails/",
-   "moreUrl": "https://traversetrails.org/event/giving-tuesday-tart/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-bar-napkin-pitch-giving-tuesday-edition",
-   "type": "Community",
-   "tag": "giving",
-   "group": "community",
-   "title": "Bar Napkin Pitch: Giving Tuesday Edition",
-   "date": "2026-12-01",
-   "time": "17:00",
-   "where": "20Fathoms, TC",
-   "who": "Listed by Northern Express",
-   "why": "Community giving: easy feel-good mention.",
-   "desc": "Celebrate the end of the year with Traverse City's startup community: live 2-minute pitches, a Startup Expo full of local products, & a chance to show some love for the organization that powers it all.",
-   "category": "Business/networking",
-   "price": "Free",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/bar-napkin-pitch-giving-tuesday-edition/",
-   "moreUrl": "https://20fathoms.org/event/bar-napkin-pitch-giving-tuesday-edition/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-the-nightcrawlers-2026-12-01-st-ambrose-ce",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Nightcrawlers",
-   "date": "2026-12-01",
-   "time": "17:00",
-   "where": "St. Ambrose Cellars, Beulah",
-   "who": "The Nightcrawlers",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/the-nightcrawlers-7/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "nx-tc-street-outreach-fundraiser",
-   "type": "Community",
-   "tag": "giving",
-   "group": "community",
-   "title": "TC Street Outreach Fundraiser",
-   "date": "2026-12-01",
-   "time": "17:30",
-   "where": "Silver Spruce Brewing Co., TC",
-   "who": "Listed by Northern Express",
-   "why": "Community giving: easy feel-good mention.",
-   "desc": "Help support those in the community experiencing homelessness, food insecurity, & hardship. Proceeds & donations from this event will be used in 2027 to provide more than 1,000 meals, clothing, toiletries, & other essential items. Ticket price includes dinner & 2 drinks.",
-   "category": "Benefit/Charity",
-   "price": "$45/person",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/tc-street-outreach-fundraiser/",
-   "moreUrl": "https://www.eventcreate.com/e/tcstreetoutreach/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-sibling-revelry-readings-by-terry-blackhawk-and-tom-bohnhors",
-   "type": "Community",
-   "tag": "stage",
-   "group": "community",
-   "title": "Sibling Revelry: Readings by Terry Blackhawk & Tom Bohnhorst",
-   "date": "2026-12-01",
-   "time": "18:30",
-   "where": "Traverse Area District Library, McGuire Community Room, TC",
-   "who": "Listed by Northern Express",
-   "why": "Stage and books: something to do up north.",
-   "desc": "Authors & brother/sister duo Blackhawk & Bohnhorst will read from each of their new books & sign them.",
-   "category": "Other",
-   "price": "Free",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/sibling-revelry-readings-by-terry-blackhawk-and-tom-bohnhorst/",
-   "moreUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-tc-phils-civic-string-orchestras-ring-in-the-season-concert",
-   "type": "Concert",
-   "tag": "music",
-   "group": "concerts",
-   "title": "TC Phil's Civic String Orchestras' \"Ring in the Season\" concert",
-   "date": "2026-12-01",
-   "time": "19:00",
-   "where": "TC Central High School Auditorium",
-   "who": "TC Phil's Civic String Orchestras' \"Ring in the Season\" concert",
-   "why": "Local live music listeners can catch.",
-   "desc": "Conductors Lynne Tobin & Michael McLean lead the multi-age string orchestras in music by Holst, Prokofiev, Morricone & more.",
-   "category": "Music",
-   "price": "Free",
-   "url": "https://www.northernexpress.com/calendar/2026/12/01/tc-phils-civic-string-orchestras-ring-in-the-season-concert/",
-   "moreUrl": "https://tcphil.org/concerts/",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
-   "onSaleSoon": false
-  },
-  {
-   "id": "gv-jonas-brothers-2026-12-02",
-   "type": "Giveaway",
-   "group": "z93",
-   "title": "Jonas Brothers giveaway",
-   "date": "2026-12-02",
-   "time": "07:00",
-   "activations": [
-    "07:00",
-    "11:00",
-    "16:00"
-   ],
-   "how": "Text the keyword given on air",
-   "where": "On air · Z93 studio line",
-   "who": "AJ + Courtney + Cali",
-   "why": "3 pairs up for grabs; winners Mon Dec 7.",
-   "desc": "Three pairs of tickets to the Jonas Brothers show, Tuesday Dec 15",
-   "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
-   "sources": [
-    "z93-giveaways"
-   ],
-   "shifts": [
-    "truce",
-    "courtney",
-    "callie"
-   ],
-   "owner": "AJ + Courtney + Cali",
-   "ownerEditable": true,
-   "seriesId": "gv-jonas-brothers",
-   "eventDate": "2026-12-15",
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
@@ -952,6 +265,202 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-the-long-moment-polaroids-and-solargraphs-by-rahcel-winslow",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "The Long Moment: Polaroids & Solargraphs by Rachel Winslow",
+   "date": "2026-12-02",
+   "time": "09:30",
+   "where": "Leelanau Twp. Library, Northport",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "Rachel uses analog processes (light sensitive film & paper, vintage & pinhole cameras, etc.) to create atmospheric images of otherworldly proportions. Her exhibition, \"The Long Moment,\" brings together a selection of Polaroids & Solargraphs that portray life’s colors & tones at the crossroads between the imagined & real. The artist's reception to meet Rachel & see her photographs is Oct. 15 from 6-8pm. The exhibition runs through Feb. 15. Closed on Sundays. See web site for hours.",
+   "category": "Art",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/the-long-moment-polaroids-and-solargraphs-by-rahcel-winslow/",
+   "moreUrl": "https://www.leelanautownshiplibrary.org/team-1",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 60,
+    "through": "2027-01-30"
+   },
+   "endDate": "2027-01-30",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-2026-holiday-bazaar",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "2026 Holiday Bazaar",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "where": "Crooked Tree Arts Center, Bonfield & Gilbert Galleries, Petoskey",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "A showcase of original art available for purchase. Knits, jewelry, pottery, ceramics, notecards, prints, ornaments & more. Runs Nov. 13 - Dec. 17. See web site for hours.",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/2026-holiday-bazaar/",
+   "moreUrl": "https://www.crookedtree.org/events-and-exhibitions/exhibits/holiday-bazaar-2026.html",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 16,
+    "through": "2026-12-17"
+   },
+   "endDate": "2026-12-17",
+   "links": [
+    "https://www.northernexpress.com/calendar/2026/12/02/merry-marketplace-2026-holiday-gift-shop/"
+   ],
+   "dupMerged": 1,
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-annual-winter-member-exhibition",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Annual Winter Member Exhibition",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "where": "Oliver Art Center, Frankfort",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "Featuring original artwork in all media from more than 80 local & regional artists. Runs Nov. 21 - Jan. 8. Tues.-Sat.: 10am-4pm; Sun.: noon-4pm; closed Mondays.",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/annual-winter-member-exhibition-1/",
+   "moreUrl": "http://www.oliverart.org",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 38,
+    "through": "2027-01-08"
+   },
+   "endDate": "2027-01-08",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-east-jordan-gardens-club-annual-mitten-trees",
+   "type": "Community",
+   "tag": "giving",
+   "group": "community",
+   "title": "East Jordan Garden's Club Annual Mitten Trees",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "where": "East Jordan banks & credit unions",
+   "who": "Listed by Northern Express",
+   "why": "Community giving: easy feel-good mention.",
+   "desc": "Please donate mittens, socks, hats, scarves & slippers towards the end of Nov. Collection deadline is Dec. 15. This is a joint project with East Jordan Garden Club & Care and Share.",
+   "category": "Benefit/Charity",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/east-jordan-gardens-club-annual-mitten-trees/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 14,
+    "through": "2026-12-15"
+   },
+   "endDate": "2026-12-15",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-ekphrastic-iii",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Ekphrastic III",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "where": "Crooked Tree Arts Center, Carnegie Galleries, TC",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "Following in the footsteps of the Ekphrastic I & II, this exhibit brings together writers & artists in a creative, collaborative atmosphere. Thought provoking pieces of work are displayed alongside writings inspired by them. An Ekphrastic Reading will be held Fri., Dec. 11 from 5:30-7pm. Exhibit runs Nov. 24 - Dec. 18. See web site for hours.",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/ekphrastic-iii/",
+   "moreUrl": "https://www.crookedtree.org/events-and-exhibitions/exhibits/ekphrastic-iii.html",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 17,
+    "through": "2026-12-18"
+   },
+   "endDate": "2026-12-18",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-keeping-kids-warm-this-winter",
+   "type": "Community",
+   "tag": "giving",
+   "group": "community",
+   "title": "Keeping Kids Warm this Winter",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "where": "Church of the Straits, Mackinaw City",
+   "who": "Listed by Northern Express",
+   "why": "Community giving: easy feel-good mention.",
+   "desc": "C.O.T.S. youth group is now accepting monetary donations along with new winter coats, boots, snow pants & socks. Donation end date is Dec. 18.",
+   "category": "Benefit/Charity",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/keeping-kids-warm-this-winter/",
+   "moreUrl": "https://churchofthestraits.com/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 17,
+    "through": "2026-12-18"
+   },
+   "endDate": "2026-12-18",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-kitchen-painters-these-are-a-few-of-our-favorite-things",
    "type": "Community",
    "tag": "arts",
@@ -981,6 +490,262 @@
    "firstSeen": "2026-12-01T13:01:45-05:00",
    "newSinceYesterday": true,
    "announcedAt": "2026-12-01T13:01:45-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-strolling-lights-festival",
+   "type": "Community",
+   "tag": "giving",
+   "group": "community",
+   "title": "Strolling Lights Festival",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "where": "The Crystal River Outfitters Recreational District, M22, Glen Arbor",
+   "who": "Listed by Northern Express",
+   "why": "Community giving: easy feel-good mention.",
+   "desc": "Families, groups or individuals have purchased trees & decorated them to benefit Leelanau Investing for Teens (LIFT). They will be on display & can be viewed Thanksgiving weekend through New Years.",
+   "category": "Benefit/Charity",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/strolling-lights-festival-1/",
+   "moreUrl": "https://crystalriveroutfitters.com",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 31,
+    "through": "2027-01-01"
+   },
+   "endDate": "2027-01-01",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-winter-market-at-oliver-art-center",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Winter Market",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "where": "Oliver Art Center, Fisher Room, Frankfort",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "Featuring a collection of handmade gift items from a wide range of Michigan-based artists. Runs Nov. 6 - Dec. 24. Hours: Tues.-Sat.: 10am-4pm; Sun.: noon-4pm; closed Mon.",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/winter-market-at-oliver-art-center/",
+   "moreUrl": "http://www.oliverart.org",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 23,
+    "through": "2026-12-24"
+   },
+   "endDate": "2026-12-24",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-darryl-brown-bubbles-of-love",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Darryl Brown: \"Bubbles of Love",
+   "date": "2026-12-02",
+   "time": "11:00",
+   "where": "Dennos Museum Center, NMC, TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "A dreamscape of both primitive & modern juxtaposed color & a whimsical journey that blends Atavistic Animism with a pure discovery in the moment & from different angles. Runs Sept. 24, 2026 - March 28, 2027. Open Tues. through Sun., 11am-4pm. Closed Mondays & major holidays. Daryl Brown Artist Talk will be held Fri., Nov. 13 at 4pm (SOLD OUT).",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/darryl-brown-bubbles-of-love/",
+   "moreUrl": "https://www.dennosmuseum.org/art/upcoming-exhibitions/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 60,
+    "through": "2027-01-30"
+   },
+   "endDate": "2027-01-30",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-drawing-to-motion-contemporary-inuit-art-from-the-dennos-mus",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Drawing to Motion: Contemporary Inuit Art From The Dennos Museum",
+   "date": "2026-12-02",
+   "time": "11:00",
+   "where": "Dennos Museum Center, NMC, TC",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "From spiritual & physical transformations to modes of transportation & scenes of daily life, this exhibition provides an intimate view into the hand-drawn & animated-by-hand world of Inuit artists from the late 20th & early 21st centuries. Runs Sept. 24, 2026 - May 30, 2027. Open Tues. through Sun., 11am-4pm. Closed Mondays & major holidays.",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/drawing-to-motion-contemporary-inuit-art-from-the-dennos-museum/",
+   "moreUrl": "https://www.dennosmuseum.org/art/upcoming-exhibitions/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 60,
+    "through": "2027-01-30"
+   },
+   "endDate": "2027-01-30",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-full-circle-waste-plastic-transformations",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Full Circle: Waste Plastic Transformations",
+   "date": "2026-12-02",
+   "time": "11:00",
+   "where": "Dennos Museum Center, NMC, TC",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "TC raised artist Simon Anton returns to the area with a body of sculpture & design objects built over the last 12 years at his Detroit Studio for his solo exhibit. Anton uses plastic sourced from Detroit neighborhoods, factory waste & the automotive industry. Runs Aug. 28, 2026 - Aug. 8, 2027. An Artist Talk will be held on Aug. 28 from 5-6:30pm, followed by a reception from 6:30-8pm, & Silent Disco Dance Party from 8-11pm. Dennos Museum Center is open Tues. through Sun., 11am-4pm; closed Mondays.",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/full-circle-waste-plastic-transformations/",
+   "moreUrl": "https://www.dennosmuseum.org/art/upcoming-exhibitions/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 60,
+    "through": "2027-01-30"
+   },
+   "endDate": "2027-01-30",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-holiday-artists-market",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Holiday Artists Market",
+   "date": "2026-12-02",
+   "time": "11:00",
+   "where": "Charlevoix Circle of Arts",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "Featuring original artwork, handcrafted gifts, & specialty goods from Michigan artists & makers. An opening reception will be held Nov. 20 from 5-7pm. The market runs Nov. 20 - Dec. 30. See web site for hours.",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/holiday-artists-market-2/",
+   "moreUrl": "https://www.charlevoixcircle.org/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 29,
+    "through": "2026-12-30"
+   },
+   "endDate": "2026-12-30",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-material-world-ten-women",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Material World: Ten Women",
+   "date": "2026-12-02",
+   "time": "11:00",
+   "where": "Dennos Museum Center, NMC, TC",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "An invitational exhibition organized by the Muskegon Museum of Art, featuring women artists working with non-traditional materials or using traditional materials in non-traditional ways. Many of the works use found objects common to the everyday household, or bring elements from nature into inside spaces. Runs Sept. 24, 2026 - Jan. 3, 2027. Open Tues. through Sun., 11am-4pm. Closed on Mondays & major holidays.",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/material-world-ten-women/",
+   "moreUrl": "https://www.dennosmuseum.org/art/upcoming-exhibitions/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 33,
+    "through": "2027-01-03"
+   },
+   "endDate": "2027-01-03",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-pop-up-fundraiser",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Pop Up Fundraiser",
+   "date": "2026-12-02",
+   "time": "14:00",
+   "where": "The Fitting Room, TruFit Trouser Bldg., TC",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "A world traveler with deep connections to Nepal, Carol Davis & artist Glenn Wolff are having a Pop Up Show & Market of decorative clothing & jewelry from around the globe, & Wolff's art as a flood relief fundraiser for Nepal. Hours: Wed-Fri, 2-7pm; Sat & Sun, noon-5pm through Dec 30.",
+   "category": "Benefit/Charity",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/02/pop-up-fundraiser/",
+   "moreUrl": "http://www.glennwolff.com",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 29,
+    "through": "2026-12-30"
+   },
+   "endDate": "2026-12-30",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
    "onSaleSoon": false
   },
   {
@@ -2132,6 +1897,33 @@
    "newSinceYesterday": false
   },
   {
+   "id": "nx-annual-cookie-walk",
+   "type": "Community",
+   "tag": "local",
+   "group": "community",
+   "title": "Annual Cookie Walk",
+   "date": "2026-12-05",
+   "time": "09:00",
+   "where": "1st Congregational, UCC, Charlevoix",
+   "who": "Listed by Northern Express",
+   "why": "Community happening up north.",
+   "desc": "Held from 9-11am, or until whenever the cookies are gone. Cookies by the pound. Funds raised support the Reaching Out Team that helps local organizations in the community.",
+   "category": "Benefit/Charity",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/05/annual-cookie-walk/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-02T04:05:25-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T04:05:25-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-holiday-treat-yard-sale-treasures",
    "type": "Community",
    "tag": "holiday",
@@ -2156,6 +1948,60 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-17th-annual-light-up-the-night-soup-cook-off",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "17th Annual Light up the Night & Soup Cook-Off",
+   "date": "2026-12-05",
+   "time": "10:00",
+   "where": "Downtown Bellaire",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Featuring the Light Up the Night Parade, Christmas Tree Lighting, Soup Cook-Off, visits with Santa & downtown festivities.",
+   "category": "Entertainment",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/05/17th-annual-light-up-the-night-soup-cook-off/",
+   "moreUrl": "https://www.bellairechamber.org/2026/12/5/370111/17th-annual-light-up-the-night-soup-cookoff/",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-02T04:05:25-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T04:05:25-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-annual-elf-run-bellaire",
+   "type": "Community",
+   "tag": "local",
+   "group": "community",
+   "title": "Annual Elf Run Bellaire",
+   "date": "2026-12-05",
+   "time": "10:00",
+   "where": "Bellaire",
+   "who": "Listed by Northern Express",
+   "why": "Community happening up north.",
+   "desc": "This 5K begins by the Village Hall on Broad St.",
+   "category": "Athletics",
+   "price": "$25 + SignUp fee",
+   "url": "https://www.northernexpress.com/calendar/2026/12/05/annual-elf-run-bellaire/",
+   "moreUrl": "https://runsignup.com/Race/Events/MI/Bellaire/1stAnnualElfRunBellaire",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-02T04:05:25-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T04:05:25-05:00",
    "onSaleSoon": false
   },
   {
@@ -2291,6 +2137,33 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-charlevoix-hot-cocoa-run",
+   "type": "Community",
+   "tag": "local",
+   "group": "community",
+   "title": "Charlevoix Hot Cocoa Run",
+   "date": "2026-12-05",
+   "time": "11:00",
+   "where": "Charlevoix Running Company",
+   "who": "Listed by Northern Express",
+   "why": "Community happening up north.",
+   "desc": "Choose from the 1 mile fun run or 2 mile/5K.",
+   "category": "Athletics",
+   "price": "$10-$15",
+   "url": "https://www.northernexpress.com/calendar/2026/12/05/charlevoix-hot-cocoa-run-1/",
+   "moreUrl": "https://runsignup.com/Race/Events/MI/Charlevoix/CharlevoixHotCocoaRunK",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-02T04:05:25-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T04:05:25-05:00",
    "onSaleSoon": false
   },
   {
@@ -3262,7 +3135,7 @@
     "all"
    ],
    "firstSeen": "2026-11-30T20:18:55-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T20:18:55-05:00",
    "onSaleSoon": false
   },
@@ -3523,7 +3396,7 @@
     "all"
    ],
    "firstSeen": "2026-11-30T18:00:56-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T18:00:56-05:00",
    "onSaleSoon": false
   },
@@ -3688,7 +3561,7 @@
     "all"
    ],
    "firstSeen": "2026-11-30T18:00:56-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T18:00:56-05:00",
    "onSaleSoon": false
   },
@@ -3815,11 +3688,11 @@
    "type": "Concert",
    "tag": "music",
    "group": "concerts",
-   "title": "The Nutcracker",
+   "title": "The Nutcracker,\" Interlochen",
    "date": "2026-12-10",
    "time": "19:30",
    "where": "Interlochen Center for the Arts, Corson Auditorium",
-   "who": "The Nutcracker",
+   "who": "The Nutcracker,\" Interlochen",
    "why": "Local live music listeners can catch.",
    "desc": "Interlochen Arts Academy Dance Division presents Piotr Ilyich Tchaikovsky's cherished ballet, \"The Nutcracker.\" Follow Clara & her enchanted Nutcracker Prince on a magical journey from a holiday celebration to the Land of Sweets.",
    "category": "Music",
@@ -4009,7 +3882,7 @@
     "all"
    ],
    "firstSeen": "2026-11-30T18:57:57-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T18:57:57-05:00",
    "onSaleSoon": false
   },
@@ -4036,7 +3909,7 @@
     "all"
    ],
    "firstSeen": "2026-11-30T16:59:15-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T16:59:15-05:00",
    "onSaleSoon": false
   },
@@ -4233,7 +4106,7 @@
     "all"
    ],
    "firstSeen": "2026-11-30T18:32:01-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T18:32:01-05:00",
    "onSaleSoon": false
   },
@@ -4265,6 +4138,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-tadl-candy-house-day",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "TADL Candy House Day",
+   "date": "2026-12-12",
+   "time": "10:00",
+   "where": "Traverse Area District Library, TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Make a yummy candy house to take home for the holidays. Free but registration required. Four sessions are available. Call 231.932.8500 or stop by the Woodmere Youth Services desk to register & get your tickets.",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/tadl-candy-house-day/",
+   "moreUrl": "http://tadl.org/events",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-02T04:05:25-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T04:05:25-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-blessing-of-the-skis-snowboards",
    "type": "Community",
    "tag": "local",
@@ -4290,7 +4190,7 @@
     "no-description"
    ],
    "firstSeen": "2026-11-30T16:40:50-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T16:40:50-05:00",
    "onSaleSoon": false
   },
@@ -4319,6 +4219,33 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-first-tracks-michigans-skiing-legacy-viewing",
+   "type": "Community",
+   "tag": "stage",
+   "group": "community",
+   "title": "First Tracks - Michigan's Skiing Legacy Viewing",
+   "date": "2026-12-12",
+   "time": "13:00",
+   "where": "Bellaire Public Library",
+   "who": "Listed by Northern Express",
+   "why": "Stage and books: something to do up north.",
+   "desc": "Presented by local ski legend Steve Kershner. View the short film & talk about northern Michigan's ski history.",
+   "category": "Film/Theater/Art",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/first-tracks-michigans-skiing-legacy-viewing/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-02T04:05:25-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T04:05:25-05:00",
    "onSaleSoon": false
   },
   {
@@ -4435,20 +4362,20 @@
    "onSaleSoon": false
   },
   {
-   "id": "nx-plant-based-holiday-cookie-exchange",
+   "id": "nx-sip-savor-swap-plant-based-cookie-exchange",
    "type": "Community",
-   "tag": "holiday",
+   "tag": "local",
    "group": "community",
-   "title": "Plant Based Holiday Cookie Exchange",
+   "title": "Sip, Savor & Swap: Plant-Based Cookie Exchange",
    "date": "2026-12-12",
    "time": "14:00",
    "where": "Starbucks, 1120 E. Front St., TC",
    "who": "Listed by Northern Express",
-   "why": "Holiday happening listeners ask about.",
-   "desc": "Join local foodies for an afternoon featuring a guided four-roast coffee flight tasting & a vegan cookie swap. Please RSVP.",
+   "why": "Community happening up north.",
+   "desc": "Featuring a guided four-roast coffee flight & a vegan cookie swap. Bring 3 dozen homemade vegan cookies plus an index card listing ingredients/allergens, & a container to carry your new cookies home.",
    "category": "Other",
-   "price": "Free",
-   "url": "https://www.northernexpress.com/calendar/2026/12/12/plant-based-holiday-cookie-exchange/",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/sip-savor-swap-plant-based-cookie-exchange/",
    "moreUrl": "https://vegmichigan.org/event/sip-savor-swap-plant-based-cookie-exchange/",
    "sources": [
     "northern-express"
@@ -4456,13 +4383,9 @@
    "shifts": [
     "all"
    ],
-   "links": [
-    "https://www.northernexpress.com/calendar/2026/12/12/sip-savor-swap-plant-based-cookie-exchange/"
-   ],
-   "dupMerged": 1,
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "",
+   "firstSeen": "2026-12-02T04:05:25-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T04:05:25-05:00",
    "onSaleSoon": false
   },
   {
@@ -4605,7 +4528,7 @@
     "all"
    ],
    "firstSeen": "2026-11-30T20:18:55-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T20:18:55-05:00",
    "onSaleSoon": false
   },
@@ -4713,7 +4636,7 @@
     "all"
    ],
    "firstSeen": "2026-11-30T18:00:56-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T18:00:56-05:00",
    "onSaleSoon": false
   },
@@ -4921,7 +4844,7 @@
     "all"
    ],
    "firstSeen": "2026-11-30T18:32:01-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-11-30T18:32:01-05:00",
    "onSaleSoon": false
   },
@@ -5435,6 +5358,33 @@
    "newSinceYesterday": false
   },
   {
+   "id": "nx-tadl-a-visit-with-santa-jenny-the-storytelling-elf",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "A Visit with Santa & Jenny the Storytelling Elf",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "where": "Traverse Area District Library, McGuire Community Room, TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Local storyteller Jenifer Strauss leads you through interactive holiday stories. Then Santa will join for photos, fun, & a free holiday book for each family. No signup needed.",
+   "category": "Children's Events",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/19/tadl-a-visit-with-santa-jenny-the-storytelling-elf/",
+   "moreUrl": "http://tadl.org/events",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-02T04:05:25-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-02T04:05:25-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-i-want-a-hippopotamus-for-christmas",
    "type": "Community",
    "tag": "holiday",
@@ -5872,7 +5822,7 @@
    "region": "Detroit",
    "onSale": "",
    "onSaleSoon": false,
-   "announcedAt": "",
+   "announcedAt": "2026-11-29T08:52:26+00:00",
    "inRotation": true,
    "kind": "ticketed",
    "flags": [
@@ -6384,15 +6334,6 @@
   }
  ],
  "flagged": [
-  {
-   "id": "cw-the-nightcrawlers-2026-12-01-st-ambrose-ce",
-   "title": "The Nightcrawlers",
-   "date": "2026-12-01",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/the-nightcrawlers-7/"
-  },
   {
    "id": "cw-doug-norwine-2026-12-03-castle-farms",
    "title": "Doug Norwine",
@@ -6917,5 +6858,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 30.8
+ "tookSec": 15.2
 }
