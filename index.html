@@ -9165,7 +9165,7 @@ function b59PaintTease(){ const bar=document.getElementById('r1Bar'); if(!bar) r
   const p=etParts(); if(!(isShowDay(p) && r1IsToday())){ el.hidden=true; return; } const prof=viewProfile(p); const now=hmMin(p.hm);
   const x=r1Clock(prof).filter(c=>!r1Aired(c)).find(c=>hmMin(c.at)>=now); if(!x){ el.hidden=true; return; }
   const key=p.date+'|'+x.at+'|'+prof; const auto='Up next at '+r1Fmt(x.at)+': '+x.title+(b59TeaseLine(x)?' — '+b59TeaseLine(x):''); const txt=b59TeaseSt[key]||auto;
-  if(el.dataset.k===key+'|'+txt && !el.querySelector('input')) { el.hidden=false; return; } if(el.querySelector('input:focus')) return; el.dataset.k=key+'|'+txt; el.innerHTML=''; el.hidden=false;
+  if(el.dataset.k===key+'|'+txt && !el.querySelector('input')) { el.hidden=false; return; } { const ti=el.querySelector('input'); if(ti && (ti===document.activeElement || (ti.__hsDirty && Date.now()-hsLastAct<HS_TYPING_IDLE_MS*2))) return; }   /* v59t-typingfix: never wipe the tease box mid-edit */ el.dataset.k=key+'|'+txt; el.innerHTML=''; el.hidden=false;
   const edit=h('button',{type:'button', className:'b59ted', 'aria-label':'Edit the tease line', title:'Edit', on:{click:()=>{ const inp=h('input',{type:'text', value:txt, className:'r1search', 'aria-label':'Tease line'}); const ok=h('button',{type:'button', className:'b59ted', on:{click:()=>{ const v=inp.value.trim(); if(v && v!==auto) b59TeaseSt[key]=v; else delete b59TeaseSt[key]; try{ LS.setItem('hs:tease', JSON.stringify(b59TeaseSt)); }catch(e){} el.dataset.k=''; b59PaintTease(); }}}, 'Save'); el.innerHTML=''; el.append(inp, ok); inp.focus(); }}}, '✎');
   const cp=h('button',{type:'button', className:'b59ted', 'aria-label':'Copy the tease line', on:{click:()=>b59Copy(txt,'Tease copied')}}, '⧉');
   el.append(h('span',{className:'tx'}, '🎙 ', txt), cp, edit); }
@@ -9686,6 +9686,71 @@ function evCard(){
 window.__evTest={ajVisible:(s)=>ajVisible(s), evAjOwner, owners:()=>EV_OWNERS, feed:()=>evFeed, setFeed:(j)=>{ evFeed=j; evRepaintSoon(); }, state:()=>evNormState(), user:evUser, items:evFiltered, ui:evUi, pin:evTogglePin, hide:evToggleHide, owner:evSetOwner, syncApply:(k,v)=>syncApply(k,v), syncKeys:()=>Object.keys(syncSnap()), syncHas:()=>SYNC_KEYS.has('hs:evState')};
 try{ evLoad(); setInterval(evLoad, 60*60000); }catch(e){}
 /* evRebuild-js:end */
+/* v59t-typingfix: typing is never lost. Background renders (clock tick, sync pull, new sheet, audio load, resume) wait while someone is typing in a text box (queued, run when the box loses focus or goes idle). Safety net: any render snapshots typed text + focus + caret and puts them back; drafts are also kept on this device (station-namespaced storage) so a reload keeps them. Passwords, sync codes and phone fields are never kept. */
+const HS_TXT_SEL='input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]):not([type=image]),textarea,[contenteditable=""],[contenteditable="true"]';
+const HS_TYPING_IDLE_MS=45000, HS_DRAFT_TTL=10*60*1000, HS_DRAFT_MAX=30;
+let hsLastAct=0, hsLastTap=0, hsRenderQ=new Map(), hsDrafts=null, hsDraftT=null;
+const hsIsTxt=e=>!!(e && e.nodeType===1 && e.matches && e.matches(HS_TXT_SEL));
+const hsFieldVal=e=>e.isContentEditable?e.textContent:e.value;
+const hsSecret=e=>{ if(!e) return true; const t=(e.type||'').toLowerCase(); if(t==='password'||t==='tel') return true;
+  const s=[e.id,e.name,e.getAttribute&&e.getAttribute('aria-label'),e.getAttribute&&e.getAttribute('placeholder'),e.getAttribute&&e.getAttribute('autocomplete')].join(' ');
+  if(/pass|\bpw\b|secret|token|sync|pair|code|phone|\btel\b|cell|mobile/i.test(s)) return true;
+  return !!(e.closest&&e.closest('#syncModal,#whoModal,#jqModal,#jqBody,#jqPanel,[data-no-draft]')); };
+function hsTypingEl(){ const a=document.activeElement; if(!hsIsTxt(a) || !a.isConnected || a.readOnly || a.disabled) return null; if(a.getClientRects && !a.getClientRects().length) return null; return a; }
+function hsTypingBusy(){ return !!hsTypingEl() && (Date.now()-hsLastAct)<HS_TYPING_IDLE_MS; }
+function hsShouldDefer(){ return hsTypingBusy() && (Date.now()-hsLastTap)>1500; }   /* a tap/click you just made renders right away; only background renders wait */
+function hsFieldKey(e){
+  const lab=(e.getAttribute('aria-label')||e.getAttribute('placeholder')||e.name||e.id||e.className||e.type||'').toString().slice(0,60);
+  const root=e.closest('.modal,[role=dialog],#r1Modal,#view')||document.body;
+  const parts=[]; let n=e.parentElement, depth=0;
+  while(n && n!==root && n!==document.body && depth<8 && parts.length<4){ depth++;
+    for(const a of ['data-air','data-tid','data-flag-id','data-key','data-sec','data-song','data-guest','data-k']){ const v=n.getAttribute&&n.getAttribute(a); if(v){ parts.push(a.slice(5)+'='+String(v).slice(0,50)); break; } }
+    if(n.id && !/^aired-/.test(n.id)) parts.push('#'+n.id);
+    n=n.parentElement; }
+  const scope=(root.id||root.className||'doc').toString().split(' ')[0]+':'+(root.id==='view'?(state&&state.tab||''):'');
+  const base=scope+'|'+parts.join('/')+'|'+(e.type||e.tagName)+'|'+lab;
+  let ord=0; try{ for(const x of root.querySelectorAll(HS_TXT_SEL)){ if(x===e) break; if((x.getAttribute('aria-label')||x.getAttribute('placeholder')||x.name||x.id||x.className||x.type||'').toString().slice(0,60)===lab && x.type===e.type) ord++; } }catch(_){}
+  let prof=''; try{ prof=profileId(); }catch(_){}
+  return prof+'|'+base+'|'+ord; }
+function hsDraftLoad(){ if(hsDrafts) return hsDrafts; try{ hsDrafts=JSON.parse(LS.getItem('hs:drafts')||'{}')||{}; }catch(_){ hsDrafts={}; } const now=Date.now(); for(const k of Object.keys(hsDrafts)){ if(!hsDrafts[k]||now-hsDrafts[k].t>HS_DRAFT_TTL) delete hsDrafts[k]; } return hsDrafts; }
+function hsDraftFlush(){ clearTimeout(hsDraftT); hsDraftT=null; if(!hsDrafts) return; const ks=Object.keys(hsDrafts).sort((a,b)=>hsDrafts[b].t-hsDrafts[a].t); for(const k of ks.slice(HS_DRAFT_MAX)) delete hsDrafts[k]; try{ if(ks.length) LS.setItem('hs:drafts', JSON.stringify(hsDrafts)); else LS.removeItem('hs:drafts'); }catch(_){} }
+function hsDraftSave(e){ if(hsSecret(e)) return; const d=hsDraftLoad(); const k=e.__hsKey||(e.__hsKey=hsFieldKey(e)); const v=hsFieldVal(e);
+  if(!v || v.length>4000){ if(d[k]){ delete d[k]; } } else d[k]={v, t:Date.now()};
+  clearTimeout(hsDraftT); hsDraftT=setTimeout(hsDraftFlush, 400); }
+function hsDraftDrop(e){ const d=hsDraftLoad(); const k=e.__hsKey; if(k && d[k]){ delete d[k]; clearTimeout(hsDraftT); hsDraftT=setTimeout(hsDraftFlush, 400); } }
+function hsDraftRestoreInto(e){ if(e.__hsDraftSeen || hsSecret(e) || e.readOnly || e.disabled) return; e.__hsDraftSeen=true;
+  if(hsFieldVal(e)) return; const d=hsDraftLoad(); const k=hsFieldKey(e); const r=d[k]; if(!r || Date.now()-r.t>HS_DRAFT_TTL) return;
+  if(e.isContentEditable) e.textContent=r.v; else e.value=r.v; e.__hsKey=k; e.__hsDirty=1; try{ e.dispatchEvent(new Event('input',{bubbles:true})); }catch(_){} }
+function hsDraftScan(){ if(Date.now()-hsLastTap<1500) return; try{ document.querySelectorAll(HS_TXT_SEL).forEach(hsDraftRestoreInto); }catch(_){} }
+function hsSnapFields(){ const out=[]; try{ document.querySelectorAll(HS_TXT_SEL).forEach(e=>{ if(!e.__hsDirty || !e.isConnected) return; const v=hsFieldVal(e); if(!v) return;
+    out.push({e, key:hsFieldKey(e), v, focus:document.activeElement===e, s:e.selectionStart, en:e.selectionEnd, st:e.scrollTop}); }); }catch(_){} return out; }
+function hsRestoreFields(snap){ if(!snap||!snap.length) return; const claimed=new Set();
+  let cands=[]; try{ cands=[...document.querySelectorAll(HS_TXT_SEL)]; }catch(_){}
+  for(const s of snap){ if(s.e.isConnected) continue;
+    const t=cands.find(c=>!claimed.has(c) && !c.__hsDirty && c!==s.e && hsFieldKey(c)===s.key); if(!t) continue; claimed.add(t);
+    if(hsFieldVal(t)!==s.v){ if(t.isContentEditable) t.textContent=s.v; else t.value=s.v; }
+    t.__hsDirty=1; t.__hsKey=s.key; t.__hsDraftSeen=true;
+    if(s.focus){ try{ t.focus({preventScroll:true}); if(s.s!=null && t.setSelectionRange) t.setSelectionRange(s.s,s.en); t.scrollTop=s.st; }catch(_){} } } }
+function hsRenderFlush(){ if(!hsRenderQ.size || hsShouldDefer()) return; const q=[...hsRenderQ.values()]; hsRenderQ.clear(); for(const j of q){ try{ j.fn.apply(j.self,j.args); }catch(e){ console.warn('deferred render', e); } } }
+function hsGuardRender(fn, key){ const g=function(){ if(hsShouldDefer()){ hsRenderQ.set(key,{fn:g,self:this,args:arguments}); return; }
+    const snap=hsSnapFields(); let r; try{ r=fn.apply(this,arguments); } finally{ hsRestoreFields(snap); } return r; }; g.__hsGuarded=true; return g; }
+document.addEventListener('input',e=>{ const t=e.target; if(!hsIsTxt(t)) return; hsLastAct=Date.now(); t.__hsDirty=1; t.__hsDraftSeen=true; hsDraftSave(t); },true);
+document.addEventListener('keydown',e=>{ if(hsIsTxt(e.target)){ hsLastAct=Date.now(); if(e.key==='Enter') hsSubmitSweep(e.target); } },true);
+document.addEventListener('compositionupdate',()=>{ hsLastAct=Date.now(); },true);
+document.addEventListener('focusin',e=>{ if(hsIsTxt(e.target)){ hsLastAct=Date.now(); hsDraftRestoreInto(e.target); } },true);
+document.addEventListener('focusout',()=>{ setTimeout(hsRenderFlush, 120); },true);
+for(const ev of ['pointerdown','touchstart','click','change']) document.addEventListener(ev,e=>{ hsLastTap=Date.now(); if(ev==='click' && e.target && e.target.closest && e.target.closest('button,[role=button],.airbtn,a')) hsSubmitSweep(e.target); },true);
+/* after a button/Enter, drop drafts of boxes that were emptied, closed or removed (the form was submitted), so they don't come back */
+function hsSubmitSweep(){ const keys=[]; try{ document.querySelectorAll(HS_TXT_SEL).forEach(e=>{ if(e.__hsKey && e.isConnected) keys.push(e.__hsKey); }); }catch(_){}
+  if(!keys.length) return;
+  setTimeout(()=>{ try{ const live=new Set(); document.querySelectorAll(HS_TXT_SEL).forEach(e=>{ if(e.__hsKey && e.isConnected && e.getClientRects().length && hsFieldVal(e)) live.add(e.__hsKey); });
+    const d=hsDraftLoad(); let ch=false; for(const k of keys){ if(!live.has(k) && d[k]){ delete d[k]; ch=true; } }
+    if(ch){ clearTimeout(hsDraftT); hsDraftT=setTimeout(hsDraftFlush, 400); } }catch(_){} }, 700); }
+setInterval(()=>{ hsRenderFlush(); }, 1500);
+renderView=hsGuardRender(renderView,'view');
+if(typeof renderJonasQual==='function') renderJonasQual=hsGuardRender(renderJonasQual,'jq');
+setTimeout(hsDraftScan, 1800); setTimeout(hsDraftScan, 6000);
+
 window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), gvWinAdd, syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songDaySeed, songShuffle, songRotateList, songMarkShown, songSeenToday, songRecent:()=>songRecent, songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, ajNoteAdd, ajNotesToday, ajNoteText, renderAjNotes, ajNotePaint, ajNoteIsAj, hsAjNotes:()=>hsAjNotes, b59Lock, b59Unlock, fmtTime, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
 if(window.__hsTest) Object.assign(window.__hsTest, {hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
 })();
