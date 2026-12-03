@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-03T05:34:24-05:00",
+ "updated": "2026-12-03T06:05:04-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 433,
+ "artistsWatched": 446,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -82,8 +82,8 @@
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
-    "status": "no-events-in-static-page",
-    "count": 0
+    "status": "ok",
+    "count": 7
    },
    "Ford Field": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 164
+   "count": 113
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 163
+   "count": 113
   }
  },
  "shows": [
@@ -132,9 +132,7 @@
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
-   "onSaleSoon": false,
-   "announcedAt": "2026-11-29T08:52:26+00:00",
-   "announcementUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQTEyanBwOEZuSzctVmxuQ2txaVBhdUNMYnhwUzFoUlp1NXluZXdFT2t4d2xtVHVBSGl0cllvSFY5eE5kRlkya0p6S2JHdjBzMVgzOFNHbENLMjRKelJqZGprb19ReUp5NDZEZ0oxbUFCeWx2ZXNqb1hRcmR0WkxnT0M3Tk9Td1ZqWGs2NTZZWXBJbU1sdmJJOGVGWktFM2dkaEhGUTR5REpSY19IX3FHejgtUVp4NUU?oc=5"
+   "onSaleSoon": false
   },
   {
    "id": "cw-wrif-presents-daughtry-20-years-unplu-2027-02-23-the-fillmore-d",
@@ -155,7 +153,7 @@
    "presale": [],
    "url": "https://www.livenation.com/event/vv1keZvPG_GA5ZP8L/wrif-presents-daughtry-20-years-unplugged-tour",
    "source": "venue-jsonld",
-   "priority": 79.0,
+   "priority": 95,
    "why": "in rotation: Daughtry",
    "sources": [
     "venue-page"
@@ -184,7 +182,7 @@
    "presale": [],
    "url": "https://www.livenation.com/event/vv17OZ_pGkcXk3hy/tori-kelly-god-must-really-love-me-world-tour",
    "source": "venue-jsonld",
-   "priority": 67.0,
+   "priority": 80.2,
    "why": "in rotation: Tori Kelly",
    "sources": [
     "venue-page"
@@ -3017,20 +3015,6 @@
    "onSaleSoon": false
   }
  ],
- "announcements": [
-  {
-   "title": "STELLA LEFTY opens Long Way Home Tour in Detroit on January 9 - ad-hoc-news.de",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQTEyanBwOEZuSzctVmxuQ2txaVBhdUNMYnhwUzFoUlp1NXluZXdFT2t4d2xtVHVBSGl0cllvSFY5eE5kRlkya0p6S2JHdjBzMVgzOFNHbENLMjRKelJqZGprb19ReUp5NDZEZ0oxbUFCeWx2ZXNqb1hRcmR0WkxnT0M3Tk9Td1ZqWGs2NTZZWXBJbU1sdmJJOGVGWktFM2dkaEhGUTR5REpSY19IX3FHejgtUVp4NUU?oc=5",
-   "at": "2026-11-29T08:52:26+00:00",
-   "src": "ad-hoc-news.de",
-   "artists": [
-    "Stella Lefty"
-   ],
-   "priority": 60,
-   "ageDays": 4.1,
-   "pub": "2026-11-29",
-   "old": true
-  }
- ],
- "tookSec": 31.5
+ "announcements": [],
+ "tookSec": 31.3
 }

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -778,6 +778,7 @@ input.opin:-webkit-autofill, input.songin:-webkit-autofill{
 .songcard .stitle{font-size:1.25em;font-weight:900;line-height:1.2;color:var(--text)}
 .songcard .sartist{font-size:1em;font-weight:800;color:var(--accent);margin:2px 0 4px}
 .songcard .stag{font-size:.72em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+/* v59p-remixlib */.songcard .snolib{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;font-size:.76em}.songcard .snolibt{font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--text);background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.55);border-radius:999px;padding:3px 10px}.songcard .snolibb{min-height:40px;padding:4px 12px;font-size:.96em;font-weight:800;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:inherit;cursor:pointer}.songcard .snolibd{font-weight:800;color:var(--dim)}
 .skbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}
 .skbar button{min-height:44px;padding:4px 10px;font-weight:800;font-size:.82em;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:var(--text)}
 .skbar button.on{border-color:#ffd23f;background:#3a3206;color:#ffe27a}
@@ -7991,7 +7992,7 @@ var songPicks=lsGet('hs:songPicks', {});
 var songLookupCache=lsGet('hs:songLookup', {});
 async function loadSongs(){ if(isHttp){ try{ const j=await fetchJson('songs.json'); if(j && j.pools){ songsData=j; lsSet('hs:songs', j); } }catch(e){} } if(state.sheet && (isSongSec(state.tab)||state.tab==='battle')) rerender(); }
 function allSongList(){ const p=(songsData&&songsData.pools)||{}; return [].concat(p.vibe||[], p.mood||[], p.flash||[]); }
-function songPool(key){ const all=(typeof allSongList==='function'?allSongList():[]); if(key==='battleA'||key==='battleB'||key==='vibe'||key==='mood'||key==='flash') return all.slice(); return ((((songsData||{}).pools)||{})[key]||[]).slice(); }
+function songPool(key){ const all=(typeof allSongList==='function'?allSongList():[]); if(key==='battleA'||key==='battleB'||key==='vibe'||key==='mood'||key==='flash') return all.filter(songInSeason); return ((((songsData||{}).pools)||{})[key]||[]).slice(); }
 function songById(id){ return allSongList().find(s=>s.id===id); }
 function skDay(){ const d=typeof profileBucket==='function'?profileBucket():etParts().date; songPicks[d]=songPicks[d]||{}; return songPicks[d]; }
 function skSave(){ const dates=[...new Set(Object.keys(songPicks).map(k=>k.slice(0,10)))].sort().slice(-14);
@@ -8020,6 +8021,7 @@ function matchTyped(s){
     const t=normT(x.title), a=normT(x.artist);
     if(!t || !n.includes(t)) return 0;
     const artistHit=a && (n.includes(a) || a.split(' ').filter(w=>w.length>2).some(w=>n.includes(w)));
+    if(!artistHit && n!==t && n.length>t.length+3) return 0;   // v59p-remixlib: a short pool title buried in other typed words is not a match
     return t.length*10 + (artistHit?100:0) + (n===t || n===t+' '+a || n===a+' '+t ? 50:0);
   };
   const ranked=all.map(x=>({x,s:score(x)})).filter(o=>o.s>0).sort((A,B)=>B.s-A.s);
@@ -8169,6 +8171,24 @@ function songSeenToday(){
   }
   return ids;
 }
+/* v59p-remixlib: remix mostly from songs we play (inLibrary), a few we do not have yet (flag for Cali). */
+const SONG_OUT_SHARE=0.2;
+function songHashStr(t){ let h=2166136261; t=String(t||''); for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function songWantOut(salt, n){ const d=(typeof etParts==='function'&&etParts().date)||''; return songMulberry((songDaySeed(d) ^ songHashStr(salt) ^ Math.imul((n|0)+1,0x9E3779B1))>>>0)() < SONG_OUT_SHARE; }
+function songWeighted(list, salt, n){ const out=(list||[]).filter(x=>x && x.inLibrary===false); if(!out.length || out.length===(list||[]).length) return list; const inn=list.filter(x=>!(x && x.inLibrary===false)); return songWantOut(salt,n) ? out.concat(inn) : inn.concat(out); }
+function songInSeason(x){ if(!x || x.season!=='christmas') return true; const p=(typeof etParts==='function')?etParts().date:''; const md=String(p).slice(5); return md>='11-15' || md<='01-06'; }
+function songLibKey(p){ return normT(p&&p.title)+'|'+normT((p&&p.artist)||''); }
+function songCaliRec(p){ const k=songLibKey(p); const l=Object.values((typeof b59CQ!=='undefined'&&b59CQ)||{}).filter(r=>r && (normT(r.title)+'|'+normT(r.artist||''))===k); return l.find(r=>r.status!=='done')||l.find(r=>r.status==='done')||null; }
+function songLibBadge(card, pick){
+  const rec=(pick && pick.id && typeof songById==='function')?songById(pick.id):null;
+  if(!rec || rec.inLibrary!==false) return null;
+  const box=h('div',{className:'snolib', 'data-nolib':'1'});
+  box.append(h('span',{className:'snolibt'}, 'Not in our library'));
+  const q=songCaliRec(pick);
+  if(q) box.append(h('span',{className:'snolibd'}, q.status==='done' ? '✓ Cali added it' : '✓ Flagged for Cali'));
+  else box.append(h('button',{type:'button', className:'snolibb', 'aria-label':'Flag this song for Cali to add to the library', on:{click:()=>{ tapHaptic(); try{ b59CaliAdd({title:pick.title, artist:pick.artist||'', year:pick.year||'', album:pick.album||''}, 'not in library'); }catch(e){} renderSongFacts(card, pick); }}}, '🚩 Flag for Cali'));
+  return box;
+}
 function songRotateList(pool, opts){
   opts=opts||{};
   const date=opts.date||((typeof etParts==='function'&&etParts().date)||'');
@@ -8212,6 +8232,7 @@ function songRemix(key, opts){
   const today=(typeof songSeenToday==='function')?songSeenToday():new Set(st.seen||[]);
   let rotated=(typeof songRotateList==='function')?songRotateList(pool, {skipIds:skip, skipT:skipT, todaySeen:today}):null;
   if(!rotated || !rotated.length){ const cands=pool.filter(x=>!skip.has(x.id) && !skipT.has(normT(x.title))); rotated=cands.length?cands:pool; }
+  rotated=songWeighted(rotated, key, today.size);   // v59p-remixlib: ~80% songs we play
   let nx=rotated.find(x=>!(st.seen||[]).includes(x.id));
   if(!nx){ st.seen=[]; skDay()[key]=st; nx=rotated.find(x=>x.id!==curId)||rotated[0]; }
   songApplyRemix(key, nx, opts);
@@ -8231,6 +8252,7 @@ function songRemixPair(){
   const today=(typeof songSeenToday==='function')?songSeenToday():new Set();
   let rotated=(typeof songRotateList==='function')?songRotateList(pool, {skipIds, skipT, todaySeen:today}):null;
   if(!rotated || rotated.length<2){ const unused=pool.filter(x=>x && x.id && !skipIds.has(x.id) && !skipT.has(normT(x.title))); rotated=(unused.length>=2?unused:pool.filter(x=>x && x.id)); }
+  rotated=songWeighted(rotated, 'pairA', today.size);   // v59p-remixlib
   const seen=new Set([].concat((skDay().battleA||{}).seen||[], (skDay().battleB||{}).seen||[]));
   let fresh=rotated.filter(x=>x && x.id && !seen.has(x.id));
   if(fresh.length<2) fresh=rotated.length>=2?rotated:pool.filter(x=>x && x.id);
@@ -8238,7 +8260,10 @@ function songRemixPair(){
   if(!a) return;
   const rest=fresh.filter(x=>x.id!==a.id && normT(x.title)!==normT(a.title));
   const fallback=rotated.filter(x=>x.id!==a.id && normT(x.title)!==normT(a.title));
-  const cand=rest.length?rest:(fallback.length?fallback:[]);
+  const cand0=rest.length?rest:(fallback.length?fallback:[]);
+  const wantOutB=songWantOut('pairB'+a.id, today.size);   // v59p-remixlib: partner follows the same ~80/20 split
+  const candW=cand0.filter(x=>(x.inLibrary===false)===wantOutB);
+  const cand=candW.length?candW:cand0;
   const decade=s=>{ const y=songYear(s); return y?Math.floor(y/10)*10:0; };
   const genre=s=>String((s&&s.genre)||'').toLowerCase();
   const score=s=>{
@@ -8354,6 +8379,7 @@ function renderSongFacts(card, pick){
   if(pick.locked || pick.from==='custom' || pick.from==='lock') titles.append(h('div',{className:'stag'}, (pick.locked||pick.from==='lock')?'Locked in':'Your pick'));
   head.append(titles); card.append(head);
   try{ const sb=b59SongBtns(pick); if(sb) card.append(sb); }catch(e){}
+  try{ const nb=songLibBadge(card, pick); if(nb) card.append(nb); }catch(e){}   // v59p-remixlib
   if(pick.about) card.append(h('p',{className:'sabout'}, pick.about));
   const sheetSt=String(pick.sheetStory||'').trim();
   const poolSt=String(pick.story||'').trim();
@@ -9848,7 +9874,7 @@ renderView=hsGuardRender(renderView,'view');
 if(typeof renderJonasQual==='function') renderJonasQual=hsGuardRender(renderJonasQual,'jq');
 setTimeout(hsDraftScan, 1800); setTimeout(hsDraftScan, 6000);
 
-window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), gvWinAdd, syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songDaySeed, songShuffle, songRotateList, songMarkShown, songSeenToday, songRecent:()=>songRecent, songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, ajNoteAdd, ajNotesToday, ajNoteText, renderAjNotes, ajNotePaint, ajNoteIsAj, hsAjNotes:()=>hsAjNotes, b59Lock, b59Unlock, fmtTime, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
+window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), gvWinAdd, syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songDaySeed, songShuffle, songRotateList, songWeighted, songWantOut, songInSeason, songLibBadge, songCaliRec, songMarkShown, songSeenToday, songRecent:()=>songRecent, songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, ajNoteAdd, ajNotesToday, ajNoteText, renderAjNotes, ajNotePaint, ajNoteIsAj, hsAjNotes:()=>hsAjNotes, b59Lock, b59Unlock, fmtTime, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
 if(window.__hsTest) Object.assign(window.__hsTest, {HS_ST, HS_STATIONS, hsHides, syncReq, syncNow, hsNsLS, hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
 })();
 </script>
