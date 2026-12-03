@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-03T06:42:22-05:00",
+ "updated": "2026-12-03T09:02:36-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 446,
+ "artistsWatched": 449,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -91,11 +91,8 @@
    }
   },
   "googleNews": {
-   "status": "partial",
-   "count": 113,
-   "errors": [
-    "HTTPError"
-   ]
+   "status": "ok",
+   "count": 114
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -3019,5 +3016,5 @@
   }
  ],
  "announcements": [],
- "tookSec": 37.1
+ "tookSec": 30.5
 }
