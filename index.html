@@ -4126,10 +4126,13 @@ function dbSheetText(date){
 function dbParseBullet(line){
   const t=String(line||'').replace(/^\s*[•\-*·]\s*/,'').trim(); if(!t) return null;
   let name=t, rest='', src='';
-  const m=t.match(/^([^:]{3,90}?)\s*\(([^()]{2,120})\)\s*[:–—-]\s*([\s\S]*)$/);
-  if(m){ name=m[1]; src=m[2]; rest=m[3]; }
-  else { const c=t.match(/^(.{3,90}?)\s*:\s+([\s\S]*)$/); if(c){ name=c[1]; rest=c[2]; } }
-  name=name.replace(/[.\s]+$/,'').trim(); if(!name || name.length>90) return null;
+  const withSrc=t.match(/^(.{3,90}?)\s*\(((?:[^()]|\([^()]*\)){1,120})\)\s*(?:➜|→|->|[:–—-])\s*(?:BITS\s*[:–—-]?\s*)?([\s\S]*)$/i);
+  if(withSrc){ name=withSrc[1]; src=withSrc[2]; rest=withSrc[3]; }
+  else { const c=t.match(/^(.{3,90}?)\s*(?:➜|→|->|[:–—-])\s*(?:BITS\s*[:–—-]?\s*)?([\s\S]*)$/i); if(c){ name=c[1]; rest=c[2]; } }
+  name=name.replace(/\s*\(((?:[^()]|\([^()]*\)){1,120})\)\s*$/, function(_,s){ if(!src) src=s; return ''; });
+  name=name.replace(/\s*(?:➜|→|->|[:–—-])\s*(?:BITS\s*)?$/i,'').replace(/\s*\bBITS\s*$/i,'').replace(/[.\s]+$/,'').trim();
+  if(!name || name.length>90) return null;
+  rest=String(rest||'').replace(/^(?:➜|→|->)?\s*BITS\s*[:–—-]?\s*/i,'').trim();
   const clipIds=[]; (rest.match(/\bc\d{2}[a-z]?\b/gi)||[]).forEach(x=>{ x=x.toLowerCase(); if(clipIds.indexOf(x)<0) clipIds.push(x); });
   let angle=rest.replace(/\s*\((?:clip\s*)?c\d{2}[a-z]?\)/gi,'').trim();
   const quiet=/\bno bits?\b|acknowledge|respectful(ly)?\b/i.test(rest);
