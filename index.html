@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1496,6 +1496,7 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
       <button class="drow act" id="flyRow" type="button" role="switch" aria-checked="false"><span class="ic" aria-hidden="true">⤒</span><span class="tx">Full-screen sections<small>Fly away the top block</small></span><span class="sw" aria-hidden="true"></span></button>
     </div>
     <div class="dgroup"><div class="dlab">Station</div>
+      <button class="drow act" id="logoutBtn" type="button"><span class="ic" aria-hidden="true">🚪</span><span class="tx">Log out / switch user<small>Take this computer off AJ's sheet</small></span></button>
       <button class="drow act" id="stSwitchBtn" type="button" style="display:none"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go back to the Z93 Hot Sheet</small></span></button>
       <button class="drow act" id="spEditBtn" type="button"><span class="ic" aria-hidden="true">⚙</span><span class="tx">Sponsors<small>Reads, triggers, deadline</small></span></button>
       <button class="drow act" id="cdEditBtn" type="button"><span class="ic" aria-hidden="true">⏱</span><span class="tx">Countdowns<small>GTA 6 and more</small></span></button>
@@ -7058,6 +7059,17 @@ function openSync(){ if(hsHides('sync')) return; const b=$('#syncBody'); b.inner
   renderSyncState(); $('#syncModal').classList.add('on'); }
 $('#syncBtn').addEventListener('click',()=>{ closeDrawer(false,true); openSync(); });
 { const sw=$('#stSwitchBtn'); if(sw) sw.addEventListener('click',()=>{ if(!confirm('Switch to the Z93 Hot Sheet? Come back any time with your Good Vibes link.')) return; try{ HS_REAL_LS.setItem(HS_STATION_LSKEY,'z93'); }catch(e){} location.href=location.pathname+'?station=z93'; }); }   /* v59r-goodvibes */
+function hsLogOut(){ if(!confirm('Log this computer out of AJ\'s sheet?')) return;
+  const KEYS=['hs:device','hs:sync','hs:syncMeta','hs:whoDone','hs:joinPending','hs:pairedAt','hs:viewOv','hs:pairDismiss'];
+  const wipe=store=>{ if(!store) return; for(const k of KEYS){ try{ store.removeItem(k); }catch(e){} } };
+  try{ wipe(HS_REAL_LS); }catch(e){}
+  try{ if(typeof hsNsLS==='function') wipe(hsNsLS('gv1075')); }catch(e){}
+  hsDevice=''; viewOv=null; syncCfg=null;
+  try{ clearTimeout(syncT); }catch(e){} try{ clearTimeout(syncRetryT); }catch(e){}
+  if(HS_ST.id==='gv1075') location.replace(location.pathname+'?station=gv1075');
+  else location.replace(location.pathname);
+}   /* v59r-logout */
+{ const lb=$('#logoutBtn'); if(lb) lb.addEventListener('click',()=>{ closeDrawer(false,true); hsLogOut(); }); }
 $('#syncModal').addEventListener('click',e=>{ if(e.target.id==='syncModal') $('#syncModal').classList.remove('on'); });
 addEventListener('online', ()=>syncNow()); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncNow(); });
 setInterval(()=>{ if(!document.hidden) syncNow(); }, 60000);
@@ -9571,6 +9583,7 @@ function b59CompactRow(){ const row=$('#daysRow'); if(!row) return; const p=etPa
     if(!window.__hsChunk1){ setTimeout(go, 20); return; }
     const secBtn=document.getElementById('secBtn');
     const st=document.getElementById('showTabs');
+    if(typeof hsHides==='function' && hsHides('hosts')) return;   /* v59r-logout: never paint the AJ host chip on Good Vibes */
     if(!secBtn || document.getElementById('hostPick')) return;
     if(st){ st.setAttribute('aria-hidden','true'); }
     const btn=h('button',{type:'button', id:'hostPick', 'aria-haspopup':'menu', 'aria-expanded':'false'},
