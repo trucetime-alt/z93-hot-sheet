@@ -7013,7 +7013,7 @@ function hsOpenWho(){ if(hsHides('who')) return; if(document.getElementById('who
   if(!already){ bits.push(h('label',{}, 'Station password (optional)'), pw, h('p',{className:'hint'}, 'Only needed to join the station sync. It is never saved: this device turns it into the sync key and keeps only that.')); }
   else bits.push(h('p',{className:'hint'}, 'This device is already paired. Just pick who uses it.'));
   bits.push(err, h('div',{className:'rowb'}, me, already?null:go, notnow), already?null:alt);
-  if(HS_ST.id==='z93') bits.push(h('button',{type:'button', className:'whoalt whogv', on:{click:()=>{ try{ HS_REAL_LS.setItem(HS_STATION_LSKEY,'gv1075'); }catch(e){} location.href=location.pathname+'?station=gv1075'; }}}, '📻 I'm with Good Vibes 107.5'));   /* v59r-goodvibes */
+  if(HS_ST.id==='z93') bits.push(h('button',{type:'button', className:'whoalt whogv', on:{click:()=>{ try{ HS_REAL_LS.setItem(HS_STATION_LSKEY,'gv1075'); }catch(e){} location.href=location.pathname+'?station=gv1075'; }}}, '📻 I\'m with Good Vibes 107.5'));   /* v59r-goodvibes */
   const m=h('div',{id:'whoModal', className:'modal on', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'whoT'}, h('div',{className:'box'}, ...bits.filter(Boolean)));
   document.body.append(m); sync(); }
 function hsSetupDone(){ const st=hsStationDoc(); const v=st.syncSetupDone; return typeof v==='string' ? /^(true|1|yes)$/i.test(v.trim()) : !!v; }
