@@ -1,7 +1,7 @@
 {
  "version": 1,
- "for": "2026-12-03",
- "built_from": "2026-12-02",
+ "for": "2026-12-04",
+ "built_from": "2026-12-03",
  "note": "Built from schedules and data files only; no research.",
  "items": [
   {
@@ -57,7 +57,7 @@
    "kind": "clock",
    "time": "08:30",
    "host": "truce",
-   "title": "AJ's Mini Mix",
+   "title": "Off the Charts",
    "src": "station.json"
   },
   {
@@ -183,6 +183,20 @@
    "src": "sponsors.json"
   },
   {
+   "kind": "sponsor",
+   "host": "courtney",
+   "title": "💛 MI Health & Wellness Center read",
+   "note": "Uplifting story to start the weekend, presented by MI Health & Wellness Center. From the website, confirm with the hourly log.",
+   "src": "sponsors.json"
+  },
+  {
+   "kind": "sponsor",
+   "host": "truce",
+   "title": "⛷️ Shanty Creek Resort (Schuss Mountain) read",
+   "note": "Z93 Off the Charts is brought to you by Schuss Mountain at Shanty Creek Resort. Trade your screen time for ski time at Northern Michigan's most authentic ski re",
+   "src": "sponsors.json"
+  },
+  {
    "kind": "segment",
    "time": "10:20 AM",
    "host": "courtney",
@@ -214,6 +228,14 @@
   },
   {
    "kind": "segment",
+   "time": "Friday",
+   "host": "courtney",
+   "title": "Uplifting story to start the weekend",
+   "note": "MI Health & Wellness Center",
+   "src": "schedules.json"
+  },
+  {
+   "kind": "segment",
    "time": "2:20 PM",
    "host": "callie",
    "title": "93 Minutes commercial-free",
@@ -229,39 +251,34 @@
    "src": "schedules.json"
   },
   {
-   "kind": "day",
-   "title": "International Day of Persons with Disabilities",
-   "src": "days.json"
+   "kind": "birthday",
+   "title": "Jackson Holliday, American baseball player (2003)",
+   "note": "unverified (Wikipedia)",
+   "src": "https://en.wikipedia.org/wiki/Jackson_Holliday"
   },
   {
    "kind": "birthday",
-   "title": "Julius Honka, Finnish ice hockey player (1995)",
+   "title": "Kim Do-ah, South Korean singer and actress (2003)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Julius_Honka"
+   "src": "https://en.wikipedia.org/wiki/Kim_Do-ah"
   },
   {
    "kind": "birthday",
-   "title": "Angèle, Belgian singer (1995)",
+   "title": "Kim Do-yeon, South Korean singer and actress (1999)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Ang%C3%A8le_(singer)"
-  },
-  {
-   "kind": "birthday",
-   "title": "Jake T. Austin, American actor (1994)",
-   "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Jake_T._Austin"
+   "src": "https://en.wikipedia.org/wiki/Kim_Do-yeon_(singer)"
   },
   {
    "kind": "thisday",
-   "title": "2024: South Korean President Yoon Suk Yeol (pictured) declares martial law.",
+   "title": "2012: \"Il Canto degli Italiani\" officially became the national anthem of Italy, 66 years after it was provisionally chosen following the birth of the Italian Republic.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Yoon_Suk_Yeol"
+   "src": "https://en.wikipedia.org/wiki/Canto_degli_italiani"
   },
   {
    "kind": "thisday",
-   "title": "1999: NASA lost contact with the Mars Polar Lander moments before it reached the atmosphere of Mars and disappeared.",
+   "title": "2006: Six black teenagers assaulted a white student in Jena, Louisiana; the subsequent court cases became a cause célèbre for perceived racial injustice in the United States.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/NASA"
+   "src": "https://en.wikipedia.org/wiki/Jena_Six"
   },
   {
    "kind": "flashback",

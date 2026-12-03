@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1496,6 +1496,7 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
       <button class="drow act" id="flyRow" type="button" role="switch" aria-checked="false"><span class="ic" aria-hidden="true">⤒</span><span class="tx">Full-screen sections<small>Fly away the top block</small></span><span class="sw" aria-hidden="true"></span></button>
     </div>
     <div class="dgroup"><div class="dlab">Station</div>
+      <button class="drow act" id="stSwitchBtn" type="button" style="display:none"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go back to the Z93 Hot Sheet</small></span></button>
       <button class="drow act" id="spEditBtn" type="button"><span class="ic" aria-hidden="true">⚙</span><span class="tx">Sponsors<small>Reads, triggers, deadline</small></span></button>
       <button class="drow act" id="cdEditBtn" type="button"><span class="ic" aria-hidden="true">⏱</span><span class="tx">Countdowns<small>GTA 6 and more</small></span></button>
       <button class="drow act" id="stEditBtn" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Station reads<small>Once-per-shift reads, liners, kill dates</small></span></button>
@@ -1554,7 +1555,85 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
-const LS = window.localStorage;
+/* v59r-goodvibes: STATION LAYER. One config per station; Z93 is the default and behaves exactly as before.
+   Add a station = add one entry to HS_STATIONS. Pick one with ?station=<id> (remembered under hs:stationId so a home-screen icon keeps it).
+   hide.<flag> turns off one Z93-only feature. ns:true keeps that station's marks/pins/notes in their own localStorage namespace. */
+const HS_STATIONS={
+  z93:{id:'z93', name:'Z93', short:'Z93', title:'Z93 Hot Sheet', appTitle:'Hot Sheet', logo:'z93-logo.png', ns:false, hide:{}},
+  gv1075:{id:'gv1075', alias:['gv','goodvibes','good-vibes','gv107.5'], name:'Good Vibes 107.5', short:'Good Vibes', mark:['GOOD VIBES','107.5'],
+    title:'Good Vibes 107.5 Hot Sheet', appTitle:'GV Hot Sheet', logo:'stations/gv1075-logo.png' /* official logo from wccw.fm; '' = text placeholder */, iconBase:'stations/gv1075-icon-',
+    colors:{accent:'#22bfd0', accent2:'#ffc233'}, ns:true,
+    hideSections:['fb','mental'] /* AJ 12/2: hide only Z93-sponsored/branded (Mental Health Minute, FB drafts); keep all other content, relabel by purpose */,
+    relabel:{buzz:{title:'🔥 Local Buzz', category:'Top local stories'}, vibe:{title:'🧭 Show Opener', category:'Show starters'}},
+    lineupNote:'Weekdays on air: Charlie D 6a-10a · Dave Gauthier 10a-2p · Rich Nadeau 2p-6p (wccw.fm/onair). Listener line 231-946-1075.',
+    hide:{promos:1, stationReads:1, sponsors:1, studioLine:1, giveaways:1, guests:1, weekCal:1, z93Events:1, hosts:1, showClock:1, countdowns:1, saveForShow:1, flags:1, showWrap:1, who:1, sync:1, stationEditors:1}}
+};
+const HS_REAL_LS=window.localStorage;
+const HS_STATION_LSKEY='hs:stationId';
+const HS_ST=(function(){ let id='z93';
+  try{ const q=new URLSearchParams(location.search).get('station'); const want=q==null?'':String(q).trim().toLowerCase();
+    const hit=want && (HS_STATIONS[want] ? want : Object.keys(HS_STATIONS).find(k=>(HS_STATIONS[k].alias||[]).indexOf(want)>=0));
+    if(hit){ id=hit; HS_REAL_LS.setItem(HS_STATION_LSKEY,id); }
+    else { const st=HS_REAL_LS.getItem(HS_STATION_LSKEY); if(st && HS_STATIONS[st]) id=st; } }catch(e){}
+  return HS_STATIONS[id]; })();
+function hsHides(k){ return !!(HS_ST.hide && HS_ST.hide[k]); }
+function hsStationTune(list){ if(!HS_ST.relabel) return list; return list.map(x=>{ let v=x.v; const cat=String((v&&v.category)||''); if(/^\d{1,2}\s?(AM|PM)$/i.test(cat)) v=Object.assign({},v,{category:''}); if(HS_ST.relabel[x.key]) v=Object.assign({},v,HS_ST.relabel[x.key]); return v===x.v?x:{key:x.key,v}; }); }
+function hsHideSection(k,v){ return !!(HS_ST.hideSections && HS_ST.hideSections.indexOf(k)>=0); }
+function hsNsLS(ns){ const P=ns+'|', real=HS_REAL_LS;
+  const keys=()=>{ const out=[]; for(let i=0;i<real.length;i++){ const k=real.key(i); if(k && k.indexOf(P)===0) out.push(k.slice(P.length)); } return out; };
+  return { getItem:k=>real.getItem(P+k), setItem:(k,v)=>real.setItem(P+k,v), removeItem:k=>real.removeItem(P+k),
+    key:i=>keys()[i]||null, get length(){ return keys().length; }, __keys:keys, clear:()=>keys().forEach(k=>real.removeItem(P+k)) }; }
+const LS = HS_ST.ns ? hsNsLS(HS_ST.id) : HS_REAL_LS;   /* Z93: the real localStorage, untouched */
+function hsStationIcon(n){ try{ const c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d'); const a=(HS_ST.colors||{}).accent||'#ffcc33', b=(HS_ST.colors||{}).accent2||'#33d6ff';
+    g.fillStyle='#0b0d10'; g.fillRect(0,0,n,n); g.textAlign='center'; g.textBaseline='middle';
+    g.fillStyle=a; g.font='900 '+Math.round(n*.44)+'px system-ui,Arial,sans-serif'; g.fillText('GV',n/2,n*.40);
+    g.fillStyle=b; g.font='800 '+Math.round(n*.20)+'px system-ui,Arial,sans-serif'; g.fillText('107.5',n/2,n*.72);
+    return c.toDataURL('image/png'); }catch(e){ return ''; } }
+const HS_STATION_CSS=`
+html[data-station="gv1075"] #showTabs, html[data-station="gv1075"] #whoShift, html[data-station="gv1075"] #shiftSched, html[data-station="gv1075"] #weekCal,
+html[data-station="gv1075"] #readStrip, html[data-station="gv1075"] #spBanner, html[data-station="gv1075"] #wxSponsor, html[data-station="gv1075"] #studioSlot,
+html[data-station="gv1075"] #guestChips, html[data-station="gv1075"] #countdowns, html[data-station="gv1075"] #syncDot, html[data-station="gv1075"] #pairBar,
+html[data-station="gv1075"] #hostPick, html[data-station="gv1075"] #hostMenu, html[data-station="gv1075"] #r1Bar, html[data-station="gv1075"] #b59Tease,
+html[data-station="gv1075"] #morningFold, html[data-station="gv1075"] #ajToday, html[data-station="gv1075"] #whoModal, html[data-station="gv1075"] #syncModal,
+html[data-station="gv1075"] #stModal, html[data-station="gv1075"] #gvModal, html[data-station="gv1075"] #guModal, html[data-station="gv1075"] #wcModal,
+html[data-station="gv1075"] #wcDetail, html[data-station="gv1075"] #spModal, html[data-station="gv1075"] #cdModal, html[data-station="gv1075"] #jqPanel, html[data-station="gv1075"] #jqScrim,
+html[data-station="gv1075"] #saveModal, html[data-station="gv1075"] #spEditBtn, html[data-station="gv1075"] #cdEditBtn, html[data-station="gv1075"] #stEditBtn,
+html[data-station="gv1075"] #gvEditBtn, html[data-station="gv1075"] #guEditBtn, html[data-station="gv1075"] #wcEditBtn, html[data-station="gv1075"] #syncBtn,
+html[data-station="gv1075"] .z93only, html[data-station="gv1075"] #tmrwBtn, html[data-station="gv1075"] .r1ptab, html[data-station="gv1075"] .workon, html[data-station="gv1075"] .flagbtn, html[data-station="gv1075"] .jqopen, html[data-station="gv1075"] .gvjqbtn{display:none!important}
+html[data-station="gv1075"] .brand .gvmark{display:flex;flex-direction:column;align-items:flex-start;line-height:.95;color:var(--accent);font-weight:900;letter-spacing:.03em;font-size:.82em}
+html[data-station="gv1075"] .brand .gvmark i{font-style:normal;color:var(--accent2);font-size:.9em;letter-spacing:.08em}
+html[data-station="gv1075"] .brand .gvlogo{height:52px;width:auto;display:block;margin:-6px 0}
+@media (max-width:520px){ html[data-station="gv1075"] .brand .gvlogo{height:38px;margin:-4px 0} html[data-station="gv1075"] .brand .gvmark{font-size:.62em} }
+`;
+(function hsApplyStation(){ if(HS_ST.id==='z93') return;
+  try{ const de=document.documentElement; de.setAttribute('data-station', HS_ST.id);
+    document.title=HS_ST.title;
+    const mt=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(mt) mt.setAttribute('content', HS_ST.appTitle||HS_ST.short);
+    const mn=document.querySelector('meta[name="application-name"]'); if(mn) mn.setAttribute('content', HS_ST.appTitle||HS_ST.short);
+    const st=document.createElement('style'); st.id='stationCss';
+    const c=HS_ST.colors||{}; st.textContent=':root{'+(c.accent?'--accent:'+c.accent+';':'')+(c.accent2?'--accent2:'+c.accent2+';':'')+'}'+HS_STATION_CSS.replace(/gv1075/g, HS_ST.id); document.head.append(st);
+    const brand=document.querySelector('.brand'); const old=brand&&brand.querySelector('.blogo');
+    if(brand && old){ let m;
+      if(HS_ST.logo){ m=document.createElement('img'); m.className='gvlogo'; m.src=HS_ST.logo; m.alt=HS_ST.name; }
+      else { m=document.createElement('span'); m.className='gvmark'; m.setAttribute('aria-label',HS_ST.name); (HS_ST.mark||[HS_ST.name]).forEach((t,i)=>{ const e=document.createElement(i?'i':'b'); e.textContent=t; m.append(e); }); }
+      old.replaceWith(m); }
+    const ic=HS_ST.iconBase?HS_ST.iconBase+'180.png':hsStationIcon(180); const tl=document.querySelector('link[rel="apple-touch-icon"]'); if(tl && ic) tl.setAttribute('href', ic);
+    document.querySelectorAll('link[rel="icon"]').forEach(l=>l.remove());
+    const i32=HS_ST.iconBase?HS_ST.iconBase+'192.png':hsStationIcon(64); if(i32){ const l=document.createElement('link'); l.rel='icon'; l.href=i32; if(HS_ST.iconBase) l.type='image/png'; document.head.append(l); }
+    try{ const abs=u=>new URL(u,location.href).href; const start=abs('./?station='+HS_ST.id);
+      const man={id:start, name:HS_ST.title, short_name:HS_ST.appTitle||HS_ST.short, start_url:start, scope:abs('./'), display:'standalone', orientation:'any', background_color:'#0b0d10', theme_color:'#0b0d10',
+        icons:[192,512].map(n=>({src:HS_ST.iconBase?abs(HS_ST.iconBase+n+'.png'):hsStationIcon(n), sizes:n+'x'+n, type:'image/png', purpose:'any'})).filter(x=>x.src)};
+      const ml=document.querySelector('link[rel="manifest"]'); if(ml) ml.remove();
+      const nl=document.createElement('link'); nl.rel='manifest'; nl.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})); document.head.append(nl);
+    }catch(e){}
+    if(HS_ST.hide && HS_ST.hide.studioLine){ const RX=/\(?231\)?[-. ]?929[-. ]?4487/g;   /* Z93's studio line, wherever a card prints it */
+      const scrub=root=>{ try{ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.nodeValue.indexOf('929')>=0 && RX.test(n.nodeValue)){ RX.lastIndex=0; n.nodeValue=n.nodeValue.replace(RX,'[Good Vibes listener line 231-946-1075]'); } RX.lastIndex=0; } }catch(e){} };
+      let tm=0; const mo=new MutationObserver(()=>{ if(!tm) tm=setTimeout(()=>{ tm=0; scrub(document.body); },20); }); mo.observe(document.body,{childList:true,subtree:true}); scrub(document.body); }
+    const rsm=document.querySelector('#refreshBtn small'); if(rsm) rsm.textContent='Newest sheet, headlines, days';
+    const sw=document.getElementById('stSwitchBtn'); if(sw && HS_ST.lineupNote){ const ln=document.createElement('div'); ln.className='dnote'; ln.id='stLineupNote'; ln.style.padding='6px 16px 10px'; ln.textContent=HS_ST.lineupNote; sw.after(ln); }
+    if(sw){ sw.style.display=''; const t=sw.querySelector('.tx'); if(t) t.firstChild.textContent='Switch to the Z93 Hot Sheet'; }
+  }catch(e){ console.warn('station', e); }
+})();
 const isHttp = /^https?:$/.test(location.protocol);
 try{ const q=new URLSearchParams(location.search).get('hsNow'); if(q) window.__hsNow=q; }catch(e){}
 function nowDate(){ return window.__hsNow ? new Date(window.__hsNow) : new Date(); }
@@ -1591,6 +1670,7 @@ function shiftWeekday(s, dir){ const d=parseYmd(s); do{ d.setDate(d.getDate()+di
 function cleanText(t){
   if(t==null) return '';
   t=String(t);
+  if(hsHides('studioLine')) t=t.replace(/\(?231\)?[-. ]?929[-. ]?4487/g,'[Good Vibes listener line 231-946-1075]');   /* v59r-goodvibes: Z93's studio line never shows in another station's view */
   t=t.replace(/<audio[\s\S]*?(<\/audio>|\/?>)/gi,'');      // embedded players handled separately
   t=t.replace(/<br\s*\/?>/gi,'\n');                         // -br variant
   t=t.replace(/<\/?[a-z][^>]*>/gi,'');                      // any other stray tags
@@ -2027,7 +2107,7 @@ async function fetchJson(name){
 }
 function cacheSheet(key, sheet){
   try{ LS.setItem('hs:sheet:'+(key||'latest'), JSON.stringify(sheet)); }catch(e){}
-  const keys=Object.keys(LS).filter(k=>/^hs:sheet:\d{4}-/.test(k)).sort().reverse();
+  const keys=(LS.__keys?LS.__keys():Object.keys(LS)).filter(k=>/^hs:sheet:\d{4}-/.test(k)).sort().reverse();
   keys.slice(10).forEach(k=>LS.removeItem(k)); // keep the last 10 days
 }
 function cachedSheet(date){ try{ const s=LS.getItem('hs:sheet:'+(date||'latest')); return s?JSON.parse(s):null; }catch(e){ return null; } }
@@ -2152,7 +2232,7 @@ async function loadSponsorDefaults(){
 }
 function spSettings(){ const d=spDefaults||{}; return Object.assign({deadline:'09:00', earlyAt:'07:00', showDays:[1,2,3,4,5], studioLine:((typeof r1St!=='undefined'&&r1St&&r1St.studioLine)||'231-929-4487'), offDays:null},
   ...[{deadline:d.deadline, earlyAt:d.earlyAt, showDays:d.showDays, studioLine:d.studioLine, offDays:d.offDays}].map(o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!=null))), ...[spOv.settings||{}].map(o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!=null)))); }
-function allSponsors(){ return mergeList(spDefaults.sponsors, spOv); }
+function allSponsors(){ if(hsHides('sponsors')) return []; return mergeList(spDefaults.sponsors, spOv); }
 function activeSponsors(){ return allSponsors().filter(s=>s.active!==false && (typeof itemFitsNow!=='function' || itemFitsNow(s))); }
 function sponsorsFor(trigger){ return activeSponsors().filter(s=>(s.triggers||[]).includes(trigger)); }
 function studioRe(){ const d=String(spSettings().studioLine||'').replace(/\D/g,''); if(d.length!==10) return null;
@@ -2225,7 +2305,7 @@ function morningEnded(p=etParts()){   // true when the viewed profile tab isn't 
 var hsDevice='', hsJoinedByLink=false, hsLastLink='';
 (function(){ try{
   const hs=String(location.hash||'');
-  if(/[#&]join=|[#&]me=/.test(hs)){
+  if(!HS_ST.hide.sync && /[#&]join=|[#&]me=/.test(hs)){   /* v59r-goodvibes: join links are ignored outside Z93 */
     hsLastLink=location.href;
     const q=new URLSearchParams(hs.replace(/^#/,''));
     const j=String(q.get('join')||'').trim().match(/^HS1-([A-Za-z0-9]+)-([a-f0-9]{16,})$/i);
@@ -2274,7 +2354,7 @@ function expireViewOv(p=etParts()){
   if(!viewOv || !viewOv.until) return;
   if((p.date+'T'+p.hm)>=viewOv.until){ viewOv=null; try{ LS.removeItem('hs:viewOv'); }catch(e){} }
 }
-function viewProfile(p=etParts()){
+function viewProfile(p=etParts()){ if(hsHides('hosts')) return 'truce';   /* v59r-goodvibes: no host tabs; the full slider */
   expireViewOv(p);
   if(viewOv && viewOv.id) return viewOv.id;
   return autoProfile(p);
@@ -2304,7 +2384,7 @@ function setViewProfile(id){
   if(typeof renderTabs==='function') renderTabs();
   if(typeof renderView==='function') renderView();
 }
-function renderShowTabs(){
+function renderShowTabs(){ if(hsHides('hosts')){ const n=document.getElementById('showTabs'); if(n) n.innerHTML=''; return; }
   const nav=document.getElementById('showTabs'); if(!nav) return;
   const cur=viewProfile();
   nav.innerHTML='';
@@ -2690,9 +2770,9 @@ function storyKeepBar(it, sec, col){
   const sav=storySavedRec(id) || (pinRec && storySavedRec(pinRec.id));
   const bar=h('div',{className:'skbar'});
   bar.append(h('button',{type:'button', className:pinOn?'on':'', 'aria-pressed':String(pinOn), title:pinOn?'Unpin this story':'Pin this story to the top of the section', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); pinStory(it, !pinOn, sec, col); }}}, pinOn?'📌 Pinned':'📌 Pin'));
-  bar.append(h('button',{type:'button', className:sav?'on':'', 'aria-pressed':String(!!sav), title:sav?'Remove from saved':'Save this story into tomorrow, like a held clip', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); saveStory(it, !sav, sec, col); }}}, sav?'📥 Saved':'📥 Save'));
+  if(!hsHides('saveForShow')) bar.append(h('button',{type:'button', className:sav?'on':'', 'aria-pressed':String(!!sav), title:sav?'Remove from saved':'Save this story into tomorrow, like a held clip', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); saveStory(it, !sav, sec, col); }}}, sav?'📥 Saved':'📥 Save'));
   try{ b59Buttons(bar, it, sec, col); }catch(e){ console.warn('b59 buttons', e); }
-  try{ if(typeof flagBtn==='function'){ const fid=(typeof storyKeepId==='function'?storyKeepId(it):'')||id; const kind=(sec==='buzz'?'buzz':(sec==='events'?'event':'news')); bar.append(flagBtn({id:fid, kind, title:it.title||it.head||'', tab:sec==='buzz'?'buzz':'news', col:col||'', jump:{keepId:fid, tab:sec==='buzz'?'buzz':'news', col:col||''}})); } }catch(e){}
+  try{ if(!hsHides('flags') && typeof flagBtn==='function'){ const fid=(typeof storyKeepId==='function'?storyKeepId(it):'')||id; const kind=(sec==='buzz'?'buzz':(sec==='events'?'event':'news')); bar.append(flagBtn({id:fid, kind, title:it.title||it.head||'', tab:sec==='buzz'?'buzz':'news', col:col||'', jump:{keepId:fid, tab:sec==='buzz'?'buzz':'news', col:col||''}})); } }catch(e){}
   if(it.savedFrom) bar.append(h('span',{className:'stag-saved'}, 'Saved from '+(typeof nice==='function'?nice(it.savedFrom):it.savedFrom)));
   return bar;
 }
@@ -3500,7 +3580,7 @@ function shiftLabel(sh){
   return sh.ended?(who+' · ended'):(hrs?who+' · '+hrs:who);
 }
 function shiftById(id, p=etParts()){ return weekdayShifts(p).find(s=>s.id===id)||null; }
-function renderShiftLabel(){
+function renderShiftLabel(){ if(hsHides('showClock')){ const w=document.getElementById('whoShift'); if(w){ w.hidden=true; w.textContent=''; } const sc=document.getElementById('shiftSched'); if(sc){ sc.hidden=true; sc.innerHTML=''; } return; }
   const el=document.getElementById('whoShift'); if(!el) return;
   const p=etParts();
   if(typeof isShowDay==='function' && !isShowDay(p)){ el.hidden=true; el.textContent=''; const sc=document.getElementById('shiftSched'); if(sc){ sc.hidden=true; sc.innerHTML=''; } return; }
@@ -3667,12 +3747,12 @@ function renderWxSponsor(){ const box=$('#wxSponsor'); box.innerHTML='';
   if(!(state.sheet && state.sheet.weather) && !liveWx.obs) return;
   for(const sp of sponsorsFor('weather')){ if(isRead(sp.id)) continue;
     box.append(h('button',{className:'sptag'+(isDue(sp.id)?' due':''), type:'button', title:sp.read, on:{click:()=>openRead(sp.id)}}, (sp.icon||'⭐')+' '+(sp.short||sp.name)+' · read')); } }
-function renderStudio(){ const slot=$('#studioSlot'); slot.innerHTML=''; const line=spSettings().studioLine; if(!line) return;
+function renderStudio(){ if(hsHides('studioLine')){ const sl=document.getElementById('studioSlot'); if(sl) sl.innerHTML=''; return; } const slot=$('#studioSlot'); slot.innerHTML=''; const line=spSettings().studioLine; if(!line) return;
   const all=sponsorsFor('studio-line'), due=all.filter(s=>!isRead(s.id));
   slot.append(h('button',{className:'studiochip', type:'button', title:due.length?'Studio line · tap for the sponsor read':'Studio line', on:{click:()=>{ if(due[0]) openRead(due[0].id); }}},
     h('span',{className:'ph'}, '📞 '+line), ...due.map(s=>h('span',{className:'sp'}, s.icon?h('span',{'aria-hidden':'true'},s.icon):null, h('span',{}, s.read))),
     ...(!due.length && all.length ? [h('span',{className:'done'}, '✓ '+all.map(s=>s.short||s.name).join(', ')+' read')] : []))); }
-function renderReadStrip(){ const box=$('#readStrip'); if(!box) return; const rp=readPhase(); const sh=currentShift();
+function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementById('readStrip'); if(rs){ rs.hidden=true; rs.innerHTML=''; } return; } const box=$('#readStrip'); if(!box) return; const rp=readPhase(); const sh=currentShift();
   const live=(rp!=='off' && rp!=='over');
   const stl=(live && typeof liveStationReads==='function') ? liveStationReads().filter(r=>!isRead(r.id)).map(r=>stAsSp(r.id)) : [];
   const gvl=(live && typeof liveGiveawayTicks==='function') ? liveGiveawayTicks().filter(sp=>!isRead(sp.id)) : [];
@@ -3814,7 +3894,7 @@ let cdLog=lsGet('hs:cdLog', []);
 async function loadCountdownDefaults(){
   if(isHttp){ try{ const j=await fetchJson('countdowns.json'); if(j && Array.isArray(j.countdowns)){ cdDefaults=j; lsSet('hs:cdDefaults', j); } }catch(e){} }
   renderCountdowns(); if(typeof renderWeekCal==='function') renderWeekCal(); }
-function allCountdowns(){ return mergeList(cdDefaults.countdowns, cdOv); }
+function allCountdowns(){ if(hsHides('countdowns')) return []; return mergeList(cdDefaults.countdowns, cdOv); }
 /* until or kill: 'YYYY-MM-DD' = chip is shown through the end of that day (ET), same as station-read kills. Blank = no expiry. */
 function cdUntilOf(c){ return (c&&(c.until||c.kill))||''; }
 function cdStillLive(c){
@@ -3999,7 +4079,7 @@ try{ for(const it of Object.values(weekCal.items)){ if(it && !it.deleted && !it.
 async function loadGuests(){
   if(isHttp){ try{ const j=await fetchJson('guests.json'); if(j && Array.isArray(j.guests)){ guDefaults=j; lsSet('hs:guDefaults', j); } }catch(e){} }
   renderGuests(); if(typeof renderWeekCal==='function') renderWeekCal(); }
-function allGuests(){ return mergeList((guDefaults||{}).guests, guOv).filter(g=>g && g.id); }
+function allGuests(){ if(hsHides('guests')) return []; return mergeList((guDefaults||{}).guests, guOv).filter(g=>g && g.id); }
 function guestTime(g){ const t=String((g&&g.time)||'').trim(); if(!t) return ''; const n=(typeof normHm==='function')?normHm(t, t):t; return /^\d{2}:\d{2}$/.test(n)?n:''; }
 function guestMinsLeft(g, p=etParts()){
   const d=ymdOrEmpty(g&&g.date); if(!d) return null;
@@ -4231,7 +4311,7 @@ function weekCalIsJonas(it){
   return /jonas/i.test(blob);
 }
 /* v59p-weekcal-js:end */
-function weekCalCollect(p=etParts()){
+function weekCalCollect(p=etParts()){ if(hsHides('weekCal')) return [];
   const days=new Set(weekCalDates(p));
   const out=[];
   const push=(it)=>{ if(!it||!it.date||!days.has(it.date)) return; if(weekCal.hidden && weekCal.hidden[it.id]) return; out.push(it); };
@@ -4296,7 +4376,7 @@ function weekCalLabelTime(tm){
   return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H>=12?'p':'a');
 }
 (function(){ let w=null; addEventListener('resize',()=>{ const nw=window.matchMedia&&matchMedia('(min-width:900px)').matches; if(w!==null && nw!==w && typeof renderWeekCal==='function') renderWeekCal(); w=nw; }); })();
-function renderWeekCal(){
+function renderWeekCal(){ if(hsHides('weekCal')){ const wc=document.getElementById('weekCal'); if(wc) wc.hidden=true; return; }
   const el=document.getElementById('weekCal'); if(!el) return;
   const p=etParts();
   const profile=(typeof viewProfile==='function'?viewProfile(p):'truce');
@@ -5176,7 +5256,7 @@ function renderWeather(){
   }catch(e){}
 }
 
-function sectionList(){ let b=sectionListBase(); try{ if(typeof viewProfile==='function' && viewProfile()==='callie') b=b59CalSections(b); }catch(e){} try{ if(typeof flagEnsureVibe==='function') b=flagEnsureVibe(b); }catch(e){} try{ if(typeof b59CaliViewTune==='function') b=b59CaliViewTune(b); }catch(e){} return b; }   /* v59p-caliview */
+function sectionList(){ let b=sectionListBase(); try{ if(typeof viewProfile==='function' && viewProfile()==='callie') b=b59CalSections(b); }catch(e){} try{ if(typeof flagEnsureVibe==='function') b=flagEnsureVibe(b); }catch(e){} try{ if(typeof b59CaliViewTune==='function') b=b59CaliViewTune(b); }catch(e){} try{ b=hsStationTune(b); }catch(e){} return b; }   /* v59p-caliview */
 /* v59i: a sheet card that belongs to one host ("AJ's Personal Bit", or owner:"truce|courtney|callie") shows only on that host's show */
 function sectionOwner(k,v){ if(!v || typeof v!=='object') return '';
   const o=String(v.owner||'').toLowerCase().replace(/^aj$/,'truce').replace(/^cali$/,'callie'); if(['truce','courtney','callie'].includes(o)) return o;
@@ -5207,6 +5287,8 @@ function sectionListBase(){
   for(const [k,v] of Object.entries(s)){
     if(k==='weather' || k==='newsclips' || k==='courtney' || k==='callie' || k==='_normalized' || (k==='vibe' && isSection(s.mood)) || !isSection(v) || isClipKey(k,v) || isSliderStripOnly(k,v)) continue;
     if(k==='offcharts' && etParts().dow!==5) continue;   // Off the Charts: Fridays only (ET)
+    if(hsHideSection(k,v)) continue;   /* v59r-goodvibes: Z93-only sheet cards (Facebook drafts) */
+    if(hsHides('hosts') && /personal[\s_-]*bits?\b/i.test(String(v&&v.title||'')+'|'+String(v&&v.category||'')+'|'+String(v&&v.id||k||''))) continue;   /* a host's personal bits stay on that host's show */
     { const ow=k==='clips'?'':sectionOwner(k,v); const vp=((typeof viewProfile==='function'&&viewProfile())||'truce'); if(ow && ow!==vp && vp!=='callie') continue; }   /* v59p-chunk2: Cali's view keeps the full main slider */   // v59p-chunk1: clips (Trending audio) is every host's   // v59i: personal bits stay on their own show
     if(k==='mood' && isSection(s.vibe)) out.push({key:'vibe', v:s.vibe}); // Vibe Check: own tab, right before Mood Boost
     if(k==='buzz' && typeof morningEnded==='function' && morningEnded()){ out.push({key:k, v:Object.assign({}, v, {title:'🔥 Trending Local Buzz', category:'From the morning'})}); continue; }
@@ -5215,12 +5297,12 @@ function sectionListBase(){
   // a Clips tab even if the base sheet has no "clips" section but audio exists
   if(!out.find(x=>x.key==='clips') && isSection(s.newsclips)) out.push({key:'clips', v:{title:'🔊 Trending audio', category:'', content:' '}});
   if(!out.find(x=>x.key==='clips') && state.clips.length) out.push({key:'clips', v:{title:'🔊 Trending audio', category:'', content:''}});
-  { const ci=out.findIndex(x=>x.key==='clips'); if(ci>=0) out[ci]={key:'clips', v:Object.assign({}, out[ci].v, {title:'🔊 Trending audio', category:'All audio · every host'})}; }   // v59p-chunk1: one audio home, same label for every host
+  { const ci=out.findIndex(x=>x.key==='clips'); if(ci>=0) out[ci]={key:'clips', v:Object.assign({}, out[ci].v, {title:'🔊 Trending audio', category:hsHides('hosts')?'All audio':'All audio · every host'})}; }   // v59p-chunk1: one audio home, same label for every host
   { const hm=etParts().hm, i=out.findIndex(x=>x.key==='flash'); if(i>1 && hm>='08:30' && hm<'09:30') out.splice(1,0,out.splice(i,1)[0]); }   // 9AM Flashback up front around 9
-  if(!out.find(x=>x.key==='events') && typeof evCard==='function') out.push({key:'events', v:{title:'📅 Events', category:'This week at Z93 · concerts · community', content:'x', virtual:true, evVirtual:true}});   /* evRebuild */
+  if(!out.find(x=>x.key==='events') && typeof evCard==='function') out.push({key:'events', v:{title:'📅 Events', category:hsHides('z93Events')?'Concerts · community':'This week at Z93 · concerts · community', content:'x', virtual:true, evVirtual:true}});   /* evRebuild */
   if(typeof liveLiners==='function' && liveLiners().length) out.push({key:'liners', v:{title:'Liners', category:'Station', content:'x', virtual:true}});
-  out.push({key:'saved', v:{title:'📥 Saved for Show', category:(()=>{ const n=savedList().filter(x=>!x.used).length; return n?n+' to use':'Shares'; })(), content:'x', virtual:true}});
-  out.push({key:'wrap', v:{title:'🎬 Show Wrap', category:'Recap', content:'x', virtual:true}});
+  if(!hsHides('saveForShow')) out.push({key:'saved', v:{title:'📥 Saved for Show', category:(()=>{ const n=savedList().filter(x=>!x.used).length; return n?n+' to use':'Shares'; })(), content:'x', virtual:true}});
+  if(!hsHides('showWrap')) out.push({key:'wrap', v:{title:'🎬 Show Wrap', category:'Recap', content:'x', virtual:true}});
   return out;
 }
 function renderTabs(){
@@ -6427,8 +6509,8 @@ function airedLast(list, get){ const key=x=>{ try{ return audioDone(get?get(x):x
 /* v59p-audiocard: pins are raw device localStorage only, keyed per viewed host. Never lsSet, never SYNC_KEYS, never a who/when stamp in the shared bin. */
 function audioPinProf(){ return (typeof viewProfile==='function'&&viewProfile())||'truce'; }
 function audioPinKey(prof){ return 'hs:audioPins:'+(prof||audioPinProf()); }
-function audioPinList(prof){ try{ const v=JSON.parse(localStorage.getItem(audioPinKey(prof))||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
-function audioPinSave(list, prof){ try{ localStorage.setItem(audioPinKey(prof), JSON.stringify(list)); }catch(e){} }
+function audioPinList(prof){ try{ const v=JSON.parse(LS.getItem(audioPinKey(prof))||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function audioPinSave(list, prof){ try{ LS.setItem(audioPinKey(prof), JSON.stringify(list)); }catch(e){} }
 function audioPinned(ref, prof){ try{ const f=audioFamily(ref); const list=audioPinList(prof); return list.some(x=>x===String((f.pick&&f.pick.id)||'')||x===f.key||(f.ids&&f.ids.has(String(x)))); }catch(e){ return false; } }
 function audioPinSet(ref, on, prof){ prof=prof||audioPinProf(); const f=audioFamily(ref); const id=String((f.pick&&f.pick.id)||f.key||'');
   let list=audioPinList(prof).filter(x=>x!==id && x!==f.key && !(f.ids&&f.ids.has(String(x))));
@@ -6672,7 +6754,7 @@ handleShareLaunch();
 /* ================= cross-device sync (sync code → extendsclass JSON bin, device-local key) ================= */
 const SYNC_API='https://extendsclass.com/api/json-storage/bin';
 var syncRetryN=0, syncRetryT=null;
-var syncCfg=lsGet('hs:sync', null); var syncMeta=lsGet('hs:syncMeta', {stamps:{}, last:{}}); var syncBusy=false, syncAgain=false, syncT=null;
+var syncCfg=hsHides('sync')?null:lsGet('hs:sync', null); var syncMeta=lsGet('hs:syncMeta', {stamps:{}, last:{}}); var syncBusy=false, syncAgain=false, syncT=null;
 function syncAllowPhoneKey(k){ return typeof k==='string' && (k.indexOf('jn:')===0 || k.indexOf('jnw:')===0); }   /* v59p-jonassync */
 function syncStringify(body){ function walk(v, allow){ if(v==null || typeof v!=='object') return v; if(Array.isArray(v)) return v.map(x=>walk(x, allow)); const out={}; for(const [k,val] of Object.entries(v)){ if(k==='phone' && !allow) continue; out[k]=walk(val, allow || syncAllowPhoneKey(k)); } return out; } return JSON.stringify(walk(body, false)); }
 function syncSnap(){ const m={};
@@ -6793,7 +6875,7 @@ function syncLocalDoc(){ const snap=syncSnap(); const items={}; const wr=syncMet
   return items; }
 const parseLoose=t=>{ try{ return JSON.parse(t); }catch(e){ const i=t.search(/<!doctype|<html/i); return JSON.parse((i>0?t.slice(0,i):t).trim()); } };
 var __hsSyncReqHook=null;
-async function syncReq(method, body){ if(typeof __hsSyncReqHook==='function') return __hsSyncReqHook(method, body);
+async function syncReq(method, body){ if(hsHides('sync')) return null;   /* v59r-goodvibes: no sync for this station */ if(typeof __hsSyncReqHook==='function') return __hsSyncReqHook(method, body);
   const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),15000);
   try{ const r=await fetch(SYNC_API+(method==='POST'?'':'/'+syncCfg.id), {method, signal:ctl.signal, cache:'no-store',
       headers:Object.assign({'Security-key':syncCfg.key}, body?{'Content-Type':'application/json'}:{}, method==='POST'?{'Private':'true'}:{}), body:body?syncStringify(body):undefined});   // v59p-jonassync: strip phone everywhere except jn:/jnw: Jonas records
@@ -6811,7 +6893,7 @@ function syncFitLimit(items){ const target=SYNC_BIN_MAX-SYNC_BIN_HEADROOM; let n
     for(const k of Object.keys(items)){ if(syncProtectedKey(k)) continue; const d=syncDatedKey(k); if(!d) continue; if(!oldest || d<oldest){ oldest=d; ks.length=0; } if(d===oldest) ks.push(k); }
     if(!ks.length) break; for(const k of ks){ delete items[k]; n++; } }
   return n; }
-async function syncNow(){
+async function syncNow(){ if(hsHides('sync')) return;   /* v59r-goodvibes */
   if(!syncCfg || !navigator.onLine) { renderSyncState(); return; }
   if(syncBusy){ syncAgain=true; return; } syncBusy=true; renderSyncState();
   try{
@@ -6839,19 +6921,19 @@ async function syncNow(){
     if(pulled){ refreshSponsorUI(true); renderCountdowns(); if(typeof jqOpen!=='undefined'&&jqOpen&&typeof renderJonasQual==='function') renderJonasQual(); if(state.tab==='liners'||state.tab==='wrap'||state.tab==='saved'||state.tab==='clips'||state.tab==='cross'||state.tab==='vibe'||state.tab==='mood'||state.tab==='flash'||state.tab==='buzz'||state.tab==='lifestyle'||state.tab==='battle'||state.tab==='movies'||state.tab==='news') rerender(); }
   }catch(e){ syncCfg.err=String(e.message||e); lsSet('hs:sync', syncCfg); syncRetryN=Math.min(syncRetryN+1,6); clearTimeout(syncRetryT); syncRetryT=setTimeout(syncNow, Math.min(5000*Math.pow(2,syncRetryN-1), 60000)); }   // auto-retry with backoff
   syncBusy=false; renderSyncState(); if(syncAgain){ syncAgain=false; syncNow(); } }
-window.__hsSyncSoon=()=>{ if(!syncCfg) return; syncMark(); clearTimeout(syncT); syncT=setTimeout(syncNow, 1500); };
+window.__hsSyncSoon=()=>{ if(hsHides('sync') || !syncCfg) return; syncMark(); clearTimeout(syncT); syncT=setTimeout(syncNow, 1500); };
 function syncCode(){ return syncCfg ? 'HS1-'+syncCfg.id+'-'+syncCfg.key : ''; }
 function randKey(){ const a=new Uint8Array(16); crypto.getRandomValues(a); return [...a].map(x=>x.toString(16).padStart(2,'0')).join(''); }
 function syncFirstRun(asSource){ // stamps for what's already on this device: new if this device starts the sync, very old if it joins
   const snap=syncSnap(); syncMeta={stamps:{}, last:{}}; const t=asSource?Date.now():1;
   for(const k of Object.keys(snap)){ syncMeta.stamps[k]=t; syncMeta.last[k]=JSON.stringify(snap[k]); } lsSet('hs:syncMeta', syncMeta); }
-async function syncCreate(){ const key=randKey(); syncCfg={id:'', key};
+async function syncCreate(){ if(hsHides('sync')) return; const key=randKey(); syncCfg={id:'', key};
   try{ const r=await fetch(SYNC_API,{method:'POST', headers:{'Content-Type':'application/json','Security-key':key,'Private':'true'}, body:JSON.stringify({app:'z93-hot-sheet', v:1, items:{}})});
     const txt=await r.text(); const id=(txt.match(/"id"\s*:\s*"([A-Za-z0-9]+)"/)||[])[1]; if(!r.ok || !id) throw new Error('could not create (HTTP '+r.status+')');
     syncCfg={id, key, since:Date.now()}; lsSet('hs:sync', syncCfg); syncFirstRun(true); await syncNow(); }
   catch(e){ syncCfg=null; LS.removeItem('hs:sync'); alert('Sync code not created: '+e.message); }
   openSync(); }
-async function syncJoin(code){ if(!hsParsePair(code)){ alert('That doesn\'t look like a Hot Sheet sync code or link (HS1-…).'); return; }
+async function syncJoin(code){ if(hsHides('sync')) return; if(!hsParsePair(code)){ alert('That doesn\'t look like a Hot Sheet sync code or link (HS1-…).'); return; }
   if(await hsPair(code)) openSync(); }
 function syncOff(){ if(!confirm('Stop syncing on this device? Your edits stay here; other devices keep the shared copy.')) return; syncCfg=null; LS.removeItem('hs:sync'); openSync(); renderSyncState(); }
 function b59RoleLabel(){ const r=deviceRole(); const dev=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)?'phone':'PC';
@@ -6874,7 +6956,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ const pp=$('#syn
 /* ---- pairing: parse an HS1 join link / code, join with its role ---- */
 function hsParsePair(text){ const t=String(text||''); const m=t.match(/HS1-([A-Za-z0-9]+)-([a-f0-9]{16,})/i); if(!m) return null;
   const r=(t.match(/[#&?]me=(truce|courtney|callie|studio)/i)||[])[1]; return {id:m[1], key:m[2].toLowerCase(), role:r?r.toLowerCase():''}; }
-async function hsPair(text){ const pr=hsParsePair(text); if(!pr) return false;
+async function hsPair(text){ if(hsHides('sync')) return false; const pr=hsParsePair(text); if(!pr) return false;
   const prev=syncCfg; syncCfg={id:pr.id, key:pr.key, since:Date.now()};
   try{ await syncReq('GET'); }catch(e){ syncCfg=prev; alert('Could not reach that sync: '+e.message); return false; }
   lsSet('hs:sync', syncCfg); syncFirstRun(false); try{ LS.setItem('hs:pairedAt', new Date().toISOString()); LS.setItem('hs:whoDone','1'); }catch(e){}
@@ -6890,7 +6972,7 @@ async function hsDeriveKey(pw){ const enc=new TextEncoder();
 function hsStationDoc(){ try{ return r1Station()||{}; }catch(e){ return lsGet('hs:station',{})||{}; } }   // r1Station may not be initialised yet at first paint
 function hsStationBin(){ const st=hsStationDoc(); const b=String(st.syncBin||'').trim(); return /^[A-Za-z0-9]+$/.test(b)?b:''; }
 const HS_WHO=[['truce','AJ','AJ'],['courtney','Courtney','Courtney'],['callie','Cali','Cali'],['studio','Studio PC','Studio PC · follows the shift']];
-async function hsStationJoin(role, pw){   // returns '' on success, else a friendly message
+async function hsStationJoin(role, pw){ if(hsHides('sync')) return 'Sync is off in this view.';   // returns '' on success, else a friendly message
   const id=hsStationBin(); if(!id) return 'The station sync isn\'t set up yet.';
   if(!window.crypto||!crypto.subtle) return 'This browser can\'t do the secure password step. Use your station link instead.';
   let key; try{ key=await hsDeriveKey(pw); }catch(e){ return 'Could not check the password here. Try again.'; }
@@ -6913,7 +6995,7 @@ function hsRememberWho(role){
   if(typeof toast==='function') toast('This device is now '+label+'. Change it anytime in Menu → Sync devices.');
   return true;
 }
-function hsOpenWho(){ if(document.getElementById('whoModal')) return; let pick=deviceRole()||'';
+function hsOpenWho(){ if(hsHides('who')) return; if(document.getElementById('whoModal')) return; let pick=deviceRole()||'';
   const hasBin=!!hsStationBin();
   const already=!!syncCfg;
   const err=h('div',{className:'whoerr', role:'alert'}); const pw=h('input',{type:'password', placeholder:'Station password (one time)', autocomplete:'off', autocapitalize:'off', spellcheck:false, 'aria-label':'Station password'});
@@ -6931,12 +7013,13 @@ function hsOpenWho(){ if(document.getElementById('whoModal')) return; let pick=d
   if(!already){ bits.push(h('label',{}, 'Station password (optional)'), pw, h('p',{className:'hint'}, 'Only needed to join the station sync. It is never saved: this device turns it into the sync key and keeps only that.')); }
   else bits.push(h('p',{className:'hint'}, 'This device is already paired. Just pick who uses it.'));
   bits.push(err, h('div',{className:'rowb'}, me, already?null:go, notnow), already?null:alt);
+  if(HS_ST.id==='z93') bits.push(h('button',{type:'button', className:'whoalt whogv', on:{click:()=>{ try{ HS_REAL_LS.setItem(HS_STATION_LSKEY,'gv1075'); }catch(e){} location.href=location.pathname+'?station=gv1075'; }}}, '📻 I'm with Good Vibes 107.5'));   /* v59r-goodvibes */
   const m=h('div',{id:'whoModal', className:'modal on', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'whoT'}, h('div',{className:'box'}, ...bits.filter(Boolean)));
   document.body.append(m); sync(); }
 function hsSetupDone(){ const st=hsStationDoc(); const v=st.syncSetupDone; return typeof v==='string' ? /^(true|1|yes)$/i.test(v.trim()) : !!v; }
 /* Show once until they pick a name or tap Not now. Identity does not require the station password. */
-function hsMaybeWho(){ if(deviceRole() || LS.getItem('hs:whoDone')==='1') return; hsOpenWho(); }
-function b59PairBar(){ let bar=$('#pairBar'); const unpaired=!syncCfg; const note=hsJoinedByLink && syncCfg && !hsStandalone() && !window.__hsNoteGone;
+function hsMaybeWho(){ if(hsHides('who')) return; if(deviceRole() || LS.getItem('hs:whoDone')==='1') return; hsOpenWho(); }
+function b59PairBar(){ if(hsHides('who')||hsHides('sync')){ const pb=document.getElementById('pairBar'); if(pb) pb.remove(); return; } let bar=$('#pairBar'); const unpaired=!syncCfg; const note=hsJoinedByLink && syncCfg && !hsStandalone() && !window.__hsNoteGone;
   if(unpaired && (LS.getItem('hs:pairDismiss')==='1' || hsSetupDone()) || (!unpaired && !note)){ if(bar) bar.remove(); return; }
   if(bar && bar.dataset.mode===(unpaired?'pair':'note')) return; if(bar) bar.remove();
   bar=h('div',{id:'pairBar', role:'region', 'aria-label':unpaired?'Pair this device':'Paired'}); bar.dataset.mode=unpaired?'pair':'note';
@@ -6954,7 +7037,7 @@ function b59PairBar(){ let bar=$('#pairBar'); const unpaired=!syncCfg; const not
 function hsStandalone(){ try{ return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true; }catch(e){ return false; } }
 function renderSyncState(){ b59SyncDot(); const n=$('#syncRowNote'); if(n) n.textContent = !syncCfg ? 'Off · this device only' : syncBusy ? 'Syncing…' : syncCfg.err ? 'Offline · will retry' : (syncCfg.lastOk ? 'On · synced '+hm(new Date(syncCfg.lastOk)) : 'On');
   const st=$('#syncStatus'); if(st) st.textContent = !syncCfg ? '' : syncBusy ? 'Syncing…' : syncCfg.err ? 'Last try failed ('+syncCfg.err+'). Edits are safe here and will sync when back online.' : (syncCfg.lastOk ? 'Synced '+hm(new Date(syncCfg.lastOk))+' ET' : ''); }
-function openSync(){ const b=$('#syncBody'); b.innerHTML='';
+function openSync(){ if(hsHides('sync')) return; const b=$('#syncBody'); b.innerHTML='';
   b.append(h('p',{className:'hint'}, 'Keeps sponsors, countdowns, read ticks and clip check-offs the same on every device. Works offline first; the newest edit of each item wins. No account needed.'));
   if(syncCfg){
     const code=h('input',{type:'text', readOnly:true, value:syncCode(), className:'synccode', 'aria-label':'Sync code'});
@@ -6974,6 +7057,7 @@ function openSync(){ const b=$('#syncBody'); b.innerHTML='';
     b.append(h('label',{},'Who uses this device'), sel, h('p',{className:'hint'}, 'Set when you joined (station password or link). You can change it here any time. Tabs can still be viewed; they snap back at the next shift change.')); }
   renderSyncState(); $('#syncModal').classList.add('on'); }
 $('#syncBtn').addEventListener('click',()=>{ closeDrawer(false,true); openSync(); });
+{ const sw=$('#stSwitchBtn'); if(sw) sw.addEventListener('click',()=>{ if(!confirm('Switch to the Z93 Hot Sheet? Come back any time with your Good Vibes link.')) return; try{ HS_REAL_LS.setItem(HS_STATION_LSKEY,'z93'); }catch(e){} location.href=location.pathname+'?station=z93'; }); }   /* v59r-goodvibes */
 $('#syncModal').addEventListener('click',e=>{ if(e.target.id==='syncModal') $('#syncModal').classList.remove('on'); });
 addEventListener('online', ()=>syncNow()); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncNow(); });
 setInterval(()=>{ if(!document.hidden) syncNow(); }, 60000);
@@ -7201,8 +7285,8 @@ async function loadStationReads(){
   refreshSponsorUI(); renderTabs(); if(state.tab==='liners') rerender(); }
 function stSheetDate(){ return ((stOv||{}).settings||{}).sheetDate || (stDefaults||{}).sheetDate || ''; }
 function stNote(){ const o=((stOv||{}).settings||{}).note; return o!=null ? o : ((stDefaults||{}).note||''); }
-function allStReads(){ return mergeList((stDefaults||{}).reads, {items:(stOv||{}).reads||{}}); }
-function allLiners(){ return mergeList((stDefaults||{}).liners, {items:(stOv||{}).liners||{}}); }
+function allStReads(){ if(hsHides('stationReads')) return []; return mergeList((stDefaults||{}).reads, {items:(stOv||{}).reads||{}}); }
+function allLiners(){ if(hsHides('stationReads')) return []; return mergeList((stDefaults||{}).liners, {items:(stOv||{}).liners||{}}); }
 // kill: 'YYYY-MM-DD' = shown through the end of that day (ET); TBD / TFN / blank = never expires
 function normKill(k, yearFrom){ const t=String(k||'').trim(); if(!t) return 'TBD'; if(/^(tbd|tfn)$/i.test(t)) return t.toUpperCase();
   if(/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
@@ -7343,7 +7427,7 @@ var gvWins=lsGet('hs:gvWins', {});
 async function loadGiveaways(){
   if(isHttp){ try{ const j=await fetchJson('giveaways.json'); if(j && Array.isArray(j.giveaways)){ gvDefaults=j; lsSet('hs:gvDefaults', j); } }catch(e){} }
   refreshSponsorUI(); if(state.tab==='cross'||state.tab==='wrap') rerender(); }
-function allGiveaways(){ return mergeList((gvDefaults||{}).giveaways, gvOv); }
+function allGiveaways(){ if(hsHides('giveaways')) return []; return mergeList((gvDefaults||{}).giveaways, gvOv); }
 function gvWinBucket(id){ const k=typeof id==='string'?id:(id&&id.id)||''; gvWins=gvWins||{}; gvWins[k]=gvWins[k]||{}; return gvWins[k]; }
 function gvWinList(id){ return Object.values(gvWinBucket(id)).sort((a,b)=>String(a.at||'').localeCompare(String(b.at||''))||String(a.id||'').localeCompare(String(b.id||''))); }
 function gvWinPersist(){ lsSet('hs:gvWins', gvWins); if(window.__hsSyncSoon) window.__hsSyncSoon(); }   // v59p-jonassync: Jonas winners flatten to jnw:; other giveaways stay out of the snap
@@ -7543,12 +7627,12 @@ const JQ_SLOT_HOSTS={'07:00':'AJ','11:00':'Courtney','16:00':'Cali'};   /* v59p-
 function jqDefaultSlotLabel(hm){ const t=(typeof fmt12==='function')?fmt12(hm):hm; const who=JQ_SLOT_HOSTS[hm]; return who?(t+' · '+who):t; }
 function jqSlotLabelOf(data, sl){ const cur=String((data&&data.slotLabels&&data.slotLabels[sl])||'').trim(); const plain=(typeof fmt12==='function')?fmt12(sl):sl; if(!cur || cur===plain || cur===sl || cur===(typeof ajVisible==='function'?ajVisible(plain):plain)) return jqDefaultSlotLabel(sl); return (typeof ajVisible==='function'?ajVisible(cur):cur); }
 function jqEmpty(){ return {v:1, dayLabels:Object.fromEntries(JQ_DAYS.map(d=>[d,jqDefaultDayLabel(d)])), slotLabels:Object.fromEntries(JQ_SLOTS.map(s=>[s,jqDefaultSlotLabel(s)])), slots:{}}; }
-function jqLoad(){ let o=null; try{ o=JSON.parse(localStorage.getItem(JQ_KEY)); }catch(e){ o=null; } const base=jqEmpty(); if(!o || typeof o!=='object') return base;
+function jqLoad(){ let o=null; try{ o=JSON.parse(LS.getItem(JQ_KEY)); }catch(e){ o=null; } const base=jqEmpty(); if(!o || typeof o!=='object') return base;
   base.dayLabels=Object.assign(base.dayLabels, o.dayLabels||{}); base.slotLabels=Object.assign(base.slotLabels, o.slotLabels||{});
   const slots=(o.slots&&typeof o.slots==='object')?o.slots:{}; for(const [k,v] of Object.entries(slots)){ if(!v||typeof v!=='object') continue;
     base.slots[k]={name:String(v.name||''), phone:String(v.phone||''), locked:!!v.locked, lockedAt:v.lockedAt||null, edits:Array.isArray(v.edits)?v.edits.filter(Boolean):[]}; }
   return base; }
-function jqSaveQuiet(data){ try{ localStorage.setItem(JQ_KEY, JSON.stringify(data||jqLoad())); }catch(e){} }
+function jqSaveQuiet(data){ try{ LS.setItem(JQ_KEY, JSON.stringify(data||jqLoad())); }catch(e){} }
 function jqSave(data){ jqSaveQuiet(data); if(window.__hsSyncSoon) window.__hsSyncSoon(); }   // v59p-jonassync: local blob + flattened jn: keys; never the blob itself in the bin
 function jqSlotEmpty(s){ if(s==null || s==='~' || typeof s!=='object') return true; return !String(s.name||'').trim() && !String(s.phone||s.tel||'').trim() && !s.locked && !s.lockedAt && !(Array.isArray(s.edits)&&s.edits.length); }
 function jqLockTime(s){ if(!s || typeof s!=='object') return 0; let t=Date.parse(s.lockedAt||'')||0; if(Array.isArray(s.edits)) for(const e of s.edits) t=Math.max(t, Date.parse(e)||0); return t; }
@@ -7572,7 +7656,7 @@ function jqSyncApply(kind, rest, val, del){
   if(kind==='jn'){ const data=jqLoad(); if(del || jqSlotEmpty(val)){ if(data.slots[rest] && !jqSlotEmpty(data.slots[rest])) return; return; } const incoming={name:String(val.name||''), phone:String(val.phone||val.tel||''), locked:!!val.locked, lockedAt:val.lockedAt||null, edits:Array.isArray(val.edits)?val.edits.filter(Boolean):[]}; const cur=data.slots[rest]; if(cur && !jqSlotEmpty(cur)){ const pick=jqPickSlot({v:cur,t:0},{v:incoming,t:1}); data.slots[rest]=(pick&&pick.v)||incoming; } else data.slots[rest]=incoming; jqSaveQuiet(data); if(typeof jqOpen!=='undefined'&&jqOpen&&typeof renderJonasQual==='function') renderJonasQual(); } }
 function jqSlotKey(day, slot){ return day+'|'+slot; }
 function jqGiveaway(){ return (typeof allGiveaways==='function'?allGiveaways():[]).find(g=>g && g.id==='gv-jonas-brothers' && g.active!==false); }
-function jqInSeason(p=etParts()){ const g=jqGiveaway(); if(!g) return false;
+function jqInSeason(p=etParts()){ if(hsHides('giveaways')) return false; const g=jqGiveaway(); if(!g) return false;
   const start=ymdOrEmpty(g.start)||'2026-11-30'; if(p.date<start) return false;
   const last=[ymdOrEmpty(g.event), ymdOrEmpty(g.announce), ymdOrEmpty(g.end), '2026-12-15'].filter(Boolean).sort().pop();
   return !last || p.date<=last; }
@@ -8633,7 +8717,7 @@ function r1Issues(){
   r1StaleSecs().forEach(k=>out.push({kind:'stale', sec:k, text:'Stale (12h+): '+(((s[k]||{}).title)||k)}));
   return out; }
 /* ---- strip under the section tabs: Now clock, On deck (next 3), trigger reads, Show Ready, preview ---- */
-function r1Paint(){ r1PaintCore(); try{ b59PaintTease(); }catch(e){} }
+function r1Paint(){ if(hsHides('showClock')){ const b=document.getElementById('r1Bar'); if(b){ b.hidden=true; b.innerHTML=''; } return; } r1PaintCore(); try{ b59PaintTease(); }catch(e){} }
 function r1PaintCore(){
   const bar=document.getElementById('r1Bar'); if(!bar) return;
   const p=etParts(); const prof=viewProfile(p); const now=hmMin(p.hm);
@@ -9161,7 +9245,7 @@ function b59AutoBuzz(){ const date=etParts().date; const C=b59BuzzCands(); if(!C
 /* ---------- item 24b: auto-tease ---------- */
 var b59TeaseSt=lsGet('hs:tease',{});
 function b59TeaseLine(x){ const it=(typeof sectionList==='function'?sectionList():[]).find(s=>s.key===x.sec); let top=''; if(it && it.v && it.v.content && !it.v.virtual){ const t=cleanText(it.v.content).split('\n').map(s=>s.trim()).filter(s=>s && s.length>12)[0]||''; top=t.replace(/^[-•\d.\s]+/,'').slice(0,100); } return top; }
-function b59PaintTease(){ const bar=document.getElementById('r1Bar'); if(!bar) return; let el=document.getElementById('b59Tease'); if(!el){ el=h('div',{id:'b59Tease', hidden:true}); bar.after(el); }
+function b59PaintTease(){ if(hsHides('showClock')) return; const bar=document.getElementById('r1Bar'); if(!bar) return; let el=document.getElementById('b59Tease'); if(!el){ el=h('div',{id:'b59Tease', hidden:true}); bar.after(el); }
   const p=etParts(); if(!(isShowDay(p) && r1IsToday())){ el.hidden=true; return; } const prof=viewProfile(p); const now=hmMin(p.hm);
   const x=r1Clock(prof).filter(c=>!r1Aired(c)).find(c=>hmMin(c.at)>=now); if(!x){ el.hidden=true; return; }
   const key=p.date+'|'+x.at+'|'+prof; const auto='Up next at '+r1Fmt(x.at)+': '+x.title+(b59TeaseLine(x)?' — '+b59TeaseLine(x):''); const txt=b59TeaseSt[key]||auto;
@@ -9235,7 +9319,7 @@ function b59CaliCardChrome(card, it, sec){ /* v59p-caliview: same Lock / Got it 
 }
 
 var hsAjNotes=lsGet('hs:ajNotes', {date:'', items:[]});
-function ajNoteIsAj(){ const r=typeof deviceRole==='function'?deviceRole():''; if(r==='truce') return true; if(r==='courtney'||r==='callie'||r==='studio') return false; return (typeof viewProfile==='function'?viewProfile():'')==='truce'; }   /* v59p-caliview: only AJ's device / unpinned AJ view logs these */
+function ajNoteIsAj(){ if(hsHides('hosts')) return false; const r=typeof deviceRole==='function'?deviceRole():''; if(r==='truce') return true; if(r==='courtney'||r==='callie'||r==='studio') return false; return (typeof viewProfile==='function'?viewProfile():'')==='truce'; }   /* v59p-caliview: only AJ's device / unpinned AJ view logs these */
 function ajNoteDay(){ return (typeof etParts==='function'&&etParts().date)||''; }
 function ajNotesToday(){ const day=ajNoteDay(); if(!hsAjNotes || hsAjNotes.date!==day || !Array.isArray(hsAjNotes.items)) return []; return hsAjNotes.items.slice(-40); }
 function ajNoteText(n){ if(!n) return ''; const when=(typeof fmtTime==='function')?fmtTime(n.t||new Date().toISOString()):''; const act=n.act||'';
@@ -9395,7 +9479,7 @@ function calOffice(view){ calHead(view,'🏢 Office & school bits','Plenty to pu
   view.append(h('div',{className:'nsub'}, 'Auto-picked from today\'s news')); if(!L.length && !pre.length) calEmpty(view,'Nothing office or school related in the news yet.'); b59Learn(pre,'office').slice(0,10).forEach(i=>view.append(newsCard(i,'office')));
   view.append(b59MoreBox('national', f, 'office & school')); }
 /* menu + boot */
-function b59XBoot(){ const dg=document.querySelector('.dgroup'); if(dg){ const mk=(ic,t,sm,fn)=>h('button',{className:'drow act', type:'button', on:{click:fn}}, h('span',{className:'ic','aria-hidden':'true'}, ic), h('span',{className:'tx'}, t, h('small',{}, sm)));
+function b59XBoot(){ const dg=document.querySelector('.dgroup'); if(dg && !hsHides('stationEditors')){ const mk=(ic,t,sm,fn)=>h('button',{className:'drow act', type:'button', on:{click:fn}}, h('span',{className:'ic','aria-hidden':'true'}, ic), h('span',{className:'tx'}, t, h('small',{}, sm)));
     dg.append(mk('🎧','Log a play','Song played off-system (Spotify etc.)',()=>{ closeDrawer(); b59LogPlayOpen(); }), mk('📚','Cali\'s library queue','Songs to add to the library',()=>{ closeDrawer(); b59OpenInbox(); }), mk('📤','Export manual plays','For the 4 AM pass',()=>{ download('manual-plays.json',{updated:new Date().toISOString(), plays:b59PlaysAll()}); toast('⬇ '+b59PlaysAll().length+' manual plays'); })); }
   b59BrkPaint(); loadPlayed(); setTimeout(()=>b59BrkPoll(false), 4000); setInterval(()=>b59BrkPoll(false), 5*60e3); setInterval(()=>{ try{ b59PaintTease(); }catch(e){} }, 30000); try{ b59PaintTease(); }catch(e){} }
 
@@ -9403,10 +9487,10 @@ function b59XBoot(){ const dg=document.querySelector('.dgroup'); if(dg){ const m
 function r1Boot(){
   const dg=h('div',{className:'dgroup'}, h('div',{className:'dlab'}, 'Show tools'),
     h('button',{className:'drow act', type:'button', on:{click:()=>{ closeDrawer(); r1OpenArchive(); }}}, h('span',{className:'ic','aria-hidden':'true'},'🔎'), h('span',{className:'tx'}, 'Search the archive', h('small',{}, 'Did we already do this?'))),
-    h('button',{className:'drow act', type:'button', on:{click:()=>{ closeDrawer(); r1OpenPreview(); }}}, h('span',{className:'ic','aria-hidden':'true'},'🌙'), h('span',{className:'tx'}, 'Tomorrow preview', h('small',{}, 'Guests, giveaways, reads, days'))),
+    h('button',{className:'drow act z93only', type:'button', on:{click:()=>{ closeDrawer(); r1OpenPreview(); }}}, h('span',{className:'ic','aria-hidden':'true'},'🌙'), h('span',{className:'tx'}, 'Tomorrow preview', h('small',{}, 'Guests, giveaways, reads, days'))),
     h('button',{className:'drow act', type:'button', on:{click:()=>{ closeDrawer(); r1DownloadZip(); }}}, h('span',{className:'ic','aria-hidden':'true'},'⬇'), h('span',{className:'tx'}, 'Download today\'s audio', h('small',{}, 'One ZIP for the board'))),
-    h('button',{className:'drow act', type:'button', on:{click:()=>{ r1ExportUsed(); }}}, h('span',{className:'ic','aria-hidden':'true'},'📤'), h('span',{className:'tx'}, 'Export Used/Skipped', h('small',{}, 'Hot Sheet ranks tomorrow from it'))),
-    h('button',{className:'drow act', type:'button', on:{click:()=>{ r1ExportQueue(); }}}, h('span',{className:'ic','aria-hidden':'true'},'🎵'), h('span',{className:'tx'}, 'Export song queue', h('small',{}, 'New songs for the song database'))));
+    h('button',{className:'drow act z93only', type:'button', on:{click:()=>{ r1ExportUsed(); }}}, h('span',{className:'ic','aria-hidden':'true'},'📤'), h('span',{className:'tx'}, 'Export Used/Skipped', h('small',{}, 'Hot Sheet ranks tomorrow from it'))),
+    h('button',{className:'drow act z93only', type:'button', on:{click:()=>{ r1ExportQueue(); }}}, h('span',{className:'ic','aria-hidden':'true'},'🎵'), h('span',{className:'tx'}, 'Export song queue', h('small',{}, 'New songs for the song database'))));
   const bn=document.getElementById('buildNote'); if(bn && bn.parentNode) bn.parentNode.insertBefore(dg, bn);
   try{ b59XBoot(); }catch(e){ console.warn('b59 boot', e); }
   $('#r1ModalClose').onclick=()=>$('#r1Modal').classList.remove('on');
@@ -9597,7 +9681,7 @@ var evUi={filter:'all', all:false, days:7, showHidden:false};
 var EV_OWNERS=['AJ + Courtney + Cali','AJ + Courtney','AJ','Courtney','Cali','Station'];   /* v59p-ajname */
 function evNormState(){ evState=(evState&&typeof evState==='object')?evState:{}; evState.pin=evState.pin||{}; evState.hide=evState.hide||{}; evState.owner=evState.owner||{}; return evState; }
 function evUser(){ const d=(typeof hsDevice!=='undefined'&&hsDevice)||''; if(d && d!=='studio' && d!=='unpinned') return d; try{ return profileId()||'truce'; }catch(e){ return 'truce'; } }
-function evUserLabel(u){ try{ return (typeof hsWhoName==='function'?hsWhoName(u):u)||u; }catch(e){ return u; } }
+function evUserLabel(u){ if(hsHides('hosts')) return 'you'; try{ return (typeof hsWhoName==='function'?hsWhoName(u):u)||u; }catch(e){ return u; } }
 function evSave(){ lsSet('hs:evState', evNormState()); }
 function evSyncSnap(m){ evNormState(); for(const [u,r] of Object.entries(evState.pin)) for(const [id,o] of Object.entries(r||{})) if(o) m['evp:'+u+':'+id]=o;
   for(const [u,r] of Object.entries(evState.hide)) for(const [id,o] of Object.entries(r||{})) if(o) m['evh:'+u+':'+id]=o;
@@ -9623,9 +9707,9 @@ function evCountdown(it, today){ if(it.endDate && it.date<=today && it.endDate>=
   const n=evDays(today, it._d||it.date); return n<=0?'Today':n===1?'Tomorrow':'In '+n+' days'; }
 function evVisibleShift(it, prof){ const s=Array.isArray(it.shifts)&&it.shifts.length?it.shifts:['all']; return s.indexOf('all')>=0 || s.indexOf(prof)>=0; }
 function evItems(){ const f=evFeed; if(!f||!Array.isArray(f.items)) return []; const today=evToday(); const end=(f.horizonEnd||'9999');
-  return f.items.filter(it=>it && it.id && it.date && ((it.endDate||it.date)>=today) && it.date<=end).map(it=>Object.assign({}, it, {_d:(it.date<today?today:it.date)})); }
+  return f.items.filter(it=>it && it.id && it.date && ((it.endDate||it.date)>=today) && it.date<=end && !(hsHides('z93Events') && (it.group==='z93' || (it.sources||[]).some(x=>/^z93/.test(String(x)))))).map(it=>Object.assign({}, it, {_d:(it.date<today?today:it.date)})); }
 function evProf(){ try{ return profileId()||'truce'; }catch(e){ return 'truce'; } }
-function evFiltered(){ const prof=evProf(); const allHosts=evUi.all || prof==='callie';
+function evFiltered(){ const prof=evProf(); const allHosts=evUi.all || prof==='callie' || hsHides('hosts');
   return evItems().filter(it=> (allHosts || evVisibleShift(it, prof)) && (evUi.filter==='all' || (evUi.filter==='z93'?it.group==='z93':evUi.filter==='concerts'?it.type==='Concert':evUi.filter==='community'?it.type==='Community':true))); }
 function evSrcName(s){ return ({'northern-express':'Northern Express','z93-giveaways':'Z93 giveaways','z93-guests':'Z93 guests','z93-events':'Z93 calendar','interlochen':'Interlochen','city-opera-house':'City Opera House','alluvion':'The Alluvion','little-river':'Little River Casino','odawa':'Odawa Casino','glca':'Great Lakes Center for the Arts','fillmore':'The Fillmore Detroit','lansing-center':'Lansing Center','ticketmaster':'Ticketmaster','nmc':'NMC','fresh-coast':'Fresh Coast','venue-page':'Venue page','tour-tracker':'Tour tracker'})[s]||String(s||''); }
 function evCardOne(it, today){
@@ -9641,7 +9725,7 @@ function evCardOne(it, today){
   c.append(top, h('div',{className:'evt'}, it.title||'Event'));
   const when=evNice(it._d||it.date)+(it.time?' · '+evT(it.time):'');
   const what=(it.category&&it.category!=='Other')?it.category:(it.tag==='comedy'?'Comedy':it.type==='Appearance-Remote'?'Appearance / Remote':it.type);
-  const rows=[['What', what], ['When', when], ['Where', ajVisible(it.where||'See listing')], ['Who', evAjOwner(it.who, it)||'See listing'], ['Why', ajVisible(it.why||'See listing')]];
+  const rows=[['What', what], ['When', when], ['Where', ajVisible(it.where||'See listing')], ['Who', evAjOwner(it.who, it)||'See listing'], ['Why', ajVisible(it.why||'See listing')]].filter(r=>!(hsHides('hosts') && r[0]==='Who'));
   const f=h('div',{className:'evf'}); rows.forEach(([k,v])=>f.append(h('b',{},k), h('span',{}, String(v==null||v===''?'See listing':v)))); c.append(f);
   if(it.activations && it.activations.length){ const a=h('div',{className:'evacts'}, h('span',{className:'evby'}, 'Activations:')); it.activations.forEach(t=>a.append(h('span',{className:'evact'}, evT(t)))); if(it.how) a.append(h('span',{className:'evby'}, '· '+it.how)); c.append(a); }
   else if(it.how){ c.append(h('div',{className:'evacts'}, h('span',{className:'evby'}, it.how))); }
@@ -9649,7 +9733,7 @@ function evCardOne(it, today){
   const foot=h('div',{className:'evfoot'});
   foot.append(h('button',{type:'button', className:pin?'on evpin':'evpin', title:'Pin to the top for you', on:{click:()=>evTogglePin(it.id)}}, pin?'📌 Pinned':'📌 Pin'));
   foot.append(h('button',{type:'button', className:hid?'on evhide':'evhide', title:hid?'Show it again':'Hide this for you', on:{click:()=>evToggleHide(it.id)}}, hid?'↩ Unhide':'👎'));
-  if(it.ownerEditable){ const sel=h('select',{className:'evowner', title:'Owner', on:{change:e=>evSetOwner(it.seriesId||it.id, e.target.value)}}); const cur=evOwner(it); const opts=(EV_OWNERS.indexOf(cur)<0&&cur)?[cur].concat(EV_OWNERS):EV_OWNERS; opts.forEach(o=>{ const op=h('option',{value:o}, 'Owner: '+o); if(o===cur) op.selected=true; sel.append(op); }); foot.append(sel); }
+  if(it.ownerEditable && !hsHides('hosts')){ const sel=h('select',{className:'evowner', title:'Owner', on:{change:e=>evSetOwner(it.seriesId||it.id, e.target.value)}}); const cur=evOwner(it); const opts=(EV_OWNERS.indexOf(cur)<0&&cur)?[cur].concat(EV_OWNERS):EV_OWNERS; opts.forEach(o=>{ const op=h('option',{value:o}, 'Owner: '+o); if(o===cur) op.selected=true; sel.append(op); }); foot.append(sel); }
   const src=(it.sources||[]).map(evSrcName).join(' + ');
   if(it.url) foot.append(h('a',{href:it.url, target:'_blank', rel:'noopener', title:src}, '↗ '+(src||'Source')));
   if(it.moreUrl) foot.append(h('a',{href:it.moreUrl, target:'_blank', rel:'noopener'}, 'Tickets / info'));
@@ -9664,11 +9748,11 @@ function evCard(){
   const all=evFiltered();
   const hiddenN=all.filter(it=>evHiddenRec(it.id)).length;
   const list=all.filter(it=>evUi.showHidden || !evHiddenRec(it.id));
-  wrap.append(h('div',{className:'evsub'}, 'This week at Z93, concerts and community events in one timeline · '+list.length+' upcoming'+(f.updated?' · updated '+evNice(String(f.updated).slice(0,10))+' '+evT(String(f.updated).slice(11,16))+' ET':'')));
+  wrap.append(h('div',{className:'evsub'}, (hsHides('z93Events')?'Concerts and community events in one timeline · ':'This week at Z93, concerts and community events in one timeline · ')+list.length+' upcoming'+(f.updated?' · updated '+evNice(String(f.updated).slice(0,10))+' '+evT(String(f.updated).slice(11,16))+' ET':'')));
   const bar=h('div',{className:'evbar'});
-  [['all','All'],['z93','This week at Z93'],['concerts','Concerts'],['community','Community']].forEach(([k,l])=>bar.append(h('button',{type:'button', className:evUi.filter===k?'on':'', 'data-ev-filter':k, on:{click:()=>{ evUi.filter=k; evRepaintSoon(); }}}, l)));
+  [['all','All'],['z93','This week at Z93'],['concerts','Concerts'],['community','Community']].filter(x=>!(x[0]==='z93' && hsHides('z93Events'))).forEach(([k,l])=>bar.append(h('button',{type:'button', className:evUi.filter===k?'on':'', 'data-ev-filter':k, on:{click:()=>{ evUi.filter=k; evRepaintSoon(); }}}, l)));
   const prof=evProf();
-  if(prof!=='callie') bar.append(h('button',{type:'button', className:evUi.all?'on':'', 'data-ev-hosts':'1', on:{click:()=>{ evUi.all=!evUi.all; evRepaintSoon(); }}}, evUi.all?'Everyone':'Mine · '+(typeof showTabLabel==='function'?showTabLabel(prof):prof)));
+  if(prof!=='callie' && !hsHides('hosts')) bar.append(h('button',{type:'button', className:evUi.all?'on':'', 'data-ev-hosts':'1', on:{click:()=>{ evUi.all=!evUi.all; evRepaintSoon(); }}}, evUi.all?'Everyone':'Mine · '+(typeof showTabLabel==='function'?showTabLabel(prof):prof)));
   if(hiddenN) bar.append(h('button',{type:'button', className:evUi.showHidden?'on':'', 'data-ev-showhidden':'1', on:{click:()=>{ evUi.showHidden=!evUi.showHidden; evRepaintSoon(); }}}, (evUi.showHidden?'Hide hidden':'Hidden ('+hiddenN+')')));
   wrap.append(bar);
   const key=it=>it._d+(it.time||'99:99')+(it.title||'');
@@ -9752,7 +9836,7 @@ if(typeof renderJonasQual==='function') renderJonasQual=hsGuardRender(renderJona
 setTimeout(hsDraftScan, 1800); setTimeout(hsDraftScan, 6000);
 
 window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), gvWinAdd, syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songDaySeed, songShuffle, songRotateList, songMarkShown, songSeenToday, songRecent:()=>songRecent, songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, ajNoteAdd, ajNotesToday, ajNoteText, renderAjNotes, ajNotePaint, ajNoteIsAj, hsAjNotes:()=>hsAjNotes, b59Lock, b59Unlock, fmtTime, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
-if(window.__hsTest) Object.assign(window.__hsTest, {hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
+if(window.__hsTest) Object.assign(window.__hsTest, {HS_ST, HS_STATIONS, hsHides, syncReq, syncNow, hsNsLS, hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
 })();
 </script>
 </body>
