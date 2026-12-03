@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib">
+<meta name="hs-build" content="v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -124,6 +124,41 @@ body.drawer-open #drawer{transform:translateX(0)}
 .daycard .angle{color:var(--accent)}
 .daycard .src{font-size:.75em;color:var(--dim);margin-top:8px}
 #dayModal .close{width:100%;margin-top:6px}
+/* v59u-daysbar */
+.dayschip{background:#2b2410;border-color:#d9a21b;white-space:nowrap}
+.dayschip .nt{font-size:.85em;color:var(--accent);font-weight:900}
+.dayschip .nt:empty{display:none}
+#daysModal .dbtabs{display:flex;gap:8px;margin:2px 0 6px}
+#daysModal .dbtabs button{flex:1 1 0;min-height:44px;border-radius:10px;border:1px solid var(--line2,var(--line));background:var(--panel2);color:var(--text);font-weight:900;font-size:.9em}
+#daysModal .dbtabs button.on{background:var(--accent);color:#111;border-color:var(--accent)}
+.dbcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.dbcard.quiet{opacity:.78}
+.dbhd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.dbic{font-size:1.25em}
+.dbnm{font-weight:900;font-size:1.02em;flex:1 1 auto;min-width:0}
+.dbk{font-size:.62em;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--panel2);color:var(--dim)}
+.dbk.k-federal{background:#1e2c4a;color:#9cc0ff}.dbk.k-un{background:#16323a;color:#8ee3f5}.dbk.quiet{background:#3a2a10;color:#ffcf7a}
+.dbangle{font-size:.88em;font-weight:700;line-height:1.38;margin-top:6px;color:var(--text)}
+.dbangle b{color:var(--accent);font-weight:900}
+.dbangle.dim,.dim.dbnote,.dbsub.dim{color:var(--dim)}
+.dbclips{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.dbclip{border-left:3px solid #f5b81a;padding:2px 0 2px 8px}
+.dbct{display:block;font-size:.78em;font-weight:900;color:#ffd34d;margin-bottom:4px}
+.dbclip .sclipw{display:block;margin-left:0}
+.dbnoclip{font-size:.74em;font-weight:800;color:var(--dim);margin-top:6px}
+.dbsrc{font-size:.7em;color:var(--dim);margin-top:6px}.dbsrc a{color:var(--accent2)}
+.dbfoot{margin-top:8px}
+.dbsec{font-weight:900;font-size:1.02em;color:var(--accent);margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.dbsub{font-size:.72em;font-weight:900;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin:10px 0 3px}
+.dbh{font-size:.85em;line-height:1.4;padding:6px 0;border-bottom:1px solid var(--line)}
+.dbh .dby{color:var(--accent)}.dbh .dbage{color:var(--dim);font-weight:800}
+.dbln{color:var(--accent2);font-weight:900;text-decoration:none;padding:0 4px}
+.dbh .airbtn{margin-left:6px;vertical-align:middle}
+.dbcur{border:1px solid #d9a21b;background:#201a0a;border-radius:10px;padding:8px 10px;margin:6px 0}
+.dbcurt{font-weight:900;font-size:.9em}.dbcurb{font-size:.84em;margin-top:4px;line-height:1.4}
+.dbmore summary{font-size:.8em;font-weight:900;color:var(--accent2);padding:8px 0;cursor:pointer}
+.dbnote{font-size:.75em;margin-top:8px}
+@media (max-width:520px){ .dayschip .nt{display:inline} }
 #clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.05em}
 #whoShift{font-weight:800;font-size:.95em;margin:6px 0 2px;color:var(--accent);letter-spacing:.01em}
 #whoShift[hidden]{display:none!important}
@@ -1470,7 +1505,7 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
   </div>
 
   </div>
-  <div id="extras"><div id="countdowns" style="display:contents"></div><button id="newsChip" class="cdchip newschip" type="button" aria-haspopup="dialog">📰 National headlines<span class="nt" id="newsChipT"></span></button><button id="scoresChip" class="cdchip scoreschip" type="button" aria-haspopup="dialog">🏆 Scores<span class="nt" id="scoresChipT"></span></button></div>
+  <div id="extras"><div id="countdowns" style="display:contents"></div><button id="newsChip" class="cdchip newschip" type="button" aria-haspopup="dialog">📰 National headlines<span class="nt" id="newsChipT"></span></button><button id="scoresChip" class="cdchip scoreschip" type="button" aria-haspopup="dialog">🏆 Scores<span class="nt" id="scoresChipT"></span></button><button id="daysChip" class="cdchip dayschip" type="button" aria-haspopup="dialog">📅 Days<span class="nt" id="daysChipT"></span></button></div>
   <div id="tickerWrap" class="none">
     <div id="ticker" aria-label="Top talking points"><div id="tickerTrack"></div></div>
     <button id="tickPause" aria-label="Pause ticker">⏸</button>
@@ -1539,6 +1574,7 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 <div id="newsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="newsTitle"><div class="box"><div class="nhead"><h3 id="newsTitle">📰 National headlines</h3></div><div class="nmeta" id="newsMeta"></div><ol id="newsList"></ol><div class="rowb"><button id="newsRefresh" type="button">⟳ Refresh</button><button id="newsDone" type="button" hidden>Close</button></div></div></div>
 <div id="wxAlertModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wxAlertTitle"><div class="box"><h3 id="wxAlertTitle" class="wxahd"></h3><div class="wxameta" id="wxAlertMeta"></div><div class="wxabody" id="wxAlertBody"></div><div class="wxahint">Tap to close</div></div></div>
 <div id="scoresModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="scoresTitle"><div class="box"><h3 id="scoresTitle">🏆 Scores</h3><div class="nmeta" id="scoresMeta"></div><div id="scoresList"></div><div class="rowb"><button id="scoresRefresh" type="button">⟳ Refresh</button></div></div></div>
+<div id="daysModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="daysTitle"><div class="box"><h3 id="daysTitle">📅 Days</h3><div class="dbtabs" role="tablist"><button id="daysTabToday" type="button" role="tab" aria-selected="true">Today</button><button id="daysTabTomorrow" type="button" role="tab" aria-selected="false">Tomorrow</button></div><div class="nmeta" id="daysMeta"></div><div id="daysList"></div><div id="daysHist"></div></div></div>
 <div id="saveModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="saveTitle"><div class="box"><h3 id="saveTitle">📥 Save for show</h3><div id="saveBody"></div></div></div>
 <div id="syncModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="syncTitle"><div class="box"><h3 id="syncTitle">🔄 Sync devices</h3><div id="syncBody"></div></div></div>
 <div id="r1Modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="r1ModalTitle"><div class="box"><button type="button" class="xclose" id="r1ModalClose" aria-label="Close">✕</button><h3 id="r1ModalTitle"></h3><div id="r1ModalBody"></div></div></div>
@@ -3971,7 +4007,7 @@ function openCdEditor(){
 $('#cdEditBtn').onclick=openCdEditor;
 $('#cdModal').addEventListener('click',e=>{ if(e.target.id==='cdModal') $('#cdModal').classList.remove('on'); });
 $('#readModal').addEventListener('click',e=>{ if(e.target.id==='readModal') $('#readModal').classList.remove('on'); });
-addEventListener('keydown',e=>{ if(e.key==='Escape'){ ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
 
 /* ---------- fly-away top ---------- */
 let flown = LS.getItem('hs:flown')==='1';
@@ -4043,6 +4079,7 @@ function renderDays(){
   });
   }
   if(typeof renderGuests==='function') renderGuests();
+  try{ daybarUpdate(); }catch(e){}   // v59u-daysbar
 }
 function openDay(date, idx){
   const list=daysFor(date); const d=parseYmd(date);
@@ -4069,6 +4106,201 @@ $('#dayClose').onclick=()=>$('#dayModal').classList.remove('on');
 $('#dayModal').addEventListener('click',e=>{ if(e.target.id==='dayModal') $('#dayModal').classList.remove('on'); });
 addEventListener('keydown',e=>{ if(e.key==='Escape') $('#dayModal').classList.remove('on'); });
 addEventListener('resize',()=>renderDays());
+
+/* v59u-daysbar: 📅 Days in the top bar (next to National headlines + Scores). One tap = every day being celebrated, any time of day.
+   Sources (no new pipeline): today's sheet NATIONAL DAYS block (name · source · bit angle · clip ref), days.json notable list (kind, icon, links),
+   the sheet's own days[] when it has one, today's clips (storyClips/storyClipById, strict), the sheet's 📅 THIS DAY block, and the optional
+   history-days.json library (Michigan first). Nothing here is invented: a day only gets a clip when the sheet names it (cNN) or the clip's WHY line
+   names the day. Respects the typing fix: background refreshes wait while someone is typing. */
+let dbWhich='today', dbHistM={}, dbHistTried={}, dbHistBusy=0;
+const DB_ICONS=[[/dog|mutt|puppy|pet\b/i,'🐕'],[/popcorn|popping corn/i,'🍿'],[/basketball|hoops/i,'🏀'],[/computer|tech|internet/i,'💻'],[/fritter|donut|doughnut/i,'🍩'],[/package|mail|delivery/i,'📦'],[/cookie/i,'🍪'],[/pizza/i,'🍕'],[/coffee/i,'☕'],[/hug/i,'🤗'],[/gift|giving|joy|kind/i,'🎁'],[/teacher|education|school/i,'🍎'],[/christmas|santa|hanukkah|holiday/i,'🎄'],[/music|song|dance/i,'🎵'],[/movie|film/i,'🎬'],[/candle/i,'🕯️'],[/dice|game/i,'🎲'],[/casserole|bean|food|dinner/i,'🍽️'],[/slavery|disabilit|remembrance|aids|memorial/i,'🕊️']];
+function dbNorm(n){ return String(n||'').toLowerCase().replace(/&/g,' and ').replace(/\b(national|international|world|global)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim(); }
+function dbWords(n){ return dbNorm(n).split(' ').filter(Boolean); }
+function dbIcon(name){ for(const [rx,ic] of DB_ICONS) if(rx.test(name)) return ic; return '📅'; }
+function dbDate(which){ const t=todayET(); return which==='tomorrow' ? ymdAdd(t,1) : t; }
+function dbSheetText(date){
+  const s=state.sheet; if(!s) return '';
+  if((s.date && s.date!==date) || (state.date && state.date!==date)) return '';
+  return Object.values(s).map(v=>v&&typeof v==='object'?String(v.content||''):'').join('\n').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'');
+}
+function dbParseBullet(line){
+  const t=String(line||'').replace(/^\s*[•\-*·]\s*/,'').trim(); if(!t) return null;
+  let name=t, rest='', src='';
+  const m=t.match(/^([^:]{3,90}?)\s*\(([^()]{2,120})\)\s*[:–—-]\s*([\s\S]*)$/);
+  if(m){ name=m[1]; src=m[2]; rest=m[3]; }
+  else { const c=t.match(/^(.{3,90}?)\s*:\s+([\s\S]*)$/); if(c){ name=c[1]; rest=c[2]; } }
+  name=name.replace(/[.\s]+$/,'').trim(); if(!name || name.length>90) return null;
+  const clipIds=[]; (rest.match(/\bc\d{2}[a-z]?\b/gi)||[]).forEach(x=>{ x=x.toLowerCase(); if(clipIds.indexOf(x)<0) clipIds.push(x); });
+  let angle=rest.replace(/\s*\((?:clip\s*)?c\d{2}[a-z]?\)/gi,'').trim();
+  const quiet=/\bno bits?\b|acknowledge|respectful(ly)?\b/i.test(rest);
+  const talkOnly=/\b(no audio|talk only|talk-only)\b/i.test(rest);
+  return {name, src, angle, clipIds, quiet, talkOnly};
+}
+/* the NATIONAL DAYS bullets from today's sheet (the same list that closes the Vibe Check) */
+function dbSheetDays(date){
+  const txt=dbSheetText(date); if(!txt) return [];
+  const m=txt.match(/NATIONAL DAYS?\b[^\n]*\n((?:[ \t]*[•\-*·][^\n]*(?:\n|$))+)/i);
+  if(m){ return m[1].split('\n').map(dbParseBullet).filter(Boolean); }
+  /* older sheets: one line, "NATIONAL DAYS (optional note): A · B · C" or "A, B and C" */
+  const im=txt.match(/NATIONAL DAYS?\b(?:\s*\([^)]*\))?\s*:\s*([^\n]+)/i); if(!im) return [];
+  let parts;
+  if(/\s[·•]\s/.test(im[1])) parts=im[1].split(/\s+[·•]\s+/);
+  else { parts=im[1].split(/\s*[;,]\s*/); const last=parts[parts.length-1], k=last.split(/\s+and\s+/i);
+    if(k.length===2 && (parts.length>1 || /\b(day|week|month)\s*$/i.test(k[0]))) parts=parts.slice(0,-1).concat(k); }
+  return parts.map(x=>x.replace(/<[^>]+>/g,'').replace(/[.\s]+$/,'').trim()).filter(x=>x && x.length>2 && x.length<90).map(name=>({name, src:'', angle:'', clipIds:[], quiet:false, talkOnly:false}));
+}
+/* tomorrow's line from the sheet's LOOK-AHEAD block, as plain text */
+function dbLookAhead(date){
+  const txt=dbSheetText(todayET()); if(!txt) return '';
+  const m=txt.match(/LOOK-?AHEAD[^\n]*\n((?:[ \t]*[•\-*·][^\n]*(?:\n|$))+)/i); if(!m) return '';
+  const d=parseYmd(date), want=MONS[d.getMonth()].toUpperCase()+' '+d.getDate();
+  for(const l of m[1].split('\n')){ const x=l.replace(/^\s*[•\-*·]\s*/,'').trim(); const mm=x.match(/^(?:MON|TUE|WED|THU|FRI|SAT|SUN)[A-Z]*\s+([A-Z]{3})[A-Z]*\s+(\d{1,2})\s*:\s*([\s\S]*)$/i);
+    if(mm && (mm[1].toUpperCase()+' '+Number(mm[2]))===want) return mm[3].trim(); }
+  return '';
+}
+function dbList(date){
+  const sheetOwn = state.sheet && Array.isArray(state.sheet.days) && state.sheet.days.length && (!state.date || state.date===date) && date===todayET()
+    ? state.sheet.days.map(x=> typeof x==='string' ? {name:x} : x).filter(x=>x && x.name) : null;
+  const base=(daysData && daysData.dates && daysData.dates[date]) ? daysData.dates[date].map(e=>Object.assign({}, e, (daysData.info||{})[e.key]||{})) : [];
+  const out=[];
+  const sheetRows = sheetOwn ? sheetOwn.map(x=>({name:String(x.name), src:x.source||'', angle:x.angle||x.what||'', clipIds:[].concat(x.clip||x.clips||x.clipId||[]).map(c=>String(c).toLowerCase()), quiet:!!x.quiet, talkOnly:!!x.talkOnly, j:x}))
+    : (date===todayET() ? dbSheetDays(date) : []);
+  for(const r of sheetRows){ out.push(Object.assign({kind:'',icon:'',links:[]}, r)); }
+  for(const e of base){
+    const hit=out.find(o=>dbNorm(o.name)===dbNorm(e.name));
+    const links=[[e.source,'Wikipedia'],[e.un_list,'UN observances list'],[e.opm,'OPM federal holidays']].filter(l=>l[0]);
+    if(hit){ hit.kind=hit.kind||e.kind||''; hit.icon=hit.icon||e.icon||''; hit.links=links; if(!hit.angle) hit.angle=e.angle||e.what||''; hit.why=e.why||''; hit.what=e.what||''; }
+    else out.push({name:e.name, src:'', angle:e.angle||'', what:e.what||'', why:e.why||'', clipIds:[], quiet:false, talkOnly:false, kind:e.kind||'', icon:e.icon||'', links});
+  }
+  const quietLast=out.filter(o=>!o.quiet).concat(out.filter(o=>o.quiet));
+  return quietLast;
+}
+function dbWhyOf(c){
+  const body=String((c&&(c.body||c.recap))||''); const out=[];
+  body.split(/\n|<br\s*\/?>/i).forEach(l=>{ const m=l.match(/(?:➜|→)?\s*WHY\s*:\s*(.*)$/i); if(m) out.push(m[1]); });
+  return ' '+dbNorm(out.join(' '))+' ';
+}
+/* STRICT: a clip belongs to a day only when (1) the day's sheet line names it (c03), or (2) the clip's WHY line names the day (2+ distinctive words). Never fuzzy topic guessing. */
+function dbClipsFor(day, date){
+  const out=[]; const add=c=>{ if(c && c.id && !out.some(o=>String(o.id)===String(c.id))) out.push(c); };
+  if(date!==todayET() || (state.date && state.date!==date) || !state.sheet) return out;
+  try{
+    (day.clipIds||[]).forEach(id=>add(storyClipById(id)));
+    const w=dbWords(day.name);
+    if(w.length>=2){ const nm=' '+w.join(' ')+' ', full=' '+dbNorm(day.name)+' ';
+      for(const c of storyClips()){ const why=dbWhyOf(c); if(why.length>3 && (why.indexOf(nm)>=0 || why.indexOf(full)>=0)) add(c); } }
+  }catch(e){}
+  return out;
+}
+function dbTxt(t){ t=String(t||''); try{ if(typeof cleanText==='function') t=cleanText(t); }catch(e){} return t; }
+function dbDayCard(day, date){
+  const card=h('div',{className:'dbcard'+(day.quiet?' quiet':''), 'data-day':dbNorm(day.name)});
+  const kind=day.kind||''; const icon=day.icon||dbIcon(day.name);
+  const hd=h('div',{className:'dbhd'}, h('span',{className:'dbic','aria-hidden':'true'}, icon), h('span',{className:'dbnm'}, day.name));
+  if(kind) hd.append(h('span',{className:'dbk k-'+(/federal/i.test(kind)?'federal':/\bUN\b/.test(kind)?'un':'other')}, kind));
+  if(day.quiet) hd.append(h('span',{className:'dbk quiet'}, 'Acknowledge only'));
+  card.append(hd);
+  const angle=dbTxt(day.angle||day.what||'');
+  if(angle) card.append(h('div',{className:'dbangle'}, h('b',{}, day.quiet?'Note ':'Bit '), angle));
+  else if(!day.quiet) card.append(h('div',{className:'dbangle dim'}, 'On the calendar. No bit written yet.'));
+  const clips=day.quiet?[]:dbClipsFor(day,date);
+  if(clips.length){
+    const box=h('div',{className:'dbclips'});
+    clips.forEach(c=>{ const row=h('div',{className:'dbclip'}); row.append(h('span',{className:'dbct'}, '🔊 '+String(c.title||'Clip').replace(/\s*\(READY\)/i,'')));
+      try{ row.append(inlineClipBtn(c)); }catch(e){ row.append(h('span',{className:'dim'},'clip unavailable')); } box.append(row); });
+    card.append(box);
+  } else if(!day.quiet && date===todayET()){
+    card.append(h('div',{className:'dbnoclip'}, day.talkOnly ? '🗣 Talk only, no audio for this one' : '🔇 No clip yet'));
+  }
+  if(day.src) card.append(h('div',{className:'dbsrc'}, 'Source: '+day.src));
+  if(day.links && day.links.length){ const s=h('div',{className:'dbsrc'}, day.src?'':'Source: '); day.links.forEach(([u,t],j)=>{ if(j) s.append(' · '); s.append(h('a',{href:u,target:'_blank',rel:'noopener'},t)); }); card.append(s); }
+  const foot=h('div',{className:'dbfoot'});
+  if(!day.quiet && date===todayET() && typeof airBtn==='function' && !(typeof hsHides==='function' && hsHides('showWrap'))){
+    try{ foot.append(airBtn('d:'+fnv(day.name), icon+' '+day.name, 'days', false, day.angle||day.what||'')); }catch(e){} }
+  if(foot.children.length) card.append(foot);
+  return card;
+}
+function dbCleanHist(t){ return String(t||'').replace(/\s*\((?:pictured|depicted|shown)[^)]*\)/gi,'').replace(/\s+/g,' ').trim(); }
+function dbHistRow(it, date, cat){
+  const yr=Number(it.year); const row=h('div',{className:'dbh'});
+  row.append(h('b',{className:'dby'}, String(it.year||'')), ' ', dbCleanHist(it.text));
+  if(cat==='born' && yr){ const age=parseYmd(date).getFullYear()-yr; if(age>0 && age<130) row.append(h('span',{className:'dbage'}, ' · '+(it.dead?'would be ':'turns ')+age)); }
+  if(it.somber) row.append(' ', h('span',{className:'dbk quiet'}, '🕯 Somber, handle with care'));
+  if(it.url) row.append(' ', h('a',{href:it.url,target:'_blank',rel:'noopener',className:'dbln','aria-label':'Source'}, '↗'));
+  if(date===todayET() && typeof airBtn==='function' && !(typeof hsHides==='function' && hsHides('showWrap'))){
+    try{ row.append(airBtn('h:'+fnv(date+String(it.year)+String(it.text)), '📜 '+it.year+': '+dbCleanHist(it.text).slice(0,60), 'thisday', true, dbCleanHist(it.text))); }catch(e){} }
+  return row;
+}
+function dbSheetHistory(date){
+  const txt=dbSheetText(date); if(!txt || date!==todayET()) return null;
+  const m=txt.match(/📅\s*THIS DAY\s*:?\s*([^\n]*)\n([\s\S]*?)(?:\n[ \t]*\n|$)/i); if(!m) return null;
+  const lines=m[2].split('\n').map(x=>x.trim()).filter(Boolean);
+  const first=(lines.find(l=>/^[•\-*·]/.test(l))||'').replace(/^[•\-*·]\s*/,'');
+  const take=(lines.find(l=>/^➜\s*TAKE/i.test(l))||'').replace(/^➜\s*TAKE\s*:\s*/i,'');
+  const link=(lines.find(l=>/https?:\/\//.test(l))||'').match(/https?:\/\/\S+/);
+  return {title:m[1].trim(), body:first, take, link:link?link[0]:''};
+}
+const dbMon=date=>date.slice(5,7);
+function dbHistRec(date){ const j=dbHistM[dbMon(date)]; return (j && j.days && j.days[date.slice(5)]) || null; }
+async function dbLoadHist(date){   /* one small file per month (history-days-MM.json), fetched when first needed, then kept on the device */
+  if(!isHttp) return; const mm=dbMon(date);
+  if(!dbHistM[mm]){ try{ const c=JSON.parse(LS.getItem('hs:hist:'+mm)||'null'); if(c && c.days){ dbHistM[mm]=c; } }catch(e){} }
+  if(dbHistTried[mm]) return; dbHistTried[mm]=1; dbHistBusy++;
+  try{ const j=await fetchJson('history-days-'+mm+'.json'); if(j && j.days){ dbHistM[mm]=j; try{ LS.setItem('hs:hist:'+mm, JSON.stringify(j)); }catch(e){} } }catch(e){}
+  dbHistBusy--; dbRefresh();
+}
+function dbHistoryBlock(date){
+  const wrap=h('div',{className:'dbhist'});
+  const d=parseYmd(date); const md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  wrap.append(h('div',{className:'dbsec'}, '📜 This day in history · '+MONS[d.getMonth()]+' '+d.getDate()));
+  const cur=dbSheetHistory(date);
+  if(cur){ const c=h('div',{className:'dbcur'}, h('div',{className:'dbcurt'}, '⭐ On today\'s sheet: '+dbTxt(cur.title)), cur.body?h('div',{className:'dbcurb'}, dbTxt(cur.body)):null, cur.take?h('div',{className:'dbangle'}, h('b',{},'Take '), dbTxt(cur.take)):null);
+    if(cur.link) c.append(h('a',{href:cur.link,target:'_blank',rel:'noopener',className:'dbln'}, 'Source ↗')); wrap.append(c); }
+  const rec=dbHistRec(date);
+  if(!rec){ wrap.append(h('div',{className:'dim dbnote'}, dbHistBusy?'Loading the history library…':(isHttp?'History library not available right now.':'History library needs the web version.'))); return wrap; }
+  if(rec.mi && rec.mi.length){ wrap.append(h('div',{className:'dbsub'}, '🌲 Michigan')); rec.mi.forEach(x=>wrap.append(dbHistRow(x,date,x.kind==='born'?'born':'event'))); }
+  else wrap.append(h('div',{className:'dbsub dim'}, '🌲 Michigan: nothing on file for this date'));
+  const ev=rec.events||[], bi=rec.births||[];
+  if(ev.length){ wrap.append(h('div',{className:'dbsub'}, '🌎 Nationally and worldwide')); ev.slice(0,3).forEach(x=>wrap.append(dbHistRow(x,date,'event')));
+    if(ev.length>3){ const dt=h('details',{className:'dbmore'}, h('summary',{}, 'More ('+(ev.length-3)+')')); ev.slice(3).forEach(x=>dt.append(dbHistRow(x,date,'event'))); wrap.append(dt); } }
+  if(bi.length){ wrap.append(h('div',{className:'dbsub'}, '🎂 Born today')); bi.slice(0,3).forEach(x=>wrap.append(dbHistRow(x,date,'born')));
+    if(bi.length>3){ const dt=h('details',{className:'dbmore'}, h('summary',{}, 'More ('+(bi.length-3)+')')); bi.slice(3).forEach(x=>dt.append(dbHistRow(x,date,'born'))); wrap.append(dt); } }
+  wrap.append(h('div',{className:'dim dbnote'}, 'Wikipedia/Wikidata, not checked by Hot Sheet. Confirm before air.'));
+  return wrap;
+}
+function dbRender(){
+  const date=dbDate(dbWhich), d=parseYmd(date);
+  $('#daysTitle').textContent='📅 Days · '+FULLDAYS[d.getDay()]+', '+MONS[d.getMonth()]+' '+d.getDate();
+  $('#daysTabToday').setAttribute('aria-selected', String(dbWhich==='today')); $('#daysTabToday').classList.toggle('on', dbWhich==='today');
+  $('#daysTabTomorrow').setAttribute('aria-selected', String(dbWhich==='tomorrow')); $('#daysTabTomorrow').classList.toggle('on', dbWhich==='tomorrow');
+  const list=dbList(date); const L=$('#daysList'); L.innerHTML='';
+  $('#daysMeta').textContent = (dbWhich==='today' ? list.length+(list.length===1?' day':' days')+' being celebrated today' : list.length+(list.length===1?' day':' days')+' on the calendar for tomorrow')
+    + (dbWhich==='today' && !state.sheet ? ' · sheet not loaded' : '');
+  list.forEach(x=>L.append(dbDayCard(x,date)));
+  if(dbWhich==='tomorrow'){ const la=dbLookAhead(date); if(la) L.append(h('div',{className:'dbcard dblook'}, h('div',{className:'dbhd'}, h('span',{className:'dbic','aria-hidden':'true'},'👀'), h('span',{className:'dbnm'}, 'Sheet look-ahead')), h('div',{className:'dbangle'}, dbTxt(la)))); }
+  if(!list.length && !(dbWhich==='tomorrow' && dbLookAhead(date))) L.append(h('div',{className:'dim dbnote'}, 'Nothing on the calendar yet for '+nice(date)+'.'));
+  const H=$('#daysHist'); H.innerHTML=''; H.append(dbHistoryBlock(date));
+}
+function dbRefresh(){
+  if(!$('#daysModal').classList.contains('on')) return;
+  try{ if(typeof hsShouldDefer==='function' && hsShouldDefer()){ hsRenderQ.set('daysbar',{fn:dbRefresh,self:null,args:[]}); return; } }catch(e){}
+  const sc=$('#daysModal'), top=sc.scrollTop; dbRender(); sc.scrollTop=top;
+}
+function daybarUpdate(){
+  const chip=$('#daysChip'); if(!chip) return;
+  let n=0; try{ n=dbList(todayET()).length; }catch(e){}
+  $('#daysChipT').textContent = n ? ' · '+n : '';
+  chip.setAttribute('aria-label','Days being celebrated today'+(n?', '+n:''));
+  dbRefresh();
+}
+function openDays(which){ dbWhich=which==='tomorrow'?'tomorrow':'today'; $('#daysModal').classList.add('on'); dbRender(); dbLoadHist(dbDate(dbWhich)); $('#daysModal').scrollTop=0; }
+function closeDays(){ $('#daysModal').classList.remove('on'); try{ $('#daysChip').focus({preventScroll:true}); }catch(e){} }
+$('#daysChip').onclick=()=>openDays('today');
+$('#daysTabToday').onclick=()=>{ dbWhich='today'; dbRender(); };
+$('#daysTabTomorrow').onclick=()=>{ dbWhich='tomorrow'; dbRender(); dbLoadHist(dbDate('tomorrow')); };
+$('#daysModal').addEventListener('click',e=>{ if(e.target.id==='daysModal') closeDays(); });
+setTimeout(daybarUpdate, 0);
+setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {dbList, dbClipsFor, dbSheetDays, dbParseBullet, dbLookAhead, dbSheetHistory, dbNorm, openDays, closeDays, daybarUpdate, dbRender, dbSetHist:(mm,x)=>{ dbHistM[mm]=x; dbHistTried[mm]=1; }}); }, 0);   // test hooks
 
 /* ---------- in-studio guests (dated list, local overlay + sync) ---------- */
 var guDefaults={version:1, guests:[]};
@@ -6234,7 +6466,7 @@ addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#wxAlertModal') && $(
 /* ================= pinned top ✕ on every overlay ================= */
 (function(){
   const map=[['#readModal',()=>$('#readModal').classList.remove('on')],['#spModal',()=>$('#spModal').classList.remove('on')],['#cdModal',()=>$('#cdModal').classList.remove('on')],
-    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
+    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#daysModal',()=>closeDays()],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
     ['#radarModal',()=>closeRadar()]];
   for(const [sel,fn] of map){ const m=$(sel); if(!m) continue; const host=m.querySelector('.box')||m;
     const b=h('button',{className:'xclose', type:'button', 'aria-label':'Close'}, '✕'); if(sel==='#newsModal') b.id='newsClose'; b.onclick=()=>{ tapHaptic(); fn(); }; host.prepend(b); }
@@ -7809,7 +8041,7 @@ function openerCard(){ const e=airDay().opener; const dr=openerDraftRead();
   const b=h('button',{className:'airbtn opb'+(e?' on':''), type:'button'}, h('span',{className:'ab'}, e?'✓':''), h('span',{className:'at'}, e?'Opener done · '+fmtTime(e.t):'Opener done'));
   b.onclick=()=>{ tapHaptic(); const on=!airDay().opener; airSet('opener', on, inp.value.trim()||'Opener', 'opener', true); const c=b.closest('.opener'); if(c) c.replaceWith(openerCard()); };
   return h('div',{className:'opener'}, h('div',{className:'oplab'}, '🎤 Opener · starts the Show Wrap'), h('div',{className:'oprow'}, inp, b)); }
-const AIR_SEC={reads:'Read', liners:'Liner', clips:'Clip', news:'News', days:'Day of note', opener:'Opener'};
+const AIR_SEC={reads:'Read', liners:'Liner', clips:'Clip', news:'News', days:'Day of note', thisday:'This day', opener:'Opener'};
 function airSecLabel(sec){ if(AIR_SEC[sec]) return AIR_SEC[sec]; if(/^cdf:/.test(sec)) return 'Record'; if(/^cdh:/.test(sec)) return 'Headline'; const it=sectionList().find(x=>x.key===sec); return it?String(it.v.title||sec).replace(/^[^\w]+/,''):sec; }
 function wrapIsGiveawayRead(key){ if(!/^rd:/.test(key||'')) return false; const sp=typeof spById==='function'?spById(String(key).slice(3)):null; return !!(sp && sp.giveaway); }
 function wrapIsDailyAd(key){ return /^rd:/.test(key||'') && !wrapIsGiveawayRead(key); }
