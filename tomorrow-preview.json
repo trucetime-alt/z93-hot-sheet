@@ -1,7 +1,7 @@
 {
  "version": 1,
- "for": "2026-12-04",
- "built_from": "2026-12-03",
+ "for": "2026-12-07",
+ "built_from": "2026-12-04",
  "note": "Built from schedules and data files only; no research.",
  "items": [
   {
@@ -57,7 +57,7 @@
    "kind": "clock",
    "time": "08:30",
    "host": "truce",
-   "title": "Off the Charts",
+   "title": "Main Character",
    "src": "station.json"
   },
   {
@@ -153,8 +153,7 @@
   },
   {
    "kind": "giveaway",
-   "title": "Jonas Brothers Ticket Giveaway: listening appointments 07:00, 11:00, 16:00",
-   "note": "Three pairs of tickets to the Jonas Brothers show, Tuesday Dec 15",
+   "title": "Pick and announce the 3 Jonas Brothers winners.",
    "src": "giveaways.json"
   },
   {
@@ -178,23 +177,24 @@
   {
    "kind": "sponsor",
    "host": "courtney",
-   "title": "🥪 Jimmy John's read",
-   "note": "Courtney's Lunchbox, the all-request hour from noon to 1 PM, with a chance to win Jimmy John's subs. From the website, confirm with the hourly log.",
+   "title": "🎬 Devette & Ford Insurance Agency read",
+   "note": "Weekend movie recap and must-see movies, presented by Devette & Ford Insurance Agency. From the website, confirm with the hourly log.",
    "src": "sponsors.json"
   },
   {
    "kind": "sponsor",
    "host": "courtney",
-   "title": "💛 MI Health & Wellness Center read",
-   "note": "Uplifting story to start the weekend, presented by MI Health & Wellness Center. From the website, confirm with the hourly log.",
+   "title": "🥪 Jimmy John's read",
+   "note": "Courtney's Lunchbox, the all-request hour from noon to 1 PM, with a chance to win Jimmy John's subs. From the website, confirm with the hourly log.",
    "src": "sponsors.json"
   },
   {
-   "kind": "sponsor",
-   "host": "truce",
-   "title": "⛷️ Shanty Creek Resort (Schuss Mountain) read",
-   "note": "Z93 Off the Charts is brought to you by Schuss Mountain at Shanty Creek Resort. Trade your screen time for ski time at Northern Michigan's most authentic ski re",
-   "src": "sponsors.json"
+   "kind": "segment",
+   "time": "Monday recap",
+   "host": "courtney",
+   "title": "Weekend movies / must-see",
+   "note": "Devette & Ford Insurance Agency",
+   "src": "schedules.json"
   },
   {
    "kind": "segment",
@@ -228,14 +228,6 @@
   },
   {
    "kind": "segment",
-   "time": "Friday",
-   "host": "courtney",
-   "title": "Uplifting story to start the weekend",
-   "note": "MI Health & Wellness Center",
-   "src": "schedules.json"
-  },
-  {
-   "kind": "segment",
    "time": "2:20 PM",
    "host": "callie",
    "title": "93 Minutes commercial-free",
@@ -251,34 +243,39 @@
    "src": "schedules.json"
   },
   {
-   "kind": "birthday",
-   "title": "Jackson Holliday, American baseball player (2003)",
-   "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Jackson_Holliday"
+   "kind": "day",
+   "title": "National Pearl Harbor Remembrance Day",
+   "src": "days.json"
   },
   {
    "kind": "birthday",
-   "title": "Kim Do-ah, South Korean singer and actress (2003)",
+   "title": "Jalen McMillan, American football player (2001)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Kim_Do-ah"
+   "src": "https://en.wikipedia.org/wiki/Jalen_McMillan"
   },
   {
    "kind": "birthday",
-   "title": "Kim Do-yeon, South Korean singer and actress (1999)",
+   "title": "Dane Belton, American football player (2000)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Kim_Do-yeon_(singer)"
+   "src": "https://en.wikipedia.org/wiki/Dane_Belton"
+  },
+  {
+   "kind": "birthday",
+   "title": "Boo Buie, American basketball player (1999)",
+   "note": "unverified (Wikipedia)",
+   "src": "https://en.wikipedia.org/wiki/Boo_Buie"
   },
   {
    "kind": "thisday",
-   "title": "2012: \"Il Canto degli Italiani\" officially became the national anthem of Italy, 66 years after it was provisionally chosen following the birth of the Italian Republic.",
+   "title": "2015: The JAXA space probe Akatsuki  entered into orbit around Venus to study the planet's atmosphere, five years after its first attempt failed.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Canto_degli_italiani"
+   "src": "https://en.wikipedia.org/wiki/JAXA"
   },
   {
    "kind": "thisday",
-   "title": "2006: Six black teenagers assaulted a white student in Jena, Louisiana; the subsequent court cases became a cause célèbre for perceived racial injustice in the United States.",
+   "title": "2011: The United States transferred its last base in the Al Anbar Governorate to the Iraqi government, ending the Anbar campaign.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Jena_Six"
+   "src": "https://en.wikipedia.org/wiki/Al_Anbar_Governorate"
   },
   {
    "kind": "flashback",
