@@ -1,71 +1,71 @@
 {
  "version": 1,
- "updated": "2026-12-03T13:01:46-05:00",
- "updatedMs": 1796320906647,
+ "updated": "2026-12-04T05:01:25-05:00",
+ "updatedMs": 1796378485886,
  "games": [
   {
-   "id": "401921877",
-   "league": "mens-college-basketball",
-   "sport": "basketball",
-   "atMs": 1796254200000,
+   "id": "401892845",
+   "league": "nhl",
+   "sport": "hockey",
+   "atMs": 1796342400000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "127",
-    "abbr": "MSU",
-    "name": "Michigan St",
-    "score": "81",
-    "winner": true,
-    "rank": 8,
-    "record": "7-1"
-   },
-   "away": {
-    "id": "135",
-    "abbr": "MINN",
-    "name": "Minnesota",
-    "score": "67",
+    "id": "5",
+    "abbr": "DET",
+    "name": "Red Wings",
+    "score": "0",
     "winner": false,
     "rank": null,
-    "record": "7-2"
+    "record": ""
+   },
+   "away": {
+    "id": "17",
+    "abbr": "COL",
+    "name": "Avalanche",
+    "score": "4",
+    "winner": true,
+    "rank": null,
+    "record": ""
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921877/minnesota-michigan-st",
-   "weight": 50,
-   "line": "Fears overcomes slow start and leads No. 8 Michigan State to 81-67 win over Minnesota"
+   "link": "https://www.espn.com/nhl/game/_/gameId/401892845/avalanche-red-wings",
+   "weight": 40,
+   "line": "Wedgewood makes 31 saves to help Avalanche to 4-0 win over Red Wings"
   },
   {
-   "id": "401910076",
-   "league": "nba",
-   "sport": "basketball",
-   "atMs": 1796256000000,
+   "id": "401873096",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1796346900000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "8",
-    "abbr": "DET",
-    "name": "Pistons",
-    "score": "97",
-    "winner": true,
-    "rank": null,
-    "record": "14-7"
-   },
-   "away": {
-    "id": "29",
-    "abbr": "MEM",
-    "name": "Grizzlies",
-    "score": "89",
+    "id": "14",
+    "abbr": "LAR",
+    "name": "Rams",
+    "score": "10",
     "winner": false,
     "rank": null,
-    "record": "15-8"
+    "record": "7-5"
    },
-   "detroit": true,
+   "away": {
+    "id": "12",
+    "abbr": "KC",
+    "name": "Chiefs",
+    "score": "17",
+    "winner": true,
+    "rank": null,
+    "record": "9-3"
+   },
+   "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nba/game/_/gameId/401910076/grizzlies-pistons",
-   "weight": 40,
-   "line": "Daniss Jenkins scores 17 straight for Detroit in 4th quarter as Pistons beat Grizzlies 97-89"
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873096/chiefs-rams",
+   "weight": 15,
+   "line": "Kenneth Walker's 4th-quarter TD run and a strong defense send Chiefs to 17-10 win over Rams"
   }
  ],
  "local": [
