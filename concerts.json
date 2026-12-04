@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-04T06:29:54-05:00",
+ "updated": "2026-12-04T09:01:47-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 463,
+ "artistsWatched": 469,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -58,8 +58,9 @@
     "count": 3
    },
    "Odawa Casino": {
-    "status": "ok",
-    "count": 8
+    "status": "failed",
+    "error": "RuntimeError",
+    "count": 0
    },
    "Great Lakes Center for the Arts": {
     "status": "ok",
@@ -91,8 +92,12 @@
    }
   },
   "googleNews": {
-   "status": "ok",
-   "count": 148
+   "status": "partial",
+   "count": 67,
+   "errors": [
+    "HTTPError",
+    "HTTPError"
+   ]
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +106,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 144
+   "count": 67
   }
  },
  "shows": [
@@ -648,33 +653,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
-   "artist": "Yankee Station Band at Victories",
-   "title": "Yankee Station Band at Victories",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Odawa Casino · Victories Sports & Entertainment",
-   "city": "Petoskey",
-   "region": "Northern Michigan",
-   "date": "2026-12-11",
-   "time": "21:00",
-   "daysOut": 7,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/",
-   "source": "odawa",
-   "priority": 13.0,
-   "why": "local concert room",
-   "sources": [
-    "odawa"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
    "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
    "artist": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
    "title": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
@@ -755,33 +733,6 @@
    ],
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
-   "artist": "Deckhand at Victories",
-   "title": "Deckhand at Victories",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Odawa Casino · Victories Sports & Entertainment",
-   "city": "Petoskey",
-   "region": "Northern Michigan",
-   "date": "2026-12-18",
-   "time": "21:00",
-   "daysOut": 14,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
-   "source": "odawa",
-   "priority": 13.0,
-   "why": "local concert room",
-   "sources": [
-    "odawa"
-   ],
-   "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
@@ -3106,21 +3057,6 @@
    "onSaleSoon": false
   }
  ],
- "announcements": [
-  {
-   "title": "Ella Langley heading to Detroit; on-sale date, registration info, more - The Detroit News",
-   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQM2lyLWZRc3hmNW9qaUlWYkprQTByT1BEWTRZSDFIckhVOGFTZXc3RDFDc3hVdG1mSzJSeGwwTGdHcnBVemZxWEprelBrQnBtSmFDU2JEQW81TFd0d0ZJMl9NekJGbnY0NFVHUFZLRUdlMGVpdi1KdWhDYi1TeUVZRldXeTBSUDB6eEhTaW5kaU44QmlVSXNBV2JXZjZPQ3FlZFAzQnVycXludGZfNnJMejgtZ2NGMWE0T1A2NW55aHdkZlhnd1ZYeUhqUVd1anBwMTJqU0pvR3RESXUzTHc?oc=5",
-   "at": "2026-12-03T23:39:00+00:00",
-   "src": "The Detroit News",
-   "artists": [
-    "Ella Langley"
-   ],
-   "priority": 60,
-   "ageDays": 0.5,
-   "pub": "2026-12-03",
-   "old": false,
-   "alsoCovered": 3
-  }
- ],
- "tookSec": 31.7
+ "announcements": [],
+ "tookSec": 31.5
 }
