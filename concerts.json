@@ -2,12 +2,12 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 10,
+  "newSinceYesterday": 12,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-04T13:03:45-05:00",
+ "updated": "2026-12-04T16:09:14-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 474,
  "sources": {
@@ -67,7 +67,7 @@
    },
    "Northern Express live music": {
     "status": "ok",
-    "count": 70
+    "count": 68
    },
    "Soaring Eagle": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 126
+   "count": 125
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 120
+   "count": 118
   }
  },
  "shows": [
@@ -470,6 +470,60 @@
    ],
    "kind": "community",
    "firstSeen": "2026-12-04T04:31:58-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-rob-coonrod-2026-12-09-the-parlor",
+   "artist": "Rob Coonrod",
+   "title": "Rob Coonrod",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Parlor",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-09",
+   "time": "19:00",
+   "daysOut": 5,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/rob-coonrod-162/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-04T16:07:26-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-zeke-clemons-2026-12-09-the-pub",
+   "artist": "Zeke Clemons",
+   "title": "Zeke Clemons",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Pub",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-09",
+   "time": "19:00",
+   "daysOut": 5,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/zeke-clemons-118/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-04T16:07:26-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -1292,60 +1346,6 @@
     "venue-page"
    ],
    "kind": "ticketed",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-bob-roberts-2026-12-04-french-valley",
-   "artist": "Bob Roberts",
-   "title": "Bob Roberts",
-   "matched": [],
-   "inRotation": false,
-   "venue": "French Valley Vineyard",
-   "city": "Cedar",
-   "region": "Northern Michigan",
-   "date": "2026-12-04",
-   "time": "16:00",
-   "daysOut": 0,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/bob-roberts-11/",
-   "source": "northern-express",
-   "priority": 5.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-john-richard-paul-2026-12-04-mari-vineyards",
-   "artist": "John Richard Paul",
-   "title": "John Richard Paul",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Mari Vineyards",
-   "city": "Traverse City",
-   "region": "Northern Michigan",
-   "date": "2026-12-04",
-   "time": "16:00",
-   "daysOut": 0,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/john-richard-paul-35/",
-   "source": "northern-express",
-   "priority": 5.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
@@ -3163,19 +3163,32 @@
  ],
  "announcements": [
   {
-   "title": "Ella Langley Adds 34 Dandelion Tour Dates, Including Detroit - Full Access Magazine",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxORk1GSnRwbmJGb19KU24tZFg4WUU0MzRKZEpySEFtWUdxQ24zWVFIZFpWWnEtbW1IaW5MZ0pvWTQzTzJzb2h1MzA0TzhMS2VBbTVRcHdWWlQ3dHFCZnQ4WTdLNGs2dVM5bWNYNXBleHY4MW9oS0FtcXg1bVRfX1JuMEF3NnpnOGNxZzktdm9KNEk?oc=5",
-   "at": "2026-12-04T14:11:48+00:00",
-   "src": "Full Access Magazine",
+   "title": "Eminem Celebrates ‘Relapse’ With a Rare Hometown Concert in Detroit in 2009 - That Eric Alper",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOb0FnSm5rZl9ra1lMZjlzWlZrLUFhUjhWUkdjb3NkRnlhVEg5QWZmTDlncEpxelRVZ29YVlZ4UWJWdU5GcmpjekVKSy1kOWlvNlh6cndiODh0OU5LT2FJajBTeW9rMG11SXJ1QzBZV0dnSGRXWmR5Z1dYVk9kNVVWemU0OEgzRVltXzhvcV9zLXNUYzhsYmsteGMxX21GNF9BdDZZaGlNM3UtNGZ4eXprS2JrY09OUQ?oc=5",
+   "at": "2026-12-04T20:06:54+00:00",
+   "src": "That Eric Alper",
+   "artists": [
+    "Eminem"
+   ],
+   "priority": 60,
+   "ageDays": 0.0,
+   "pub": "2026-12-04",
+   "old": false
+  },
+  {
+   "title": "Ella Langley adds Detroit and 33 other new arena dates to \"The Dandelion Tour\" - CBS News",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNXRLR183M29wLUJ1aDdibU1HSTZFM2liRGFOOEFNdXJnZ2dnb3VJS2JjcTRDcC1XbFkyRlVpVVJWaHNqWVQtZUFSVjZGckswM0hWNUp4THZyWDNoZVlGVTZZNmhrMDZKSzJleEZfLUxzWVM4NXpJVmo1b1dTN0tCX2NMa2xMcnBlU3ZR?oc=5",
+   "at": "2026-12-04T18:48:45+00:00",
+   "src": "CBS News",
    "artists": [
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 0.2,
+   "ageDays": 0.1,
    "pub": "2026-12-04",
    "old": false,
-   "alsoCovered": 4
+   "alsoCovered": 5
   }
  ],
- "tookSec": 33.8
+ "tookSec": 32.2
 }

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-04T13:03:47-05:00",
+ "updated": "2026-12-04T16:09:16-05:00",
  "today": "2026-12-04",
  "horizonDays": 60,
  "horizonEnd": "2027-02-01",
@@ -35,7 +35,7 @@
   },
   "news": 20,
   "flagged": 69,
-  "newSinceYesterday": 11
+  "newSinceYesterday": 13
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 71,
    "file": "concerts.json",
-   "updated": "2026-12-04T13:03:45-05:00"
+   "updated": "2026-12-04T16:09:14-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -806,68 +806,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-bob-roberts-2026-12-04-french-valley",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Bob Roberts",
-   "date": "2026-12-04",
-   "time": "16:00",
-   "where": "French Valley Vineyard, Cedar",
-   "who": "Bob Roberts",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/bob-roberts-11/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-john-richard-paul-2026-12-04-mari-vineyards",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "John Richard Paul",
-   "date": "2026-12-04",
-   "time": "16:00",
-   "where": "Mari Vineyards, Traverse City",
-   "who": "John Richard Paul",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/john-richard-paul-35/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "cw-brian-curran-2026-12-04-northern-latit",
@@ -3556,6 +3494,68 @@
     "no-description"
    ],
    "firstSeen": "2026-12-04T04:34:45-05:00",
+   "newSinceYesterday": true
+  },
+  {
+   "id": "cw-rob-coonrod-2026-12-09-the-parlor",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Rob Coonrod",
+   "date": "2026-12-09",
+   "time": "19:00",
+   "where": "The Parlor, Traverse City",
+   "who": "Rob Coonrod",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/rob-coonrod-162/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-04T16:07:29-05:00",
+   "newSinceYesterday": true
+  },
+  {
+   "id": "cw-zeke-clemons-2026-12-09-the-pub",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Zeke Clemons",
+   "date": "2026-12-09",
+   "time": "19:00",
+   "where": "The Pub, Traverse City",
+   "who": "Zeke Clemons",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/zeke-clemons-118/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-04T16:07:29-05:00",
    "newSinceYesterday": true
   },
   {
@@ -6638,24 +6638,6 @@
  ],
  "flagged": [
   {
-   "id": "cw-bob-roberts-2026-12-04-french-valley",
-   "title": "Bob Roberts",
-   "date": "2026-12-04",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/bob-roberts-11/"
-  },
-  {
-   "id": "cw-john-richard-paul-2026-12-04-mari-vineyards",
-   "title": "John Richard Paul",
-   "date": "2026-12-04",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/john-richard-paul-35/"
-  },
-  {
    "id": "cw-brian-curran-2026-12-04-northern-latit",
    "title": "Brian Curran",
    "date": "2026-12-04",
@@ -7034,6 +7016,24 @@
    "url": "https://www.northernexpress.com/calendar/jim-hawley-250/"
   },
   {
+   "id": "cw-rob-coonrod-2026-12-09-the-parlor",
+   "title": "Rob Coonrod",
+   "date": "2026-12-09",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/rob-coonrod-162/"
+  },
+  {
+   "id": "cw-zeke-clemons-2026-12-09-the-pub",
+   "title": "Zeke Clemons",
+   "date": "2026-12-09",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/zeke-clemons-118/"
+  },
+  {
    "id": "cw-messiah-by-candlelight-2026-12-10-great-lakes-ce",
    "title": "Messiah by Candlelight",
    "date": "2026-12-10",
@@ -7260,5 +7260,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 2.2
+ "tookSec": 2.0
 }
