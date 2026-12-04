@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-04T09:01:49-05:00",
+ "updated": "2026-12-04T13:03:47-05:00",
  "today": "2026-12-04",
  "horizonDays": 60,
  "horizonEnd": "2027-02-01",
@@ -14,27 +14,28 @@
   "Community"
  ],
  "counts": {
-  "items": 213,
+  "items": 216,
   "bySource": {
    "z93-giveaways": 5,
    "northern-express": 186,
    "fillmore": 7,
    "little-river": 3,
    "glca": 3,
-   "alluvion": 9,
+   "alluvion": 10,
    "venue-ical": 1,
    "venue-page": 1,
    "interlochen": 2,
+   "odawa": 2,
    "city-opera-house": 3
   },
   "byType": {
    "Giveaway": 2,
    "Community": 115,
-   "Concert": 96
+   "Concert": 99
   },
   "news": 20,
-  "flagged": 66,
-  "newSinceYesterday": 10
+  "flagged": 69,
+  "newSinceYesterday": 11
  },
  "sources": {
   "ticketmaster": {
@@ -43,9 +44,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 68,
+   "count": 71,
    "file": "concerts.json",
-   "updated": "2026-12-04T09:01:47-05:00"
+   "updated": "2026-12-04T13:03:45-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -4072,6 +4073,37 @@
    "newSinceYesterday": false
   },
   {
+   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Yankee Station Band at Victories",
+   "date": "2026-12-11",
+   "time": "21:00",
+   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
+   "who": "Yankee Station Band at Victories",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/",
+   "ticketUrl": "",
+   "sources": [
+    "odawa"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
+  },
+  {
    "id": "nx-annual-trinity-lutheran-church-school-christmas-cookie-event",
    "type": "Community",
    "tag": "giving",
@@ -5513,6 +5545,37 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Deckhand at Victories",
+   "date": "2026-12-18",
+   "time": "21:00",
+   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
+   "who": "Deckhand at Victories",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
+   "ticketUrl": "",
+   "sources": [
+    "odawa"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
+  },
+  {
    "id": "nx-tadl-a-visit-with-santa-jenny-the-storytelling-elf",
    "type": "Community",
    "tag": "holiday",
@@ -6226,6 +6289,37 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-the-alluvion-world-music-series-presents-2027-01-23-the-alluvion",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "The Alluvion World Music Series Presents: Dave Sharp Worlds Quartet feat Kevin “Bujo’ Dalton-Jones",
+   "date": "2027-01-23",
+   "time": "19:30",
+   "where": "The Alluvion, Traverse City",
+   "who": "The Alluvion World Music Series Presents: Dave Sharp Worlds Quartet feat Kevin “Bujo’ Dalton-Jones",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.thealluvion.org/tickets/alluvion-world-music-series-dave-sharp-worlds-quartet-1-23-27",
+   "ticketUrl": "",
+   "sources": [
+    "alluvion"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-04T13:03:47-05:00",
+   "newSinceYesterday": true
   },
   {
    "id": "nx-tcnewtech-pitch-competition-women-take-the-stage-special-edi",
@@ -6967,6 +7061,15 @@
    "url": "https://www.interlochen.org/events/nutcracker-2026-12-11"
   },
   {
+   "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
+   "title": "Yankee Station Band at Victories",
+   "date": "2026-12-11",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/"
+  },
+  {
    "id": "nx-blessing-of-the-skis-snowboards",
    "title": "Blessing of The Skis & Snowboards",
    "date": "2026-12-12",
@@ -7019,6 +7122,15 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/2026/12/14/bishop-baraga-catholic-school-christmas-program/"
+  },
+  {
+   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
+   "title": "Deckhand at Victories",
+   "date": "2026-12-18",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/"
   },
   {
    "id": "cw-alluvion-presents-bob-james-disimone-2026-12-19-the-alluvion",
@@ -7129,6 +7241,15 @@
    "url": "https://www.livenation.com/event/vv17OZ_4GknK9x2w/alexandra-kay-the-one-woman-show"
   },
   {
+   "id": "cw-the-alluvion-world-music-series-presents-2027-01-23-the-alluvion",
+   "title": "The Alluvion World Music Series Presents: Dave Sharp Worlds Quartet feat Kevin “Bujo’ Dalton-Jones",
+   "date": "2027-01-23",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.thealluvion.org/tickets/alluvion-world-music-series-dave-sharp-worlds-quartet-1-23-27"
+  },
+  {
    "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
    "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
    "date": "2027-01-27",
@@ -7139,5 +7260,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.9
+ "tookSec": 2.2
 }
