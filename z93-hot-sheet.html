@@ -1739,7 +1739,7 @@ function studioText(el, t){
 // like richText, but marks numbered story headlines ("3) TITLE") and "━━ LOCAL ━━" dividers
 function fbArtUrl(s){
   const m=String(s||'').match(/(?:\/workspace\/(?:z93|hot-sheet)\/fb\/|\bfb\/)(\d{4}-\d{2}-\d{2}\/[\w.-]+\.(?:png|jpe?g|webp))\b/i);
-  return m ? 'fb/'+m[1].replace(/\\/g,'/') : '';
+  return m ? hsMediaBase()+'fb/'+m[1].replace(/\\/g,'/') : '';
 }
 function appendFbArt(el, ln){
   const u=fbArtUrl(ln); if(!u) return false;
@@ -2139,7 +2139,11 @@ async function cachedClips(date){
 }
 
 /* ---------- loading sheets ---------- */
-function fileFor(date, variant){ return date ? (date+'-hot-sheet'+(variant?'-'+variant:'')+'.json') : 'latest-hot-sheet.json'; }
+/* audio-host: station.json "audioBase" (an https URL ending in /) moves clips/, fb/ and -audio.json off this repo.
+   Empty or missing = load them from this site, as before. The host must allow CORS (the app fetches clips as blobs). */
+function hsMediaBase(){ let st=null; try{ st=r1Station(); }catch(e){ try{ st=JSON.parse(localStorage.getItem('hs:station')); }catch(_){ } }
+  const b=String((st&&st.audioBase)||'').trim(); return /^https:\/\/[^\s"'<>]+$/.test(b) ? b.replace(/\/*$/,'/') : ''; }
+function fileFor(date, variant){ return date ? ((variant==='audio'?hsMediaBase():'')+date+'-hot-sheet'+(variant?'-'+variant:'')+'.json') : 'latest-hot-sheet.json'; }
 async function fetchJson(name){
   const ac=('AbortController' in window)?new AbortController():null; const to=ac?setTimeout(()=>ac.abort(),15000):0;
   let r; try{ r=await fetch(name+(name.includes('?')?'':'?t='+Date.now()),{cache:'no-store', signal:ac?ac.signal:undefined}); } finally{ clearTimeout(to); }
@@ -6190,7 +6194,7 @@ function renderClips(view, v){
     const d=document.createElement('details'); d.className='notes';
     const s=document.createElement('summary'); s.textContent='Full-quality MP3s ('+files.length+')'; d.append(s);
     const box=document.createElement('div'); box.style.whiteSpace='normal';
-    for(const f of files) box.append(makePlayer(f, 'clips/'+state.date+'/'+f, '', true));
+    for(const f of files) box.append(makePlayer(f, hsMediaBase()+'clips/'+state.date+'/'+f, '', true));
     d.append(box); view.append(d);
   }
   if(text){ const c=document.createElement('div'); c.className='content'; richText(c, text); view.append(c); }
@@ -6359,7 +6363,7 @@ function hsTodayUrls(){
     }
     const d=typeof clipDate==='function' ? clipDate() : (state&&state.date);
     const ie=typeof indexEntry==='function' && d ? indexEntry(d) : null;
-    if(ie && Array.isArray(ie.files) && d) ie.files.forEach(f=>add('clips/'+d+'/'+f));
+    if(ie && Array.isArray(ie.files) && d) ie.files.forEach(f=>add(hsMediaBase()+'clips/'+d+'/'+f));
   }catch(e){}
   return urls.filter(Boolean);
 }
@@ -6588,7 +6592,7 @@ function clipNameOf(url){ const n=decodeURIComponent(String(url||'').split('?')[
 function clipAltUrls(url){
   const name=clipNameOf(url); if(!name) return [];
   const here=hsAbs?hsAbs(url):String(url||'');
-  return clipLookupDates().map(d=>'clips/'+d+'/'+name).filter(u=>(hsAbs?hsAbs(u):u)!==here);
+  return clipLookupDates().map(d=>hsMediaBase()+'clips/'+d+'/'+name).filter(u=>(hsAbs?hsAbs(u):u)!==here);
 }
 function clipAudioUrl(a){ if(!a) return null; a=String(a);
   if(/^(data:|blob:)/.test(a) || /^https?:\/\/.+\.(mp3|m4a|wav|aac|ogg)(\?|$)/i.test(a)) return a;
@@ -6597,9 +6601,9 @@ function clipAudioUrl(a){ if(!a) return null; a=String(a);
   const pm=a.match(/(\d{4}-\d{2}-\d{2})\/[^\/]+$/);   // carried clips keep their own date folder
   const dates=clipLookupDates(pm&&pm[1]);
   for(const d of dates){ const ie=typeof indexEntry==='function'?indexEntry(d):null;
-    if(ie && Array.isArray(ie.files) && ie.files.includes(name)) return 'clips/'+d+'/'+name; }
-  if(pm&&pm[1]) return 'clips/'+pm[1]+'/'+name;
-  if(typeof clipDate==='function' && clipDate()) return 'clips/'+clipDate()+'/'+name;
+    if(ie && Array.isArray(ie.files) && ie.files.includes(name)) return hsMediaBase()+'clips/'+d+'/'+name; }
+  if(pm&&pm[1]) return hsMediaBase()+'clips/'+pm[1]+'/'+name;
+  if(typeof clipDate==='function' && clipDate()) return hsMediaBase()+'clips/'+clipDate()+'/'+name;
   return null; }
 
 function clipParseSecs(v){
@@ -6900,7 +6904,7 @@ function holdBtn(p){ const d=p.heldBucket || (p.heldFrom?holdBucket(p.heldFrom):
   b.onclick=e=>{ e.stopPropagation(); e.preventDefault(); tapHaptic(); const was=isHeld(d,p.id); holdSet(p,!was);
     if(!was) toast('⏭ Held for tomorrow: '+String(p.title).slice(0,40), ()=>holdSet(p,false)); else if(p.heldFrom) rerender(); };
   return b; }
-function heldAudioUrl(p){ if(!p.file) return null; const ie=indexEntry(p.heldFrom); if(!isHttp || !ie || !Array.isArray(ie.files) || !ie.files.includes(p.file)) return null; return 'clips/'+p.heldFrom+'/'+p.file; }
+function heldAudioUrl(p){ if(!p.file) return null; const ie=indexEntry(p.heldFrom); if(!isHttp || !ie || !Array.isArray(ie.files) || !ie.files.includes(p.file)) return null; return hsMediaBase()+'clips/'+p.heldFrom+'/'+p.file; }
 function airedSince(d, id, today){ const from=holdDateOf(d), to=holdDateOf(today||clipDate()); return Object.keys(air||{}).some(x=>{ const dx=holdDateOf(x); return dx>from && dx<to && air[x] && air[x]['clip:'+id]; }) || Object.keys(clipState||{}).some(x=>{ const dx=holdDateOf(x); return dx>from && dx<to && clipState[x] && clipState[x][id] && clipState[x][id].p; }); }   // aired on a later show day (today's airing keeps it visible, ticked)
 // clips held on an earlier sheet (last 7 days) that today's sheet doesn't already include, and that haven't aired since
 function heldIncoming(todayPicks){ const today=clipDate(); const cut=(typeof shiftWeekday==='function')?shiftWeekday(today,-1):new Date(new Date(today+'T12:00:00Z').getTime()-864e5).toISOString().slice(0,10); /* saves carry to the next show day only */
@@ -7416,7 +7420,7 @@ function storyClipFallback(id){   /* v59p-audiobadge */
   for(const k of Object.keys(s)){ const v=s[k]; if(v&&typeof v==='object'&&Array.isArray(v.clips)) bags.push.apply(bags, v.clips); }
   const raw=bags.find(c=>c&&(String(c.id).toLowerCase()===want||String(c.id).toLowerCase()===String(id).toLowerCase()||String(c.id).toLowerCase().endsWith('-'+want)));
   if(!raw) return null;
-  const url=(typeof clipAudioUrl==='function'?clipAudioUrl(raw.audio||raw.path||raw.file):'')||(raw.file?('clips/'+(typeof clipDate==='function'?clipDate():'')+'/'+raw.file):'');
+  const url=(typeof clipAudioUrl==='function'?clipAudioUrl(raw.audio||raw.path||raw.file):'')||(raw.file?(hsMediaBase()+'clips/'+(typeof clipDate==='function'?clipDate():'')+'/'+raw.file):'');
   if(!url) return null;
   return {id:raw.id, title:raw.title||'', url, urls:[], tt:(typeof storyTok==='function'?storyTok(raw.title||'', true):[]), secs:raw.secs||raw.duration_sec||(typeof clipSecsOf==='function'?clipSecsOf(raw):0), setup:(typeof clipSetupOf==='function'?clipSetupOf(raw):''), body:raw.body||'', recap:raw.recap||raw.summary||''};
 }
@@ -9256,7 +9260,7 @@ function r1RenderHollywood(view){ const c=r1Court()||{}; const list=Array.isArra
   const usedClips=new Set([...view.querySelectorAll('[data-clip-id], .sclipw[data-id]')].map(el=>String(el.getAttribute('data-clip-id')||el.getAttribute('data-id')||'')).filter(Boolean));   // v59p-audiobadge: paired clips stay on their story tile
   const leftover=clips.filter(cl=>{ const id=String(cl.id||''); return id && !usedClips.has(id); });
   if(leftover.length){ view.append(h('h3',{className:'r1h3'}, '🎧 Hollywood clips'));
-    leftover.forEach(cl=>{ const url=clipAudioUrl(cl.file)||(cl.file?'clips/'+clipDate()+'/'+cl.file:''); const w=h('div',{className:'r1card'}, h('div',{className:'r1ct'}, (cl.title||cl.file)+(cl.duration?' ('+cl.duration+')':'')));
+    leftover.forEach(cl=>{ const url=clipAudioUrl(cl.file)||(cl.file?hsMediaBase()+'clips/'+clipDate()+'/'+cl.file:''); const w=h('div',{className:'r1card'}, h('div',{className:'r1ct'}, (cl.title||cl.file)+(cl.duration?' ('+cl.duration+')':'')));
       if(url){ const a=h('audio',{controls:true, preload:'none', src:url}); w.append(a); } else w.append(h('div',{className:'hint'}, 'No audio file'));
       w.append(h('div',{className:'r1act'}, airBtn('cwc:'+(cl.file||cl.title), 'Clip: '+(cl.title||cl.file), 'kuwc', true))); view.append(w); }); }
 }
