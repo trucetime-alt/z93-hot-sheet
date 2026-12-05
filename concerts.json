@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-05T08:59:24-05:00",
+ "updated": "2026-12-05T12:56:35-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 477,
+ "artistsWatched": 478,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 169
+   "count": 120
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 159
+   "count": 113
   }
  },
  "shows": [
@@ -2987,7 +2987,7 @@
     "Eminem"
    ],
    "priority": 60,
-   "ageDays": 0.7,
+   "ageDays": 0.9,
    "pub": "2026-12-04",
    "old": false
   },
@@ -3000,25 +3000,11 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 0.8,
+   "ageDays": 1.0,
    "pub": "2026-12-04",
    "old": false,
    "alsoCovered": 5
-  },
-  {
-   "title": "KATSEYE announces Detroit makeup concert after called-off LCA show - The Detroit News",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPa3pOTm5SNi1VVFVPUFhvanVpTTZUMS1mWHJTTHdWOUxfeVdlZTViNFRZQUhCbFN3b0VtT3JEcml0Zm9RUnA2aWRNUEY2cVpqaldsRkk3QXZPMTN4VXZndlRJdlRicU5icEZrRWpEOFQ1QURjR0xsQnZLcXhyQXRfMW9XenJXOG5KczdlaTlFSkZWVjE3VG9PLWVKNGY0c0FSWVdQLXh2LVVUVzNYYWl4MXRoQWZ3a0c0OXozYzhhQVdxcTFDOVdCVDM5cVh6VEIyaTh4aENaQ0RwUQ?oc=5",
-   "at": "2026-11-24T08:00:00+00:00",
-   "src": "The Detroit News",
-   "artists": [
-    "KATSEYE"
-   ],
-   "priority": 60,
-   "ageDays": 11.2,
-   "pub": "2026-11-24",
-   "old": true,
-   "alsoCovered": 2
   }
  ],
- "tookSec": 35.7
+ "tookSec": 36.3
 }
