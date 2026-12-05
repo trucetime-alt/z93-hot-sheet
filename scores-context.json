@@ -1,71 +1,39 @@
 {
  "version": 1,
- "updated": "2026-12-04T13:01:35-05:00",
- "updatedMs": 1796407295123,
+ "updated": "2026-12-05T04:55:50-05:00",
+ "updatedMs": 1796464550648,
  "games": [
   {
-   "id": "401892845",
-   "league": "nhl",
-   "sport": "hockey",
-   "atMs": 1796342400000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "5",
-    "abbr": "DET",
-    "name": "Red Wings",
-    "score": "0",
-    "winner": false,
-    "rank": null,
-    "record": ""
-   },
-   "away": {
-    "id": "17",
-    "abbr": "COL",
-    "name": "Avalanche",
-    "score": "4",
-    "winner": true,
-    "rank": null,
-    "record": ""
-   },
-   "detroit": true,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nhl/game/_/gameId/401892845/avalanche-red-wings",
-   "weight": 40,
-   "line": "Wedgewood makes 31 saves to help Avalanche to 4-0 win over Red Wings"
-  },
-  {
-   "id": "401873096",
-   "league": "nfl",
+   "id": "401869533",
+   "league": "college-football",
    "sport": "football",
-   "atMs": 1796346900000,
+   "atMs": 1796432400000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "14",
-    "abbr": "LAR",
-    "name": "Rams",
-    "score": "10",
-    "winner": false,
-    "rank": null,
-    "record": "7-5"
+    "id": "254",
+    "abbr": "UTAH",
+    "name": "Utah",
+    "score": "34",
+    "winner": true,
+    "rank": 2,
+    "record": "13-0"
    },
    "away": {
-    "id": "12",
-    "abbr": "KC",
-    "name": "Chiefs",
-    "score": "17",
-    "winner": true,
-    "rank": null,
-    "record": "9-3"
+    "id": "2641",
+    "abbr": "TTU",
+    "name": "Texas Tech",
+    "score": "33",
+    "winner": false,
+    "rank": 9,
+    "record": "11-2"
    },
    "detroit": false,
    "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873096/chiefs-rams",
-   "weight": 15,
-   "line": "Kenneth Walker's 4th-quarter TD run and a strong defense send Chiefs to 17-10 win over Rams"
+   "note": "Edward Jones Big 12 Championship",
+   "link": "https://www.espn.com/college-football/game/_/gameId/401869533/texas-tech-utah",
+   "weight": 10,
+   "line": "Utah, Devon Dampier rally for 34-33 win over Texas Tech on TD with 3 seconds left for Big 12 title"
   }
  ],
  "local": [
