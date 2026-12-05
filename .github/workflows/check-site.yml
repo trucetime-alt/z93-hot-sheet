@@ -1,0 +1,45 @@
+name: Hot Sheet check
+
+# Runs on every branch push, every pull request, and every publisher commit to main.
+# A red X on a branch or PR means: don't merge yet. A red X on main means the live
+# page may be broken right now; GitHub emails the repo owner when that happens.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install headless Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Check data and page
+        run: node .github/scripts/check-site.mjs
+
+      - name: Save screenshots of a failed page load
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-screenshots
+          path: .check-output/
+          if-no-files-found: ignore
