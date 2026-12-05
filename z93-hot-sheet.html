@@ -1618,6 +1618,9 @@ const HS_ST=(function(){ let id='z93';
     else { const st=HS_REAL_LS.getItem(HS_STATION_LSKEY); if(st && HS_STATIONS[st]) id=st; } }catch(e){}
   return HS_STATIONS[id]; })();
 function hsHides(k){ return !!(HS_ST.hide && HS_ST.hide[k]); }
+/* v59u-ownbackend: HS_API = the station's own backend (Cloudflare Worker, see worker/). '' = not live yet, use the free services as before.
+   Try it on one device first: localStorage.setItem('hs:apiBase','https://<worker-url>') then reload; remove the key to go back. */
+var HS_API=(function(){ let b=''; try{ b=localStorage.getItem('hs:apiBase')||''; }catch(e){} return String(b||'').replace(/\/+$/,''); })();
 function hsStationTune(list){ if(!HS_ST.relabel) return list; return list.map(x=>{ let v=x.v; const cat=String((v&&v.category)||''); if(/^\d{1,2}\s?(AM|PM)$/i.test(cat)) v=Object.assign({},v,{category:''}); if(HS_ST.relabel[x.key]) v=Object.assign({},v,HS_ST.relabel[x.key]); return v===x.v?x:{key:x.key,v}; }); }
 function hsHideSection(k,v){ return !!(HS_ST.hideSections && HS_ST.hideSections.indexOf(k)>=0); }
 function hsNsLS(ns){ const P=ns+'|', real=HS_REAL_LS;
@@ -5579,6 +5582,7 @@ const NEWS_FEEDS=[
   {name:'Fox News', url:'https://moxie.foxnews.com/google-publisher/us.xml'},
 ];
 let news=null; try{ news=JSON.parse(LS.getItem('hs:news')||'null'); }catch(e){}
+var newsErr=null;   /* v59u-ownbackend */
 let newsBusy=false;
 let tickerCur=null; try{ tickerCur=JSON.parse(LS.getItem('hs:tickerCur')||'null'); }catch(e){}
 let tickerBusy=false;
@@ -5590,7 +5594,8 @@ async function loadTicker(force){
   catch(e){} tickerBusy=false; renderTicker(); if(state.tab==='news') refreshNewsView(); }
 async function fetchFeed(f){
   const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),12000);
-  try{ const r=await fetch(f.url,{signal:ctl.signal, cache:'no-cache'}); if(!r.ok) throw new Error(r.status);
+  try{ let r=null; if(HS_API){ try{ r=await fetch(HS_API+'/feed?url='+encodeURIComponent(f.url),{signal:ctl.signal, cache:'no-cache'}); }catch(e){} if(r && !r.ok) r=null; }   /* v59u-ownbackend: station backend first, the outlet directly if that fails */
+    if(!r) r=await fetch(f.url,{signal:ctl.signal, cache:'no-cache'}); if(!r.ok) throw new Error(r.status);
     const x=new DOMParser().parseFromString(await r.text(),'text/xml');
     return [...x.querySelectorAll('item')].map(it=>{ const g=n=>(it.querySelector(n)||{}).textContent||'';
       const dd=g('description'); let desc=''; if(dd){ try{ desc=(new DOMParser().parseFromString(dd,'text/html').body.textContent||''); }catch(e){} } desc=desc.replace(/\s+/g,' ').trim();
@@ -5601,6 +5606,7 @@ async function fetchFeed(f){
 const newsKey=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').filter(w=>w.length>3).slice(0,5).join(' ');
 async function fetchNews(force){
   if(newsBusy || !navigator.onLine) return; if(!force && news && Date.now()-news.at<5*60000) return;
+  if(!force && newsErr && newsErr.all && Date.now()-newsErr.at<120000) return;   /* v59u-ownbackend: when every source failed, wait 2 min (the News tab re-render used to retry in a tight loop) */
   newsBusy=true; renderNewsMeta();
   try{
     const res=await Promise.allSettled(NEWS_FEEDS.map(fetchFeed));
@@ -5612,15 +5618,18 @@ async function fetchNews(force){
         lists.forEach((l,i)=>{ while(idx[i]<l.length && out.length<10){ const it=l[idx[i]++]; const k=newsKey(it.title); if(seen.has(k)) continue; seen.add(k); out.push(it); break; } }); }
       out.sort((a,b)=>b.at-a.at);
       news={at:Date.now(), items:out, sources:NEWS_FEEDS.filter((f,i)=>res[i].status==='fulfilled').map(f=>f.name)};
+      newsErr=null;
       try{ LS.setItem('hs:news', JSON.stringify(news)); }catch(e){}
     }
-  }catch(e){}
+    const bad=NEWS_FEEDS.filter((f,i)=>res[i].status!=='fulfilled').map(f=>f.name);   /* v59u-ownbackend: say which outlets failed */
+    if(!ok) newsErr={at:Date.now(), all:true, bad}; else if(bad.length) newsErr={at:Date.now(), all:false, bad};
+  }catch(e){ newsErr={at:Date.now(), all:true, bad:[]}; }
   newsBusy=false; renderNewsChip(); if($('#newsModal').classList.contains('on')) renderNewsList(); refreshNewsView();
 }
 const ago=t=>{ const m=Math.round((Date.now()-t)/60000); return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' hr ago'; };
 function renderNewsChip(){ $('#newsChipT').textContent = news&&news.items&&news.items.length ? '· '+hm(new Date(news.at)) : ''; }
 function renderNewsMeta(){ const m=$('#newsMeta'); if(!m) return;
-  m.textContent = newsBusy ? 'Updating…' : (news ? 'Updated '+hm(new Date(news.at))+' ET · '+(news.sources||[]).join(', ')+' · refreshes every 20 min' : 'Loading…'); }
+  m.textContent = newsBusy ? 'Updating…' : (newsErr && newsErr.all) ? ('⚠ Could not reach any news source'+(news?'. Showing headlines from '+hm(new Date(news.at))+' ET.':'.')) : (news ? 'Updated '+hm(new Date(news.at))+' ET · '+(news.sources||[]).join(', ')+(newsErr&&newsErr.bad.length?' · ⚠ '+newsErr.bad.join(', ')+' did not load':'')+' · refreshes every 20 min' : 'Loading…'); }   /* v59u-ownbackend */
 function renderNewsList(){ const ol=$('#newsList'); ol.innerHTML=''; renderNewsMeta();
   if(!news || !news.items || !news.items.length){ const li=document.createElement('li'); li.className='hint'; li.style.padding='10px 4px'; li.textContent=navigator.onLine?'No headlines yet.':'Offline: no saved headlines.'; ol.append(li); return; }
   for(const it of news.items){ const a=h('a',{href:it.link, target:'_blank', rel:'noopener'}, h('div',{className:'t'}, it.title), h('div',{className:'s'}, h('b',{}, it.src), ' · ', hsDateChip(it.at)));
@@ -5664,9 +5673,10 @@ const GOSSIP_FEEDS=[
   {name:'NYT Arts', url:'https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml'},
 ];
 let gossip=null; try{ gossip=JSON.parse(LS.getItem('hs:gossip')||'null'); }catch(e){}
-let gossipBusy=false;
+let gossipBusy=false; var gossipErr=0;   /* v59u-ownbackend */
 async function fetchGossip(force){
   if(gossipBusy || !navigator.onLine) return; if(!force && gossip && Date.now()-gossip.at<5*60000) return;
+  if(!force && gossipErr && Date.now()-gossipErr<120000) return;   /* v59u-ownbackend: back off after a total failure */
   gossipBusy=true;
   try{
     const res=await Promise.allSettled(GOSSIP_FEEDS.map(fetchFeed));
@@ -5677,8 +5687,9 @@ async function fetchGossip(force){
       out.sort((a,b)=>b.at-a.at);
       gossip={at:Date.now(), items:out, sources:GOSSIP_FEEDS.filter((f,i)=>res[i].status==='fulfilled').map(f=>f.name)};
       try{ LS.setItem('hs:gossip', JSON.stringify(gossip)); }catch(e){}
-    }
-  }catch(e){}
+      gossipErr=0;
+    } else gossipErr=Date.now();
+  }catch(e){ gossipErr=Date.now(); }
   gossipBusy=false; refreshNewsView();
 }
 setInterval(()=>{ if(!document.hidden && state.tab==='news') fetchGossip(false); }, 20*60000);
@@ -6027,7 +6038,7 @@ function newsCard(it, col){
 function renderNewsView(view){
   const data=newsData();
   const live=[news&&news.at, gossip&&gossip.at, tickerFresh()?tickerCur.updatedMs:0].filter(Boolean);
-  const meta=(newsBusy||gossipBusy||tickerBusy)?'Updating…':(tickerFresh()?'Curated · updated '+hm(new Date(tickerCur.updatedMs))+' ET · last 24 hours':(live.length?'Live · updated '+hm(new Date(Math.max(...live)))+' ET':(navigator.onLine?'Loading headlines…':'Offline · sheet only')));
+  const meta=(newsBusy||gossipBusy||tickerBusy)?'Updating…':(tickerFresh()?'Curated · updated '+hm(new Date(tickerCur.updatedMs))+' ET · last 24 hours':(live.length?'Live · updated '+hm(new Date(Math.max(...live)))+' ET':(!navigator.onLine?'Offline · sheet only':((typeof newsErr!=='undefined'&&newsErr&&newsErr.all)?'⚠ News sources did not answer · showing the sheet only':'Loading headlines…'))));   /* v59u-ownbackend */
   const ref=h('button',{className:'nvref', type:'button', 'aria-label':'Refresh headlines'}, '↻ Refresh');
   ref.onclick=()=>{ loadTicker(true); fetchNews(true); fetchGossip(true); };
   const lgb=h('button',{className:'nvref b59lgb', type:'button', 'aria-label':'What the story icons mean', title:'Icon legend'}, 'ⓘ Icons');
@@ -6992,7 +7003,7 @@ $('#saveModal').addEventListener('click',e=>{ if(e.target.id==='saveModal') $('#
 handleShareLaunch();
 
 /* ================= cross-device sync (sync code → extendsclass JSON bin, device-local key) ================= */
-const SYNC_API='https://extendsclass.com/api/json-storage/bin';
+const SYNC_API=HS_API ? HS_API+'/bin' : 'https://extendsclass.com/api/json-storage/bin';
 var syncRetryN=0, syncRetryT=null;
 var syncCfg=hsHides('sync')?null:lsGet('hs:sync', null); var syncMeta=lsGet('hs:syncMeta', {stamps:{}, last:{}}); var syncBusy=false, syncAgain=false, syncT=null;
 function syncAllowPhoneKey(k){ return typeof k==='string' && (k.indexOf('jn:')===0 || k.indexOf('jnw:')===0 || k.indexOf('gd:')===0 || k.indexOf('gdw:')===0); }   /* v59p-jonassync */
@@ -7122,7 +7133,7 @@ async function syncReq(method, body){ if(hsHides('sync')) return null;   /* v59r
   try{ const r=await fetch(SYNC_API+(method==='POST'?'':'/'+syncCfg.id), {method, signal:ctl.signal, cache:'no-store',
       headers:Object.assign({'Security-key':syncCfg.key}, body?{'Content-Type':'application/json'}:{}, method==='POST'?{'Private':'true'}:{}), body:body?syncStringify(body):undefined});   // v59p-jonassync: strip phone everywhere except jn:/jnw: Jonas records
     const txt=await r.text(); if(!r.ok) throw new Error('HTTP '+r.status); return txt?parseLoose(txt):null; } finally{ clearTimeout(tm); } }
-const SYNC_BIN_MAX=102400, SYNC_BIN_HEADROOM=4096;   /* v59p-bin413: extendsclass limit is 100 KB (413 if over) */
+const SYNC_BIN_MAX=HS_API?1048576:102400, SYNC_BIN_HEADROOM=4096;   /* v59u-ownbackend: own backend holds 1 MB */ //   /* v59p-bin413: extendsclass limit is 100 KB (413 if over) */
 const SYNC_PRUNE_RE=/^(rd|cl|lu|ai|hd|sk|bx|sx|mp|gm|rx|od|bk|gi|rl|ajn):(\d{4}-\d{2}-\d{2})(?:#[^:]+)?(?::|$)/;   /* v59p-caliview: ajn: dated notes */
 function syncPruneCut(){ try{ const d=(typeof etParts==='function'&&etParts().date)||''; if(d){ const t=new Date(d+'T12:00:00-05:00'); t.setDate(t.getDate()-14); return t.toISOString().slice(0,10); } }catch(e){} return new Date(Date.now()-14*864e5).toISOString().slice(0,10); }
 function syncDatedKey(k){ const m=String(k||'').match(SYNC_PRUNE_RE); return m?m[2]:''; }
@@ -7150,7 +7161,7 @@ async function syncNow(){ if(hsHides('sync')) return;   /* v59r-goodvibes */
         if(!R || JSON.stringify(R.v)!==JSON.stringify(pick.v) || (R.t||0)!==(pick.t||0)) pushNeeded=true; continue; }
       if(R && (!L || R.t>=L.t)){ merged[k]=R; if(!L || JSON.stringify(L.v)!==JSON.stringify(R.v)){ syncApply(k, R.v); pulled++; if(R.w||R.d) pulledWriters.push({k,t:R.t,w:R.w,d:R.d}); } }
       else { merged[k]=L; pushNeeded=true; } }
-    const dropped=syncPrune(merged)+(typeof syncFitLimit==="function"?syncFitLimit(merged):0); if(dropped) pushNeeded=true;   /* v59p-bin413: shrink dated ticks so the PUT fits under 100 KB */
+    const fitDropped=(typeof syncFitLimit==="function"?syncFitLimit(merged):0); const dropped=syncPrune(merged)+fitDropped; if(dropped) pushNeeded=true; if(fitDropped){ syncCfg.trimmed={n:fitDropped, at:Date.now()}; try{ toast('Sync was full: '+fitDropped+' older check-offs were dropped from the shared copy'); }catch(e){} }   /* v59u-ownbackend: never trim silently */   /* v59p-bin413: shrink dated ticks so the PUT fits under 100 KB */
     if(pulled){ if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); LS.setItem('hs:spLocal', JSON.stringify(spOv)); LS.setItem('hs:cdLocal', JSON.stringify(cdOv)); LS.setItem('hs:reads', JSON.stringify(reads)); LS.setItem('hs:clipState', JSON.stringify(clipState)); LS.setItem('hs:stLocal', JSON.stringify(stOv)); LS.setItem('hs:linerUsed', JSON.stringify(linerUsed)); LS.setItem('hs:air', JSON.stringify(air)); LS.setItem('hs:saved', JSON.stringify(savedMap)); LS.setItem('hs:holds', JSON.stringify(holds)); LS.setItem('hs:gvLocal', JSON.stringify(gvOv)); LS.setItem('hs:guLocal', JSON.stringify(guOv||{items:{}})); LS.setItem('hs:songPicks', JSON.stringify(songPicks)); LS.setItem('hs:buzzRemix', JSON.stringify(buzzRemix)); LS.setItem('hs:storyRemix', JSON.stringify(storyRemix||{})); LS.setItem('hs:moviePicks', JSON.stringify(moviePicks||{})); LS.setItem('hs:guMentions', JSON.stringify(guMentions||{})); LS.setItem('hs:weekCal', JSON.stringify(weekCal||{items:{},hidden:{}})); LS.setItem('hs:remix', JSON.stringify(remixSt||{})); LS.setItem('hs:storyKeep', JSON.stringify(storyKeep||{pins:{},saves:{}})); LS.setItem('hs:flags', JSON.stringify(hsFlags||{})); LS.setItem('hs:ajNotes', JSON.stringify(hsAjNotes||{date:'',items:[]})); LS.setItem('hs:studioqRemix', JSON.stringify(studioqRemix||{})); LS.setItem('hs:studioqPins', JSON.stringify(studioqPins||{})); LS.setItem('hs:studioqHits', JSON.stringify(studioqHits||{events:[]})); if(typeof jqLoad==='function'){ try{ LS.setItem('hs:jonasQual', JSON.stringify(jqLoad())); }catch(e){} } try{ LS.setItem('hs:gvWins', JSON.stringify(gvWins||{})); }catch(e){} }
     if(pulled){ try{ b59ClipMigrate(); }catch(e){} }
     syncMeta.stamps=Object.fromEntries(Object.entries(merged).map(([k,x])=>[k,x.t]));
@@ -7181,8 +7192,8 @@ function syncOff(){ if(!confirm('Stop syncing on this device? Your edits stay he
 function b59RoleLabel(){ const r=deviceRole(); const dev=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)?'phone':'PC';
   return r==='studio'?'Studio PC, following the shift':r==='truce'?"AJ's "+dev:r==='courtney'?"Courtney's "+dev:r==='callie'?"Cali's "+dev:'This device, following the shift'; }
 function b59SyncDot(){ const d=$('#syncDot'); if(!d) return; if(!syncCfg){ d.hidden=true; const pp=$('#syncPop'); if(pp) pp.remove(); b59PairBar(); return; } d.hidden=false;
-  const off=!navigator.onLine || !!syncCfg.err; const st=off?'off':'ok';       // green = synced, yellow = offline or retrying
-  d.className='st-'+st+(syncBusy?' busy':''); const lab=off?'Offline':'Synced';
+  const off=!navigator.onLine || !!syncCfg.err; const st=off?'off':'ok';   /* v59u-ownbackend: label below says which */       // green = synced, yellow = offline or retrying
+  d.className='st-'+st+(syncBusy?' busy':''); const lab=off?(navigator.onLine?'Sync down':'Offline'):'Synced';
   d.querySelector('span').textContent=lab; d.title=lab; d.setAttribute('aria-label','Sync status: '+lab+'. Tap for details.'); b59PairBar(); }
 function b59SyncPop(){ const ex=$('#syncPop'); if(ex){ ex.remove(); return; } if(!syncCfg) return;
   const off=!navigator.onLine || !!syncCfg.err;
@@ -7277,8 +7288,8 @@ function b59PairBar(){ if(hsHides('who')||hsHides('sync')){ const pb=document.ge
     bar.append(h('div',{className:'pairtx'}, h('b',{}, 'Paired this browser.'), h('span',{}, ' If you use the Hot Sheet home screen app, copy this link and tap Pair this device there.')), h('button',{type:'button', on:{click:async()=>{ const u=hsLastLink; if(!u){ toast('Open the link again to copy it'); return; } try{ await navigator.clipboard.writeText(u); toast('Link copied'); }catch(e){ toast('Copy failed'); } }}}, '📋 Copy link'), x); }
   const tb=$('#tabsBar'); if(tb) tb.after(bar); }
 function hsStandalone(){ try{ return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true; }catch(e){ return false; } }
-function renderSyncState(){ b59SyncDot(); const n=$('#syncRowNote'); if(n) n.textContent = !syncCfg ? 'Off · this device only' : syncBusy ? 'Syncing…' : syncCfg.err ? 'Offline · will retry' : (syncCfg.lastOk ? 'On · synced '+hm(new Date(syncCfg.lastOk)) : 'On');
-  const st=$('#syncStatus'); if(st) st.textContent = !syncCfg ? '' : syncBusy ? 'Syncing…' : syncCfg.err ? 'Last try failed ('+syncCfg.err+'). Edits are safe here and will sync when back online.' : (syncCfg.lastOk ? 'Synced '+hm(new Date(syncCfg.lastOk))+' ET' : ''); }
+function renderSyncState(){ b59SyncDot(); const n=$('#syncRowNote'); if(n) n.textContent = !syncCfg ? 'Off · this device only' : syncBusy ? 'Syncing…' : syncCfg.err ? (navigator.onLine ? 'Sync service not answering · will retry' : 'Offline · will retry') : (syncCfg.lastOk ? 'On · synced '+hm(new Date(syncCfg.lastOk)) : 'On');
+  const st=$('#syncStatus'); if(st) st.textContent = !syncCfg ? '' : syncBusy ? 'Syncing…' : syncCfg.err ? (navigator.onLine ? 'The sync service did not answer ('+syncCfg.err+'). This device is online, so the problem is on the service side. Edits are safe here and will sync when it is back.' : 'Last try failed ('+syncCfg.err+'). Edits are safe here and will sync when back online.')+(syncCfg.lastOk?' Last good sync '+hm(new Date(syncCfg.lastOk))+' ET.':'') : (syncCfg.lastOk ? 'Synced '+hm(new Date(syncCfg.lastOk))+' ET' : '')+(syncCfg.trimmed && Date.now()-syncCfg.trimmed.at<864e5 ? ' · Shared copy was full, '+syncCfg.trimmed.n+' older check-offs dropped' : ''); }   /* v59u-ownbackend */
 function openSync(){ if(hsHides('sync')) return; const b=$('#syncBody'); b.innerHTML='';
   b.append(h('p',{className:'hint'}, 'Keeps sponsors, countdowns, read ticks and clip check-offs the same on every device. Works offline first; the newest edit of each item wins. No account needed.'));
   if(syncCfg){
@@ -8274,6 +8285,10 @@ function gnewsUrl(q){ return 'https://news.google.com/rss/search?q='+encodeURICo
 function splitSrc(t){ const i=t.lastIndexOf(' - '); return i>10 ? {title:t.slice(0,i).trim(), src:t.slice(i+3).trim()} : {title:t, src:''}; }
 async function fetchQueryNews(q){
   const g=gnewsUrl(q); const tm=(ms)=>{ const c=new AbortController(); setTimeout(()=>c.abort(),ms); return c.signal; };
+  // 0) v59u-ownbackend: the station's own backend, when live
+  if(HS_API){ try{ const r=await fetch(HS_API+'/feed?url='+encodeURIComponent(g),{signal:tm(12000), cache:'no-store'}); if(r.ok){ const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+    const items=[...x.querySelectorAll('item')].map(it=>{ const v=n=>(it.querySelector(n)||{}).textContent||''; const s=(it.querySelector('source')||{}).textContent||''; const st=splitSrc(v('title')); return {title:st.title, src:s||st.src, link:v('link').trim(), at:Date.parse(v('pubDate'))||0}; });
+    if(items.length) return {via:'Google News', items}; } }catch(e){} }
   // 1) rss2json (CORS-enabled JSON wrapper around the Google News RSS search)
   try{ const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(g),{signal:tm(12000), cache:'no-store'});
     const j=await r.json(); if(j && j.status==='ok' && Array.isArray(j.items) && j.items.length)
@@ -8297,7 +8312,7 @@ function renderCdNews(d, loading, failed){ const c=cdNewsCur; if(!c) return; con
   if(facts.length){ const ul=h('ul',{});
     for(const f of facts) ul.append(h('li',{}, airBtn('cf:'+c.id+':'+fnv(f.text), c.name+': '+f.text, 'cdf:'+c.id, true, f.text+(f.source?' ('+f.source+')':'')), h('span',{className:'ft'}, f.text), h('span',{className:'fs'}, f.url?h('a',{href:f.url, target:'_blank', rel:'noopener'}, f.source||'Source'):(f.source||''), f.date?' · '+fmtFactDate(f.date):'')));
     fx.append(h('div',{className:'cdrec'}, h('div',{className:'cdrh'}, '📈 Records', h('small',{}, ' · verified, on-air ready · edit in Countdowns')), ul)); }
-  $('#cdNewsMeta').textContent= loading ? 'Loading "'+q+'" headlines…' : failed ? (d?'Could not refresh. Showing headlines saved '+hm(new Date(d.at))+' ET.':'') : d ? (d.via||'News')+' · "'+q+'" · updated '+hm(new Date(d.at))+' ET' : '';
+  $('#cdNewsMeta').textContent= loading ? 'Loading "'+q+'" headlines…' : failed ? (d?'⚠ Could not refresh. Showing headlines saved '+hm(new Date(d.at))+' ET.':'⚠ Could not load headlines: the news service did not answer. Try again in a few minutes.') :   /* v59u-ownbackend */ d ? (d.via||'News')+' · "'+q+'" · updated '+hm(new Date(d.at))+' ET' : '';
   const ol=$('#cdNewsList'); ol.innerHTML='';
   if(!d || !d.items || !d.items.length){ if(loading) return;
     ol.append(h('li',{className:'cdnfail'}, navigator.onLine ? 'Couldn\'t load "'+q+'" news right now. The news feed may be down or blocked. Try ↻ Refresh in a minute, or check it on your phone\'s browser.' : 'You\'re offline. "'+q+'" news will load when you\'re back online.')); return; }
