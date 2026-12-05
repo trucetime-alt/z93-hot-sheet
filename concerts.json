@@ -2,12 +2,12 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 12,
+  "newSinceYesterday": 10,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-05T12:56:35-05:00",
+ "updated": "2026-12-05T14:30:49-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 478,
  "sources": {
@@ -67,7 +67,7 @@
    },
    "Northern Express live music": {
     "status": "ok",
-    "count": 66
+    "count": 64
    },
    "Soaring Eagle": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 120
+   "count": 124
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 113
+   "count": 117
   }
  },
  "shows": [
@@ -221,61 +221,6 @@
     "holiday"
    ],
    "firstSeen": "2026-12-05T04:58:19-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-the-alluvion-world-music-series-presents-2027-01-23-the-alluvion",
-   "artist": "The Alluvion World Music Series Presents: Dave Sharp Worlds Quartet feat Kevin “Bujo’ Dalton-Jones",
-   "title": "The Alluvion World Music Series Presents: Dave Sharp Worlds Quartet feat Kevin “Bujo’ Dalton-Jones",
-   "matched": [],
-   "inRotation": false,
-   "venue": "The Alluvion",
-   "city": "Traverse City",
-   "region": "Northern Michigan",
-   "date": "2027-01-23",
-   "time": "19:30",
-   "daysOut": 49,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.thealluvion.org/tickets/alluvion-world-music-series-dave-sharp-worlds-quartet-1-23-27",
-   "source": "alluvion",
-   "priority": 28.0,
-   "why": "local concert room",
-   "sources": [
-    "alluvion"
-   ],
-   "kind": "ticketed",
-   "onSaleStatus": "on sale now",
-   "firstSeen": "2026-12-04T13:03:44-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-big-fun-big-greasy-funk-band-funky-f-2027-02-08-the-alluvion",
-   "artist": "Big Fun & Big Greasy Funk Band - Funky Fun Mondays “Pre Fat Tuesday” Mardi Gras Takeover",
-   "title": "Big Fun & Big Greasy Funk Band - Funky Fun Mondays “Pre Fat Tuesday” Mardi Gras Takeover",
-   "matched": [],
-   "inRotation": false,
-   "venue": "The Alluvion",
-   "city": "Traverse City",
-   "region": "Northern Michigan",
-   "date": "2027-02-08",
-   "time": "",
-   "daysOut": 65,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.thealluvion.org/tickets/funky-fun-mondays/2-8-2027-pre-fat-tuesday-takeover",
-   "source": "alluvion",
-   "priority": 28.0,
-   "why": "local concert room",
-   "sources": [
-    "alluvion"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-12-04T13:03:44-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -1095,6 +1040,34 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-the-alluvion-world-music-series-presents-2027-01-23-the-alluvion",
+   "artist": "The Alluvion World Music Series Presents: Dave Sharp Worlds Quartet feat Kevin “Bujo’ Dalton-Jones",
+   "title": "The Alluvion World Music Series Presents: Dave Sharp Worlds Quartet feat Kevin “Bujo’ Dalton-Jones",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-23",
+   "time": "19:30",
+   "daysOut": 49,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/alluvion-world-music-series-dave-sharp-worlds-quartet-1-23-27",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-12-04T13:03:44-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-the-alluvion-jazz-series-presents-endea-2027-01-27-the-alluvion",
    "artist": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
    "title": "The Alluvion Jazz Series Presents: Endea Owens and The Cookout",
@@ -1148,6 +1121,33 @@
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=621516~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-big-fun-big-greasy-funk-band-funky-f-2027-02-08-the-alluvion",
+   "artist": "Big Fun & Big Greasy Funk Band - Funky Fun Mondays “Pre Fat Tuesday” Mardi Gras Takeover",
+   "title": "Big Fun & Big Greasy Funk Band - Funky Fun Mondays “Pre Fat Tuesday” Mardi Gras Takeover",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Alluvion",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-02-08",
+   "time": "",
+   "daysOut": 65,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.thealluvion.org/tickets/funky-fun-mondays/2-8-2027-pre-fat-tuesday-takeover",
+   "source": "alluvion",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "alluvion"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-04T13:03:44-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -1379,60 +1379,6 @@
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=581546~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=9/19/2027&",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-12-04T04:31:58-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-chris-smith-2026-12-05-boathouse-vine",
-   "artist": "Chris Smith",
-   "title": "Chris Smith",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Boathouse Vineyards, Tasting Room",
-   "city": "Lake Leelanau",
-   "region": "Northern Michigan",
-   "date": "2026-12-05",
-   "time": "14:00",
-   "daysOut": 0,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/chris-smith-313/",
-   "source": "northern-express",
-   "priority": 5.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-derek-boik-2026-12-05-boyne-valley-v",
-   "artist": "Derek Boik",
-   "title": "Derek Boik",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Boyne Valley Vineyards",
-   "city": "Petoskey",
-   "region": "Northern Michigan",
-   "date": "2026-12-05",
-   "time": "14:00",
-   "daysOut": 0,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/derek-boik-46/",
-   "source": "northern-express",
-   "priority": 5.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -2987,7 +2933,7 @@
     "Eminem"
    ],
    "priority": 60,
-   "ageDays": 0.9,
+   "ageDays": 1.0,
    "pub": "2026-12-04",
    "old": false
   },
@@ -3006,5 +2952,5 @@
    "alsoCovered": 5
   }
  ],
- "tookSec": 36.3
+ "tookSec": 36.8
 }

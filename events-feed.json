@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-05T12:56:37-05:00",
+ "updated": "2026-12-05T14:30:51-05:00",
  "today": "2026-12-05",
  "horizonDays": 60,
  "horizonEnd": "2027-02-02",
@@ -14,9 +14,9 @@
   "Community"
  ],
  "counts": {
-  "items": 204,
+  "items": 202,
   "bySource": {
-   "northern-express": 177,
+   "northern-express": 175,
    "glca": 4,
    "alluvion": 10,
    "fillmore": 6,
@@ -30,12 +30,12 @@
   },
   "byType": {
    "Community": 108,
-   "Concert": 95,
+   "Concert": 93,
    "Giveaway": 1
   },
   "news": 20,
-  "flagged": 65,
-  "newSinceYesterday": 14
+  "flagged": 63,
+  "newSinceYesterday": 13
  },
  "sources": {
   "ticketmaster": {
@@ -44,9 +44,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 64,
+   "count": 62,
    "file": "concerts.json",
-   "updated": "2026-12-05T12:56:35-05:00"
+   "updated": "2026-12-05T14:30:49-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -1056,68 +1056,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-chris-smith-2026-12-05-boathouse-vine",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Chris Smith",
-   "date": "2026-12-05",
-   "time": "14:00",
-   "where": "Boathouse Vineyards, Tasting Room, Lake Leelanau",
-   "who": "Chris Smith",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/chris-smith-313/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-derek-boik-2026-12-05-boyne-valley-v",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Derek Boik",
-   "date": "2026-12-05",
-   "time": "14:00",
-   "where": "Boyne Valley Vineyards, Petoskey",
-   "who": "Derek Boik",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/derek-boik-46/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "nx-pop-up-fundraiser",
@@ -5958,7 +5896,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-04T13:03:47-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "nx-tcnewtech-pitch-competition-women-take-the-stage-special-edi",
@@ -6276,24 +6214,6 @@
   }
  ],
  "flagged": [
-  {
-   "id": "cw-chris-smith-2026-12-05-boathouse-vine",
-   "title": "Chris Smith",
-   "date": "2026-12-05",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/chris-smith-313/"
-  },
-  {
-   "id": "cw-derek-boik-2026-12-05-boyne-valley-v",
-   "title": "Derek Boik",
-   "date": "2026-12-05",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/derek-boik-46/"
-  },
   {
    "id": "cw-daydrinkers-series-w-anders-palarz-th-2026-12-05-lake-ann-brewi",
    "title": "Daydrinkers Series w/ Anders Palarz & Three Strings Apart, 3-6; 1000 Watt Prophets, 6:30-9:30",
@@ -6863,5 +6783,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.6
+ "tookSec": 1.9
 }
