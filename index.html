@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu">
+<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -8039,8 +8039,38 @@ function gdAdd(f){ var o=gdLoad(); var name=f.name.value.trim(), phone=f.phone.v
     var nid=Date.now().toString(36)+uid(); o.q[nid]={id:nid,n:name,p:phone,k:kw,d:hv[0],s:hv[1],x:note,a:new Date().toISOString(),t:Date.now()}; toast('Saved ✓'); }
   gdSave(o); return true; }
 function gdDelete(id){ var o=gdLoad(); var r=o.q[id]; if(!r) return; if(!confirm('Delete '+(r.n||'this qualifier')+'?')) return; delete o.q[id]; if(gdEditId===id) gdEditId=null; gdSave(o); renderGavin(); }
+
+/* +gavinsounder: v3.2 contest sounder in the Gavin panel, Z93 only, Mon 12/7 onward. Replaces v1/v2/v3/v3.1. */
+var GD_SOUNDER=null;
+function gdSounderOn(){
+  if(typeof hsHides==='function' && hsHides('giveaways')) return false;
+  try{ if(typeof HS_ST!=='undefined' && HS_ST && HS_ST.id && HS_ST.id!=='z93') return false; }catch(e){}
+  var d=(typeof etParts==='function'&&etParts().date)||'';
+  var sd=(typeof state!=='undefined'&&state.date)||'';
+  return d>='2026-12-07' || sd>='2026-12-07';
+}
+function gdSounderSrc(){ return (GD_SOUNDER&&GD_SOUNDER.audio)||'gavin-contest-sounder-v3.2.mp3'; }
+function gdEnsureSounder(){
+  if(GD_SOUNDER || gdEnsureSounder._ing) return;
+  gdEnsureSounder._ing=true;
+  try{
+    fetch('gavin-sounder.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      gdEnsureSounder._ing=false;
+      if(j&&j.audio){ GD_SOUNDER=j; if(gdOpenFlag&&typeof renderGavin==='function') renderGavin(); }
+    }).catch(function(){ gdEnsureSounder._ing=false; });
+  }catch(e){ gdEnsureSounder._ing=false; }
+}
 function renderGavin(){ var body=document.getElementById('gdBody'); if(!body) return; var keepHit=(document.getElementById('gdHit')||{}).value; var keepSaved={}; ['gdName','gdPhone','gdKw','gdNote'].forEach(function(i){ var e=document.getElementById(i); if(e) keepSaved[i]=e.value; });
   var o=gdLoad(); body.innerHTML='';
+  if(typeof gdSounderOn==='function' && gdSounderOn()){
+    if(typeof gdEnsureSounder==='function') gdEnsureSounder();
+    var src=(typeof gdSounderSrc==='function')?gdSounderSrc():'gavin-contest-sounder-v3.2.mp3';
+    var sbox=h('div',{className:'ed gdsounder',id:'gdSounder'});
+    sbox.append(h('div',{style:'font-weight:900'}, 'Gavin DeGraw contest sounder'));
+    sbox.append(h('div',{className:'hint'}, 'Z93 · v3.2 · no show name · any daypart'));
+    if(typeof makePlayer==='function') sbox.append(makePlayer('Gavin DeGraw contest sounder', src, '', true, 'gavin-contest-sounder-v3-2', (GD_SOUNDER&&GD_SOUNDER.secs)||31));
+    body.append(sbox);
+  }
   var total=Object.keys(o.q).length, uniq=gdEligible(o,false).length;
   body.append(h('div',{className:'hint',id:'gdCount'}, total+' qualifier'+(total===1?'':'s')+' · '+uniq+' unique phone'+(uniq===1?'':'s')+' · stays in this app and your synced devices only'));
   /* quick-log form */
