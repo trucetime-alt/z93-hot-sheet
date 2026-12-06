@@ -1,135 +1,263 @@
 {
  "version": 1,
- "updated": "2026-12-05T12:54:24-05:00",
- "updatedMs": 1796493264310,
+ "updated": "2026-12-06T13:01:05-05:00",
+ "updatedMs": 1796580065829,
  "games": [
+  {
+   "id": "401925758",
+   "league": "mens-college-basketball",
+   "sport": "basketball",
+   "atMs": 1796499000000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "127",
+    "abbr": "MSU",
+    "name": "Michigan St",
+    "score": "77",
+    "winner": true,
+    "rank": 8,
+    "record": "8-1"
+   },
+   "away": {
+    "id": "2181",
+    "abbr": "DRKE",
+    "name": "Drake",
+    "score": "67",
+    "winner": false,
+    "rank": null,
+    "record": "5-5"
+   },
+   "detroit": true,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401925758/drake-michigan-st",
+   "weight": 50,
+   "line": "Jeremy Fears has a triple-double in No. 8 Michigan State's 77-67 win over Drake"
+  },
   {
    "id": "401918951",
    "league": "mens-college-basketball",
    "sport": "basketball",
    "atMs": 1796490000000,
-   "state": "in",
-   "detail": "Halftime",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "130",
     "abbr": "MICH",
     "name": "Michigan",
-    "score": "40",
-    "winner": false,
+    "score": "91",
+    "winner": true,
     "rank": null,
-    "record": "5-4"
+    "record": "6-4"
    },
    "away": {
     "id": "97",
     "abbr": "LOU",
     "name": "Louisville",
-    "score": "29",
+    "score": "74",
     "winner": false,
     "rank": 7,
-    "record": "7-2"
+    "record": "7-3"
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401918951/louisville-michigan",
    "weight": 50,
-   "line": "M. Thiam 13; M. Thiam 5"
+   "line": "Moustapha Thiam scores season-high 25, helps Michigan pull away and beat No. 7 Louisville 91-74"
+  },
+  {
+   "id": "401909452",
+   "league": "nba",
+   "sport": "basketball",
+   "atMs": 1796517000000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Pistons",
+    "score": "103",
+    "winner": false,
+    "rank": null,
+    "record": "14-8"
+   },
+   "away": {
+    "id": "2",
+    "abbr": "BOS",
+    "name": "Celtics",
+    "score": "117",
+    "winner": true,
+    "rank": null,
+    "record": "15-8"
+   },
+   "detroit": true,
+   "postseason": false,
+   "note": "NBA Cup - Quarterfinals",
+   "link": "https://www.espn.com/nba/game/_/gameId/401909452/celtics-pistons",
+   "weight": 40,
+   "line": "Tatum and Pritchard lead Celtics past Pistons in NBA Cup quarterfinal, 117-103"
+  },
+  {
+   "id": "401892859",
+   "league": "nhl",
+   "sport": "hockey",
+   "atMs": 1796493600000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "1",
+    "abbr": "BOS",
+    "name": "Bruins",
+    "score": "6",
+    "winner": true,
+    "rank": null,
+    "record": ""
+   },
+   "away": {
+    "id": "5",
+    "abbr": "DET",
+    "name": "Red Wings",
+    "score": "3",
+    "winner": false,
+    "rank": null,
+    "record": ""
+   },
+   "detroit": true,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nhl/game/_/gameId/401892859/red-wings-bruins",
+   "weight": 40,
+   "line": "Morgan Geekie scores 2 as the Bruins beat the Red Wings 6-3"
+  },
+  {
+   "id": "401869545",
+   "league": "college-football",
+   "sport": "football",
+   "atMs": 1796504400000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "61",
+    "abbr": "UGA",
+    "name": "Georgia",
+    "score": "34",
+    "winner": true,
+    "rank": 1,
+    "record": "12-1"
+   },
+   "away": {
+    "id": "251",
+    "abbr": "TEX",
+    "name": "Texas",
+    "score": "17",
+    "winner": false,
+    "rank": 3,
+    "record": "10-3"
+   },
+   "detroit": false,
+   "postseason": false,
+   "note": "SEC Championship",
+   "link": "https://www.espn.com/college-football/game/_/gameId/401869545/texas-georgia",
+   "weight": 10,
+   "line": "No. 1 Georgia beats No. 5 Texas 34-17 to close out SEC title game era with 3rd straight championship"
   },
   {
    "id": "401858318",
    "league": "college-football",
    "sport": "football",
    "atMs": 1796490000000,
-   "state": "in",
-   "detail": "13:55 - 2nd",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "2390",
     "abbr": "MIA",
     "name": "Miami",
-    "score": "7",
+    "score": "31",
     "winner": false,
     "rank": 6,
-    "record": "11-1"
+    "record": "11-2"
    },
    "away": {
     "id": "154",
     "abbr": "WAKE",
     "name": "Wake Forest",
-    "score": "10",
-    "winner": false,
+    "score": "34",
+    "winner": true,
     "rank": 7,
-    "record": "11-1"
+    "record": "12-1"
    },
    "detroit": false,
    "postseason": false,
    "note": "ACC Championship",
-   "link": "",
+   "link": "https://www.espn.com/college-football/game/_/gameId/401858318/wake-forest-miami",
    "weight": 10,
-   "line": ""
+   "line": "Gio Lopez and No. 7 Wake Forest battle back to beat No. 4 Miami 34-31 for ACC title, CFP berth"
   },
   {
    "id": "401909745",
    "league": "mens-college-basketball",
    "sport": "basketball",
    "atMs": 1796490000000,
-   "state": "in",
-   "detail": "0:09 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "2599",
     "abbr": "SJU",
     "name": "St John's",
-    "score": "28",
-    "winner": false,
+    "score": "64",
+    "winner": true,
     "rank": 15,
-    "record": "8-1"
+    "record": "9-1"
    },
    "away": {
     "id": "12",
     "abbr": "ARIZ",
     "name": "Arizona",
-    "score": "30",
+    "score": "62",
     "winner": false,
     "rank": 6,
-    "record": "8-1"
+    "record": "8-2"
    },
    "detroit": false,
    "postseason": false,
    "note": "Hall of Fame Series - New York City",
-   "link": "",
+   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401909745/arizona-st-johns",
    "weight": 10,
-   "line": "L. Liotopoulos 8; T. Yessoufou 5"
+   "line": "Hall's big 2nd second half and clutch free throws lift No. 15 St. John's over No. 6 Arizona 64-62"
   },
   {
-   "id": "401869533",
+   "id": "401869534",
    "league": "college-football",
    "sport": "football",
-   "atMs": 1796432400000,
+   "atMs": 1796518800000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "254",
-    "abbr": "UTAH",
-    "name": "Utah",
-    "score": "34",
+    "id": "84",
+    "abbr": "IU",
+    "name": "Indiana",
+    "score": "31",
     "winner": true,
-    "rank": 2,
-    "record": "13-0"
+    "rank": 11,
+    "record": "11-2"
    },
    "away": {
-    "id": "2641",
-    "abbr": "TTU",
-    "name": "Texas Tech",
-    "score": "33",
+    "id": "26",
+    "abbr": "UCLA",
+    "name": "UCLA",
+    "score": "21",
     "winner": false,
-    "rank": 9,
-    "record": "11-2"
+    "rank": 14,
+    "record": "10-3"
    },
    "detroit": false,
    "postseason": false,
-   "note": "Edward Jones Big 12 Championship",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401869533/texas-tech-utah",
-   "weight": 10,
-   "line": "Utah, Devon Dampier rally for 34-33 win over Texas Tech on TD with 3 seconds left for Big 12 title"
+   "note": "Big Ten Championship",
+   "link": "https://www.espn.com/college-football/game/_/gameId/401869534/ucla-indiana",
+   "weight": 0,
+   "line": "No. 10 Indiana takes playoff spot with 31-21 win over No. 15 UCLA in Big Ten title game"
   }
  ],
  "local": [
