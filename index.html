@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync">
+<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1519,6 +1519,35 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
 .wcjextra{font-size:.78em;color:var(--dim);padding:0 6px 4px}
 .wcjsub{margin:1px 0}
 </style>
+
+<style id="gvclock-css">
+/* +gvclock: Good Vibes daily feature clock. GV only. */
+#gvClock{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#gvClock[hidden],html[data-station="z93"] #gvClock{display:none!important}
+#gvClock .gvf-hd, .gvf-wrap .gvf-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+#gvClock h2, .gvf-wrap h2{margin:0;font-size:1.15em;color:var(--accent);font-weight:900;letter-spacing:-.01em}
+.gvf-sub{font-size:.78em;font-weight:700;color:var(--dim)}
+.gvf-list{display:flex;flex-direction:column;gap:8px}
+.gvf{display:grid;grid-template-columns:minmax(7.2em,auto) 1fr auto;gap:2px 12px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);min-height:52px}
+.gvf-time{font-weight:900;color:var(--accent2);white-space:nowrap;font-size:.95em;line-height:1.25}
+.gvf-main{min-width:0}
+.gvf-title{font-weight:900;line-height:1.25}
+.gvf-who,.gvf-detail{font-size:.82em;color:var(--dim);line-height:1.35;margin-top:1px}
+.gvf-detail a{color:var(--accent2);font-weight:800;overflow-wrap:anywhere}
+.gvf-status{font-weight:900;font-size:.8em;white-space:nowrap;color:var(--accent2);text-align:right;line-height:1.25}
+.gvf.past{opacity:.48}
+.gvf.past .gvf-status{color:var(--dim)}
+.gvf.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.gvf.now .gvf-status{color:var(--accent)}
+.gvf.next{border-color:var(--accent2)}
+.gvf-empty{color:var(--dim);font-weight:700;padding:8px 2px}
+@media (max-width:520px){
+  .gvf{grid-template-columns:1fr auto;gap:2px 8px}
+  .gvf-time{grid-column:1;grid-row:1}
+  .gvf-status{grid-column:2;grid-row:1}
+  .gvf-main{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 <canvas id="xmasSnow" hidden aria-hidden="true"></canvas>
@@ -1606,6 +1635,7 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
   </div>
 </aside>
 <main>
+  <div id="gvClock" hidden></div>
   <div id="status" role="status"></div>
   <section id="view" class="sec"></section>
 </main>
@@ -2156,8 +2186,97 @@ function tick(){
   }
   window.__hsViewSig=nowv;
   try{ if(typeof r1Paint==='function') r1Paint(); }catch(e){}
+  try{ if(typeof renderGvClock==='function') renderGvClock(); }catch(e){}
 }
 setInterval(tick,1000*15);
+
+/* +gvclock: Good Vibes daily feature clock. Times and copy are from wccw.fm only.
+   days: 0=Sun .. 5=Fri. hm is 24h ET. No hm = no countdown; timeLabel is shown as written.
+   untilHm (joke only) retires "Friday morning" after noon — not an on-air time. */
+const GV_FEATURES=[
+  {id:'tune-master', days:[1,2,3,4,5], hm:'07:40', title:'Tune Master / Guess the Tune', detail:'Name it in 5 seconds. Michigan Lottery scratchers.', who:'Charlie D'},
+  {id:'trivia', days:[1,2,3,4,5], hm:'08:30', title:'Morning Trivia', detail:'2 free subs from Jimmy John\'s of Traverse City.', who:'Charlie D'},
+  {id:'joke', days:[5], hm:'', timeLabel:'Friday morning', untilHm:'12:00', title:'Joke of the Week', detail:'Listener joke.', who:'Charlie D', submitUrl:'https://www.wccw.fm/jokearchive', submitMail:'Charlied@wccw.fm'},
+  {id:'myth', days:[0,1,2,3,4,5,6], hm:'13:40', title:'Midday Myth Buster', detail:'Presented by Luhrs Landing (Torch Lake).', who:'', shift:"Dave's shift"},
+  {id:'top5', days:[1,2,3,4,5], hm:'17:00', title:"The Vibe's Top 5", detail:'Chosen by Rich Nadeau.', who:'Rich Nadeau'},
+  {id:'smooth', days:[0], hm:'', timeLabel:'Sunday', title:'Smooth Sailing Sundays', detail:'With Captain Cool. Presented by Knot and Swim To You.', who:'Captain Cool'}
+];
+const GV_FEAT_NOW_MIN=15;
+function gvFeatHmNice(hm){ const [H,M]=String(hm||'00:00').split(':').map(Number); const ap=H>=12?'PM':'AM'; return (H%12||12)+':'+String(M).padStart(2,'0')+' '+ap; }
+function gvFeatCd(mins){ if(!(mins>0)) return ''; if(mins<60) return 'in '+mins+' min'; const h=Math.floor(mins/60), m=mins%60; return m?('in '+h+'h '+m+'m'):('in '+h+'h'); }
+function gvFeatToday(p){ p=p||etParts(); return GV_FEATURES.filter(it=>(it.days||[]).indexOf(p.dow)>=0); }
+function gvFeatState(p){
+  p=p||etParts();
+  const now=typeof hmMin==='function'?hmMin(p.hm):0;
+  const items=gvFeatToday(p).map(it=>Object.assign({},it));
+  for(const it of items){
+    if(it.hm){
+      const start=hmMin(it.hm); const left=start-now;
+      if(now>=start+GV_FEAT_NOW_MIN) it.kind='past';
+      else if(now>=start) it.kind='now';
+      else { it.kind='upcoming'; it.mins=left; }
+    } else if(it.untilHm && now>=hmMin(it.untilHm)) it.kind='past';
+    else it.kind='today';
+  }
+  const nxt=items.find(it=>it.kind==='upcoming'); if(nxt) nxt.kind='next';
+  return items;
+}
+function gvFeatRow(it){
+  const time=it.hm?gvFeatHmNice(it.hm):(it.timeLabel||'');
+  const who=[it.who, it.shift].filter(Boolean).join(' · ');
+  let status='';
+  if(it.kind==='now') status='Up now';
+  else if(it.kind==='next') status=gvFeatCd(it.mins)||'Next';
+  else if(it.kind==='upcoming') status=gvFeatCd(it.mins);
+  else if(it.kind==='past') status='Done';
+  else if(it.kind==='today') status='Today';
+  const det=h('div',{className:'gvf-detail'});
+  if(it.detail) det.append(it.detail);
+  if(it.submitUrl||it.submitMail){
+    if(it.detail) det.append(' ');
+    det.append('Submit at ');
+    if(it.submitUrl){ const a=h('a',{href:it.submitUrl, target:'_blank', rel:'noopener'}, 'wccw.fm/jokearchive'); det.append(a); }
+    if(it.submitUrl&&it.submitMail) det.append(' or ');
+    if(it.submitMail){ det.append(h('a',{href:'mailto:'+it.submitMail}, it.submitMail)); }
+    det.append('.');
+  }
+  const row=h('div',{className:'gvf'+(it.kind?(' '+it.kind):''), 'data-gvf':it.id, 'data-state':it.kind||''},
+    h('div',{className:'gvf-time'}, time),
+    h('div',{className:'gvf-main'},
+      h('div',{className:'gvf-title'}, it.title),
+      who?h('div',{className:'gvf-who'}, who):null,
+      (it.detail||it.submitUrl)?det:null),
+    h('div',{className:'gvf-status'}, status));
+  return row;
+}
+function gvFeatFill(box, opts){
+  if(!box) return;
+  const p=etParts();
+  const items=gvFeatState(p);
+  const day=DAYS[p.dow]||'';
+  box.innerHTML='';
+  const hd=h('div',{className:'gvf-hd'},
+    h('h2',{}, "⏰ Today's Features"),
+    h('div',{className:'gvf-sub'}, day+(p.hm?' · '+gvFeatHmNice(p.hm):'')));
+  box.append(hd);
+  const list=h('div',{className:'gvf-list'});
+  if(!items.length) list.append(h('div',{className:'gvf-empty'}, 'No features listed for '+day+'.'));
+  else items.forEach(it=>list.append(gvFeatRow(it)));
+  box.append(list);
+  if(opts&&opts.wrapClass) box.classList.add(opts.wrapClass);
+}
+function renderGvClock(){
+  const box=document.getElementById('gvClock'); if(!box) return;
+  const on=typeof HS_ST!=='undefined' && HS_ST && HS_ST.id==='gv1075';
+  if(!on){ box.hidden=true; box.innerHTML=''; return; }
+  if(state&&state.tab==='gvclock'){ box.hidden=true; return; }
+  box.hidden=false; gvFeatFill(box);
+}
+function renderGvClockView(view){
+  if(!view) return;
+  view.classList.remove('newsmode');
+  const wrap=h('div',{className:'gvf-wrap'}); gvFeatFill(wrap); view.append(wrap);
+}
 
 /* ---------- font size ---------- */
 let fs = Number(LS.getItem('hs:fs'))||0;
@@ -5638,6 +5757,7 @@ function sectionListBase(){
   if(typeof liveLiners==='function' && liveLiners().length) out.push({key:'liners', v:{title:'Liners', category:'Station', content:'x', virtual:true}});
   if(!hsHides('saveForShow')) out.push({key:'saved', v:{title:'📥 Saved for Show', category:(()=>{ const n=savedList().filter(x=>!x.used).length; return n?n+' to use':'Shares'; })(), content:'x', virtual:true}});
   if(!hsHides('showWrap')) out.push({key:'wrap', v:{title:'🎬 Show Wrap', category:'Recap', content:'x', virtual:true}});
+  if(typeof HS_ST!=='undefined' && HS_ST && HS_ST.id==='gv1075') out.unshift({key:'gvclock', v:{title:"⏰ Today's Features", category:'Daily bits', content:'x', virtual:true}});   /* +gvclock */
   return out;
 }
 function renderTabs(){
@@ -6209,10 +6329,11 @@ function refreshNewsView(){
 }
 function goNews(col){ state.tab='news'; LS.setItem('hs:tab','news'); newsCol=col; LS.setItem('hs:newsCol',col); renderTabs(); renderView();
   const v=$('#view'); if(v) window.scrollTo({top:Math.max(0, v.getBoundingClientRect().top+scrollY-(typeof stickyH==='function'?stickyH():0)-8), behavior:'smooth'}); }
-function renderView(){ renderViewCore(); try{ hsOneOnAir(document.getElementById('view')||document); }catch(e){}   /* v59p-oneonair */ try{ b59Post($('#view')); document.querySelectorAll('.ncol').forEach(c=>c.classList.toggle('active', c.id==='ncol-'+newsCol)); }catch(e){ console.warn('b59 post', e); } try{ if(typeof renderAjNotes==='function') renderAjNotes(); if(typeof ajNotePaint==='function') ajNotePaint($('#view')); }catch(e){} try{ if(typeof renderWeekCal==='function') renderWeekCal(); }catch(e){} }
+function renderView(){ renderViewCore(); try{ hsOneOnAir(document.getElementById('view')||document); }catch(e){}   /* v59p-oneonair */ try{ b59Post($('#view')); document.querySelectorAll('.ncol').forEach(c=>c.classList.toggle('active', c.id==='ncol-'+newsCol)); }catch(e){ console.warn('b59 post', e); } try{ if(typeof renderAjNotes==='function') renderAjNotes(); if(typeof ajNotePaint==='function') ajNotePaint($('#view')); }catch(e){} try{ if(typeof renderWeekCal==='function') renderWeekCal(); }catch(e){} try{ if(typeof renderGvClock==='function') renderGvClock(); }catch(e){} }
 function renderViewCore(){
   if(typeof calTabAlias==='function' && state && state.tab) state.tab=calTabAlias(state.tab);   /* v59p-calidedupe */
   const view=$('#view'); view.innerHTML=''; view.classList.toggle('newsmode', state.tab==='news');
+  if(state.tab==='gvclock'){ renderGvClockView(view); return; }   /* +gvclock */
   if(state.tab==='news'){ const fbb=fbBanner(); if(fbb) view.append(fbb); try{ const ms=r1MissingStrip(); if(ms) view.append(ms); }catch(e){} renderNewsView(view); return; }
   if(!state.sheet){
     const p=document.createElement('p'); p.className='hint';
@@ -10717,7 +10838,7 @@ if(typeof renderJonasQual==='function') renderJonasQual=hsGuardRender(renderJona
 setTimeout(hsDraftScan, 1800); setTimeout(hsDraftScan, 6000);
 
 window.__hsTest = { spSettings:()=>((typeof spOv!=='undefined'&&spOv&&spOv.settings)||{}), setSpSetting:(k,v)=>{ spOv=spOv||{items:{},settings:{}}; spOv.settings=spOv.settings||{}; if(v==null) delete spOv.settings[k]; else spOv.settings[k]=v; try{ LS.setItem('hs:spLocal', JSON.stringify(spOv)); }catch(e){} }, wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), gvWinAdd, syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songDaySeed, songShuffle, songRotateList, songWeighted, songWantOut, songInSeason, songLibBadge, songCaliRec, songMarkShown, songSeenToday, songRecent:()=>songRecent, songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqPool, jqOpenPicker, closeJonasPicker, renderJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, ajNoteAdd, ajNotesToday, ajNoteText, renderAjNotes, ajNotePaint, ajNoteIsAj, hsAjNotes:()=>hsAjNotes, b59Lock, b59Unlock, fmtTime, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
-if(window.__hsTest) Object.assign(window.__hsTest, {HS_ST, HS_STATIONS, hsHides, syncReq, syncNow, hsNsLS, hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
+if(window.__hsTest) Object.assign(window.__hsTest, {HS_ST, HS_STATIONS, hsHides, syncReq, syncNow, hsNsLS, hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn, GV_FEATURES, gvFeatToday, gvFeatState, renderGvClock, renderGvClockView});
 
 /* ================= +xmas: light seasonal theme (Dec 1–Jan 1 ET). Canvas snow is pointer-events none, behind modals, paused when hidden, off under reduced motion. Pref in hs:xmas; default on in season. ================= */
 var XMAS_KEY='hs:xmas';
