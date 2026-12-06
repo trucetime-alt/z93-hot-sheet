@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker">
+<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -4592,7 +4592,8 @@ function weekCalStationItems(){   /* v59p-weekcal: Secret Santa announcements + 
   const danceActive=!dance || dance.active!==false;
   const danceKill=(dance && dance.kill && dance.kill!=='TFN' && /^\d{4}-\d{2}-\d{2}$/.test(String(dance.kill)))?String(dance.kill):'';
   if(danceActive){
-    const note=(dance&&dance.text)||'Z93, Good Vibes 107.5, and KLT. North Bar and The Pub, downtown Traverse City. One cover gets you into both. DJ Vi does 90s at The Pub; AJ does Y2K Till Today at North Bar. Saturday night, downtown TC.';
+    const raw=(dance&&dance.text)||'Z93, Good Vibes 107.5, and KLT. North Bar and The Pub, downtown Traverse City. One cover gets you into both. DJ Vi does 90s at The Pub; AJ does Y2K Till Today at North Bar. Saturday night, downtown TC.';
+    const note=(typeof readable==='function')?readable(raw):raw;
     for(const d of days){
       if(weekCalDowOf(d)!==6) continue;
       if(danceKill && d>danceKill) continue;
@@ -7589,7 +7590,7 @@ function inlineClipBtn(c){
 
 /* ================= station read sheet: once-per-shift reads + liners (station-reads.json + local overlay, synced) ================= */
 /* v59j: 90s, 2K & Today Dance Party is a once-per-shift station read (st-dance-party), same strip and checkoff as Teacher of the Month, every host. Promo Read card on the daily sheet is unchanged. */
-/* v59k: Secret Santa (st-secret-santa, kill 2026-12-10) and Kurtz playlist (st-kurtz-playlist, kill 2026-12-31) are once-per-shift station reads for every host. Dance Party stays kill TFN. */
+/* v59k +reads1204: Secret Santa (st-secret-santa, kill 2026-12-10), Kurtz playlist (st-kurtz-playlist, kill 2026-12-31), Dance Party (st-dance-party, kill 2026-12-31), and Precision furnace makeover (st-precision-furnace, kill 2026-12-31) are once-per-shift station reads for every host. */
 /* v59l: daily ad/sponsor/promo reads never appear as Show Wrap items; one compact “Sponsored by:” line of unique sponsor names instead. Giveaways still list in the wrap as before. Jonas qualifier names, phones, locks and labels sync across devices (jn:/jnd:/jns: keys). Other giveaway winners (hs:gvWins) stay on this device; Jonas winners sync as jnw: keys. */
 /* v59m: station/promo reads (Dance Party, Secret Santa, Kurtz Car Stereo, Teacher of the Month, and any other promo- key or category-Promo card) stay in #readStrip only — never as swipe-slider tabs. GTA Watch is also out of the slider. Filter is by key/id/category/title at render, so a later curate JSON cannot put them back.
    Got it grays a headline and sinks it to the bottom of its list (reversible, never deleted, never added to the Show Wrap). Only On Air adds a wrap row, once, deduped by item id. Daily ad/sponsor reads stay out of the wrap body; one “Sponsored by:” line sits at the top.
@@ -7616,7 +7617,7 @@ function liveLiners(){ return allLiners().filter(l=>l.active!==false && killLive
 function stAsSp(id){ const r=allStReads().find(x=>x.id===id); if(!r) return null;
   return {id:r.id, name:r.name, short:r.short||r.name, icon:r.icon||'📻', read:r.text||'', station:true, freq:(r.freq==='day'?'day':'shift')}; }
 // readable type for ALL-CAPS station copy: original text kept, shown in sentence case with names restored
-const ST_CAPS=['Secret Santa','Christmas','Z93 Hits dot com','Z93hits.com','@Z93hits','Z93','AJ','TC','KAIR','Kurtz Car Stereo','Teacher of the Month','Kalkaska Festival of Trees','Kalkaska','Festival of Trees','Patriot Farms','Traverse City','Garfield','Highland','Facebook','Morning Rush','Courtney Rehmer','Courtney','Jimmy John\u2019s',"Jimmy John's",'Rihanna','Project Feed the Kids','Cali\u2019s Tea Party',"Cali's Tea Party",'Cali','Weekend Watchlist','This Day, Back in the Day','Random Fact of the Day','Off the Charts','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','November','December','October','90s','AM','PM','I','I\u2019m',"I'm"];
+const ST_CAPS=['Secret Santa','Christmas','Z93 Hits dot com','Z93hits.com','@Z93hits','Z93','AJ','TC','KAIR','Kurtz Car Stereo','Teacher of the Month','Kalkaska Festival of Trees','Kalkaska','Festival of Trees','Patriot Farms','Traverse City','Garfield','Highland','Facebook','Morning Rush','Courtney Rehmer','Courtney','Jimmy John\u2019s',"Jimmy John's",'Rihanna','Project Feed the Kids','Cali\u2019s Tea Party',"Cali's Tea Party",'Cali','Weekend Watchlist','This Day, Back in the Day','Random Fact of the Day','Off the Charts','Precision Plumbing and Heating Furnace Makeover','Precision Plumbing and Heating','Trane Comfort System','Precision TC dot com','The Pub','North Bar','2K','2000s','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','November','December','October','90s','AM','PM','I','I\u2019m',"I'm"];
 function readable(t){ t=String(t||''); const L=t.replace(/[^A-Za-z]/g,''); if(!L || L.replace(/[^A-Z]/g,'').length/L.length<0.7) return t;
   let o=t.toLowerCase().replace(/(^|[.!?]\s+|[—–]\s*|…\s*|\?\s*)([a-z])/g,(a,b,c)=>b+c.toUpperCase());
   for(const w of [...ST_CAPS].sort((a,b)=>b.length-a.length)){ const re=new RegExp('(^|[^A-Za-z0-9@])('+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-z])','gi'); o=o.replace(re,(a,b)=>b+w); }
@@ -8324,7 +8325,7 @@ function wrapIsGiveawayRead(key){ if(!/^rd:/.test(key||'')) return false; const 
 function wrapIsDailyAd(key){ return /^rd:/.test(key||'') && !wrapIsGiveawayRead(key); }
 function wrapSponsorName(sp){ if(sp && sp.wrapName) return String(sp.wrapName).trim(); const n=String((sp&&(sp.name||sp.short))||'').trim(); const m=n.match(/^(.*?)\s*\(([^)]+)\)\s*$/); if(m && m[2].length>4 && m[2].split(/\s+/).length>=2) return m[2].trim(); return n; }
 function wrapSponsorNames(){ const names=[], seen=new Set(); const add=n=>{ n=String(n||'').trim(); if(!n) return; const k=n.toLowerCase(); if(seen.has(k)) return; seen.add(k); names.push(n); };
-  const promo=new Set(['st-teacher-of-month','st-dance-party','st-secret-santa']);
+  const promo=new Set(['st-teacher-of-month','st-dance-party','st-secret-santa','st-precision-furnace']);
   if(typeof activeSponsors==='function') for(const sp of activeSponsors()) add(wrapSponsorName(sp));
   if(typeof liveStationReads==='function') for(const r of liveStationReads()){ if(promo.has(r.id)) continue; add(wrapSponsorName(typeof stAsSp==='function'?(stAsSp(r.id)||r):r)); }
   return names; }
