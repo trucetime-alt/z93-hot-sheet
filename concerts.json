@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-06T11:56:08-05:00",
+ "updated": "2026-12-06T13:03:22-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 490,
  "sources": {
@@ -67,7 +67,7 @@
    },
    "Northern Express live music": {
     "status": "ok",
-    "count": 72
+    "count": 70
    },
    "Soaring Eagle": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 121
+   "count": 122
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 114
+   "count": 115
   }
  },
  "shows": [
@@ -240,7 +240,7 @@
    "window": "soon",
    "onSale": "",
    "presale": [],
-   "url": "https://www.northernexpress.com/calendar/live-music-at-french-valley-chris-smith/",
+   "url": "https://www.northernexpress.com/calendar/chris-smith-314/",
    "source": "northern-express",
    "priority": 20.0,
    "why": "local live music",
@@ -1787,33 +1787,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-luke-woltanski-2026-12-06-st-ambrose-ce",
-   "artist": "Luke Woltanski",
-   "title": "Luke Woltanski",
-   "matched": [],
-   "inRotation": false,
-   "venue": "St. Ambrose Cellars",
-   "city": "Beulah",
-   "region": "Northern Michigan",
-   "date": "2026-12-06",
-   "time": "13:00",
-   "daysOut": 0,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/luke-woltanski-218/",
-   "source": "northern-express",
-   "priority": 5.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-11-30T13:01:27-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
    "id": "cw-live-celtic-music-2026-12-07-nocturnal-bloo",
    "artist": "Live Celtic Music",
    "title": "Live Celtic Music",
@@ -3107,11 +3080,11 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 1.9,
+   "ageDays": 2.0,
    "pub": "2026-12-04",
    "old": false,
    "alsoCovered": 5
   }
  ],
- "tookSec": 35.1
+ "tookSec": 37.2
 }
