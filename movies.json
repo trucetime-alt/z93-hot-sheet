@@ -139,7 +139,7 @@
    "days": 5
   }
  ],
- "stale": false,
+ "stale": true,
  "top10": [
   {
    "rank": 1,
@@ -275,5 +275,8 @@
    "totalGross": "$6,203,163",
    "days": 24
   }
- ]
+ ],
+ "expectedWeekend": "2026-12-04",
+ "lastCheck": "2026-12-06",
+ "staleNote": "Newest chart we have is November 27–29, 2026; the 2026-12-04 weekend chart was not available yet."
 }
