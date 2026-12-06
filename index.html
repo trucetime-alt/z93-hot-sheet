@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways">
+<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1443,6 +1443,24 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .sqmore{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .sqmore>summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
 .r1card.remixed{border-color:#8cbcff}
+
+/* +xmas: seasonal decorations. No external assets. Snow canvas is pointer-events:none and below modals (z-index 40; modals 70, drawer 65, picker 120). */
+#xmasSnow{position:fixed;inset:0;z-index:40;width:100%;height:100%;pointer-events:none;display:none}
+body.xmas-snow #xmasSnow{display:block}
+#xmasLights{display:none;position:absolute;left:0;right:0;top:max(0px,env(safe-area-inset-top,0px));height:8px;pointer-events:none;z-index:3;overflow:hidden;background:linear-gradient(to bottom, transparent 3px, rgba(200,180,80,.28) 3.5px, transparent 4.5px)}
+body.xmas #xmasLights{display:block}
+#xmasLights::before,#xmasLights::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background-image:radial-gradient(circle closest-side,#e74c3c 2px,transparent 2.3px),radial-gradient(circle closest-side,#2ecc71 2px,transparent 2.3px),radial-gradient(circle closest-side,#ffd24d 2px,transparent 2.3px);background-size:36px 8px;background-repeat:repeat-x;background-position:3px 3px,15px 3px,27px 3px;opacity:.7;animation:xmasTwinkle 2.6s ease-in-out infinite}
+#xmasLights::after{background-position:9px 3px,21px 3px,33px 3px;animation-delay:-1.3s;opacity:.45}
+@keyframes xmasTwinkle{0%,100%{opacity:.4}50%{opacity:1}}
+#xmasWreath{display:none;flex:0 0 auto;width:28px;height:28px;margin-left:2px}
+body.xmas #xmasWreath{display:block}
+body.xmas #weekCal>summary::before{content:"🎄 ";}
+body.xmas #view h2:first-of-type::before,body.xmas .sec>h2:first-of-type::before{content:"🎄 ";}
+body.xmas #tabs button[aria-selected="true"]{box-shadow:inset 0 3px 0 0 #c4121b, inset 3px 0 0 0 #f5f5f5, inset 0 -3px 0 0 #c4121b; color:#111}
+body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;pointer-events:none;background:repeating-linear-gradient(-45deg,#c4121b 0 4px,#f7f7f7 4px 8px);border-radius:1px 0 0 1px}
+@media (prefers-reduced-motion:reduce){
+  #xmasLights::before,#xmasLights::after{animation:none;opacity:.8}
+}
 </style>
 <style id="evRebuild-css">
 /* evRebuild: Events timeline (events-feed.json) */
@@ -1503,6 +1521,7 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
+<canvas id="xmasSnow" hidden aria-hidden="true"></canvas>
 <button id="swBanner" type="button">Update available — tap to reload</button>
 <div id="ajUpBack"><div id="ajUp" role="alertdialog" aria-modal="true" aria-labelledby="ajUpTitle" aria-describedby="ajUpWhy">
 <h2 id="ajUpTitle">AJ's doing an update.</h2>
@@ -1511,10 +1530,11 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 </div></div>
 <div id="spBanner" role="alert"><span class="t" id="spBannerText"></span><button id="spBannerBtn">Read it</button><button id="spBannerX" class="alertx" type="button" aria-label="Clear alert" title="Clear" onclick="this.parentNode.classList.remove('on')">✕</button></div>
 <header id="top">
+  <div id="xmasLights" hidden aria-hidden="true"></div>
   <div id="readStrip" hidden></div>
   <div id="topFold"><div id="topFoldIn">
   <div class="row">
-    <div class="brand"><img class="blogo" src="z93-logo.png" alt="Z93" width="166" height="72" decoding="async"><span class="bx">HOT<br class="bbr"> SHEET</span></div>
+    <div class="brand"><img class="blogo" src="z93-logo.png" alt="Z93" width="166" height="72" decoding="async"><span class="bx">HOT<br class="bbr"> SHEET</span><svg id="xmasWreath" hidden viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="18" r="10.2" fill="none" stroke="#1b6b32" stroke-width="5.2"/><circle cx="16" cy="18" r="10.2" fill="none" stroke="#2f9a4a" stroke-width="2.2" stroke-dasharray="3.2 3.6" stroke-linecap="round"/><circle cx="16" cy="8.2" r="1.35" fill="#c4121b"/><circle cx="23.6" cy="13.2" r="1.2" fill="#c4121b"/><circle cx="22.6" cy="23.4" r="1.2" fill="#c4121b"/><circle cx="9.4" cy="23.4" r="1.2" fill="#c4121b"/><circle cx="8.4" cy="13.2" r="1.2" fill="#c4121b"/><path d="M16 3.2c-2.2 1.8-4.8 1.2-6.2-.1 1.8 2.6 4.4 3.1 6.2 1.6 1.8 1.5 4.4 1 6.2-1.6-1.4 1.3-4 .2-6.2.1z" fill="#c4121b"/><circle cx="16" cy="5.4" r="1.15" fill="#e8c44a"/></svg></div>
     <div id="daysRow"><span id="dowLabel"></span><div id="guestChips"></div><div id="dayChips"></div></div>
     <div id="clock">--:--</div>
   </div>
@@ -1567,6 +1587,7 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
     <div class="dgroup"><div class="dlab">Display</div>
       <div class="drow stepper" role="group" aria-label="Text size"><span class="ic" aria-hidden="true">🔠</span><span class="tx">Text size</span><button id="fontDown" type="button" aria-label="Smaller text">A−</button><output id="fsVal" aria-live="polite">20</output><button id="fontUp" type="button" aria-label="Bigger text">A+</button></div>
       <button class="drow act" id="flyRow" type="button" role="switch" aria-checked="false"><span class="ic" aria-hidden="true">⤒</span><span class="tx">Full-screen sections<small>Fly away the top block</small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="drow act" id="xmasBtn" type="button" role="switch" aria-checked="false"><span class="ic" aria-hidden="true">❄️</span><span class="tx">Snow & decorations<small>On by default Dec 1–Jan 1</small></span><span class="sw" aria-hidden="true"></span></button>
     </div>
     <div class="dgroup"><div class="dlab">Station</div>
       <button class="drow act" id="logoutBtn" type="button"><span class="ic" aria-hidden="true">🚪</span><span class="tx">Log out / switch user<small>Take this computer off AJ's sheet</small></span></button>
@@ -10643,7 +10664,38 @@ setTimeout(hsDraftScan, 1800); setTimeout(hsDraftScan, 6000);
 
 window.__hsTest = { wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), gvWinAdd, syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songDaySeed, songShuffle, songRotateList, songWeighted, songWantOut, songInSeason, songLibBadge, songCaliRec, songMarkShown, songSeenToday, songRecent:()=>songRecent, songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqPool, jqOpenPicker, closeJonasPicker, renderJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, ajNoteAdd, ajNotesToday, ajNoteText, renderAjNotes, ajNotePaint, ajNoteIsAj, hsAjNotes:()=>hsAjNotes, b59Lock, b59Unlock, fmtTime, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
 if(window.__hsTest) Object.assign(window.__hsTest, {HS_ST, HS_STATIONS, hsHides, syncReq, syncNow, hsNsLS, hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn});
-if(window.__hsTest) Object.assign(window.__hsTest, {openEasyGives, closeEasyGives, egLoad, egSave, egPool, egLockWinner, egUnlockWinner, egUpsert, egMine, egIsArchived, hsOpenPicker, jqWins, jqLockWinner, jqUnlockWinner, jqOpenPicker, jqWinnerPool, jqNextWinSlot, gdOpenPicker, gdLockWinner, gdUnlockWinner, gdEligible, gdLoad, openGavin, renderGavin, renderEasyGives, renderJonasQual, allGiveaways, gvLive, gvDailyDue, openGvEditor});
+
+/* ================= +xmas: light seasonal theme (Dec 1–Jan 1 ET). Canvas snow is pointer-events none, behind modals, paused when hidden, off under reduced motion. Pref in hs:xmas; default on in season. ================= */
+var XMAS_KEY='hs:xmas';
+var xmasRaf=0, xmasFlakes=[], xmasCv=null, xmasCtx=null;
+function xmasSeason(p){ p=p||((typeof etParts==='function'&&etParts())||{}); const md=String(p.date||'').slice(5); return md>='12-01' || md==='01-01'; }
+function xmasPref(){ var v=null; try{ v=LS.getItem(XMAS_KEY); }catch(e){} if(v==='on'||v==='1') return true; if(v==='off'||v==='0') return false; return xmasSeason(); }
+function xmasMotionOff(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function xmasSetPref(on){ try{ LS.setItem(XMAS_KEY, on?'on':'off'); }catch(e){} xmasApply(); }
+function xmasSize(){ if(!xmasCv) return; const dpr=Math.min(window.devicePixelRatio||1, 2); const w=window.innerWidth, h=window.innerHeight; xmasCv.width=Math.max(1,Math.round(w*dpr)); xmasCv.height=Math.max(1,Math.round(h*dpr)); xmasCv.style.width=w+'px'; xmasCv.style.height=h+'px'; xmasCtx=xmasCv.getContext('2d',{alpha:true}); if(xmasCtx) xmasCtx.setTransform(dpr,0,0,dpr,0,0); }
+function xmasSeed(){ const w=window.innerWidth||320, h=window.innerHeight||640; const n=Math.max(18, Math.min(36, Math.round(w/28))); xmasFlakes=[]; for(let i=0;i<n;i++){ xmasFlakes.push({x:Math.random()*w, y:Math.random()*h, r:1.1+Math.random()*2.2, vy:.28+Math.random()*.55, vx:(Math.random()-.5)*.35, a:.35+Math.random()*.4, ph:Math.random()*Math.PI*2}); } }
+function xmasTick(){ xmasRaf=0; if(!xmasCtx || document.hidden || !document.body.classList.contains('xmas-snow')) return;
+  const w=window.innerWidth, h=window.innerHeight; xmasCtx.clearRect(0,0,w,h);
+  xmasCtx.fillStyle='#fff';
+  for(const f of xmasFlakes){ f.ph+=0.02; f.x+=f.vx+Math.sin(f.ph)*0.18; f.y+=f.vy; if(f.y-f.r>h){ f.y=-4; f.x=Math.random()*w; } if(f.x< -4) f.x=w+4; else if(f.x>w+4) f.x=-4;
+    xmasCtx.globalAlpha=f.a; xmasCtx.beginPath(); xmasCtx.arc(f.x,f.y,f.r,0,Math.PI*2); xmasCtx.fill(); }
+  xmasCtx.globalAlpha=1; xmasRaf=requestAnimationFrame(xmasTick); }
+function xmasSnowStart(){ const cv=document.getElementById('xmasSnow'); if(!cv || xmasMotionOff()) return; xmasCv=cv; xmasSize(); if(!xmasFlakes.length) xmasSeed(); document.body.classList.add('xmas-snow'); cv.hidden=false; if(document.hidden) return; if(!xmasRaf) xmasRaf=requestAnimationFrame(xmasTick); }
+function xmasSnowStop(){ document.body.classList.remove('xmas-snow'); if(xmasRaf){ cancelAnimationFrame(xmasRaf); xmasRaf=0; } if(xmasCv&&xmasCtx){ const w=window.innerWidth,h=window.innerHeight; xmasCtx.clearRect(0,0,w,h); } const cv=document.getElementById('xmasSnow'); if(cv) cv.hidden=true; }
+function xmasApply(){ const on=xmasPref(); document.body.classList.toggle('xmas', on);
+  const btn=document.getElementById('xmasBtn'); if(btn) btn.setAttribute('aria-checked', String(on));
+  const lights=document.getElementById('xmasLights'), wreath=document.getElementById('xmasWreath');
+  if(lights) lights.hidden=!on; if(wreath) wreath.hidden=!on;
+  if(on && !xmasMotionOff()) xmasSnowStart(); else xmasSnowStop(); }
+(function bindXmas(){ const btn=document.getElementById('xmasBtn');
+  if(btn) btn.addEventListener('click',()=>{ const next=!xmasPref(); xmasSetPref(next); if(typeof tapHaptic==='function') tapHaptic(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(xmasRaf){ cancelAnimationFrame(xmasRaf); xmasRaf=0; } } else if(xmasPref() && !xmasMotionOff()) xmasSnowStart(); });
+  addEventListener('resize',()=>{ if(!document.body.classList.contains('xmas-snow')) return; xmasSize(); xmasSeed(); });
+  try{ const mq=matchMedia('(prefers-reduced-motion: reduce)'); if(mq && mq.addEventListener) mq.addEventListener('change', xmasApply); else if(mq && mq.addListener) mq.addListener(xmasApply); }catch(e){}
+  xmasApply();
+})();
+
+if(window.__hsTest) Object.assign(window.__hsTest, {openEasyGives, closeEasyGives, egLoad, egSave, egPool, egLockWinner, egUnlockWinner, egUpsert, egMine, egIsArchived, hsOpenPicker, jqWins, jqLockWinner, jqUnlockWinner, jqOpenPicker, jqWinnerPool, jqNextWinSlot, gdOpenPicker, gdLockWinner, gdUnlockWinner, gdEligible, gdLoad, openGavin, renderGavin, renderEasyGives, renderJonasQual, allGiveaways, gvLive, gvDailyDue, openGvEditor, xmasPref, xmasApply, xmasSeason, xmasSetPref, xmasMotionOff});
 })();
 </script>
 </body>
