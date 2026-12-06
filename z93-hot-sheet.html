@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock">
+<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -427,6 +427,10 @@ details.natfold[open] summary{color:var(--text)}
 .modal .chk input{width:28px;height:28px;accent-color:#2ecc71}
 .modal .danger{background:#3a1410;border-color:var(--warn)}
 .modal .log{font-size:.8em;color:var(--dim);max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px;white-space:pre-wrap}
+.modal input[type=file]{width:100%;min-height:48px;padding:10px;background:#0d1115;color:var(--text);border:1px dashed var(--line2,#555);border-radius:10px;font-size:.95em}   /* +promoinbox */
+#promoMsg{margin-top:12px;font-weight:800;line-height:1.35;border-radius:10px;padding:10px 12px}
+#promoMsg.ok{background:#0e2a17;border:1px solid #2ecc71;color:#bff5d0}
+#promoMsg.bad{background:#3a1410;border:1px solid var(--warn,#e5533d);color:#ffd2cb}
 .modal .readcopy{font-size:1.35em;font-weight:900;line-height:1.35;margin:8px 0 14px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:#fff;color:#000;font-weight:900;border-radius:14px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:10px;box-shadow:0 6px 30px rgba(0,0,0,.6);max-width:94vw}
 #toast.on{display:flex}
@@ -1621,6 +1625,8 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
     <div class="dgroup"><div class="dlab">Station</div>
       <button class="drow act" id="logoutBtn" type="button"><span class="ic" aria-hidden="true">🚪</span><span class="tx">Log out / switch user<small>Take this computer off AJ's sheet</small></span></button>
       <button class="drow act" id="stSwitchBtn" type="button" style="display:none"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go back to the Z93 Hot Sheet</small></span></button>
+      <button class="drow act z93only" id="stSwitchGv" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go to the Good Vibes 107.5 Hot Sheet</small></span></button>   <!-- +promoinbox -->
+      <button class="drow act" id="promoBtn" type="button"><span class="ic" aria-hidden="true">📎</span><span class="tx">Send a promo<small>Upload a JPG, PNG, PDF or TXT for us to review</small></span></button>   <!-- +promoinbox -->
       <button class="drow act" id="spEditBtn" type="button"><span class="ic" aria-hidden="true">⚙</span><span class="tx">Sponsors<small>Reads, triggers, deadline</small></span></button>
       <button class="drow act" id="cdEditBtn" type="button"><span class="ic" aria-hidden="true">⏱</span><span class="tx">Countdowns<small>GTA 6 and more</small></span></button>
       <button class="drow act" id="stEditBtn" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Station reads<small>Once-per-shift reads, liners, kill dates</small></span></button>
@@ -1686,6 +1692,7 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
 <div id="scoresModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="scoresTitle"><div class="box"><h3 id="scoresTitle">🏆 Scores</h3><div class="nmeta" id="scoresMeta"></div><div id="scoresList"></div><div class="rowb"><button id="scoresRefresh" type="button">⟳ Refresh</button></div></div></div>
 <div id="daysModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="daysTitle"><div class="box"><h3 id="daysTitle">📅 Days</h3><div class="dbtabs" role="tablist"><button id="daysTabToday" type="button" role="tab" aria-selected="true">Today</button><button id="daysTabTomorrow" type="button" role="tab" aria-selected="false">Tomorrow</button></div><div class="nmeta" id="daysMeta"></div><div id="daysList"></div><div id="daysHist"></div></div></div>
 <div id="saveModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="saveTitle"><div class="box"><h3 id="saveTitle">📥 Save for show</h3><div id="saveBody"></div></div></div>
+<div id="promoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="promoTitle"><div class="box" data-no-draft><h3 id="promoTitle">📎 Send a promo</h3><div id="promoBody"></div></div></div>   <!-- +promoinbox -->
 <div id="syncModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="syncTitle"><div class="box"><h3 id="syncTitle">🔄 Sync devices</h3><div id="syncBody"></div></div></div>
 <div id="r1Modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="r1ModalTitle"><div class="box"><button type="button" class="xclose" id="r1ModalClose" aria-label="Close">✕</button><h3 id="r1ModalTitle"></h3><div id="r1ModalBody"></div></div></div>
 <datalist id="r1SongList"></datalist>
@@ -7550,6 +7557,46 @@ function hsLogOut(){ if(!confirm('Log this computer out of AJ\'s sheet?')) retur
 }   /* v59r-logout */
 { const lb=$('#logoutBtn'); if(lb) lb.addEventListener('click',()=>{ closeDrawer(false,true); hsLogOut(); }); }
 $('#syncModal').addEventListener('click',e=>{ if(e.target.id==='syncModal') $('#syncModal').classList.remove('on'); });
+/* +promoinbox: staff send a promo file (jpg/png/pdf/txt) to the station inbox for review. Goes straight to the Worker whatever the device's sync setting is. Nothing shows in the app until the station puts it there. */
+const HS_INBOX_URL=HS_CF_API+'/inbox', HS_INBOX_MAX=10*1024*1024;
+function openPromo(){ const b=$('#promoBody'); b.innerHTML='';
+  const stId=HS_ST.id, stLabel=stId==='gv1075'?'Good Vibes 107.5':'Z93';
+  const file=h('input',{type:'file', id:'promoFile', accept:'.jpg,.jpeg,.png,.pdf,.txt,image/jpeg,image/png,application/pdf,text/plain', 'aria-label':'Promo file'});
+  let saved=''; try{ saved=LS.getItem('hs:promoName')||''; }catch(e){}
+  const nm=h('input',{type:'text', id:'promoName', placeholder:'Your name', 'aria-label':'Your name', maxLength:60, autocomplete:'name', value:saved});
+  const note=h('textarea',{id:'promoNote', rows:3, maxLength:300, placeholder:'What is it? Dates, who it\'s for… (optional)', 'aria-label':'Note (optional)'});
+  const msg=h('div',{id:'promoMsg', role:'status', hidden:true});
+  const say=(t,ok)=>{ msg.hidden=false; msg.className=ok?'ok':'bad'; msg.textContent=t; };
+  const send=h('button',{type:'button', style:'background:#2ecc71;color:#06210f;border-color:#2ecc71'}, '📤 Send');
+  const close=h('button',{type:'button', on:{click:()=>$('#promoModal').classList.remove('on')}}, 'Close');
+  send.onclick=async()=>{
+    const f=file.files&&file.files[0], who=nm.value.trim();
+    if(!f){ say('Pick a file first.'); return; }
+    if(!/\.(jpe?g|png|webp|pdf|txt)$/i.test(f.name)){ say(/\.hei[cf]$/i.test(f.name)?'That photo format isn\'t supported. Send it as a JPG or PNG.':'Only JPG, PNG, PDF or TXT files.'); return; }
+    if(f.size>HS_INBOX_MAX){ say('That file is too big (10 MB max).'); return; }
+    if(!who){ say('Add your name so we know who sent it.'); nm.focus(); return; }
+    try{ LS.setItem('hs:promoName',who); }catch(e){}
+    const fd=new FormData(); fd.append('file',f,f.name); fd.append('name',who); fd.append('station',stId); fd.append('note',note.value.trim());
+    send.disabled=true; send.textContent='Sending…'; msg.hidden=true;
+    const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),90000);
+    try{
+      const r=await fetch(HS_INBOX_URL,{method:'POST', body:fd, signal:ctl.signal});
+      let j={}; try{ j=await r.json(); }catch(e){}
+      if(r.ok && j.ok){ say('Sent for review. It won\'t show in the app until it\'s approved.', true); file.value=''; note.value=''; }
+      else say(j.error || 'That didn\'t go through. Try again in a minute.');
+    }catch(e){ say('Couldn\'t send. Check your connection and try again.'); }
+    finally{ clearTimeout(tm); send.disabled=false; send.textContent='📤 Send'; }
+  };
+  b.append(h('p',{className:'hint'}, 'Got a new promo, flyer or read? Send it here and we\'ll look at it before anything goes in the app. JPG, PNG, PDF or TXT, up to 10 MB.'),
+    h('label',{},'Station'), h('div',{className:'hint', id:'promoStation', style:'font-weight:900;color:var(--text)'}, stLabel),
+    h('label',{for:'promoFile'},'File'), file, h('label',{for:'promoName'},'Your name'), nm, h('label',{for:'promoNote'},'Note (optional)'), note,
+    h('div',{className:'rowb'}, send, close), msg);
+  $('#promoModal').classList.add('on'); }
+{ const pb=$('#promoBtn'); if(pb) pb.addEventListener('click',()=>{ closeDrawer(false,true); openPromo(); }); }
+{ const pm=$('#promoModal'); pm.addEventListener('click',e=>{ if(e.target.id==='promoModal') pm.classList.remove('on'); });
+  const x=h('button',{className:'xclose', type:'button', 'aria-label':'Close', on:{click:()=>pm.classList.remove('on')}}, '✕'); pm.querySelector('.box').prepend(x);
+  addEventListener('keydown',e=>{ if(e.key==='Escape') pm.classList.remove('on'); }); }
+{ const sg=$('#stSwitchGv'); if(sg) sg.addEventListener('click',()=>{ if(!confirm('Switch to the Good Vibes Hot Sheet? Come back any time from ☰ Menu → Switch station.')) return; try{ HS_REAL_LS.setItem(HS_STATION_LSKEY,'gv1075'); }catch(e){} location.href=location.pathname+'?station=gv1075'; }); }
 addEventListener('online', ()=>syncNow()); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncNow(); });
 setInterval(()=>{ if(!document.hidden) syncNow(); }, 60000);
 function hsJoinFirstRun(){ if(syncCfg && LS.getItem('hs:joinPending')==='1'){ syncFirstRun(false); try{ LS.removeItem('hs:joinPending'); }catch(e){} } }   // joined by link: this device's existing data counts as old, the station copy wins ties
