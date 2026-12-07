@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-07T09:07:28-05:00",
+ "updated": "2026-12-07T13:00:26-05:00",
  "today": "2026-12-07",
  "horizonDays": 60,
  "horizonEnd": "2027-02-04",
@@ -22,7 +22,7 @@
    "glca": 6,
    "venue-ical": 1,
    "venue-page": 1,
-   "interlochen": 2,
+   "interlochen": 3,
    "odawa": 3,
    "little-river": 2,
    "alluvion": 9,
@@ -37,7 +37,7 @@
   },
   "news": 20,
   "flagged": 70,
-  "newSinceYesterday": 11
+  "newSinceYesterday": 6
  },
  "sources": {
   "ticketmaster": {
@@ -46,9 +46,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 71,
+   "count": 72,
    "file": "concerts.json",
-   "updated": "2026-12-07T09:07:26-05:00"
+   "updated": "2026-12-07T13:00:23-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -946,7 +946,7 @@
    "seriesId": "gv-gavin-degraw",
    "eventDate": "",
    "firstSeen": "2026-12-06T10:22:00-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-06T10:22:00-05:00",
    "onSaleSoon": false
   },
@@ -1101,7 +1101,7 @@
    "seriesId": "gv-gavin-degraw",
    "eventDate": "",
    "firstSeen": "2026-12-06T10:22:00-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-06T10:22:00-05:00",
    "onSaleSoon": false
   },
@@ -1481,7 +1481,7 @@
    "seriesId": "gv-gavin-degraw",
    "eventDate": "",
    "firstSeen": "2026-12-06T10:22:00-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-06T10:22:00-05:00",
    "onSaleSoon": false
   },
@@ -2052,7 +2052,7 @@
    "seriesId": "gv-gavin-degraw",
    "eventDate": "",
    "firstSeen": "2026-12-06T10:22:00-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-06T10:22:00-05:00",
    "onSaleSoon": false
   },
@@ -4309,7 +4309,7 @@
    "ownerEditable": true,
    "seriesId": "gv-gavin-degraw",
    "firstSeen": "2026-12-06T10:22:00-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-06T10:22:00-05:00",
    "onSaleSoon": false
   },
@@ -4582,11 +4582,16 @@
    "url": "https://www.northernexpress.com/calendar/2026/12/18/the-accidentals-with-kaboom-collective-studio-orchestra/",
    "moreUrl": "https://www.interlochen.org/events/accidentals-kaboom-collective-studio-orchestra-2026-12-18",
    "sources": [
-    "northern-express"
+    "northern-express",
+    "interlochen"
    ],
    "shifts": [
     "all"
    ],
+   "links": [
+    "https://www.interlochen.org/events/accidentals-kaboom-collective-studio-orchestra-2026-12-18"
+   ],
+   "dupMerged": 1,
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
@@ -6415,5 +6420,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.6
+ "tookSec": 2.2
 }

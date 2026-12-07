@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 5,
+  "newSinceYesterday": 7,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-07T09:07:26-05:00",
+ "updated": "2026-12-07T13:00:23-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 499,
+ "artistsWatched": 504,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -75,7 +75,7 @@
    },
    "The Fillmore Detroit": {
     "status": "ok",
-    "count": 40
+    "count": 41
    },
    "Pine Knob": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 185
+   "count": 216
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 178
+   "count": 209
   }
  },
  "shows": [
@@ -164,6 +164,35 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-jewel-an-evening-with-jewel-2027-05-27-the-fillmore-d",
+   "artist": "Jewel",
+   "title": "Jewel - An Evening with Jewel",
+   "matched": [
+    "Jewel"
+   ],
+   "inRotation": true,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-05-27",
+   "time": "19:00",
+   "daysOut": 171,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv1FOZ_b1faxZdCA8/jewel-an-evening-with-jewel",
+   "source": "venue-jsonld",
+   "priority": 88.0,
+   "why": "in rotation: Jewel",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-07T13:00:23-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-tori-kelly-god-must-really-love-me-wor-2027-04-23-the-fillmore-d",
    "artist": "Tori Kelly",
    "title": "TORI KELLY - GOD MUST REALLY LOVE ME WORLD TOUR",
@@ -190,6 +219,33 @@
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-the-accidentals-with-kaboom-collective-s-2026-12-18-interlochen",
+   "artist": "The Accidentals with Kaboom Collective Studio Orchestra",
+   "title": "The Accidentals with Kaboom Collective Studio Orchestra",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Interlochen",
+   "city": "Interlochen",
+   "region": "Northern Michigan",
+   "date": "2026-12-18",
+   "time": "19:30",
+   "daysOut": 11,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.interlochen.org/events/accidentals-kaboom-collective-studio-orchestra-2026-12-18",
+   "source": "venue-page",
+   "priority": 31.0,
+   "why": "local concert room",
+   "sources": [
+    "interlochen"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-07T13:00:23-05:00",
+   "newSinceYesterday": true,
    "onSaleSoon": false
   },
   {
@@ -3184,7 +3240,7 @@
     "Eminem"
    ],
    "priority": 60,
-   "ageDays": 2.8,
+   "ageDays": 2.9,
    "pub": "2026-12-04",
    "old": false
   },
@@ -3197,11 +3253,11 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 2.8,
+   "ageDays": 3.0,
    "pub": "2026-12-04",
-   "old": false,
+   "old": true,
    "alsoCovered": 5
   }
  ],
- "tookSec": 41.0
+ "tookSec": 42.2
 }
