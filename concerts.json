@@ -2,12 +2,12 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 7,
+  "newSinceYesterday": 8,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-07T13:00:23-05:00",
+ "updated": "2026-12-07T18:40:18-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 504,
  "sources": {
@@ -67,7 +67,7 @@
    },
    "Northern Express live music": {
     "status": "ok",
-    "count": 92
+    "count": 93
    },
    "Soaring Eagle": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 216
+   "count": 217
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 209
+   "count": 210
   }
  },
  "shows": [
@@ -392,6 +392,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-christmas-in-the-village-w-john-madel-2026-12-12-left-foot-char",
+   "artist": "Christmas in the Village w/ John & Madeline Piatek",
+   "title": "Christmas in the Village w/ John & Madeline Piatek",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Left Foot Charley, Tasting Room",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-12",
+   "time": "17:00",
+   "daysOut": 5,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/christmas-in-the-village-w-john-madeline-piatek/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-07T18:40:18-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-the-nutcracker-2026-12-11-interlochen",
    "artist": "The Nutcracker",
    "title": "The Nutcracker",
@@ -670,7 +697,8 @@
    "priority": 13.0,
    "why": "local concert room",
    "sources": [
-    "alluvion"
+    "alluvion",
+    "northern-express"
    ],
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
@@ -1312,33 +1340,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-live-celtic-music-2026-12-07-nocturnal-bloo",
-   "artist": "Live Celtic Music",
-   "title": "Live Celtic Music",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Nocturnal Bloom Brewing",
-   "city": "Traverse City",
-   "region": "Northern Michigan",
-   "date": "2026-12-07",
-   "time": "17:30",
-   "daysOut": 0,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/live-celtic-music-3/",
-   "source": "northern-express",
-   "priority": 5.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-04T04:31:58-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
    "id": "cw-jesse-jefferson-2026-12-08-the-parlor",
    "artist": "Jesse Jefferson",
    "title": "Jesse Jefferson",
@@ -1380,7 +1381,7 @@
    "window": "soon",
    "onSale": "",
    "presale": [],
-   "url": "https://www.northernexpress.com/calendar/ken-dinkins/",
+   "url": "https://www.northernexpress.com/calendar/live-music-at-the-castle-pub-ken-dinkins-3/",
    "source": "northern-express",
    "priority": 5.0,
    "why": "local live music",
@@ -1704,7 +1705,7 @@
    "window": "soon",
    "onSale": "",
    "presale": [],
-   "url": "https://www.northernexpress.com/calendar/live-music-at-french-valley-chris-smith/",
+   "url": "https://www.northernexpress.com/calendar/chris-smith-314/",
    "source": "northern-express",
    "priority": 5.0,
    "why": "local live music",
@@ -2163,7 +2164,7 @@
    "window": "soon",
    "onSale": "",
    "presale": [],
-   "url": "https://www.northernexpress.com/calendar/michelle-keyboard-2/",
+   "url": "https://www.northernexpress.com/calendar/live-music-at-the-castle-pub-michelle-keyboard-2/",
    "source": "northern-express",
    "priority": 5.0,
    "why": "local live music",
@@ -3240,9 +3241,9 @@
     "Eminem"
    ],
    "priority": 60,
-   "ageDays": 2.9,
+   "ageDays": 3.1,
    "pub": "2026-12-04",
-   "old": false
+   "old": true
   },
   {
    "title": "Ella Langley adds Detroit and 33 other new arena dates to \"The Dandelion Tour\" - CBS News",
@@ -3253,11 +3254,11 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 3.0,
+   "ageDays": 3.2,
    "pub": "2026-12-04",
    "old": true,
    "alsoCovered": 5
   }
  ],
- "tookSec": 42.2
+ "tookSec": 39.7
 }

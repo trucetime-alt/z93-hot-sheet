@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox">
+<meta name="hs-build" content="gavinsignups+v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1071,6 +1071,32 @@ input.opin:-webkit-autofill, input.songin:-webkit-autofill{
 @media (max-width:620px){ .wrapline{flex-wrap:wrap;row-gap:2px} .wrapline .wl{flex-basis:100%} .wrapline .wt{min-width:0} }
 .wrapx{flex:none;min-width:48px;min-height:52px;border-radius:var(--r-sm);font-weight:900}
 .wrapsponsors{margin:0 0 12px;padding:8px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--panel);font-size:.92em;font-weight:800;line-height:1.35;color:var(--text)}
+/* +gavinsignups: Gavin panel slides in from the right like the Jonas panel */
+#gdScrim{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .22s ease-out}
+#gdScrim.on{opacity:1;pointer-events:auto}
+#gdModal{position:fixed;top:0;right:0;bottom:0;left:auto;z-index:81;width:min(94vw,480px);max-width:100%;background:var(--panel);border-left:2px solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,.6);
+  transform:translateX(105%);transition:transform .22s ease-out;display:flex;flex-direction:column;overflow:hidden;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) 12px;touch-action:pan-y;visibility:hidden}
+#gdModal.on{transform:translateX(0);visibility:visible}
+#gdModal.dragging{transition:none}
+@media (prefers-reduced-motion:reduce){ #gdModal,#gdScrim{transition:none} }
+body.gd-open{overflow:hidden}
+#gdTitle{margin:0;color:var(--accent);font-size:1.08em;font-weight:900;letter-spacing:.02em;padding-right:4px}
+#gdClose{flex:none;width:48px;min-width:48px;min-height:48px;padding:0;border-radius:50%;font-size:1.2em}
+#gdModal .jqbody{overflow-x:hidden}
+.gdslot{border-top:1px solid var(--line);padding:8px 0 6px}
+.gdsloth{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:900;font-size:.92em}
+.gdsloth .gdkwn{color:var(--accent)}
+.gdentry{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0 2px}
+.gdentry input[type=text],.gdentry input[type=tel]{flex:1 1 40%;min-width:0;min-height:44px;background:#000;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1em}
+.gdentry.locked input{opacity:.85}
+.gdentry .gdacts{display:flex;gap:6px;flex:1 1 100%;flex-wrap:wrap}
+.gdentry .gdacts button,.gdslot .gdadd button{min-height:44px;min-width:44px;font-weight:800}
+.gdentry .gdmeta{flex-basis:100%;font-size:.72em;font-weight:700;color:var(--dim)}
+.gdentry.dup{outline:2px dashed #ffb020;outline-offset:2px;border-radius:10px}
+.gddup{flex-basis:100%;font-size:.76em;font-weight:800;color:#ffcf6b}
+.gdadd{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px}
+#gdOnAir{white-space:pre-wrap;font:inherit;font-weight:800;background:#000;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}
 #jqScrim{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .22s ease-out}
 #jqScrim.on{opacity:1;pointer-events:auto}
 #gdModal input[type=tel],#gdModal select{width:100%;background:#0d1115;color:var(--text);border:1px solid var(--line2);border-radius:var(--r-sm);padding:10px;min-height:48px;font-size:1em}#gdModal .gdrow button,#gdModal .gdwin button{min-height:44px;min-width:44px}#gdModal .hint{font-size:.78em;color:var(--dim);font-weight:700;margin:4px 0}
@@ -1630,7 +1656,7 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
       <button class="drow act" id="spEditBtn" type="button"><span class="ic" aria-hidden="true">⚙</span><span class="tx">Sponsors<small>Reads, triggers, deadline</small></span></button>
       <button class="drow act" id="cdEditBtn" type="button"><span class="ic" aria-hidden="true">⏱</span><span class="tx">Countdowns<small>GTA 6 and more</small></span></button>
       <button class="drow act" id="stEditBtn" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Station reads<small>Once-per-shift reads, liners, kill dates</small></span></button>
-      <button class="drow act z93only" id="gdOpenBtn" type="button"><span class="ic" aria-hidden="true">🎤</span><span class="tx">Gavin DeGraw qualifiers<small>Log, list, and draw text-to-qualify</small></span></button>
+      <button class="drow act z93only" id="gdOpenBtn" type="button"><span class="ic" aria-hidden="true">🎤</span><span class="tx">Gavin DeGraw signups<small>Tue–Fri 8/11/4 signups · Monday draw of 4 winners</small></span></button>
       <button class="drow act" id="gvEditBtn" type="button"><span class="ic" aria-hidden="true">🎟</span><span class="tx">Giveaways<small>Keywords, listening appointments, winners</small></span></button>
       <button class="drow act" id="egOpenBtn" type="button"><span class="ic" aria-hidden="true">🎁</span><span class="tx">Giveaways<small>Random contests — log, pick, and lock in a winner</small></span></button>
       <button class="drow act" id="guEditBtn" type="button"><span class="ic" aria-hidden="true">🎙</span><span class="tx">In-studio guests<small>Name, day, time — shows in the top bar</small></span></button>
@@ -1651,7 +1677,17 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
 <div id="cdNewsModal" class="modal" role="dialog" aria-label="Countdown news"><div class="box"><h3 id="cdNewsTitle">News</h3><div id="cdFacts"></div><div class="nmeta" id="cdNewsMeta"></div><ol class="cdnlist" id="cdNewsList"></ol><div class="rowb"><button type="button" id="cdNewsRefresh">↻ Refresh</button><button type="button" id="cdNewsEdit">✎ Edit countdowns</button></div></div></div>
 <div id="stModal" class="modal" role="dialog" aria-label="Station reads editor"><div class="box"><h3>Station reads</h3><div id="stEditor"></div></div></div>
 <div id="gvModal" class="modal" role="dialog" aria-label="Giveaways editor"><div class="box"><h3>Giveaways</h3><div id="gvEditor"></div></div></div>
-<div id="gdModal" class="modal" role="dialog" aria-label="Gavin DeGraw qualifiers"><div class="box"><button type="button" class="xclose" id="gdClose" aria-label="Close">✕</button><h3>🎤 Gavin DeGraw qualifiers</h3><div id="gdBody"></div></div></div>
+<div id="gdScrim" hidden></div>
+<aside id="gdModal" role="dialog" aria-modal="true" aria-labelledby="gdTitle" aria-hidden="true" inert data-no-draft>
+  <div class="jqhead">
+    <div>
+      <h2 id="gdTitle">🎤 Gavin DeGraw signups</h2>
+      <p class="jqnote">Text-to-qualify Tue 12/8–Fri 12/11 · 8 AM, 11 AM, 4 PM · 4 winners drawn Mon 12/14. Names and phones sync across your synced devices; never published publicly.</p>
+    </div>
+    <button type="button" id="gdClose" aria-label="Close">✕</button>
+  </div>
+  <div class="jqbody" id="gdBody"></div>
+</aside>
 <div id="egModal" class="modal" role="dialog" aria-label="Giveaways"><div class="box"><button type="button" class="xclose" id="egClose" aria-label="Close">✕</button><h3>🎁 Giveaways</h3><div id="egBody"></div></div></div>
 <div id="jqScrim" hidden></div>
 <aside id="jqPanel" role="dialog" aria-modal="true" aria-labelledby="jqTitle" aria-hidden="true" inert>
@@ -1766,7 +1802,7 @@ html[data-station="gv1075"] #morningFold, html[data-station="gv1075"] #ajToday, 
 html[data-station="gv1075"] #stModal, html[data-station="gv1075"] #gvModal, html[data-station="gv1075"] #guModal, html[data-station="gv1075"] #wcModal,
 html[data-station="gv1075"] #wcDetail, html[data-station="gv1075"] #spModal, html[data-station="gv1075"] #cdModal, html[data-station="gv1075"] #jqPanel, html[data-station="gv1075"] #jqScrim, html[data-station="gv1075"] #jqPick,
 html[data-station="gv1075"] #saveModal, html[data-station="gv1075"] #spEditBtn, html[data-station="gv1075"] #cdEditBtn, html[data-station="gv1075"] #stEditBtn,
-html[data-station="gv1075"] #gdOpenBtn, html[data-station="gv1075"] #gdModal, html[data-station="gv1075"] #gvEditBtn, html[data-station="gv1075"] #guEditBtn, html[data-station="gv1075"] #wcEditBtn, html[data-station="gv1075"] #syncBtn,
+html[data-station="gv1075"] #gdOpenBtn, html[data-station="gv1075"] #gdModal, html[data-station="gv1075"] #gdScrim, html[data-station="gv1075"] #gvEditBtn, html[data-station="gv1075"] #guEditBtn, html[data-station="gv1075"] #wcEditBtn, html[data-station="gv1075"] #syncBtn,
 html[data-station="gv1075"] .z93only, html[data-station="gv1075"] #tmrwBtn, html[data-station="gv1075"] .r1ptab, html[data-station="gv1075"] .workon, html[data-station="gv1075"] .flagbtn, html[data-station="gv1075"] .jqopen, html[data-station="gv1075"] .gvjqbtn{display:none!important}
 html[data-station="gv1075"] .brand .gvmark{display:flex;flex-direction:column;align-items:flex-start;line-height:.95;color:var(--accent);font-weight:900;letter-spacing:.03em;font-size:.82em}
 html[data-station="gv1075"] .brand .gvmark i{font-style:normal;color:var(--accent2);font-size:.9em;letter-spacing:.08em}
@@ -4230,7 +4266,8 @@ function openCdEditor(){
 $('#cdEditBtn').onclick=openCdEditor;
 $('#cdModal').addEventListener('click',e=>{ if(e.target.id==='cdModal') $('#cdModal').classList.remove('on'); });
 $('#readModal').addEventListener('click',e=>{ if(e.target.id==='readModal') $('#readModal').classList.remove('on'); });
-addEventListener('keydown',e=>{ if(e.key==='Escape'){ if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return; ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return; if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof closeGavin==='function') closeGavin();   /* +gavinsignups */
+    ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
 
 /* ---------- fly-away top ---------- */
 let flown = LS.getItem('hs:flown')==='1';
@@ -8170,7 +8207,7 @@ function gdLoad(){ var o=null; try{ o=JSON.parse(LS.getItem(GD_KEY)); }catch(e){
   if(o.q&&typeof o.q==='object') for(var id in o.q){ var r=o.q[id]; if(r&&typeof r==='object') b.q[id]=gdRec(id,r); }
   if(o.win&&typeof o.win==='object') for(var n in o.win){ var w=o.win[n]; if(w&&typeof w==='object') b.win[n]=gdWin(n,w); }
   return b; }
-function gdRec(id,r){ return {id:id, n:String(r.n||''), p:String(r.p||''), k:String(r.k||''), d:String(r.d||''), s:String(r.s||''), x:String(r.x||''), a:r.a||null, t:+r.t||0}; }
+function gdRec(id,r){ var o={id:id, n:String(r.n||''), p:String(r.p||''), k:String(r.k||''), d:String(r.d||''), s:String(r.s||''), x:String(r.x||''), a:r.a||null, t:+r.t||0}; if(r.lk===true||r.lk===false) o.lk=r.lk; if(r.la) o.la=r.la; return o; }   /* +gavinsignups: lk/la = per-signup lock, only carried when set */
 function gdWin(n,w){ return {n:String(w.n||''), p:String(w.p||''), k:String(w.k||''), d:String(w.d||''), s:String(w.s||''), id:String(w.id||''), c:!!w.c, a:w.a||null, t:+w.t||0, locked:!!w.locked}; }
 function gdSaveQuiet(o){ try{ LS.setItem(GD_KEY, JSON.stringify(o)); }catch(e){} }
 function gdSave(o){ gdSaveQuiet(o); if(window.__hsSyncSoon) window.__hsSyncSoon(); }
@@ -8183,29 +8220,57 @@ function gdNearestHit(){ var p=etParts(), now=p.date+'T'+p.hm, hits=gdAllHits(),
   return pick; }
 /* sync: qualifiers gd:<id> (compact), keywords gdk:<day> (array, no phone), winners gdw:<n>; phones allowed only on gd:/gdw: records */
 function gdSyncSnap(m){ var o=gdLoad();
-  for(var id in o.q){ var r=o.q[id]; m['gd:'+id]={n:r.n,phone:r.p,k:r.k,d:r.d,s:r.s,x:r.x,a:r.a,t:r.t}; }
+  for(var id in o.q){ var r=o.q[id]; m['gd:'+id]={n:r.n,phone:r.p,k:r.k,d:r.d,s:r.s,x:r.x,a:r.a,t:r.t}; if(r.lk===true||r.lk===false) m['gd:'+id].lk=r.lk; if(r.la) m['gd:'+id].la=r.la; }
   for(var d in o.kw){ var def=GD_KW0[d]||[]; var a=o.kw[d]; var same=a.length===def.length && a.every(function(x,i){return x===def[i];}); if(!same) m['gdk:'+d]=a; }
   for(var n in o.win){ var w=o.win[n]; m['gdw:'+n]={n:w.n,phone:w.p,k:w.k,d:w.d,s:w.s,id:w.id,c:w.c,a:w.a,t:w.t,locked:!!w.locked}; } }
 function gdSyncApply(kind,rest,val,del){ var o=gdLoad();
-  if(kind==='gd'){ if(del||!val||typeof val!=='object'){ delete o.q[rest]; } else o.q[rest]=gdRec(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,x:val.x,a:val.a,t:val.t}); }
+  if(kind==='gd'){ if(del||!val||typeof val!=='object'){ delete o.q[rest]; } else o.q[rest]=gdRec(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,x:val.x,a:val.a,t:val.t,lk:val.lk,la:val.la}); }
   else if(kind==='gdk'){ if(del||!Array.isArray(val)) delete o.kw[rest]; else o.kw[rest]=val.map(function(x){return String(x||'');}).slice(0,3); }
   else if(kind==='gdw'){ if(del||!val||typeof val!=='object') delete o.win[rest]; else o.win[rest]=gdWin(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,id:val.id,c:val.c,a:val.a,t:val.t,locked:val.locked}); }
   gdSaveQuiet(o); if(gdOpenFlag && typeof renderGavin==='function') renderGavin(); }
 function gdRandPick(n){ try{ var a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }catch(e){ return Math.floor(Math.random()*n); } }
-function gdEligible(o, excludeWinners){
-  var taken={}; if(excludeWinners) for(var n in o.win){ var w=o.win[n]; taken[gdDigits(w.p)||('id:'+w.id)]=1; }
-  var seen={}, out=[]; Object.keys(o.q).map(function(i){return o.q[i];}).sort(function(a,b){return (a.t||0)-(b.t||0);}).forEach(function(r){
-    var key=gdDigits(r.p)||('id:'+r.id); if(!r.p.trim() && !r.n.trim()) return; if(seen[key]) return; seen[key]=1; if(taken[key]) return; out.push(r); });
+var GD_WIN_MAX=4;   /* +gavinsignups: AJ 12/7 — Monday draw picks 4 winners */
+var GD_NW='No Winner';
+var gdNewOpen={}, gdPend={};
+function gdNormName(n){ var s=String(n||'').trim().replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+/g,' ').toLowerCase(); return s; }
+function gdIsNW(n){ return typeof jqIsNoWinner==='function' ? jqIsNoWinner(n) : /^\s*no\s*winner\s*$/i.test(String(n||'').trim()); }
+function gdEntryLocked(r){ return r.lk!==false; }   /* entries saved before +gavinsignups count as locked (they were saved) */
+function gdTown(n){ if(typeof jqSplitTown==='function') return jqSplitTown(n).town||''; var m=String(n||'').trim().match(/^(.*?)\s*\(([^)]+)\)\s*$/); return m&&m[1].trim()?m[2].trim():''; }
+function gdBareName(n){ if(typeof jqSplitTown==='function') return jqSplitTown(n).name||''; var m=String(n||'').trim().match(/^(.*?)\s*\(([^)]+)\)\s*$/); return m&&m[1].trim()?m[1].trim():String(n||'').trim(); }
+function gdSlotKey(d,s){ return d+'|'+s; }
+function gdRowsFor(o,d,s){ return Object.keys(o.q).map(function(i){return o.q[i];}).filter(function(r){return r.d===d&&r.s===s;}).sort(function(a,b){return (a.t||0)-(b.t||0);}); }
+function gdDupeOf(o,name,phone,exceptId){
+  var p=gdDigits(phone), n=gdNormName(name); if(gdIsNW(name)) return [];
+  var out=[]; Object.keys(o.q).map(function(i){return o.q[i];}).sort(function(a,b){return (a.t||0)-(b.t||0);}).forEach(function(r){
+    if(exceptId && r.id===exceptId) return; if(gdIsNW(r.n)) return;
+    var rp=gdDigits(r.p), rn=gdNormName(r.n);
+    var why=(p&&rp&&p===rp)?'phone':((n&&rn&&n===rn)?'name':''); if(why) out.push({r:r, why:why}); });
   return out; }
-function gdNextSlot(o){ for(var i=0;i<5;i++){ if(!o.win[String(i)]) return String(i); } return null; }
+function gdDupeText(d){ return d.map(function(x){ return (x.r.n||'(no name)')+' at '+gdHitLabel(x.r.d,x.r.s); }).filter(function(v,i,a){return a.indexOf(v)===i;}).join('; '); }
+function gdConfirmDupe(o,name,phone,exceptId){ var d=gdDupeOf(o,name,phone,exceptId); if(!d.length) return true;
+  return confirm('⚠ Possible duplicate: same '+(d.some(function(x){return x.why==='phone';})&&d.some(function(x){return x.why==='name';})?'name and phone':d[0].why)+' as '+gdDupeText(d)+'.\n\nSave anyway? Each person only counts once in the Monday draw.'); }
+function gdEligible(o, excludeWinners){
+  var won=[]; if(excludeWinners) for(var n in o.win){ var w=o.win[n]; if(w) won.push({n:w.n,p:w.p,id:w.id}); }
+  var recs=Object.keys(o.q).map(function(i){return o.q[i];}).sort(function(a,b){return (a.t||0)-(b.t||0);}).filter(function(r){ return !gdIsNW(r.n) && (String(r.p||'').trim()||String(r.n||'').trim()); });
+  var seen={}, first=[];
+  recs.forEach(function(r){ var key=gdNormName(r.n)+'|'+gdDigits(r.p); if(seen[key]) return; seen[key]=1; first.push(r); });
+  first=first.filter(function(r){ if(gdDigits(r.p)) return true; var n=gdNormName(r.n); return !(n && first.some(function(x){ return x!==r && gdNormName(x.n)===n && gdDigits(x.p); })); });
+  /* same phone = same person even if the name is spelled differently */
+  var seenP={}; first=first.filter(function(r){ var p=gdDigits(r.p); if(!p) return true; if(seenP[p]) return false; seenP[p]=1; return true; });
+  if(!excludeWinners) return first;
+  return first.filter(function(r){ var rp=gdDigits(r.p), rn=gdNormName(r.n);
+    return !won.some(function(w){ var wp=gdDigits(w.p), wn=gdNormName(w.n); if(rp&&wp) return rp===wp; if(w.id && w.id===r.id) return true; return !!(rn&&wn&&rn===wn); }); }); }
+function gdWinKeys(o){ return Object.keys(o.win||{}).filter(function(k){ var w=o.win[k]; return w && (String(w.n||'').trim()||String(w.p||'').trim()); }).sort(function(a,b){return (+a)-(+b);}); }
+function gdNextSlot(o){ if(gdWinKeys(o).length>=GD_WIN_MAX) return null; for(var i=0;i<GD_WIN_MAX;i++){ if(!o.win[String(i)]) return String(i); } return null; }
 function gdLockedCount(o){ var n=0; for(var k in o.win){ if(o.win[k]&&o.win[k].locked) n++; } return n; }
-function gdToPick(r){ return {name:r.n||'(no name)', display:r.n||'(no name)', town:'', phone:r.p||'', qid:r.id, k:r.k, d:r.d, s:r.s, id:r.id}; }
+function gdToPick(r){ var bare=gdBareName(r.n); return {name:bare||'(no name)', display:r.n||'(no name)', town:gdTown(r.n), phone:r.p||'', qid:r.id, k:r.k, d:r.d, s:r.s, id:r.id}; }
+function gdOrdinal(o, slot, redraw){ if(slot!=null && slot!=='' && !isNaN(+slot)) return (+slot)+1; return gdWinKeys(o).length+1; }
 function gdOpenPicker(slot, redraw){ var o=gdLoad();
-  if(!redraw){ var next=gdNextSlot(o); if(!next){ if(typeof toast==='function') toast('All 5 winner slots are filled. Unlock one to pick again'); return; } slot=slot||next; }
+  if(!redraw){ var next=gdNextSlot(o); if(!next){ if(typeof toast==='function') toast('All '+GD_WIN_MAX+' winners are picked. Unlock one to pick again'); return; } slot=slot||next; }
   if(slot!=null && o.win[slot] && o.win[slot].locked){ if(typeof toast==='function') toast('Unlock this winner first to pick again'); return; }
-  var pool=gdEligible(o,true).map(gdToPick); if(!pool.length){ if(typeof toast==='function') toast('No qualifiers to pick from yet'); return; }
+  var pool=gdEligible(o,true).map(gdToPick); if(!pool.length){ if(typeof toast==='function') toast('No signups to pick from yet'); return; }
   if(typeof hsOpenPicker!=='function'){ if(typeof toast==='function') toast('Picker is not ready yet'); return; }
-  hsOpenPicker({pool:pool, title:'Gavin DeGraw winner', meta:(+slot+1)+' of 5 · picking from '+pool.length+' qualifier'+(pool.length===1?'':'s'),
+  hsOpenPicker({pool:pool, title:'Gavin DeGraw winner', meta:'Winner '+gdOrdinal(o,slot,redraw)+' of '+GD_WIN_MAX+' · picking from '+pool.length+' signup'+(pool.length===1?'':'s'),
     onLand:function(){},
     acts:function(winner){ return [
       h('button',{type:'button', id:'gdLockBtn', style:'background:var(--accent);color:#111;border-color:var(--accent)', on:{click:function(){ tapHaptic(); gdLockWinner(slot, winner); closeJonasPicker(); if(gdOpenFlag) renderGavin(); }}}, 'Lock in winner'),
@@ -8215,21 +8280,53 @@ function gdOpenPicker(slot, redraw){ var o=gdLoad();
     onClose:function(){ var b=document.getElementById('gdPickBtn'); if(b&&b.focus) b.focus({preventScroll:true}); }
   }); }
 function gdLockWinner(slot, winner){ var o=gdLoad();
-  o.win[String(slot)]={n:winner.name||winner.display||'', p:winner.phone||'', k:winner.k||'', d:winner.d||'', s:winner.s||'', id:winner.id||winner.qid||'', c:false, a:new Date().toISOString(), t:Date.now(), locked:true};
+  o.win[String(slot)]={n:winner.display||winner.name||'', p:winner.phone||'', k:winner.k||'', d:winner.d||'', s:winner.s||'', id:winner.id||winner.qid||'', c:false, a:new Date().toISOString(), t:Date.now(), locked:true};
   gdSave(o); if(typeof toast==='function') toast('Winner locked'); }
 function gdLockExisting(slot){ var o=gdLoad(); if(!o.win[slot]) return; o.win[slot].locked=true; o.win[slot].t=Date.now(); gdSave(o); if(typeof toast==='function') toast('Winner locked'); renderGavin(); }
 function gdUnlockWinner(slot){ var o=gdLoad(); var w=o.win[slot]; if(!w) return; if(!confirm('Unlock '+(w.n||'this winner')+'? You can pick again after that.')) return; delete o.win[slot]; gdSave(o); renderGavin(); }
 function gdDraw(){ gdOpenPicker(); }
 function gdRedraw(slot){ var o=gdLoad(); if(o.win[slot]&&o.win[slot].locked){ if(typeof toast==='function') toast('Unlock this winner first to pick again'); return; } gdOpenPicker(slot, true); }
 function gdClearDraw(){ if(!confirm('Clear the winners list?')) return; var o=gdLoad(); o.win={}; gdSave(o); renderGavin(); }
-function gdAdd(f){ var o=gdLoad(); var name=f.name.value.trim(), phone=f.phone.value.trim(), kw=f.kw.value.trim(), note=f.note.value.trim(); var hv=f.hit.value.split('|');
+function gdNewId(){ return Date.now().toString(36)+uid(); }
+function gdDropNW(o,d,s){ for(var id in o.q){ var r=o.q[id]; if(r.d===d&&r.s===s&&gdIsNW(r.n)) delete o.q[id]; } }
+/* per-slot signup: lock a new row (Jonas-style Lock) */
+function gdLockNew(d,s,name,phone){ var o=gdLoad(); name=String(name||'').trim(); phone=String(phone||'').trim();
   if(!name && !phone){ toast('Add a name or phone first'); return false; }
-  if(gdEditId && o.q[gdEditId]){ var r=o.q[gdEditId]; r.n=name; r.p=phone; r.k=kw; r.d=hv[0]; r.s=hv[1]; r.x=note; r.t=Date.now(); o.q[gdEditId]=r; gdEditId=null; toast('Updated'); }
-  else { var dg=gdDigits(phone); if(dg){ for(var id in o.q){ var q=o.q[id]; if(q.d===hv[0]&&q.s===hv[1]&&gdDigits(q.p)===dg){ toast('Already logged for this hit'); return false; } } }
-    var nid=Date.now().toString(36)+uid(); o.q[nid]={id:nid,n:name,p:phone,k:kw,d:hv[0],s:hv[1],x:note,a:new Date().toISOString(),t:Date.now()}; toast('Saved ✓'); }
-  gdSave(o); return true; }
-function gdDelete(id){ var o=gdLoad(); var r=o.q[id]; if(!r) return; if(!confirm('Delete '+(r.n||'this qualifier')+'?')) return; delete o.q[id]; if(gdEditId===id) gdEditId=null; gdSave(o); renderGavin(); }
-
+  if(gdIsNW(name)) return gdMarkNoWinner(d,s);
+  if(!gdConfirmDupe(o,name,phone,null)) return false;
+  gdDropNW(o,d,s);
+  var si=GD_SLOTS.indexOf(s), nid=gdNewId(), now=new Date().toISOString();
+  o.q[nid]={id:nid,n:name,p:phone,k:gdKwOf(o,d,si),d:d,s:s,x:'',a:now,t:Date.now(),lk:true,la:now};
+  delete gdNewOpen[gdSlotKey(d,s)]; delete gdPend['new:'+gdSlotKey(d,s)];
+  gdSave(o); toast('Locked ✓'); return true; }
+function gdMarkNoWinner(d,s){ var o=gdLoad(); var rows=gdRowsFor(o,d,s).filter(function(r){return !gdIsNW(r.n);});
+  if(rows.length){ if(!confirm('This slot already has '+rows.length+' signup'+(rows.length===1?'':'s')+'. Mark it No Winner anyway?')) return false; }
+  var nid=gdNewId(), now=new Date().toISOString();
+  o.q[nid]={id:nid,n:GD_NW,p:'',k:'',d:d,s:s,x:'',a:now,t:Date.now(),lk:true,la:now};
+  delete gdNewOpen[gdSlotKey(d,s)]; delete gdPend['new:'+gdSlotKey(d,s)];
+  gdSave(o); toast('Marked No Winner'); return true; }
+/* lock edits on an existing (unlocked) row */
+function gdLockEdit(id,name,phone){ var o=gdLoad(); var r=o.q[id]; if(!r) return false; name=String(name||'').trim(); phone=String(phone||'').trim();
+  if(!name && !phone){ toast('Add a name or phone first'); return false; }
+  if(!gdIsNW(name) && !gdConfirmDupe(o,name,phone,id)) return false;
+  r.n=name; r.p=phone; r.lk=true; r.la=r.la||new Date().toISOString(); r.t=Date.now();
+  if(!gdIsNW(name)) gdDropNW(o,r.d,r.s);
+  gdEditId=null; gdSave(o); toast('Locked ✓'); return true; }
+function gdUnlockEntry(id){ var o=gdLoad(); var r=o.q[id]; if(!r) return; r.lk=false; gdEditId=id; gdSave(o); renderGavin();
+  setTimeout(function(){ var n=document.querySelector('.gdentry[data-gid="'+id+'"] input.gdn'); if(n&&n.focus) n.focus({preventScroll:true}); },40); }
+function gdDelete(id){ var o=gdLoad(); var r=o.q[id]; if(!r) return; if(!confirm('Delete '+(r.n||'this signup')+'?')) return; delete o.q[id]; if(gdEditId===id) gdEditId=null; gdSave(o); renderGavin(); }
+function gdCsvEscape(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function gdCsvText(){ var o=gdLoad(); var lines=[['Day','Time','Keyword','Name','Phone','Note','Status','Locked at'].map(gdCsvEscape).join(',')];
+  gdAllHits().forEach(function(x){ var rows=gdRowsFor(o,x.d,x.s); var kw=gdKwOf(o,x.d,x.i); var day=GD_DAYN[x.d]||x.d, tm=(typeof fmt12==='function')?fmt12(x.s):x.s;
+    if(!rows.length){ lines.push([day,tm,kw,'','','','',''].map(gdCsvEscape).join(',')); return; }
+    rows.forEach(function(r){ lines.push([day,tm,kw,r.n,r.p,r.x,gdEntryLocked(r)?'Locked':'Not locked',(gdEntryLocked(r)&&(r.la||r.a))?((typeof jqFmtTs==='function')?jqFmtTs(r.la||r.a):(r.la||r.a)):''].map(gdCsvEscape).join(',')); }); });
+  var wk=gdWinKeys(o); if(wk.length){ lines.push(''); lines.push(['Monday draw winners (12/14)'].map(gdCsvEscape).join(','));
+    wk.forEach(function(k,i){ var w=o.win[k]; lines.push(['Winner '+(i+1), w.n, w.p, w.locked?'Locked':'Not locked', w.a?((typeof jqFmtTs==='function')?jqFmtTs(w.a):w.a):''].map(gdCsvEscape).join(',')); }); }
+  return lines.join('\n')+'\n'; }
+function gdDownloadCsv(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([gdCsvText()],{type:'text/csv'})); a.download='gavin-degraw-signups.csv'; document.body.append(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000); }
+function gdOnAirText(){ var o=gdLoad(); var wk=gdWinKeys(o); var lines=['Gavin DeGraw winners — Monday 12/14'];
+  for(var i=0;i<GD_WIN_MAX;i++){ var w=o.win[String(i)]; lines.push((i+1)+'. '+((w&&(w.n||w.p))?(w.n||'(no name)'):'__________')); }
+  return lines.join('\n'); }
 /* +gavinsounder: v3.2 contest sounder in the Gavin panel, Z93 only, Mon 12/7 onward. Replaces v1/v2/v3/v3.1. */
 var GD_SOUNDER=null;
 function gdSounderOn(){
@@ -8250,7 +8347,51 @@ function gdEnsureSounder(){
     }).catch(function(){ gdEnsureSounder._ing=false; });
   }catch(e){ gdEnsureSounder._ing=false; }
 }
-function renderGavin(){ var body=document.getElementById('gdBody'); if(!body) return; var keepHit=(document.getElementById('gdHit')||{}).value; var keepSaved={}; ['gdName','gdPhone','gdKw','gdNote'].forEach(function(i){ var e=document.getElementById(i); if(e) keepSaved[i]=e.value; });
+function gdSnapTyping(){ var snap={focus:null,start:null,end:null};
+  document.querySelectorAll('#gdBody .gdentry').forEach(function(row){ var key=row.getAttribute('data-gid')||('new:'+row.getAttribute('data-new')); if(!key) return;
+    var n=row.querySelector('input.gdn'), p=row.querySelector('input.gdph'); if(!n&&!p) return;
+    if(row.classList.contains('locked')) return;
+    gdPend[key]={n:n?n.value:'', p:p?p.value:''};
+    var a=document.activeElement; if(a===n||a===p){ snap.focus=key+(a===n?'|n':'|p'); try{ snap.start=a.selectionStart; snap.end=a.selectionEnd; }catch(e){} } });
+  return snap; }
+function gdRestoreTyping(snap){ if(!snap||!snap.focus) return; var parts=snap.focus.split('|'), key=parts[0], which=parts[1];
+  var row=key.indexOf('new:')===0?document.querySelector('#gdBody .gdentry[data-new="'+key.slice(4)+'"]'):document.querySelector('#gdBody .gdentry[data-gid="'+key+'"]');
+  var el=row&&row.querySelector(which==='n'?'input.gdn':'input.gdph'); if(el&&!el.disabled){ try{ el.focus({preventScroll:true}); if(snap.start!=null) el.setSelectionRange(snap.start,snap.end); }catch(e){} } }
+function gdEntryRow(o,r,x){
+  var locked=gdEntryLocked(r) && gdEditId!==r.id; var nw=gdIsNW(r.n); var pend=gdPend[r.id]||{};
+  var name=h('input',{type:'text',className:'gdn',value:(!locked&&pend.n!=null)?pend.n:(r.n||''),placeholder:'Name',autocomplete:'off',autocorrect:'off',spellcheck:false,'aria-label':'Signup name '+gdHitLabel(x.d,x.s),disabled:locked});
+  var phone=h('input',{type:'tel',className:'gdph',value:(!locked&&pend.p!=null)?pend.p:(r.p||''),placeholder:'Phone',autocomplete:'off',inputmode:'tel',spellcheck:false,'aria-label':'Signup phone '+gdHitLabel(x.d,x.s),disabled:locked||nw});
+  var dup=h('div',{className:'gddup',hidden:true});
+  var upd=function(){ if(locked){ var dd=gdDupeOf(o,r.n,r.p,r.id); if(dd.length && !nw){ dup.hidden=false; dup.textContent='⚠ Same '+(dd[0].why)+' as '+gdDupeText(dd)+' — counts once in the draw'; row.classList.add('dup'); } return; }
+    var dd2=gdDupeOf(o,name.value,phone.value,r.id); dup.hidden=!dd2.length; if(dd2.length) dup.textContent='⚠ Same '+(dd2[0].why)+' as '+gdDupeText(dd2)+' — counts once in the draw'; row.classList.toggle('dup',!!dd2.length); };
+  name.addEventListener('input',upd); phone.addEventListener('input',upd);
+  var lock=function(){ tapHaptic(); if(gdLockEdit(r.id,name.value,phone.value)){ delete gdPend[r.id]; renderGavin(); } };
+  name.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!phone.value.trim()) phone.focus(); else lock(); } });
+  phone.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); lock(); } });
+  var acts=[];
+  if(locked) acts.push(h('button',{type:'button',className:'gdunlock',on:{click:function(){ tapHaptic(); gdUnlockEntry(r.id); }}},'Unlock & edit'));
+  else acts.push(h('button',{type:'button',className:'gdlock',style:'background:var(--accent);color:#111;border-color:var(--accent)',on:{click:lock}},'Lock'));
+  acts.push(h('button',{type:'button',className:'danger','aria-label':'Delete signup',on:{click:function(){ gdDelete(r.id); }}},'🗑'));
+  var meta=[]; var when=r.la||r.a; if(locked&&when) meta.push((nw?'Marked ':'Locked ')+((typeof jqFmtTs==='function')?jqFmtTs(when):when)); if(!locked) meta.push('Not locked yet');
+  if(r.x) meta.push(r.x); if(r.k && r.k!==gdKwOf(o,x.d,x.i)) meta.push('Keyword: '+r.k);
+  var row=h('div',{className:'gdentry'+(locked?' locked':'')+(nw?' nw':''),'data-gid':r.id}, name, nw?null:phone, dup, h('div',{className:'gdacts'},acts), meta.length?h('div',{className:'gdmeta'},meta.join(' · ')):null);
+  upd(); return row; }
+function gdNewRow(o,x){ var key=gdSlotKey(x.d,x.s), pend=gdPend['new:'+key]||{};
+  var name=h('input',{type:'text',className:'gdn',value:pend.n||'',placeholder:'Name',autocomplete:'off',autocorrect:'off',spellcheck:false,'aria-label':'New signup name '+gdHitLabel(x.d,x.s)});
+  var phone=h('input',{type:'tel',className:'gdph',value:pend.p||'',placeholder:'Phone',autocomplete:'off',inputmode:'tel',spellcheck:false,'aria-label':'New signup phone '+gdHitLabel(x.d,x.s)});
+  var dup=h('div',{className:'gddup',hidden:true});
+  var upd=function(){ var dd=gdDupeOf(o,name.value,phone.value,null); dup.hidden=!dd.length; if(dd.length) dup.textContent='⚠ Same '+(dd[0].why)+' as '+gdDupeText(dd)+' — counts once in the draw'; row.classList.toggle('dup',!!dd.length); };
+  name.addEventListener('input',upd); phone.addEventListener('input',upd);
+  var lock=function(){ tapHaptic(); if(gdLockNew(x.d,x.s,name.value,phone.value)){ name.value=''; phone.value=''; renderGavin(); } };
+  name.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!phone.value.trim()) phone.focus(); else lock(); } });
+  phone.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); lock(); } });
+  var acts=[h('button',{type:'button',className:'gdlock',style:'background:var(--accent);color:#111;border-color:var(--accent)',on:{click:lock}},'Lock'),
+    h('button',{type:'button',className:'gdnw',on:{click:function(){ tapHaptic(); if(gdMarkNoWinner(x.d,x.s)){ name.value=''; phone.value=''; renderGavin(); } }}},'No Winner')];
+  if(gdRowsFor(o,x.d,x.s).length) acts.push(h('button',{type:'button',on:{click:function(){ delete gdNewOpen[key]; delete gdPend['new:'+key]; renderGavin(); }}},'Cancel'));
+  var row=h('div',{className:'gdentry gdnew','data-new':key}, name, phone, dup, h('div',{className:'gdacts'},acts));
+  upd(); return row; }
+function renderGavin(){ var body=document.getElementById('gdBody'); if(!body) return;
+  var snap=gdSnapTyping();
   var o=gdLoad(); body.innerHTML='';
   if(typeof gdSounderOn==='function' && gdSounderOn()){
     if(typeof gdEnsureSounder==='function') gdEnsureSounder();
@@ -8261,66 +8402,89 @@ function renderGavin(){ var body=document.getElementById('gdBody'); if(!body) re
     if(typeof makePlayer==='function') sbox.append(makePlayer('Gavin DeGraw contest sounder', src, '', true, 'gavin-contest-sounder-v3-2', (GD_SOUNDER&&GD_SOUNDER.secs)||31));
     body.append(sbox);
   }
-  var total=Object.keys(o.q).length, uniq=gdEligible(o,false).length;
-  body.append(h('div',{className:'hint',id:'gdCount'}, total+' qualifier'+(total===1?'':'s')+' · '+uniq+' unique phone'+(uniq===1?'':'s')+' · stays in this app and your synced devices only'));
-  /* quick-log form */
-  var near=gdNearestHit(); var hitSel=h('select',{id:'gdHit','aria-label':'Hit'}); gdAllHits().forEach(function(x){ hitSel.append(h('option',{value:x.d+'|'+x.s}, gdHitLabel(x.d,x.s)+' · '+gdKwOf(o,x.d,x.i))); });
-  var nameIn=h('input',{type:'text',id:'gdName',placeholder:'Name',autocomplete:'off',autocorrect:'off',spellcheck:false,'aria-label':'Qualifier name'});
-  var phoneIn=h('input',{type:'tel',id:'gdPhone',placeholder:'Phone',autocomplete:'off',inputmode:'tel',spellcheck:false,'aria-label':'Qualifier phone'});
-  var kwIn=h('input',{type:'text',id:'gdKw',placeholder:'Keyword',autocomplete:'off',spellcheck:false,'aria-label':'Keyword they texted'});
-  var noteIn=h('input',{type:'text',id:'gdNote',placeholder:'Note (optional)',autocomplete:'off','aria-label':'Note'});
-  var form={hit:hitSel,name:nameIn,phone:phoneIn,kw:kwIn,note:noteIn};
-  var setKwFromHit=function(){ var hv=hitSel.value.split('|'); var si=GD_SLOTS.indexOf(hv[1]); kwIn.value=gdKwOf(o,hv[0],si); };
-  hitSel.value=(keepHit&&[].some.call(hitSel.options,function(x){return x.value===keepHit;}))?keepHit:(near.d+'|'+near.s);
-  var editing=gdEditId&&o.q[gdEditId]?o.q[gdEditId]:null;
-  if(editing){ hitSel.value=editing.d+'|'+editing.s; nameIn.value=editing.n; phoneIn.value=editing.p; kwIn.value=editing.k; noteIn.value=editing.x; }
-  else { setKwFromHit(); if(keepSaved.gdName) nameIn.value=keepSaved.gdName; if(keepSaved.gdPhone) phoneIn.value=keepSaved.gdPhone; if(keepSaved.gdNote) noteIn.value=keepSaved.gdNote; }
-  hitSel.addEventListener('change',setKwFromHit);
-  var doSave=function(){ if(gdAdd(form)){ renderGavin(); var n2=document.getElementById('gdName'); if(n2) n2.focus(); } };
-  nameIn.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!phoneIn.value.trim() && !editing) phoneIn.focus(); else doSave(); } });
-  [phoneIn,kwIn,noteIn].forEach(function(el){ el.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); doSave(); } }); });
-  body.append(h('div',{className:'ed',id:'gdForm'},
-    h('label',{for:'gdHit'}, editing?'Editing qualifier':'Hit (auto-selected)'), hitSel,
-    h('label',{for:'gdName'},'Name'), nameIn, h('label',{for:'gdPhone'},'Phone'), phoneIn,
-    h('label',{for:'gdKw'},'Keyword'), kwIn, h('label',{for:'gdNote'},'Note'), noteIn,
-    h('div',{className:'rowb'}, h('button',{type:'button',id:'gdSaveBtn',on:{click:function(){ tapHaptic(); doSave(); }}}, editing?'Save changes':'Save qualifier'),
-      editing?h('button',{type:'button',on:{click:function(){ gdEditId=null; renderGavin(); }}},'Cancel'):null)));
-  /* draw */
-  var wk=Object.keys(o.win).sort(function(a,b){return (+a)-(+b);}); var drawBox=h('div',{className:'ed',id:'gdDraw'}, h('h3',{},'🎰 Monday draw (12/14)'));
-  drawBox.append(h('div',{className:'hint'}, 'Pick up to 5 winners, one at a time. Stop at any number — Monday\'s first pair may be given live.'));
-  var acts=[wk.length<5?h('button',{type:'button',id:'gdPickBtn',on:{click:function(){ tapHaptic(); gdOpenPicker(); }}}, wk.length?'🎰 Pick next winner':'🎰 Pick next winner'):null];
-  if(wk.length) acts.push(h('button',{type:'button',className:'danger',on:{click:gdClearDraw}},'Clear winners'));
-  drawBox.append(h('div',{className:'rowb'}, acts));
-  wk.forEach(function(n){ var w=o.win[n]; var rowActs=[];
+  var total=Object.keys(o.q).filter(function(i){return !gdIsNW(o.q[i].n);}).length;
+  var poolAll=gdEligible(o,false).length, poolLeft=gdEligible(o,true).length;
+  var wk=gdWinKeys(o), nWon=wk.length, canPick=nWon<GD_WIN_MAX;
+  /* top bar: CSV + picker, pool count (Jonas-style jqbar) */
+  body.append(h('div',{className:'jqbar'},
+    h('button',{type:'button', id:'gdCsvBtn', on:{click:function(){ tapHaptic(); gdDownloadCsv(); if(typeof toast==='function') toast('CSV saved on this device'); }}}, '⬇ Export CSV'),
+    canPick?h('button',{type:'button', id:'gdPickBtn', on:{click:function(){ tapHaptic(); gdOpenPicker(); }}}, nWon?('🎰 Pick next winner ('+nWon+'/'+GD_WIN_MAX+')'):('🎰 Pick a winner'+(poolLeft?(' ('+poolLeft+')'):''))):null));
+  body.append(h('div',{className:'hint',id:'gdCount'}, total+' signup'+(total===1?'':'s')+' · '+poolAll+' in the pool (each person once)'+(nWon&&poolLeft!==poolAll?(' · '+poolLeft+' still eligible'):'')+' · stays in this app and your synced devices only'));
+  /* Monday draw winners, Jonas-style locked-winner cards + on-air list */
+  var drawBox=h('div',{className:'jqgrand',id:'gdDraw'}, h('h3',{style:'margin:0 0 4px'},'🎰 Monday draw (12/14)'));
+  drawBox.append(h('div',{className:'hint'}, nWon>=GD_WIN_MAX?('All '+GD_WIN_MAX+' winners are picked.'):('Pick '+GD_WIN_MAX+' winners, one at a time. '+nWon+' of '+GD_WIN_MAX+' picked.')));
+  wk.forEach(function(n,i){ var w=o.win[n]; var rowActs=[];
     rowActs.push(h('label',{className:'chk'}, h('input',{type:'checkbox',checked:!!w.c,on:{change:function(e){ var d2=gdLoad(); if(d2.win[n]){ d2.win[n].c=e.target.checked; d2.win[n].t=Date.now(); gdSave(d2); renderGavin(); } }}}), 'Contacted'));
     if(w.locked) rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); gdUnlockWinner(n); }}}, 'Unlock'));
-    else { rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); gdLockExisting(n); }}}, 'Lock in')); rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); gdRedraw(n); }}}, '↻ Redraw this slot')); }
-    drawBox.append(h('div',{className:'gdwin','data-slot':n,style:'border-top:1px solid var(--line);padding:8px 0'},
-      h('div',{style:'font-weight:900'}, (w.locked?'🔒 ':'')+(+n+1)+'. '+(w.n||'(no name)')+(w.p?' · '+w.p:'')),
-      h('div',{className:'hint'}, gdHitLabel(w.d,w.s)+(w.k?' · '+w.k:'')+(w.a?' · '+((typeof jqFmtTs==='function')?jqFmtTs(w.a):(w.a)):'')),
+    else { rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); gdLockExisting(n); }}}, 'Lock in')); rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); gdRedraw(n); }}}, '↻ Redraw')); }
+    var town=gdTown(w.n);
+    drawBox.append(h('div',{className:'gdwin','data-slot':n,'data-ord':(+n)+1,style:'border-top:1px solid var(--line);padding:8px 0;margin-top:6px'},
+      h('b',{}, (w.locked?'🔒 ':'')+'Winner '+((+n)+1)+' of '+GD_WIN_MAX+': '+(w.n||'(no name)')),
+      h('div',{className:'jqgmeta'}, (w.a?((w.locked?'Locked ':'Picked ')+((typeof jqFmtTs==='function')?jqFmtTs(w.a):w.a)):'')+(w.locked?'':' · not locked yet')+(w.d?' · qualified '+gdHitLabel(w.d,w.s):'')),
       h('div',{className:'rowb'}, rowActs))); });
+  if(wk.length>GD_WIN_MAX) drawBox.append(h('div',{className:'hint'},'More than '+GD_WIN_MAX+' winners are saved from before. Unlock extras if needed.'));
+  if(nWon){ drawBox.append(h('div',{style:'font-weight:900;margin-top:8px'},'📻 On-air read for Monday'));
+    drawBox.append(h('div',{id:'gdOnAir'}, gdOnAirText()));
+    drawBox.append(h('div',{className:'rowb'},
+      h('button',{type:'button',id:'gdCopyAir',on:{click:function(){ tapHaptic(); if(typeof b59Copy==='function') b59Copy(gdOnAirText(),'On-air list copied'); else try{ navigator.clipboard.writeText(gdOnAirText()); toast('On-air list copied'); }catch(e){} }}},'⧉ Copy on-air list'),
+      h('button',{type:'button',className:'danger',on:{click:gdClearDraw}},'Clear winners'))); }
   body.append(drawBox);
-  /* list by hit */
-  var listBox=h('div',{id:'gdList'}, h('h3',{},'Qualifiers by hit'));
-  gdAllHits().forEach(function(x){ var rows=Object.keys(o.q).map(function(i){return o.q[i];}).filter(function(r){return r.d===x.d&&r.s===x.s;}).sort(function(a,b){return (a.t||0)-(b.t||0);});
-    var box=h('div',{className:'ed','data-hit':x.d+'|'+x.s}, h('div',{style:'font-weight:900'}, gdHitLabel(x.d,x.s)+' · '+gdKwOf(o,x.d,x.i)+' — '+rows.length));
-    rows.forEach(function(r){ box.append(h('div',{className:'gdrow',style:'display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0'},
-      h('div',{style:'flex:1;min-width:0'}, h('div',{style:'font-weight:800'}, (r.n||'(no name)')+(r.p?' · '+r.p:'')), (r.k&&r.k!==gdKwOf(o,x.d,x.i))||r.x?h('div',{className:'hint'}, (r.k&&r.k!==gdKwOf(o,x.d,x.i)?r.k+' ':'')+(r.x||'')):null),
-      h('button',{type:'button','aria-label':'Edit',on:{click:function(){ gdEditId=r.id; renderGavin(); var nn=document.getElementById('gdName'); if(nn) nn.focus(); }}},'✎'),
-      h('button',{type:'button',className:'danger','aria-label':'Delete',on:{click:function(){ gdDelete(r.id); }}},'🗑'))); });
-    listBox.append(box); });
-  body.append(listBox);
+  /* signups by day and slot, Jonas-style rows */
+  body.append(h('h3',{style:'margin:6px 0'},'Signups by day'));
+  GD_DAYS.forEach(function(d){
+    var dayBox=h('div',{className:'jqday','data-day':d});
+    var dayCount=0; GD_SLOTS.forEach(function(s){ dayCount+=gdRowsFor(o,d,s).filter(function(r){return !gdIsNW(r.n);}).length; });
+    dayBox.append(h('div',{style:'font-weight:900;font-size:1.02em;margin:0 0 4px'}, (GD_DAYN[d]||d)+' — '+dayCount+' signup'+(dayCount===1?'':'s')));
+    GD_SLOTS.forEach(function(s,i){ var x={d:d,s:s,i:i}, key=gdSlotKey(d,s);
+      var rows=gdRowsFor(o,d,s); var real=rows.filter(function(r){return !gdIsNW(r.n);});
+      var slot=h('div',{className:'gdslot','data-hit':key});
+      slot.append(h('div',{className:'gdsloth'}, h('span',{}, ((typeof fmt12==='function')?fmt12(s):s)+' · '), h('span',{className:'gdkwn'}, gdKwOf(o,d,i)), h('span',{className:'hint',style:'margin-left:auto'}, real.length?String(real.length):'')));
+      rows.forEach(function(r){ slot.append(gdEntryRow(o,r,x)); });
+      var showNew=(!rows.length) || gdNewOpen[key] || (gdPend['new:'+key] && (gdPend['new:'+key].n || gdPend['new:'+key].p));
+      if(showNew) slot.append(gdNewRow(o,x));
+      else slot.append(h('div',{className:'gdadd'}, h('button',{type:'button',on:{click:function(){ gdNewOpen[key]=true; renderGavin(); var n=document.querySelector('#gdBody .gdentry[data-new="'+key+'"] input.gdn'); if(n) n.focus({preventScroll:true}); }}},'+ Add another signup')));
+      dayBox.append(slot); });
+    body.append(dayBox); });
   /* keywords */
   var kd=h('details',{id:'gdKwBox',className:'ed'}, h('summary',{style:'font-weight:900;min-height:44px'},'✎ Keywords (editable)'));
   GD_DAYS.forEach(function(d){ GD_SLOTS.forEach(function(s,i){ var inp=h('input',{type:'text',value:gdKwOf(o,d,i),'data-d':d,'data-i':i,autocomplete:'off',spellcheck:false,'aria-label':'Keyword '+gdHitLabel(d,s),on:{change:function(e){ var d2=gdLoad(); var arr=(d2.kw[d]||(GD_KW0[d]||[]).slice()); arr=arr.slice(); while(arr.length<3) arr.push(''); arr[i]=e.target.value.trim(); d2.kw[d]=arr; gdSave(d2); }}}); kd.append(h('label',{},gdHitLabel(d,s)), inp); }); });
-  kd.append(h('div',{className:'hint'},'Changes apply to the Hit menu and auto-fill after you reopen this screen.'));
+  kd.append(h('div',{className:'hint'},'Changes apply to the slot headers after you reopen this screen.'));
   body.append(kd);
+  gdRestoreTyping(snap);
 }
-function openGavin(){ var m=document.getElementById('gdModal'); if(!m) return; gdOpenFlag=true; gdEditId=null; renderGavin(); m.classList.add('on'); setTimeout(function(){ var n=document.getElementById('gdName'); if(n) n.focus({preventScroll:true}); },60); }
-function closeGavin(){ var m=document.getElementById('gdModal'); if(m) m.classList.remove('on'); gdOpenFlag=false; }
+function openGavin(){ var m=document.getElementById('gdModal'), scrim=document.getElementById('gdScrim'); if(!m) return;
+  if(typeof jqOpen!=='undefined'&&jqOpen&&typeof closeJonasQual==='function') closeJonasQual();
+  gdOpenFlag=true; gdEditId=null; renderGavin();
+  if(scrim){ scrim.hidden=false; }
+  m.inert=false; m.setAttribute('aria-hidden','false');
+  void m.offsetWidth; document.body.classList.add('gd-open'); if(scrim) scrim.classList.add('on'); m.classList.add('on');
+  var fd=(typeof jqMotionOff==='function'&&jqMotionOff())?0:60; setTimeout(function(){ var c=document.getElementById('gdClose'); if(gdOpenFlag&&c) c.focus({preventScroll:true}); },fd); }
+function closeGavin(){ if(typeof hsPickOpen!=='undefined'&&hsPickOpen&&typeof closeJonasPicker==='function') closeJonasPicker();
+  var m=document.getElementById('gdModal'), scrim=document.getElementById('gdScrim'); if(!m) return; if(!gdOpenFlag && !m.classList.contains('on')) return;
+  gdOpenFlag=false; document.body.classList.remove('gd-open'); m.classList.remove('on','dragging'); m.style.transform=''; if(scrim) scrim.style.opacity='';
+  m.inert=true; m.setAttribute('aria-hidden','true'); if(scrim) scrim.classList.remove('on');
+  var wait=(typeof jqMotionOff==='function'&&jqMotionOff())?0:230; setTimeout(function(){ if(!gdOpenFlag&&scrim) scrim.hidden=true; },wait);
+  var b=document.getElementById('gdOpenBtn'); if(b&&b.focus&&document.activeElement&&m.contains(document.activeElement)) b.focus({preventScroll:true}); }
 (function bindGavin(){ var b=document.getElementById('gdOpenBtn'); if(b) b.addEventListener('click',function(){ closeDrawer(false,true); openGavin(); });
   var c=document.getElementById('gdClose'); if(c) c.addEventListener('click',closeGavin);
-  addEventListener('keydown',function(e){ if(!gdOpenFlag || e.key!=='Escape') return; if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return; e.preventDefault(); closeGavin(); }); })();
+  var panel=document.getElementById('gdModal'), scrim=document.getElementById('gdScrim');
+  if(scrim) scrim.addEventListener('click',closeGavin);
+  addEventListener('keydown',function(e){ if(!gdOpenFlag) return; if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return;
+    if(e.key==='Escape'){ e.preventDefault(); closeGavin(); return; }
+    if(e.key==='Tab' && panel){ var f=[].slice.call(panel.querySelectorAll('button,input,select,summary,[tabindex]:not([tabindex="-1"])')).filter(function(x){ return !x.disabled && x.offsetParent!==null; });
+      if(!f.length) return; var first=f[0], last=f[f.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); } } });
+  if(panel){ var x0=null,y0=0,dx=0,horiz=null,t0=0;
+    panel.addEventListener('touchstart',function(e){ if(e.touches.length!==1) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; horiz=null; t0=Date.now(); },{passive:true});
+    panel.addEventListener('touchmove',function(e){ if(x0===null) return; var mx=e.touches[0].clientX-x0, my=e.touches[0].clientY-y0;
+      if(horiz===null && (Math.abs(mx)>8||Math.abs(my)>8)) horiz=Math.abs(mx)>Math.abs(my);
+      if(!horiz) return; dx=Math.max(0,mx); panel.classList.add('dragging'); panel.style.transform='translateX('+dx+'px)';
+      if(scrim) scrim.style.opacity=String(Math.max(0,1-dx/panel.offsetWidth)); },{passive:true});
+    panel.addEventListener('touchend',function(){ if(x0===null) return; var fast=dx>40 && (Date.now()-t0)<250;
+      panel.classList.remove('dragging'); panel.style.transform=''; if(scrim) scrim.style.opacity='';
+      if(horiz && (dx>panel.offsetWidth*0.3 || fast)) closeGavin(); x0=null; }); }
+})();
 
 /* ================= Jonas Brothers qualifier form (v59p-jonassync: hs:jonasQual local store; names+phones+locks+labels sync as jn:/jnd:/jns:; winners as jnw:1..3, up to 3 pairs, lock-in; still reads jnw:grand into slot 1) ================= */
 const JQ_KEY='hs:jonasQual';

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-07T13:00:26-05:00",
+ "updated": "2026-12-07T18:40:20-05:00",
  "today": "2026-12-07",
  "horizonDays": 60,
  "horizonEnd": "2027-02-04",
@@ -17,7 +17,7 @@
   "items": 184,
   "bySource": {
    "z93-guests": 1,
-   "northern-express": 151,
+   "northern-express": 152,
    "z93-giveaways": 8,
    "glca": 6,
    "venue-ical": 1,
@@ -32,12 +32,12 @@
   "byType": {
    "Guest": 1,
    "Community": 80,
-   "Concert": 97,
-   "Giveaway": 6
+   "Giveaway": 6,
+   "Concert": 97
   },
   "news": 20,
   "flagged": 70,
-  "newSinceYesterday": 6
+  "newSinceYesterday": 7
  },
  "sources": {
   "ticketmaster": {
@@ -48,7 +48,7 @@
    "status": "ok",
    "count": 72,
    "file": "concerts.json",
-   "updated": "2026-12-07T13:00:23-05:00"
+   "updated": "2026-12-07T18:40:18-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -830,37 +830,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-live-celtic-music-2026-12-07-nocturnal-bloo",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Live Celtic Music",
-   "date": "2026-12-07",
-   "time": "17:30",
-   "where": "Nocturnal Bloom Brewing, Traverse City",
-   "who": "Live Celtic Music",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/live-celtic-music-3/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-04T04:34:45-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-soup-bread-safe-harbor",
    "type": "Community",
    "tag": "giving",
@@ -1197,7 +1166,7 @@
    "who": "Ken Dinkins",
    "why": "Local live music.",
    "desc": "",
-   "url": "https://www.northernexpress.com/calendar/ken-dinkins/",
+   "url": "https://www.northernexpress.com/calendar/live-music-at-the-castle-pub-ken-dinkins-3/",
    "ticketUrl": "",
    "sources": [
     "northern-express"
@@ -2067,7 +2036,7 @@
    "who": "Chris Smith",
    "why": "Local live music.",
    "desc": "",
-   "url": "https://www.northernexpress.com/calendar/live-music-at-french-valley-chris-smith/",
+   "url": "https://www.northernexpress.com/calendar/chris-smith-314/",
    "ticketUrl": "",
    "sources": [
     "northern-express"
@@ -2675,7 +2644,7 @@
    "who": "Michelle Keyboard",
    "why": "Local live music.",
    "desc": "",
-   "url": "https://www.northernexpress.com/calendar/michelle-keyboard-2/",
+   "url": "https://www.northernexpress.com/calendar/live-music-at-the-castle-pub-michelle-keyboard-2/",
    "ticketUrl": "",
    "sources": [
     "northern-express"
@@ -3735,6 +3704,37 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-christmas-in-the-village-w-john-madel-2026-12-12-left-foot-char",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Christmas in the Village w/ John & Madeline Piatek",
+   "date": "2026-12-12",
+   "time": "17:00",
+   "where": "Left Foot Charley, Tasting Room, Traverse City",
+   "who": "Christmas in the Village w/ John & Madeline Piatek",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/christmas-in-the-village-w-john-madeline-piatek/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-07T18:40:20-05:00",
+   "newSinceYesterday": true
+  },
+  {
    "id": "nx-ausable-movement-presents-holiday-showcase",
    "type": "Community",
    "tag": "holiday",
@@ -4015,7 +4015,8 @@
    "url": "https://www.thealluvion.org/tickets/alluvion-presents-claudia-schmidt-album-release",
    "ticketUrl": "",
    "sources": [
-    "alluvion"
+    "alluvion",
+    "northern-express"
    ],
    "shifts": [
     "all"
@@ -5789,15 +5790,6 @@
  ],
  "flagged": [
   {
-   "id": "cw-live-celtic-music-2026-12-07-nocturnal-bloo",
-   "title": "Live Celtic Music",
-   "date": "2026-12-07",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/live-celtic-music-3/"
-  },
-  {
    "id": "nx-garden-classics-presents-charles-dickens-scrooge",
    "title": "Garden Classics Presents Charles Dickens' Scrooge",
    "date": "2026-12-08",
@@ -5822,7 +5814,7 @@
    "flags": [
     "no-description"
    ],
-   "url": "https://www.northernexpress.com/calendar/ken-dinkins/"
+   "url": "https://www.northernexpress.com/calendar/live-music-at-the-castle-pub-ken-dinkins-3/"
   },
   {
    "id": "nx-cheboygan-area-schools-holiday-choir-concert",
@@ -5957,7 +5949,7 @@
    "flags": [
     "no-description"
    ],
-   "url": "https://www.northernexpress.com/calendar/live-music-at-french-valley-chris-smith/"
+   "url": "https://www.northernexpress.com/calendar/chris-smith-314/"
   },
   {
    "id": "cw-jim-hawley-2026-12-11-mari-vineyards",
@@ -6101,7 +6093,7 @@
    "flags": [
     "no-description"
    ],
-   "url": "https://www.northernexpress.com/calendar/michelle-keyboard-2/"
+   "url": "https://www.northernexpress.com/calendar/live-music-at-the-castle-pub-michelle-keyboard-2/"
   },
   {
    "id": "cw-mike-ridley-2026-12-11-noggin-room-pu",
@@ -6210,6 +6202,15 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/jesse-jefferson-306/"
+  },
+  {
+   "id": "cw-christmas-in-the-village-w-john-madel-2026-12-12-left-foot-char",
+   "title": "Christmas in the Village w/ John & Madeline Piatek",
+   "date": "2026-12-12",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/christmas-in-the-village-w-john-madeline-piatek/"
   },
   {
    "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
@@ -6420,5 +6421,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 2.2
+ "tookSec": 1.9
 }
