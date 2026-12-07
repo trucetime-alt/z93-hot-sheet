@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-07T04:30:19-05:00",
+ "updated": "2026-12-07T05:03:30-05:00",
  "today": "2026-12-07",
  "horizonDays": 60,
  "horizonEnd": "2027-02-04",
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 71,
    "file": "concerts.json",
-   "updated": "2026-12-07T04:30:17-05:00"
+   "updated": "2026-12-07T05:03:27-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -6101,15 +6101,6 @@
    "url": "https://www.northernexpress.com/calendar/the-timebombs-x-15-pieces-of-flair/"
   },
   {
-   "id": "cw-sandy-the-bandits-2026-12-11-the-hayloft-in",
-   "title": "Sandy & The Bandits",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/sandy-the-bandits-25/"
-  },
-  {
    "id": "cw-the-nutcracker-2026-12-11-interlochen",
    "title": "The Nutcracker",
    "date": "2026-12-11",
@@ -6117,6 +6108,15 @@
     "no-description"
    ],
    "url": "https://www.interlochen.org/events/nutcracker-2026-12-11"
+  },
+  {
+   "id": "cw-sandy-the-bandits-2026-12-11-the-hayloft-in",
+   "title": "Sandy & The Bandits",
+   "date": "2026-12-11",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/sandy-the-bandits-25/"
   },
   {
    "id": "cw-the-shifties-2026-12-11-muskrat-distil",
@@ -6390,5 +6390,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.8
+ "tookSec": 2.5
 }
