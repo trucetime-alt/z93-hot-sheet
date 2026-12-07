@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-07T05:03:30-05:00",
+ "updated": "2026-12-07T05:21:08-05:00",
  "today": "2026-12-07",
  "horizonDays": 60,
  "horizonEnd": "2027-02-04",
@@ -14,8 +14,9 @@
   "Community"
  ],
  "counts": {
-  "items": 183,
+  "items": 184,
   "bySource": {
+   "z93-guests": 1,
    "northern-express": 151,
    "z93-giveaways": 8,
    "glca": 6,
@@ -29,13 +30,14 @@
    "fillmore": 5
   },
   "byType": {
+   "Guest": 1,
    "Community": 80,
    "Concert": 97,
    "Giveaway": 6
   },
   "news": 20,
   "flagged": 70,
-  "newSinceYesterday": 33
+  "newSinceYesterday": 11
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +48,7 @@
    "status": "ok",
    "count": 71,
    "file": "concerts.json",
-   "updated": "2026-12-07T05:03:27-05:00"
+   "updated": "2026-12-07T05:21:06-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -68,7 +70,7 @@
   },
   "guests": {
    "status": "ok",
-   "count": 0
+   "count": 1
   },
   "manualEvents": {
    "status": "ok",
@@ -99,6 +101,29 @@
   }
  },
  "items": [
+  {
+   "id": "gu-gu-mandy-gavin-2026-12-07",
+   "type": "Guest",
+   "group": "z93",
+   "title": "Mandy",
+   "date": "2026-12-07",
+   "time": "07:00",
+   "where": "Z93 studio",
+   "who": "Mandy",
+   "why": "In-studio guest.",
+   "desc": "Announces Gavin DeGraw at the National Cherry Festival in July with AJ. Give away the first of five pairs of tickets. Embargo: say nothing before the 7:00 announcement. Full rundown: 🎙 7:00 GUEST tab.",
+   "url": "https://trucetime-alt.github.io/z93-hot-sheet/guests.json",
+   "sources": [
+    "z93-guests"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-07T05:21:08-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-07T05:21:08-05:00",
+   "onSaleSoon": false
+  },
   {
    "id": "nx-buy-one-give-one-sock-campaign",
    "type": "Community",
@@ -2060,7 +2085,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "nx-christmas-holiday-benefit-concert-give-a-little-rock-a-lot",
@@ -2118,7 +2143,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-yule-harmony-2026-12-11-northern-latit",
@@ -2149,7 +2174,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-the-nightcrawlers-2026-12-11-st-ambrose-ce",
@@ -2180,7 +2205,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "nx-village-of-alanson-holiday-open-house",
@@ -2238,7 +2263,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-keith-scott-2026-12-11-iron-fish-dist",
@@ -2269,7 +2294,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-pete-kehoe-2026-12-11-northern-light",
@@ -2300,7 +2325,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "nx-16th-annual-presentation-of-phil-klines-unsilent-night",
@@ -2362,7 +2387,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "nx-christmas-in-the-city",
@@ -2420,7 +2445,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-eric-dane-jaqua-2026-12-11-snowbelt-brewi",
@@ -2451,7 +2476,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-hot-flat-pop-2026-12-11-middlecoast-br",
@@ -2482,7 +2507,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-luke-woltanski-john-piatek-2026-12-11-bel-lago-viney",
@@ -2513,7 +2538,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-nik-patrick-2026-12-11-nocturnal-bloo",
@@ -2544,7 +2569,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-the-cheap-dates-2026-12-11-turtle-creek-c",
@@ -2575,7 +2600,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-weston-buchan-2026-12-11-lake-ann-brewi",
@@ -2606,7 +2631,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-broken-tip-jar-2026-12-11-bowright-whisk",
@@ -2637,7 +2662,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-michelle-keyboard-2026-12-11-castle-farms",
@@ -2668,7 +2693,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-mike-ridley-2026-12-11-noggin-room-pu",
@@ -2699,7 +2724,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-the-nvrndz-2026-12-11-the-pub",
@@ -2730,7 +2755,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-the-timebombs-x-15-pieces-of-flair-2026-12-11-the-workshop-b",
@@ -2761,7 +2786,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "nx-downtown-sound-tbd-a-capella",
@@ -2878,7 +2903,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-the-nutcracker-2026-12-11-interlochen",
@@ -2940,7 +2965,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
@@ -3002,7 +3027,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "nx-annual-trinity-lutheran-church-school-christmas-cookie-event",
@@ -6390,5 +6415,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 2.5
+ "tookSec": 1.8
 }
