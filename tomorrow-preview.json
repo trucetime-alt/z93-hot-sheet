@@ -1,7 +1,7 @@
 {
  "version": 1,
- "for": "2026-12-07",
- "built_from": "2026-12-06",
+ "for": "2026-12-08",
+ "built_from": "2026-12-07",
  "note": "Built from schedules and data files only; no research.",
  "items": [
   {
@@ -57,7 +57,7 @@
    "kind": "clock",
    "time": "08:30",
    "host": "truce",
-   "title": "Main Character",
+   "title": "Guilty Pleasure",
    "src": "station.json"
   },
   {
@@ -153,7 +153,8 @@
   },
   {
    "kind": "giveaway",
-   "title": "Pick and announce the 3 Jonas Brothers winners.",
+   "title": "Gavin DeGraw Ticket Giveaway: listening appointments 08:00, 11:00, 16:00",
+   "note": "Five pairs of tickets to Gavin DeGraw at the National Cherry Festival in July",
    "src": "giveaways.json"
   },
   {
@@ -177,24 +178,9 @@
   {
    "kind": "sponsor",
    "host": "courtney",
-   "title": "🎬 Devette & Ford Insurance Agency read",
-   "note": "Weekend movie recap and must-see movies, presented by Devette & Ford Insurance Agency. From the website, confirm with the hourly log.",
-   "src": "sponsors.json"
-  },
-  {
-   "kind": "sponsor",
-   "host": "courtney",
    "title": "🥪 Jimmy John's read",
    "note": "Courtney's Lunchbox, the all-request hour from noon to 1 PM, with a chance to win Jimmy John's subs. From the website, confirm with the hourly log.",
    "src": "sponsors.json"
-  },
-  {
-   "kind": "segment",
-   "time": "Monday recap",
-   "host": "courtney",
-   "title": "Weekend movies / must-see",
-   "note": "Devette & Ford Insurance Agency",
-   "src": "schedules.json"
   },
   {
    "kind": "segment",
@@ -243,39 +229,34 @@
    "src": "schedules.json"
   },
   {
-   "kind": "day",
-   "title": "National Pearl Harbor Remembrance Day",
-   "src": "days.json"
+   "kind": "birthday",
+   "title": "Billie Starkz, American professional wrestler (2004)",
+   "note": "unverified (Wikipedia)",
+   "src": "https://en.wikipedia.org/wiki/Billie_Starkz"
   },
   {
    "kind": "birthday",
-   "title": "Jalen McMillan, American football player (2001)",
+   "title": "Sunghoon, South Korean singer (2002)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Jalen_McMillan"
+   "src": "https://en.wikipedia.org/wiki/Sunghoon_(singer%2C_born_2002)"
   },
   {
    "kind": "birthday",
-   "title": "Dane Belton, American football player (2000)",
+   "title": "Josh Christopher, American basketball player (2001)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Dane_Belton"
-  },
-  {
-   "kind": "birthday",
-   "title": "Boo Buie, American basketball player (1999)",
-   "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Boo_Buie"
+   "src": "https://en.wikipedia.org/wiki/Josh_Christopher"
   },
   {
    "kind": "thisday",
-   "title": "2015: The JAXA space probe Akatsuki  entered into orbit around Venus to study the planet's atmosphere, five years after its first attempt failed.",
+   "title": "2013: Metallica (pictured) played a concert in Antarctica, becoming the first band to perform on all seven continents.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/JAXA"
+   "src": "https://en.wikipedia.org/wiki/Metallica"
   },
   {
    "kind": "thisday",
-   "title": "2011: The United States transferred its last base in the Al Anbar Governorate to the Iraqi government, ending the Anbar campaign.",
+   "title": "2010: The Japanese experimental spacecraft IKAROS flew by Venus at a distance of 80,800 km (50,200 mi), completing its planned mission to demonstrate solar-sail technology.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Al_Anbar_Governorate"
+   "src": "https://en.wikipedia.org/wiki/IKAROS"
   },
   {
    "kind": "flashback",
