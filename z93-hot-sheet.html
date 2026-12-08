@@ -1776,10 +1776,11 @@ var hsApiNote='';
 var HS_API=(function(){ let b=''; try{
     const u=new URL(location.href); const sw=String(u.searchParams.get('sync')||'').trim().toLowerCase();
     if(sw==='cf'){ localStorage.setItem('hs:apiBase', HS_CF_API); hsApiNote='cf'; }
-    else if(sw==='old'){ localStorage.removeItem('hs:apiBase'); hsApiNote='old'; }
+    else if(sw==='old'){ localStorage.setItem('hs:apiBase','off'); hsApiNote='old'; }   /* v59u-ownbackend: Cloudflare is the default now, so 'old' is a stored opt-out */
     if(sw==='cf'||sw==='old'){ u.searchParams.delete('sync'); try{ history.replaceState(null,'',u.pathname+(u.searchParams.toString()?'?'+u.searchParams.toString():'')+u.hash); }catch(e){} }
     b=localStorage.getItem('hs:apiBase')||'';
-  }catch(e){}
+    b = b==='off' ? '' : (b || HS_CF_API);   /* v59u-ownbackend: everyone on the station backend (Truce, Dec 7); ?sync=old opts one device out */
+  }catch(e){ b=HS_CF_API; }
   return String(b||'').replace(/\/+$/,''); })();
 function hsStationTune(list){ if(!HS_ST.relabel) return list; return list.map(x=>{ let v=x.v; const cat=String((v&&v.category)||''); if(/^\d{1,2}\s?(AM|PM)$/i.test(cat)) v=Object.assign({},v,{category:''}); if(HS_ST.relabel[x.key]) v=Object.assign({},v,HS_ST.relabel[x.key]); return v===x.v?x:{key:x.key,v}; }); }
 function hsHideSection(k,v){ return !!(HS_ST.hideSections && HS_ST.hideSections.indexOf(k)>=0); }

@@ -63,6 +63,15 @@ async function bin(req, env, id, json) {
 
   let rec = await env.BINS.getWithMetadata(id);
   if (rec.value === null) rec = await adoptLegacy(env, id, key, keyHash);
+  if (rec.value === null && req.method === 'PUT') {
+    // The Worker could not copy the old bin itself, so the app read it from extendsclass and is
+    // writing it here: the first PUT claims this id for this key.
+    const body = await req.text();
+    if (body.length > BIN_MAX) return json({ error: 'too large' }, 413);
+    JSON.parse(body);
+    await env.BINS.put(id, body, { metadata: { k: keyHash, at: Date.now(), from: 'app-seed' } });
+    return json({ status: 0, id });
+  }
   if (rec.value === null) return json({ error: 'no such bin' }, 404);
   if (!rec.metadata || rec.metadata.k !== keyHash) return json({ error: 'wrong key' }, 401);
 
@@ -79,11 +88,11 @@ async function bin(req, env, id, json) {
 
 // One-time copy of an existing extendsclass bin, so every current sync code keeps working.
 async function adoptLegacy(env, id, key, keyHash) {
-  const r = await fetch(LEGACY + '/' + id, { headers: { 'Security-key': key } });
+  let r; try { r = await fetch(LEGACY + '/' + id, { headers: { 'Security-key': key } }); } catch { return { value: null }; }
   if (!r.ok) return { value: null };
   let txt = await r.text();
   const cut = txt.search(/<!doctype|<html/i); if (cut > 0) txt = txt.slice(0, cut).trim();   // same cleanup the app does
-  JSON.parse(txt);
+  try { JSON.parse(txt); } catch { return { value: null }; }
   await env.BINS.put(id, txt, { metadata: { k: keyHash, at: Date.now(), from: 'extendsclass' } });
   return { value: txt, metadata: { k: keyHash } };
 }
