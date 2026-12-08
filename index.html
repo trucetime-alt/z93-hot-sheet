@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="gavinemail+gavinsignups+v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox">
+<meta name="hs-build" content="gavinmain+gavinemail+gavinsignups+v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -92,6 +92,7 @@
       <button class="drow act" id="xmasBtn" type="button" role="switch" aria-checked="false"><span class="ic" aria-hidden="true">❄️</span><span class="tx">Snow & decorations<small>On by default Dec 1–Jan 1</small></span><span class="sw" aria-hidden="true"></span></button>
     </div>
     <div class="dgroup"><div class="dlab">Station</div>
+      <button class="drow act z93only" id="gdOpenBtn" type="button"><span class="ic" aria-hidden="true">🎤</span><span class="tx">Gavin DeGraw contest<small>Show info · Tue–Fri 8/11/4 signups · Monday draw, winners 2–5</small></span></button>
       <button class="drow act" id="logoutBtn" type="button"><span class="ic" aria-hidden="true">🚪</span><span class="tx">Log out / switch user<small>Take this computer off AJ's sheet</small></span></button>
       <button class="drow act" id="stSwitchBtn" type="button" style="display:none"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go back to the Z93 Hot Sheet</small></span></button>
       <button class="drow act z93only" id="stSwitchGv" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go to the Good Vibes 107.5 Hot Sheet</small></span></button>   <!-- +promoinbox -->
@@ -99,12 +100,14 @@
       <button class="drow act" id="spEditBtn" type="button"><span class="ic" aria-hidden="true">⚙</span><span class="tx">Sponsors<small>Reads, triggers, deadline</small></span></button>
       <button class="drow act" id="cdEditBtn" type="button"><span class="ic" aria-hidden="true">⏱</span><span class="tx">Countdowns<small>GTA 6 and more</small></span></button>
       <button class="drow act" id="stEditBtn" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Station reads<small>Once-per-shift reads, liners, kill dates</small></span></button>
-      <button class="drow act z93only" id="gdOpenBtn" type="button"><span class="ic" aria-hidden="true">🎤</span><span class="tx">Gavin DeGraw signups<small>Tue–Fri 8/11/4 signups · Monday draw of 4 winners</small></span></button>
       <button class="drow act" id="gvEditBtn" type="button"><span class="ic" aria-hidden="true">🎟</span><span class="tx">Giveaways<small>Keywords, listening appointments, winners</small></span></button>
       <button class="drow act" id="egOpenBtn" type="button"><span class="ic" aria-hidden="true">🎁</span><span class="tx">Giveaways<small>Random contests — log, pick, and lock in a winner</small></span></button>
       <button class="drow act" id="guEditBtn" type="button"><span class="ic" aria-hidden="true">🎙</span><span class="tx">In-studio guests<small>Name, day, time — shows in the top bar</small></span></button>
       <button class="drow act" id="wcEditBtn" type="button"><span class="ic" aria-hidden="true">📅</span><span class="tx">This Week at Z93<small>Giveaways, contests, remotes, guests</small></span></button>
       <button class="drow act" id="syncBtn" type="button"><span class="ic" aria-hidden="true">🔄</span><span class="tx">Sync devices<small id="syncRowNote">Off · this device only</small></span></button>
+    </div>
+    <div class="dgroup z93only"><div class="dlab pastlab">Past contests</div>
+      <button class="drow act z93only" id="jqPastBtn" type="button"><span class="ic" aria-hidden="true">🎟</span><span class="tx">Jonas Brothers qualifiers<small>Finished · winners drawn Mon 12/7</small></span></button>
     </div>
     <div class="dnote" id="buildNote" style="padding:10px 16px 16px"></div>
   </div>
@@ -125,7 +128,7 @@
   <div class="jqhead">
     <div>
       <h2 id="gdTitle">🎤 Gavin DeGraw signups</h2>
-      <p class="jqnote">Text-to-qualify Tue 12/8–Fri 12/11 · 8 AM, 11 AM, 4 PM · 4 winners drawn Mon 12/14. Names, phones and emails sync across your synced devices; never published publicly.</p>
+      <p class="jqnote">Text-to-qualify Tue 12/8–Fri 12/11 · 8 AM, 11 AM, 4 PM · 5 pairs total: Pair 1 given away live Mon 12/7 · Winners 2–5 drawn Mon 12/14. Names, phones and emails sync across your synced devices; never published publicly.</p>
     </div>
     <button type="button" id="gdClose" aria-label="Close">✕</button>
   </div>

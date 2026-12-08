@@ -2320,10 +2320,10 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
   }) : [];
   const jqShow=typeof jqInSeason==='function' && jqInSeason();
   const list=[...gvl, ...sps, ...stl];
-  const was=box.hidden; const sig=ph+'|'+(sh?sh.id+(sh.ended?':ended':''):'none')+'|'+(hot?'hot':'')+'|'+(jqShow?'jq':'')+'|'+list.map(x=>x.id+(x.giveaway&&typeof gvWinTag==='function'?':'+gvWinTag(x):'')).join(',');
-  if(box.dataset.sig===sig && !box.hidden===!!(list.length||jqShow)) return;
+  const was=box.hidden; const sig=ph+'|'+(sh?sh.id+(sh.ended?':ended':''):'none')+'|'+(hot?'hot':'')+'|'+((typeof gdStripShow==='function'&&gdStripShow())?'gd':'')+'|'+list.map(x=>x.id+(x.giveaway&&typeof gvWinTag==='function'?':'+gvWinTag(x):'')).join(',');
+  if(box.dataset.sig===sig && !box.hidden===!!(list.length||(typeof gdStripShow==='function'&&gdStripShow()))) return;
   box.dataset.sig=sig; box.innerHTML=''; box.className=(ph==='over'?'early':ph)+(hot?' gvhot':'');
-  if(!list.length && !jqShow){ box.hidden=true; if(!was) setHdr(); return; }
+  if(!list.length && !(typeof gdStripShow==='function'&&gdStripShow())){ box.hidden=true; if(!was) setHdr(); return; }
   const onlyGv=gvl.length && !stl.length && !list.some(x=>!x.giveaway && !x.station);
   const shiftLine=sh && !sh.ended ? shiftLabel(sh) : '';
   box.append(h('span',{className:'rsl', id:'rsShift'}, hot && gvl.some(x=>!x.announce) ? '🎟 Listening appointment' : onlyGv && !stl.length ? '🎟 Giveaways today' : shiftLine || (ph==='warn' ? '⏰ Ad reads due by '+fmt12((spSettings().deadline||'09:00')) : 'Ad reads today')));
@@ -2340,7 +2340,7 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
     try{ if(sp.giveaway && typeof flagBtn==='function'){ const fid='fl:gv:'+String(sp.id||''); rsb.setAttribute('data-flag-id', fid); rsb.append(flagBtn({id:fid, kind:'giveaway', title:sp.short||sp.name||'Giveaway', tab:sp.tagSection||'', jump:{sel:'[data-flag-id="'+fid+'"]', tab:sp.tagSection||''}})); } }catch(e){}
     box.append(rsb);
   }
-  if(jqShow && typeof jqOpenBtn==='function') box.append(jqOpenBtn());
+  if(typeof gdStripShow==='function' && gdStripShow()) box.append(gdOpenBtn());   /* +gavinmain: Gavin took Jonas's top-strip spot; Jonas is in ☰ Menu → Past contests */
   box.hidden=false; setHdr(); }
 function fmt12(hm){ const [H,M]=String(hm).split(':').map(Number); return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?' AM':' PM'); }
 function renderBanner(){ renderReadStrip(); const due=overdueList(); const b=$('#spBanner');
@@ -6465,7 +6465,7 @@ function gdLoad(){ var o=null; try{ o=JSON.parse(LS.getItem(GD_KEY)); }catch(e){
   if(o.win&&typeof o.win==='object') for(var n in o.win){ var w=o.win[n]; if(w&&typeof w==='object') b.win[n]=gdWin(n,w); }
   return b; }
 function gdRec(id,r){ var o={id:id, n:String(r.n||''), p:String(r.p||''), k:String(r.k||''), d:String(r.d||''), s:String(r.s||''), x:String(r.x||''), a:r.a||null, t:+r.t||0}; if(r.lk===true||r.lk===false) o.lk=r.lk; if(r.la) o.la=r.la; if(String(r.e||'').trim()) o.e=String(r.e).trim(); return o; }   /* +gavinemail: e = email, only carried when set */   /* +gavinsignups: lk/la = per-signup lock, only carried when set */
-function gdWin(n,w){ return {n:String(w.n||''), p:String(w.p||''), k:String(w.k||''), d:String(w.d||''), s:String(w.s||''), id:String(w.id||''), c:!!w.c, a:w.a||null, t:+w.t||0, locked:!!w.locked}; }
+function gdWin(n,w){ return {n:String(w.n||''), p:String(w.p||''), k:String(w.k||''), d:String(w.d||''), s:String(w.s||''), id:String(w.id||''), c:!!w.c, a:w.a||null, t:+w.t||0, locked:!!w.locked, e:String(w.e||'').trim()}; }
 function gdSaveQuiet(o){ try{ LS.setItem(GD_KEY, JSON.stringify(o)); }catch(e){} }
 function gdSave(o){ gdSaveQuiet(o); if(window.__hsSyncSoon) window.__hsSyncSoon(); }
 function gdKwOf(data,d,si){ var a=data.kw[d]; var v=a&&a[si]!=null&&String(a[si]).trim()?a[si]:(GD_KW0[d]||[])[si]; return String(v||''); }
@@ -6479,11 +6479,11 @@ function gdNearestHit(){ var p=etParts(), now=p.date+'T'+p.hm, hits=gdAllHits(),
 function gdSyncSnap(m){ var o=gdLoad();
   for(var id in o.q){ var r=o.q[id]; m['gd:'+id]={n:r.n,phone:r.p,k:r.k,d:r.d,s:r.s,x:r.x,a:r.a,t:r.t}; if(r.lk===true||r.lk===false) m['gd:'+id].lk=r.lk; if(r.la) m['gd:'+id].la=r.la; if(r.e) m['gd:'+id].email=r.e; }
   for(var d in o.kw){ var def=GD_KW0[d]||[]; var a=o.kw[d]; var same=a.length===def.length && a.every(function(x,i){return x===def[i];}); if(!same) m['gdk:'+d]=a; }
-  for(var n in o.win){ var w=o.win[n]; m['gdw:'+n]={n:w.n,phone:w.p,k:w.k,d:w.d,s:w.s,id:w.id,c:w.c,a:w.a,t:w.t,locked:!!w.locked}; } }
+  for(var n in o.win){ var w=o.win[n]; m['gdw:'+n]={n:w.n,phone:w.p,k:w.k,d:w.d,s:w.s,id:w.id,c:w.c,a:w.a,t:w.t,locked:!!w.locked}; if(w.e) m['gdw:'+n].email=w.e; } }
 function gdSyncApply(kind,rest,val,del){ var o=gdLoad();
   if(kind==='gd'){ if(del||!val||typeof val!=='object'){ delete o.q[rest]; } else o.q[rest]=gdRec(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,x:val.x,a:val.a,t:val.t,lk:val.lk,la:val.la,e:val.email}); }
   else if(kind==='gdk'){ if(del||!Array.isArray(val)) delete o.kw[rest]; else o.kw[rest]=val.map(function(x){return String(x||'');}).slice(0,3); }
-  else if(kind==='gdw'){ if(del||!val||typeof val!=='object') delete o.win[rest]; else o.win[rest]=gdWin(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,id:val.id,c:val.c,a:val.a,t:val.t,locked:val.locked}); }
+  else if(kind==='gdw'){ if(del||!val||typeof val!=='object') delete o.win[rest]; else o.win[rest]=gdWin(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,id:val.id,c:val.c,a:val.a,t:val.t,locked:val.locked,e:val.email}); }
   gdSaveQuiet(o); if(gdOpenFlag && typeof renderGavin==='function') renderGavin(); }
 function gdRandPick(n){ try{ var a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }catch(e){ return Math.floor(Math.random()*n); } }
 var GD_WIN_MAX=4;   /* +gavinsignups: AJ 12/7 — Monday draw picks 4 winners */
@@ -6524,14 +6524,15 @@ function gdEligible(o, excludeWinners){
 function gdWinKeys(o){ return Object.keys(o.win||{}).filter(function(k){ var w=o.win[k]; return w && (String(w.n||'').trim()||String(w.p||'').trim()); }).sort(function(a,b){return (+a)-(+b);}); }
 function gdNextSlot(o){ if(gdWinKeys(o).length>=GD_WIN_MAX) return null; for(var i=0;i<GD_WIN_MAX;i++){ if(!o.win[String(i)]) return String(i); } return null; }
 function gdLockedCount(o){ var n=0; for(var k in o.win){ if(o.win[k]&&o.win[k].locked) n++; } return n; }
-function gdToPick(r){ var bare=gdBareName(r.n); return {name:bare||'(no name)', display:r.n||'(no name)', town:gdTown(r.n), phone:r.p||'', qid:r.id, k:r.k, d:r.d, s:r.s, id:r.id}; }
-function gdOrdinal(o, slot, redraw){ if(slot!=null && slot!=='' && !isNaN(+slot)) return (+slot)+1; return gdWinKeys(o).length+1; }
+function gdToPick(r){ var bare=gdBareName(r.n); return {name:bare||'(no name)', display:r.n||'(no name)', town:gdTown(r.n), phone:r.p||'', email:r.e||'', qid:r.id, k:r.k, d:r.d, s:r.s, id:r.id}; }
+function gdOrdinal(o, slot, redraw){ if(slot!=null && slot!=='' && !isNaN(+slot)) return (+slot)+2; return gdWinKeys(o).length+2; }   /* +gavinmain: Pair 1 given away live Mon 12/7 */
+const GD_PAIR_TOTAL=5;
 function gdOpenPicker(slot, redraw){ var o=gdLoad();
   if(!redraw){ var next=gdNextSlot(o); if(!next){ if(typeof toast==='function') toast('All '+GD_WIN_MAX+' winners are picked. Unlock one to pick again'); return; } slot=slot||next; }
   if(slot!=null && o.win[slot] && o.win[slot].locked){ if(typeof toast==='function') toast('Unlock this winner first to pick again'); return; }
   var pool=gdEligible(o,true).map(gdToPick); if(!pool.length){ if(typeof toast==='function') toast('No signups to pick from yet'); return; }
   if(typeof hsOpenPicker!=='function'){ if(typeof toast==='function') toast('Picker is not ready yet'); return; }
-  hsOpenPicker({pool:pool, title:'Gavin DeGraw winner', meta:'Winner '+gdOrdinal(o,slot,redraw)+' of '+GD_WIN_MAX+' · picking from '+pool.length+' signup'+(pool.length===1?'':'s'),
+  hsOpenPicker({pool:pool, title:'Gavin DeGraw winner', meta:'Winner '+gdOrdinal(o,slot,redraw)+' of '+GD_PAIR_TOTAL+' · '+(GD_PAIR_TOTAL-gdOrdinal(o,slot,redraw)+1)+' to go (incl. this one) · picking from '+pool.length+' signup'+(pool.length===1?'':'s'),
     onLand:function(){},
     acts:function(winner){ return [
       h('button',{type:'button', id:'gdLockBtn', style:'background:var(--accent);color:#111;border-color:var(--accent)', on:{click:function(){ tapHaptic(); gdLockWinner(slot, winner); closeJonasPicker(); if(gdOpenFlag) renderGavin(); }}}, 'Lock in winner'),
@@ -6541,7 +6542,7 @@ function gdOpenPicker(slot, redraw){ var o=gdLoad();
     onClose:function(){ var b=document.getElementById('gdPickBtn'); if(b&&b.focus) b.focus({preventScroll:true}); }
   }); }
 function gdLockWinner(slot, winner){ var o=gdLoad();
-  o.win[String(slot)]={n:winner.display||winner.name||'', p:winner.phone||'', k:winner.k||'', d:winner.d||'', s:winner.s||'', id:winner.id||winner.qid||'', c:false, a:new Date().toISOString(), t:Date.now(), locked:true};
+  o.win[String(slot)]={n:winner.display||winner.name||'', p:winner.phone||'', k:winner.k||'', d:winner.d||'', s:winner.s||'', id:winner.id||winner.qid||'', c:false, a:new Date().toISOString(), t:Date.now(), locked:true, e:String(winner.email||'').trim()};
   gdSave(o); if(typeof toast==='function') toast('Winner locked'); }
 function gdLockExisting(slot){ var o=gdLoad(); if(!o.win[slot]) return; o.win[slot].locked=true; o.win[slot].t=Date.now(); gdSave(o); if(typeof toast==='function') toast('Winner locked'); renderGavin(); }
 function gdUnlockWinner(slot){ var o=gdLoad(); var w=o.win[slot]; if(!w) return; if(!confirm('Unlock '+(w.n||'this winner')+'? You can pick again after that.')) return; delete o.win[slot]; gdSave(o); renderGavin(); }
@@ -6582,12 +6583,15 @@ function gdCsvText(){ var o=gdLoad(); var lines=[['Day','Time','Keyword','Name',
   gdAllHits().forEach(function(x){ var rows=gdRowsFor(o,x.d,x.s); var kw=gdKwOf(o,x.d,x.i); var day=GD_DAYN[x.d]||x.d, tm=(typeof fmt12==='function')?fmt12(x.s):x.s;
     if(!rows.length){ lines.push([day,tm,kw,'','','','','',''].map(gdCsvEscape).join(',')); return; }
     rows.forEach(function(r){ lines.push([day,tm,kw,r.n,r.p,r.e||'',r.x,gdEntryLocked(r)?'Locked':'Not locked',(gdEntryLocked(r)&&(r.la||r.a))?((typeof jqFmtTs==='function')?jqFmtTs(r.la||r.a):(r.la||r.a)):''].map(gdCsvEscape).join(',')); }); });
-  var wk=gdWinKeys(o); if(wk.length){ lines.push(''); lines.push(['Monday draw winners (12/14)'].map(gdCsvEscape).join(','));
-    wk.forEach(function(k,i){ var w=o.win[k]; lines.push(['Winner '+(i+1), w.n, w.p, w.locked?'Locked':'Not locked', w.a?((typeof jqFmtTs==='function')?jqFmtTs(w.a):w.a):''].map(gdCsvEscape).join(',')); }); }
+  var wk=gdWinKeys(o); lines.push(''); lines.push(['Winners (5 pairs)'].map(gdCsvEscape).join(','));
+  lines.push(['Pair 1','Given away live Mon 12/7 (in-studio, with Mandy)','','','',''].map(gdCsvEscape).join(','));
+  lines.push(['Winner','Name','Phone','Email','Status','Locked at'].map(gdCsvEscape).join(','));
+  if(wk.length){
+    wk.forEach(function(k){ var w=o.win[k]; var c=gdWinnerContact(o,w); lines.push(['Winner '+(+k+2), w.n, c.p, c.e, w.locked?'Locked':'Not locked', w.a?((typeof jqFmtTs==='function')?jqFmtTs(w.a):w.a):''].map(gdCsvEscape).join(',')); }); }
   return lines.join('\n')+'\n'; }
 function gdDownloadCsv(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([gdCsvText()],{type:'text/csv'})); a.download='gavin-degraw-signups.csv'; document.body.append(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000); }
-function gdOnAirText(){ var o=gdLoad(); var wk=gdWinKeys(o); var lines=['Gavin DeGraw winners — Monday 12/14'];
-  for(var i=0;i<GD_WIN_MAX;i++){ var w=o.win[String(i)]; lines.push((i+1)+'. '+((w&&(w.n||w.p))?(w.n||'(no name)'):'__________')); }
+function gdOnAirText(){ var o=gdLoad(); var wk=gdWinKeys(o); var lines=['Gavin DeGraw winners — Monday 12/14','Pair 1: given away live Mon 12/7'];
+  for(var i=0;i<GD_WIN_MAX;i++){ var w=o.win[String(i)]; lines.push((i+2)+'. '+((w&&(w.n||w.p))?(w.n||'(no name)'):'__________')); }
   return lines.join('\n'); }
 /* +gavinsounder: v3.2 contest sounder in the Gavin panel, Z93 only, Mon 12/7 onward. Replaces v1/v2/v3/v3.1. */
 var GD_SOUNDER=null;
@@ -6661,9 +6665,41 @@ function gdNewRow(o,x){ var key=gdSlotKey(x.d,x.s), pend=gdPend['new:'+key]||{};
   if(gdRowsFor(o,x.d,x.s).length) acts.push(h('button',{type:'button',on:{click:function(){ delete gdNewOpen[key]; delete gdPend['new:'+key]; renderGavin(); }}},'Cancel'));
   var row=h('div',{className:'gdentry gdnew','data-new':key}, name, phone, email, dup, emw, h('div',{className:'gdacts'},acts));
   upd(); return row; }
+/* +gavinmain: Gavin is the main contest. Show info (facts checked 12/8/2026 against 9and10 News 12/7/2026, Billboard artist chart history, Wikipedia "I Don't Want to Be"). */
+function gdStripShow(){ return !hsHides('giveaways'); }
+function gdOpenBtn(){ return h('button',{type:'button', className:'gdopen z93only', id:'gdOpenStrip', 'aria-label':'Open Gavin DeGraw contest', on:{click:function(){ tapHaptic(); openGavin(); }}}, '🎤 Gavin DeGraw contest'); }
+function gdShowInfo(){
+  var box=h('section',{className:'gdshow',id:'gdShowInfo','aria-label':'Gavin DeGraw show info'});
+  box.append(h('h3',{},'🎤 Gavin DeGraw · National Cherry Festival'));
+  box.append(h('div',{className:'gdsl'},'Thursday, July 8, 2027 · Traverse City, MI'));
+  box.append(h('div',{className:'gdsl'},'Stage: Pepsi Bayside Music Stage (along West Grand Traverse Bay)'));
+  box.append(h('div',{className:'gdsl'},'Show time: TBA'));
+  box.append(h('div',{className:'gdsl'},'Tickets on sale: 9 AM Fri 12/11 at ', h('a',{href:'https://www.cherryfestival.org',target:'_blank',rel:'noopener'},'cherryfestival.org')));
+  box.append(h('div',{className:'gdsl'},'Prices (fees included): GA $55 · premium reserved $63–$83 · Grand Traverse Band EDC VIP Deck $180'));
+  box.append(h('div',{className:'gdsl'},'Festival runs July 3–10, 2027 · first artist announced for the 2027 Bayside stage'));
+  box.append(h('div',{className:'gdtp'},'🎙 Talking points'));
+  box.append(h('ul',{},
+    h('li',{},'Biggest Hot 100 hit: “I Don’t Want to Be”, #10 (2005).'),
+    h('li',{},'“I Don’t Want to Be” was the opening theme song of One Tree Hill.'),
+    h('li',{},'Other Hot 100 hits: “Not Over You” #18, “In Love with a Girl” #24, “We Belong Together” #26, “Chariot” #30.')));
+  return box; }
+/* +gavinmain: winner contact (email + phone) from the winner record, else looked up on the signup record */
+function gdWinnerContact(o,w){ var q=(w&&w.id&&o.q&&o.q[w.id])||null;
+  return {e:String((w&&w.e)||(q&&q.e)||'').trim(), p:String((w&&w.p)||(q&&q.p)||'').trim()}; }
+function gdMaskEmail(e){ e=String(e||''); var i=e.indexOf('@'); if(i<1) return '••••••'; return e[0]+'••••'+e.slice(i); }
+function gdMaskPhone(p){ return String(p||'').trim()?'(•••) •••-••••':''; }
+var gdReveal={};
+function gdContactRow(o,n,w){
+  var c=gdWinnerContact(o,w); var open=!!gdReveal[n];
+  var row=h('div',{className:'gdwcontact','data-slot':n});
+  row.append(h('span',{className:'gdpii'},'✉ '+(c.e?(open?c.e:gdMaskEmail(c.e)):'no email on file')));
+  row.append(h('span',{className:'gdpii'},'📞 '+(c.p?(open?c.p:gdMaskPhone(c.p)):'no phone on file')));
+  if(c.e||c.p) row.append(h('button',{type:'button',className:'gdwreveal','aria-pressed':open?'true':'false',on:{click:function(){ tapHaptic(); gdReveal[n]=!gdReveal[n]; renderGavin(); }}}, open?'🙈 Hide':'👁 Reveal'));
+  return row; }
 function renderGavin(){ var body=document.getElementById('gdBody'); if(!body) return;
   var snap=gdSnapTyping();
   var o=gdLoad(); body.innerHTML='';
+  body.append(gdShowInfo());
   if(typeof gdSounderOn==='function' && gdSounderOn()){
     if(typeof gdEnsureSounder==='function') gdEnsureSounder();
     var src=(typeof gdSounderSrc==='function')?gdSounderSrc():'gavin-contest-sounder-v3.2.mp3';
@@ -6682,16 +6718,18 @@ function renderGavin(){ var body=document.getElementById('gdBody'); if(!body) re
     canPick?h('button',{type:'button', id:'gdPickBtn', on:{click:function(){ tapHaptic(); gdOpenPicker(); }}}, nWon?('🎰 Pick next winner ('+nWon+'/'+GD_WIN_MAX+')'):('🎰 Pick a winner'+(poolLeft?(' ('+poolLeft+')'):''))):null));
   body.append(h('div',{className:'hint',id:'gdCount'}, total+' signup'+(total===1?'':'s')+' · '+poolAll+' in the pool (each person once)'+(nWon&&poolLeft!==poolAll?(' · '+poolLeft+' still eligible'):'')+' · stays in this app and your synced devices only'));
   /* Monday draw winners, Jonas-style locked-winner cards + on-air list */
-  var drawBox=h('div',{className:'jqgrand',id:'gdDraw'}, h('h3',{style:'margin:0 0 4px'},'🎰 Monday draw (12/14)'));
-  drawBox.append(h('div',{className:'hint'}, nWon>=GD_WIN_MAX?('All '+GD_WIN_MAX+' winners are picked.'):('Pick '+GD_WIN_MAX+' winners, one at a time. '+nWon+' of '+GD_WIN_MAX+' picked.')));
+  var drawBox=h('div',{className:'jqgrand',id:'gdDraw'}, h('h3',{style:'margin:0 0 4px'},'🎰 Monday draw (12/14) · Winners 2–5'));
+  drawBox.append(h('div',{className:'gdpair1',id:'gdPair1'},'🎟 Pair 1: given away live Mon 12/7'));
+  drawBox.append(h('div',{className:'hint'}, nWon>=GD_WIN_MAX?('All '+GD_WIN_MAX+' more winners are picked (5 pairs total).'):('Pick '+GD_WIN_MAX+' more winners (Winners 2–5), one at a time. '+nWon+' of '+GD_WIN_MAX+' more picked · '+(GD_WIN_MAX-nWon)+' to go.')));
   wk.forEach(function(n,i){ var w=o.win[n]; var rowActs=[];
     rowActs.push(h('label',{className:'chk'}, h('input',{type:'checkbox',checked:!!w.c,on:{change:function(e){ var d2=gdLoad(); if(d2.win[n]){ d2.win[n].c=e.target.checked; d2.win[n].t=Date.now(); gdSave(d2); renderGavin(); } }}}), 'Contacted'));
     if(w.locked) rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); gdUnlockWinner(n); }}}, 'Unlock'));
     else { rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); gdLockExisting(n); }}}, 'Lock in')); rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); gdRedraw(n); }}}, '↻ Redraw')); }
     var town=gdTown(w.n);
     drawBox.append(h('div',{className:'gdwin','data-slot':n,'data-ord':(+n)+1,style:'border-top:1px solid var(--line);padding:8px 0;margin-top:6px'},
-      h('b',{}, (w.locked?'🔒 ':'')+'Winner '+((+n)+1)+' of '+GD_WIN_MAX+': '+(w.n||'(no name)')),
+      h('b',{}, (w.locked?'🔒 ':'')+'Winner '+((+n)+2)+' of '+GD_PAIR_TOTAL+': '+(w.n||'(no name)')),
       h('div',{className:'jqgmeta'}, (w.a?((w.locked?'Locked ':'Picked ')+((typeof jqFmtTs==='function')?jqFmtTs(w.a):w.a)):'')+(w.locked?'':' · not locked yet')+(w.d?' · qualified '+gdHitLabel(w.d,w.s):'')),
+      w.locked?gdContactRow(o,n,w):null,
       h('div',{className:'rowb'}, rowActs))); });
   if(wk.length>GD_WIN_MAX) drawBox.append(h('div',{className:'hint'},'More than '+GD_WIN_MAX+' winners are saved from before. Unlock extras if needed.'));
   if(nWon){ drawBox.append(h('div',{style:'font-weight:900;margin-top:8px'},'📻 On-air read for Monday'));
@@ -6736,6 +6774,7 @@ function closeGavin(){ if(typeof hsPickOpen!=='undefined'&&hsPickOpen&&typeof cl
   m.inert=true; m.setAttribute('aria-hidden','true'); if(scrim) scrim.classList.remove('on');
   var wait=(typeof jqMotionOff==='function'&&jqMotionOff())?0:230; setTimeout(function(){ if(!gdOpenFlag&&scrim) scrim.hidden=true; },wait);
   var b=document.getElementById('gdOpenBtn'); if(b&&b.focus&&document.activeElement&&m.contains(document.activeElement)) b.focus({preventScroll:true}); }
+(function bindJonasPast(){ var b=document.getElementById('jqPastBtn'); if(b) b.addEventListener('click',function(){ closeDrawer(false,true); if(typeof closeGavin==='function') closeGavin(); openJonasQual(); }); })();
 (function bindGavin(){ var b=document.getElementById('gdOpenBtn'); if(b) b.addEventListener('click',function(){ closeDrawer(false,true); openGavin(); });
   var c=document.getElementById('gdClose'); if(c) c.addEventListener('click',closeGavin);
   var panel=document.getElementById('gdModal'), scrim=document.getElementById('gdScrim');

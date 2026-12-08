@@ -1054,6 +1054,21 @@ input.opin:-webkit-autofill, input.songin:-webkit-autofill{
 @media (max-width:620px){ .wrapline{flex-wrap:wrap;row-gap:2px} .wrapline .wl{flex-basis:100%} .wrapline .wt{min-width:0} }
 .wrapx{flex:none;min-width:48px;min-height:52px;border-radius:var(--r-sm);font-weight:900}
 .wrapsponsors{margin:0 0 12px;padding:8px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--panel);font-size:.92em;font-weight:800;line-height:1.35;color:var(--text)}
+/* +gavinmain: Gavin is the main contest; show info block, pair 1 line, masked winner contact */
+#readStrip .gdopen{flex:1 1 100%;width:100%;border:2px solid #ffb020;background:#3a2a08;color:#ffe9b8;border-radius:var(--r-sm);font-weight:900;min-height:48px;padding:8px 12px}
+html[data-station="gv1075"] .gdopen, html[data-station="gv1075"] #jqPastBtn{display:none!important}
+.gdshow{border:2px solid #ffb020;border-radius:12px;padding:10px 12px;margin:0 0 10px;background:rgba(255,176,32,.08)}
+.gdshow h3{margin:0 0 4px;font-size:1.15em;line-height:1.25}
+.gdshow .gdsl{font-weight:800;line-height:1.4}
+.gdshow .gdtp{margin:8px 0 2px;font-weight:900}
+.gdshow ul{margin:2px 0 0;padding-left:20px}
+.gdshow li{margin:2px 0;line-height:1.4;font-weight:700}
+.gdshow a{color:#ffd27a}
+.gdpair1{font-weight:900;padding:6px 8px;border-radius:8px;background:rgba(255,176,32,.14);margin:2px 0 4px}
+.gdwcontact{margin-top:4px;font-weight:800;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gdwcontact .gdpii{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.gdwreveal{min-height:40px;padding:4px 10px;font-weight:800}
+.dlab.pastlab{opacity:.85}
 /* +gavinsignups: Gavin panel slides in from the right like the Jonas panel */
 #gdScrim{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .22s ease-out}
 #gdScrim.on{opacity:1;pointer-events:auto}
