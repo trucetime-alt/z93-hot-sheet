@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="gavinsignups+v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox">
+<meta name="hs-build" content="gavinemail+gavinsignups+v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -1088,10 +1088,12 @@ body.gd-open{overflow:hidden}
 .gdsloth{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:900;font-size:.92em}
 .gdsloth .gdkwn{color:var(--accent)}
 .gdentry{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0 2px}
-.gdentry input[type=text],.gdentry input[type=tel]{flex:1 1 40%;min-width:0;min-height:44px;background:#000;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1em}
+.gdentry input[type=text],.gdentry input[type=tel],.gdentry input[type=email]{flex:1 1 40%;min-width:0;min-height:44px;background:#000;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1em}
 .gdentry.locked input{opacity:.85}
 .gdentry .gdacts{display:flex;gap:6px;flex:1 1 100%;flex-wrap:wrap}
 .gdentry .gdacts button,.gdslot .gdadd button{min-height:44px;min-width:44px;font-weight:800}
+.gdentry input.gdem{flex:1 1 100%}
+.gdemwarn{flex-basis:100%;font-size:.76em;font-weight:800;color:#ffcf6b}
 .gdentry .gdmeta{flex-basis:100%;font-size:.72em;font-weight:700;color:var(--dim)}
 .gdentry.dup{outline:2px dashed #ffb020;outline-offset:2px;border-radius:10px}
 .gddup{flex-basis:100%;font-size:.76em;font-weight:800;color:#ffcf6b}
@@ -1682,7 +1684,7 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
   <div class="jqhead">
     <div>
       <h2 id="gdTitle">🎤 Gavin DeGraw signups</h2>
-      <p class="jqnote">Text-to-qualify Tue 12/8–Fri 12/11 · 8 AM, 11 AM, 4 PM · 4 winners drawn Mon 12/14. Names and phones sync across your synced devices; never published publicly.</p>
+      <p class="jqnote">Text-to-qualify Tue 12/8–Fri 12/11 · 8 AM, 11 AM, 4 PM · 4 winners drawn Mon 12/14. Names, phones and emails sync across your synced devices; never published publicly.</p>
     </div>
     <button type="button" id="gdClose" aria-label="Close">✕</button>
   </div>
@@ -8207,7 +8209,7 @@ function gdLoad(){ var o=null; try{ o=JSON.parse(LS.getItem(GD_KEY)); }catch(e){
   if(o.q&&typeof o.q==='object') for(var id in o.q){ var r=o.q[id]; if(r&&typeof r==='object') b.q[id]=gdRec(id,r); }
   if(o.win&&typeof o.win==='object') for(var n in o.win){ var w=o.win[n]; if(w&&typeof w==='object') b.win[n]=gdWin(n,w); }
   return b; }
-function gdRec(id,r){ var o={id:id, n:String(r.n||''), p:String(r.p||''), k:String(r.k||''), d:String(r.d||''), s:String(r.s||''), x:String(r.x||''), a:r.a||null, t:+r.t||0}; if(r.lk===true||r.lk===false) o.lk=r.lk; if(r.la) o.la=r.la; return o; }   /* +gavinsignups: lk/la = per-signup lock, only carried when set */
+function gdRec(id,r){ var o={id:id, n:String(r.n||''), p:String(r.p||''), k:String(r.k||''), d:String(r.d||''), s:String(r.s||''), x:String(r.x||''), a:r.a||null, t:+r.t||0}; if(r.lk===true||r.lk===false) o.lk=r.lk; if(r.la) o.la=r.la; if(String(r.e||'').trim()) o.e=String(r.e).trim(); return o; }   /* +gavinemail: e = email, only carried when set */   /* +gavinsignups: lk/la = per-signup lock, only carried when set */
 function gdWin(n,w){ return {n:String(w.n||''), p:String(w.p||''), k:String(w.k||''), d:String(w.d||''), s:String(w.s||''), id:String(w.id||''), c:!!w.c, a:w.a||null, t:+w.t||0, locked:!!w.locked}; }
 function gdSaveQuiet(o){ try{ LS.setItem(GD_KEY, JSON.stringify(o)); }catch(e){} }
 function gdSave(o){ gdSaveQuiet(o); if(window.__hsSyncSoon) window.__hsSyncSoon(); }
@@ -8220,11 +8222,11 @@ function gdNearestHit(){ var p=etParts(), now=p.date+'T'+p.hm, hits=gdAllHits(),
   return pick; }
 /* sync: qualifiers gd:<id> (compact), keywords gdk:<day> (array, no phone), winners gdw:<n>; phones allowed only on gd:/gdw: records */
 function gdSyncSnap(m){ var o=gdLoad();
-  for(var id in o.q){ var r=o.q[id]; m['gd:'+id]={n:r.n,phone:r.p,k:r.k,d:r.d,s:r.s,x:r.x,a:r.a,t:r.t}; if(r.lk===true||r.lk===false) m['gd:'+id].lk=r.lk; if(r.la) m['gd:'+id].la=r.la; }
+  for(var id in o.q){ var r=o.q[id]; m['gd:'+id]={n:r.n,phone:r.p,k:r.k,d:r.d,s:r.s,x:r.x,a:r.a,t:r.t}; if(r.lk===true||r.lk===false) m['gd:'+id].lk=r.lk; if(r.la) m['gd:'+id].la=r.la; if(r.e) m['gd:'+id].email=r.e; }
   for(var d in o.kw){ var def=GD_KW0[d]||[]; var a=o.kw[d]; var same=a.length===def.length && a.every(function(x,i){return x===def[i];}); if(!same) m['gdk:'+d]=a; }
   for(var n in o.win){ var w=o.win[n]; m['gdw:'+n]={n:w.n,phone:w.p,k:w.k,d:w.d,s:w.s,id:w.id,c:w.c,a:w.a,t:w.t,locked:!!w.locked}; } }
 function gdSyncApply(kind,rest,val,del){ var o=gdLoad();
-  if(kind==='gd'){ if(del||!val||typeof val!=='object'){ delete o.q[rest]; } else o.q[rest]=gdRec(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,x:val.x,a:val.a,t:val.t,lk:val.lk,la:val.la}); }
+  if(kind==='gd'){ if(del||!val||typeof val!=='object'){ delete o.q[rest]; } else o.q[rest]=gdRec(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,x:val.x,a:val.a,t:val.t,lk:val.lk,la:val.la,e:val.email}); }
   else if(kind==='gdk'){ if(del||!Array.isArray(val)) delete o.kw[rest]; else o.kw[rest]=val.map(function(x){return String(x||'');}).slice(0,3); }
   else if(kind==='gdw'){ if(del||!val||typeof val!=='object') delete o.win[rest]; else o.win[rest]=gdWin(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,id:val.id,c:val.c,a:val.a,t:val.t,locked:val.locked}); }
   gdSaveQuiet(o); if(gdOpenFlag && typeof renderGavin==='function') renderGavin(); }
@@ -8239,24 +8241,28 @@ function gdTown(n){ if(typeof jqSplitTown==='function') return jqSplitTown(n).to
 function gdBareName(n){ if(typeof jqSplitTown==='function') return jqSplitTown(n).name||''; var m=String(n||'').trim().match(/^(.*?)\s*\(([^)]+)\)\s*$/); return m&&m[1].trim()?m[1].trim():String(n||'').trim(); }
 function gdSlotKey(d,s){ return d+'|'+s; }
 function gdRowsFor(o,d,s){ return Object.keys(o.q).map(function(i){return o.q[i];}).filter(function(r){return r.d===d&&r.s===s;}).sort(function(a,b){return (a.t||0)-(b.t||0);}); }
-function gdDupeOf(o,name,phone,exceptId){
-  var p=gdDigits(phone), n=gdNormName(name); if(gdIsNW(name)) return [];
+function gdNormEmail(e){ return String(e||'').trim().toLowerCase(); }
+function gdEmailLooksOk(e){ e=String(e||'').trim(); return !e || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }   /* +gavinemail: light check only; saving is never blocked */
+function gdDupeOf(o,name,phone,exceptId,email){
+  var p=gdDigits(phone), n=gdNormName(name), em=gdNormEmail(email); if(gdIsNW(name)) return [];
   var out=[]; Object.keys(o.q).map(function(i){return o.q[i];}).sort(function(a,b){return (a.t||0)-(b.t||0);}).forEach(function(r){
     if(exceptId && r.id===exceptId) return; if(gdIsNW(r.n)) return;
-    var rp=gdDigits(r.p), rn=gdNormName(r.n);
-    var why=(p&&rp&&p===rp)?'phone':((n&&rn&&n===rn)?'name':''); if(why) out.push({r:r, why:why}); });
+    var rp=gdDigits(r.p), rn=gdNormName(r.n), re=gdNormEmail(r.e);
+    var why=(p&&rp&&p===rp)?'phone':((em&&re&&em===re)?'email':((n&&rn&&n===rn)?'name':'')); if(why) out.push({r:r, why:why}); });
   return out; }
 function gdDupeText(d){ return d.map(function(x){ return (x.r.n||'(no name)')+' at '+gdHitLabel(x.r.d,x.r.s); }).filter(function(v,i,a){return a.indexOf(v)===i;}).join('; '); }
-function gdConfirmDupe(o,name,phone,exceptId){ var d=gdDupeOf(o,name,phone,exceptId); if(!d.length) return true;
+function gdConfirmDupe(o,name,phone,exceptId,email){ var d=gdDupeOf(o,name,phone,exceptId,email); if(!d.length) return true;
   return confirm('⚠ Possible duplicate: same '+(d.some(function(x){return x.why==='phone';})&&d.some(function(x){return x.why==='name';})?'name and phone':d[0].why)+' as '+gdDupeText(d)+'.\n\nSave anyway? Each person only counts once in the Monday draw.'); }
 function gdEligible(o, excludeWinners){
   var won=[]; if(excludeWinners) for(var n in o.win){ var w=o.win[n]; if(w) won.push({n:w.n,p:w.p,id:w.id}); }
-  var recs=Object.keys(o.q).map(function(i){return o.q[i];}).sort(function(a,b){return (a.t||0)-(b.t||0);}).filter(function(r){ return !gdIsNW(r.n) && (String(r.p||'').trim()||String(r.n||'').trim()); });
+  var recs=Object.keys(o.q).map(function(i){return o.q[i];}).sort(function(a,b){return (a.t||0)-(b.t||0);}).filter(function(r){ return !gdIsNW(r.n) && (String(r.p||'').trim()||String(r.n||'').trim()||String(r.e||'').trim()); });
   var seen={}, first=[];
   recs.forEach(function(r){ var key=gdNormName(r.n)+'|'+gdDigits(r.p); if(seen[key]) return; seen[key]=1; first.push(r); });
   first=first.filter(function(r){ if(gdDigits(r.p)) return true; var n=gdNormName(r.n); return !(n && first.some(function(x){ return x!==r && gdNormName(x.n)===n && gdDigits(x.p); })); });
   /* same phone = same person even if the name is spelled differently */
   var seenP={}; first=first.filter(function(r){ var p=gdDigits(r.p); if(!p) return true; if(seenP[p]) return false; seenP[p]=1; return true; });
+  /* +gavinemail: same email = same person */
+  var seenE={}; first=first.filter(function(r){ var em=gdNormEmail(r.e); if(!em) return true; if(seenE[em]) return false; seenE[em]=1; return true; });
   if(!excludeWinners) return first;
   return first.filter(function(r){ var rp=gdDigits(r.p), rn=gdNormName(r.n);
     return !won.some(function(w){ var wp=gdDigits(w.p), wn=gdNormName(w.n); if(rp&&wp) return rp===wp; if(w.id && w.id===r.id) return true; return !!(rn&&wn&&rn===wn); }); }); }
@@ -8290,13 +8296,13 @@ function gdClearDraw(){ if(!confirm('Clear the winners list?')) return; var o=gd
 function gdNewId(){ return Date.now().toString(36)+uid(); }
 function gdDropNW(o,d,s){ for(var id in o.q){ var r=o.q[id]; if(r.d===d&&r.s===s&&gdIsNW(r.n)) delete o.q[id]; } }
 /* per-slot signup: lock a new row (Jonas-style Lock) */
-function gdLockNew(d,s,name,phone){ var o=gdLoad(); name=String(name||'').trim(); phone=String(phone||'').trim();
-  if(!name && !phone){ toast('Add a name or phone first'); return false; }
+function gdLockNew(d,s,name,phone,email){ var o=gdLoad(); name=String(name||'').trim(); phone=String(phone||'').trim(); email=String(email||'').trim();
+  if(!name && !phone && !email){ toast('Add a name, phone or email first'); return false; }
   if(gdIsNW(name)) return gdMarkNoWinner(d,s);
-  if(!gdConfirmDupe(o,name,phone,null)) return false;
+  if(!gdConfirmDupe(o,name,phone,null,email)) return false;
   gdDropNW(o,d,s);
   var si=GD_SLOTS.indexOf(s), nid=gdNewId(), now=new Date().toISOString();
-  o.q[nid]={id:nid,n:name,p:phone,k:gdKwOf(o,d,si),d:d,s:s,x:'',a:now,t:Date.now(),lk:true,la:now};
+  o.q[nid]={id:nid,n:name,p:phone,k:gdKwOf(o,d,si),d:d,s:s,x:'',a:now,t:Date.now(),lk:true,la:now}; if(email) o.q[nid].e=email;
   delete gdNewOpen[gdSlotKey(d,s)]; delete gdPend['new:'+gdSlotKey(d,s)];
   gdSave(o); toast('Locked ✓'); return true; }
 function gdMarkNoWinner(d,s){ var o=gdLoad(); var rows=gdRowsFor(o,d,s).filter(function(r){return !gdIsNW(r.n);});
@@ -8306,20 +8312,21 @@ function gdMarkNoWinner(d,s){ var o=gdLoad(); var rows=gdRowsFor(o,d,s).filter(f
   delete gdNewOpen[gdSlotKey(d,s)]; delete gdPend['new:'+gdSlotKey(d,s)];
   gdSave(o); toast('Marked No Winner'); return true; }
 /* lock edits on an existing (unlocked) row */
-function gdLockEdit(id,name,phone){ var o=gdLoad(); var r=o.q[id]; if(!r) return false; name=String(name||'').trim(); phone=String(phone||'').trim();
-  if(!name && !phone){ toast('Add a name or phone first'); return false; }
-  if(!gdIsNW(name) && !gdConfirmDupe(o,name,phone,id)) return false;
-  r.n=name; r.p=phone; r.lk=true; r.la=r.la||new Date().toISOString(); r.t=Date.now();
+function gdLockEdit(id,name,phone,email){ var o=gdLoad(); var r=o.q[id]; if(!r) return false; name=String(name||'').trim(); phone=String(phone||'').trim();
+  if(email===undefined) email=r.e||''; email=String(email||'').trim();
+  if(!name && !phone && !email){ toast('Add a name, phone or email first'); return false; }
+  if(!gdIsNW(name) && !gdConfirmDupe(o,name,phone,id,email)) return false;
+  r.n=name; r.p=phone; if(email) r.e=email; else delete r.e; r.lk=true; r.la=r.la||new Date().toISOString(); r.t=Date.now();
   if(!gdIsNW(name)) gdDropNW(o,r.d,r.s);
   gdEditId=null; gdSave(o); toast('Locked ✓'); return true; }
 function gdUnlockEntry(id){ var o=gdLoad(); var r=o.q[id]; if(!r) return; r.lk=false; gdEditId=id; gdSave(o); renderGavin();
   setTimeout(function(){ var n=document.querySelector('.gdentry[data-gid="'+id+'"] input.gdn'); if(n&&n.focus) n.focus({preventScroll:true}); },40); }
 function gdDelete(id){ var o=gdLoad(); var r=o.q[id]; if(!r) return; if(!confirm('Delete '+(r.n||'this signup')+'?')) return; delete o.q[id]; if(gdEditId===id) gdEditId=null; gdSave(o); renderGavin(); }
 function gdCsvEscape(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
-function gdCsvText(){ var o=gdLoad(); var lines=[['Day','Time','Keyword','Name','Phone','Note','Status','Locked at'].map(gdCsvEscape).join(',')];
+function gdCsvText(){ var o=gdLoad(); var lines=[['Day','Time','Keyword','Name','Phone','Email','Note','Status','Locked at'].map(gdCsvEscape).join(',')];
   gdAllHits().forEach(function(x){ var rows=gdRowsFor(o,x.d,x.s); var kw=gdKwOf(o,x.d,x.i); var day=GD_DAYN[x.d]||x.d, tm=(typeof fmt12==='function')?fmt12(x.s):x.s;
-    if(!rows.length){ lines.push([day,tm,kw,'','','','',''].map(gdCsvEscape).join(',')); return; }
-    rows.forEach(function(r){ lines.push([day,tm,kw,r.n,r.p,r.x,gdEntryLocked(r)?'Locked':'Not locked',(gdEntryLocked(r)&&(r.la||r.a))?((typeof jqFmtTs==='function')?jqFmtTs(r.la||r.a):(r.la||r.a)):''].map(gdCsvEscape).join(',')); }); });
+    if(!rows.length){ lines.push([day,tm,kw,'','','','','',''].map(gdCsvEscape).join(',')); return; }
+    rows.forEach(function(r){ lines.push([day,tm,kw,r.n,r.p,r.e||'',r.x,gdEntryLocked(r)?'Locked':'Not locked',(gdEntryLocked(r)&&(r.la||r.a))?((typeof jqFmtTs==='function')?jqFmtTs(r.la||r.a):(r.la||r.a)):''].map(gdCsvEscape).join(',')); }); });
   var wk=gdWinKeys(o); if(wk.length){ lines.push(''); lines.push(['Monday draw winners (12/14)'].map(gdCsvEscape).join(','));
     wk.forEach(function(k,i){ var w=o.win[k]; lines.push(['Winner '+(i+1), w.n, w.p, w.locked?'Locked':'Not locked', w.a?((typeof jqFmtTs==='function')?jqFmtTs(w.a):w.a):''].map(gdCsvEscape).join(',')); }); }
   return lines.join('\n')+'\n'; }
@@ -8349,46 +8356,55 @@ function gdEnsureSounder(){
 }
 function gdSnapTyping(){ var snap={focus:null,start:null,end:null};
   document.querySelectorAll('#gdBody .gdentry').forEach(function(row){ var key=row.getAttribute('data-gid')||('new:'+row.getAttribute('data-new')); if(!key) return;
-    var n=row.querySelector('input.gdn'), p=row.querySelector('input.gdph'); if(!n&&!p) return;
+    var n=row.querySelector('input.gdn'), p=row.querySelector('input.gdph'), em=row.querySelector('input.gdem'); if(!n&&!p&&!em) return;
     if(row.classList.contains('locked')) return;
-    gdPend[key]={n:n?n.value:'', p:p?p.value:''};
-    var a=document.activeElement; if(a===n||a===p){ snap.focus=key+(a===n?'|n':'|p'); try{ snap.start=a.selectionStart; snap.end=a.selectionEnd; }catch(e){} } });
+    gdPend[key]={n:n?n.value:'', p:p?p.value:'', e:em?em.value:''};
+    var a=document.activeElement; if(a===n||a===p||a===em){ snap.focus=key+(a===n?'|n':(a===p?'|p':'|e')); try{ snap.start=a.selectionStart; snap.end=a.selectionEnd; }catch(e){} } });
   return snap; }
 function gdRestoreTyping(snap){ if(!snap||!snap.focus) return; var parts=snap.focus.split('|'), key=parts[0], which=parts[1];
   var row=key.indexOf('new:')===0?document.querySelector('#gdBody .gdentry[data-new="'+key.slice(4)+'"]'):document.querySelector('#gdBody .gdentry[data-gid="'+key+'"]');
-  var el=row&&row.querySelector(which==='n'?'input.gdn':'input.gdph'); if(el&&!el.disabled){ try{ el.focus({preventScroll:true}); if(snap.start!=null) el.setSelectionRange(snap.start,snap.end); }catch(e){} } }
+  var el=row&&row.querySelector(which==='n'?'input.gdn':(which==='p'?'input.gdph':'input.gdem')); if(el&&!el.disabled){ try{ el.focus({preventScroll:true}); if(snap.start!=null) el.setSelectionRange(snap.start,snap.end); }catch(e){} } }
 function gdEntryRow(o,r,x){
   var locked=gdEntryLocked(r) && gdEditId!==r.id; var nw=gdIsNW(r.n); var pend=gdPend[r.id]||{};
   var name=h('input',{type:'text',className:'gdn',value:(!locked&&pend.n!=null)?pend.n:(r.n||''),placeholder:'Name',autocomplete:'off',autocorrect:'off',spellcheck:false,'aria-label':'Signup name '+gdHitLabel(x.d,x.s),disabled:locked});
   var phone=h('input',{type:'tel',className:'gdph',value:(!locked&&pend.p!=null)?pend.p:(r.p||''),placeholder:'Phone',autocomplete:'off',inputmode:'tel',spellcheck:false,'aria-label':'Signup phone '+gdHitLabel(x.d,x.s),disabled:locked||nw});
+  var email=h('input',{type:'email',className:'gdem',value:(!locked&&pend.e!=null)?pend.e:(r.e||''),placeholder:'Email',autocomplete:'off',autocapitalize:'off',inputmode:'email',spellcheck:false,'aria-label':'Signup email '+gdHitLabel(x.d,x.s),disabled:locked||nw});
   var dup=h('div',{className:'gddup',hidden:true});
-  var upd=function(){ if(locked){ var dd=gdDupeOf(o,r.n,r.p,r.id); if(dd.length && !nw){ dup.hidden=false; dup.textContent='⚠ Same '+(dd[0].why)+' as '+gdDupeText(dd)+' — counts once in the draw'; row.classList.add('dup'); } return; }
-    var dd2=gdDupeOf(o,name.value,phone.value,r.id); dup.hidden=!dd2.length; if(dd2.length) dup.textContent='⚠ Same '+(dd2[0].why)+' as '+gdDupeText(dd2)+' — counts once in the draw'; row.classList.toggle('dup',!!dd2.length); };
-  name.addEventListener('input',upd); phone.addEventListener('input',upd);
-  var lock=function(){ tapHaptic(); if(gdLockEdit(r.id,name.value,phone.value)){ delete gdPend[r.id]; renderGavin(); } };
+  var emw=h('div',{className:'gdemwarn',hidden:true});
+  var upd=function(){ var ev=locked?(r.e||''):email.value;
+    emw.hidden=gdEmailLooksOk(ev) || nw; if(!emw.hidden) emw.textContent="⚠ This doesn't look like an email — you can still save it";
+    if(locked){ var dd=gdDupeOf(o,r.n,r.p,r.id,r.e); if(dd.length && !nw){ dup.hidden=false; dup.textContent='⚠ Same '+(dd[0].why)+' as '+gdDupeText(dd)+' — counts once in the draw'; row.classList.add('dup'); } return; }
+    var dd2=gdDupeOf(o,name.value,phone.value,r.id,email.value); dup.hidden=!dd2.length; if(dd2.length) dup.textContent='⚠ Same '+(dd2[0].why)+' as '+gdDupeText(dd2)+' — counts once in the draw'; row.classList.toggle('dup',!!dd2.length); };
+  name.addEventListener('input',upd); phone.addEventListener('input',upd); email.addEventListener('input',upd);
+  var lock=function(){ tapHaptic(); if(gdLockEdit(r.id,name.value,phone.value,nw?undefined:email.value)){ delete gdPend[r.id]; renderGavin(); } };
   name.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!phone.value.trim()) phone.focus(); else lock(); } });
-  phone.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); lock(); } });
+  phone.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!email.value.trim()) email.focus(); else lock(); } });
+  email.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); lock(); } });
   var acts=[];
   if(locked) acts.push(h('button',{type:'button',className:'gdunlock',on:{click:function(){ tapHaptic(); gdUnlockEntry(r.id); }}},'Unlock & edit'));
   else acts.push(h('button',{type:'button',className:'gdlock',style:'background:var(--accent);color:#111;border-color:var(--accent)',on:{click:lock}},'Lock'));
   acts.push(h('button',{type:'button',className:'danger','aria-label':'Delete signup',on:{click:function(){ gdDelete(r.id); }}},'🗑'));
   var meta=[]; var when=r.la||r.a; if(locked&&when) meta.push((nw?'Marked ':'Locked ')+((typeof jqFmtTs==='function')?jqFmtTs(when):when)); if(!locked) meta.push('Not locked yet');
   if(r.x) meta.push(r.x); if(r.k && r.k!==gdKwOf(o,x.d,x.i)) meta.push('Keyword: '+r.k);
-  var row=h('div',{className:'gdentry'+(locked?' locked':'')+(nw?' nw':''),'data-gid':r.id}, name, nw?null:phone, dup, h('div',{className:'gdacts'},acts), meta.length?h('div',{className:'gdmeta'},meta.join(' · ')):null);
+  var row=h('div',{className:'gdentry'+(locked?' locked':'')+(nw?' nw':''),'data-gid':r.id}, name, nw?null:phone, nw?null:email, dup, emw, h('div',{className:'gdacts'},acts), meta.length?h('div',{className:'gdmeta'},meta.join(' · ')):null);
   upd(); return row; }
 function gdNewRow(o,x){ var key=gdSlotKey(x.d,x.s), pend=gdPend['new:'+key]||{};
   var name=h('input',{type:'text',className:'gdn',value:pend.n||'',placeholder:'Name',autocomplete:'off',autocorrect:'off',spellcheck:false,'aria-label':'New signup name '+gdHitLabel(x.d,x.s)});
   var phone=h('input',{type:'tel',className:'gdph',value:pend.p||'',placeholder:'Phone',autocomplete:'off',inputmode:'tel',spellcheck:false,'aria-label':'New signup phone '+gdHitLabel(x.d,x.s)});
+  var email=h('input',{type:'email',className:'gdem',value:pend.e||'',placeholder:'Email',autocomplete:'off',autocapitalize:'off',inputmode:'email',spellcheck:false,'aria-label':'New signup email '+gdHitLabel(x.d,x.s)});
   var dup=h('div',{className:'gddup',hidden:true});
-  var upd=function(){ var dd=gdDupeOf(o,name.value,phone.value,null); dup.hidden=!dd.length; if(dd.length) dup.textContent='⚠ Same '+(dd[0].why)+' as '+gdDupeText(dd)+' — counts once in the draw'; row.classList.toggle('dup',!!dd.length); };
-  name.addEventListener('input',upd); phone.addEventListener('input',upd);
-  var lock=function(){ tapHaptic(); if(gdLockNew(x.d,x.s,name.value,phone.value)){ name.value=''; phone.value=''; renderGavin(); } };
+  var emw=h('div',{className:'gdemwarn',hidden:true});
+  var upd=function(){ var dd=gdDupeOf(o,name.value,phone.value,null,email.value); dup.hidden=!dd.length; if(dd.length) dup.textContent='⚠ Same '+(dd[0].why)+' as '+gdDupeText(dd)+' — counts once in the draw'; row.classList.toggle('dup',!!dd.length);
+    emw.hidden=gdEmailLooksOk(email.value); if(!emw.hidden) emw.textContent="⚠ This doesn't look like an email — you can still save it"; };
+  name.addEventListener('input',upd); phone.addEventListener('input',upd); email.addEventListener('input',upd);
+  var lock=function(){ tapHaptic(); if(gdLockNew(x.d,x.s,name.value,phone.value,email.value)){ name.value=''; phone.value=''; email.value=''; renderGavin(); } };
   name.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!phone.value.trim()) phone.focus(); else lock(); } });
-  phone.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); lock(); } });
+  phone.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!email.value.trim()) email.focus(); else lock(); } });
+  email.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); lock(); } });
   var acts=[h('button',{type:'button',className:'gdlock',style:'background:var(--accent);color:#111;border-color:var(--accent)',on:{click:lock}},'Lock'),
-    h('button',{type:'button',className:'gdnw',on:{click:function(){ tapHaptic(); if(gdMarkNoWinner(x.d,x.s)){ name.value=''; phone.value=''; renderGavin(); } }}},'No Winner')];
+    h('button',{type:'button',className:'gdnw',on:{click:function(){ tapHaptic(); if(gdMarkNoWinner(x.d,x.s)){ name.value=''; phone.value=''; email.value=''; renderGavin(); } }}},'No Winner')];
   if(gdRowsFor(o,x.d,x.s).length) acts.push(h('button',{type:'button',on:{click:function(){ delete gdNewOpen[key]; delete gdPend['new:'+key]; renderGavin(); }}},'Cancel'));
-  var row=h('div',{className:'gdentry gdnew','data-new':key}, name, phone, dup, h('div',{className:'gdacts'},acts));
+  var row=h('div',{className:'gdentry gdnew','data-new':key}, name, phone, email, dup, emw, h('div',{className:'gdacts'},acts));
   upd(); return row; }
 function renderGavin(){ var body=document.getElementById('gdBody'); if(!body) return;
   var snap=gdSnapTyping();
@@ -8440,7 +8456,7 @@ function renderGavin(){ var body=document.getElementById('gdBody'); if(!body) re
       var slot=h('div',{className:'gdslot','data-hit':key});
       slot.append(h('div',{className:'gdsloth'}, h('span',{}, ((typeof fmt12==='function')?fmt12(s):s)+' · '), h('span',{className:'gdkwn'}, gdKwOf(o,d,i)), h('span',{className:'hint',style:'margin-left:auto'}, real.length?String(real.length):'')));
       rows.forEach(function(r){ slot.append(gdEntryRow(o,r,x)); });
-      var showNew=(!rows.length) || gdNewOpen[key] || (gdPend['new:'+key] && (gdPend['new:'+key].n || gdPend['new:'+key].p));
+      var showNew=(!rows.length) || gdNewOpen[key] || (gdPend['new:'+key] && (gdPend['new:'+key].n || gdPend['new:'+key].p || gdPend['new:'+key].e));
       if(showNew) slot.append(gdNewRow(o,x));
       else slot.append(h('div',{className:'gdadd'}, h('button',{type:'button',on:{click:function(){ gdNewOpen[key]=true; renderGavin(); var n=document.querySelector('#gdBody .gdentry[data-new="'+key+'"] input.gdn'); if(n) n.focus({preventScroll:true}); }}},'+ Add another signup')));
       dayBox.append(slot); });
