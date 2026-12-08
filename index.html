@@ -1549,6 +1549,27 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
 .wcjextra{font-size:.78em;color:var(--dim);padding:0 6px 4px}
 .wcjsub{margin:1px 0}
 </style>
+<style id="uxfix-phone-css">
+/* uxfix-phone: phone layout fixes (Claude, Dec 5). One block, easy to port or remove.
+   1. Weather tab moves from mid-right (where it covered card text) to the bottom-right corner, stacked above the fly button.
+   2. Build string is hidden on phones (it printed over cards; it is still in Menu > Build).
+   3. Header: date + day chips get their own full-width line so holiday names are not cut off.
+   4. News column tabs: icon above the label so Music / National / Gossip are not cut to "Mu…" / "Nat…" / "Go…". */
+@media (max-width:700px){
+  #wxTab{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 68px + 12px)}
+  #hsBuild{display:none}
+  #topFoldIn>.row:first-child{flex-wrap:wrap;row-gap:6px}
+  #topFoldIn>.row:first-child>.brand{order:1}
+  #topFoldIn>.row:first-child>#clock{order:2;margin-left:auto}
+  #topFoldIn>.row:first-child>#daysRow{order:3;flex:1 1 100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #topFoldIn>.row:first-child>#daysRow::-webkit-scrollbar{display:none}
+  #daysRow>*{flex:0 0 auto}
+  #daysRow #dayChips,#daysRow #guestChips{overflow:visible}
+  #daysRow .daychip{max-width:none;white-space:nowrap}
+  .nsb{flex-direction:column;gap:0;padding:4px 2px;font-size:.8em;line-height:1.15}
+  .nsb .ic{font-size:1.1em}
+}
+</style>
 
 <style id="gvclock-css">
 /* +gvclock: Good Vibes daily feature clock. GV only. */
