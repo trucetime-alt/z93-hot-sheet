@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-08T09:03:02-05:00",
+ "updated": "2026-12-08T12:58:55-05:00",
  "today": "2026-12-08",
  "horizonDays": 60,
  "horizonEnd": "2027-02-05",
@@ -14,9 +14,9 @@
   "Community"
  ],
  "counts": {
-  "items": 183,
+  "items": 186,
   "bySource": {
-   "northern-express": 153,
+   "northern-express": 156,
    "z93-giveaways": 6,
    "glca": 6,
    "venue-ical": 1,
@@ -29,13 +29,13 @@
    "fillmore": 6
   },
   "byType": {
-   "Community": 79,
+   "Community": 82,
    "Giveaway": 5,
    "Concert": 99
   },
   "news": 20,
   "flagged": 72,
-  "newSinceYesterday": 5
+  "newSinceYesterday": 9
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 73,
    "file": "concerts.json",
-   "updated": "2026-12-08T09:03:00-05:00"
+   "updated": "2026-12-08T12:58:46-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -82,7 +82,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 629,
+    "count": 632,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-08/2027-02-05/"
    },
    "news": {
@@ -91,11 +91,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 163,
+    "fetchedThisRun": 3,
+    "cached": 166,
     "max": 40
    },
-   "calendarSeries": 115
+   "calendarSeries": 118
   }
  },
  "items": [
@@ -1877,6 +1877,68 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-friday-night-live-w-chris-smith-2026-12-11-shady-lane-cel",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Friday Night Live w/ Chris Smith",
+   "date": "2026-12-11",
+   "time": "16:00",
+   "where": "Shady Lane Cellars, Suttons Bay",
+   "who": "Friday Night Live w/ Chris Smith",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-7/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-08T12:58:55-05:00",
+   "newSinceYesterday": true
+  },
+  {
+   "id": "cw-friday-night-live-w-liz-landry-2026-12-11-shady-lane-cel",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Friday Night Live w/Liz Landry",
+   "date": "2026-12-11",
+   "time": "16:00",
+   "where": "Shady Lane Cellars, Suttons Bay",
+   "who": "Friday Night Live w/Liz Landry",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-6/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-08T12:58:55-05:00",
+   "newSinceYesterday": true
+  },
+  {
    "id": "cw-jim-hawley-2026-12-11-mari-vineyards",
    "type": "Concert",
    "group": "concerts",
@@ -2792,6 +2854,33 @@
    "newSinceYesterday": false
   },
   {
+   "id": "nx-grace-episcopal-church-cookie-walk",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Grace Episcopal Church Cookie Walk",
+   "date": "2026-12-12",
+   "time": "08:00",
+   "where": "Grace Episcopal Church, TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Select your favorite cookies for $12/lb. There will also be breads & jams as well as jewelry & knitted Santa hats for babies/toddlers.",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/grace-episcopal-church-cookie-walk-1/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-08T12:58:55-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-08T12:58:55-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-annual-trinity-lutheran-church-school-christmas-cookie-event",
    "type": "Community",
    "tag": "giving",
@@ -3466,37 +3555,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-jesse-jefferson-2026-12-12-chateau-grand",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Jesse Jefferson",
-   "date": "2026-12-12",
-   "time": "16:00",
-   "where": "Chateau Grand Traverse, Traverse City",
-   "who": "Jesse Jefferson",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/sound-bites-live-music-with-jesse-jefferson-2/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-07T04:21:53-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-light-up-interlochen",
    "type": "Community",
    "tag": "holiday",
@@ -3522,37 +3580,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-christmas-in-the-village-w-john-madel-2026-12-12-left-foot-char",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Christmas in the Village w/ John & Madeline Piatek",
-   "date": "2026-12-12",
-   "time": "17:00",
-   "where": "Left Foot Charley, Tasting Room, Traverse City",
-   "who": "Christmas in the Village w/ John & Madeline Piatek",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/christmas-in-the-village-w-john-madeline-piatek/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-07T18:40:20-05:00",
-   "newSinceYesterday": true
   },
   {
    "id": "nx-ausable-movement-presents-holiday-showcase",
@@ -4384,6 +4411,60 @@
    "firstSeen": "2026-12-04T04:34:45-05:00",
    "newSinceYesterday": false,
    "announcedAt": "2026-12-04T04:34:45-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-luncheon-lecture-to-broadway-and-bust",
+   "type": "Community",
+   "tag": "stage",
+   "group": "community",
+   "title": "Luncheon Lecture: To Broadway and Bust",
+   "date": "2026-12-18",
+   "time": "11:30",
+   "where": "NCMC, Library Conference Center, Petoskey",
+   "who": "Listed by Northern Express",
+   "why": "Stage and books: something to do up north.",
+   "desc": "Featuring Jamie MacKenzie, whose theater career took him from Petoskey Middle School’s 7th Grade production of \"Twelve Angry Women\" to \"My Fair Lady\" on Broadway with Richard Chamberlain.",
+   "category": "Education",
+   "price": "$15",
+   "url": "https://www.northernexpress.com/calendar/2026/12/18/luncheon-lecture-to-broadway-and-bust/",
+   "moreUrl": "https://www.ncmclifelonglearning.com/event-6778659",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-08T12:58:55-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-08T12:58:55-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-wrap-it-up-shopping-night",
+   "type": "Community",
+   "tag": "local",
+   "group": "community",
+   "title": "Wrap It Up Shopping Night",
+   "date": "2026-12-18",
+   "time": "16:00",
+   "where": "Downtown TC",
+   "who": "Listed by Northern Express",
+   "why": "Community happening up north.",
+   "desc": "An evening dedicated to shopping local during Men's Night in Downtown TC.",
+   "category": "Other",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/18/wrap-it-up-shopping-night/",
+   "moreUrl": "https://www.downtowntc.com/events/mens-night.html",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-08T12:58:55-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-08T12:58:55-05:00",
    "onSaleSoon": false
   },
   {
@@ -5905,6 +5986,24 @@
    "url": "https://lansingcenter.com/event/michigan-educational-theatre-association-state-thespian-festival-2/"
   },
   {
+   "id": "cw-friday-night-live-w-chris-smith-2026-12-11-shady-lane-cel",
+   "title": "Friday Night Live w/ Chris Smith",
+   "date": "2026-12-11",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-7/"
+  },
+  {
+   "id": "cw-friday-night-live-w-liz-landry-2026-12-11-shady-lane-cel",
+   "title": "Friday Night Live w/Liz Landry",
+   "date": "2026-12-11",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-6/"
+  },
+  {
    "id": "cw-chris-smith-2026-12-11-french-valley",
    "title": "Chris Smith",
    "date": "2026-12-11",
@@ -6157,24 +6256,6 @@
    "url": "https://www.northernexpress.com/calendar/bryan-poirier-69/"
   },
   {
-   "id": "cw-jesse-jefferson-2026-12-12-chateau-grand",
-   "title": "Jesse Jefferson",
-   "date": "2026-12-12",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/sound-bites-live-music-with-jesse-jefferson-2/"
-  },
-  {
-   "id": "cw-christmas-in-the-village-w-john-madel-2026-12-12-left-foot-char",
-   "title": "Christmas in the Village w/ John & Madeline Piatek",
-   "date": "2026-12-12",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/christmas-in-the-village-w-john-madeline-piatek/"
-  },
-  {
    "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
    "title": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
    "date": "2026-12-12",
@@ -6401,5 +6482,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 2.4
+ "tookSec": 8.3
 }

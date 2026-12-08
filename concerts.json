@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 3,
+  "newSinceYesterday": 5,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-08T09:03:00-05:00",
+ "updated": "2026-12-08T12:58:46-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 508,
+ "artistsWatched": 510,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -67,7 +67,7 @@
    },
    "Northern Express live music": {
     "status": "ok",
-    "count": 90
+    "count": 92
    },
    "Soaring Eagle": {
     "status": "no-events-in-static-page",
@@ -75,7 +75,7 @@
    },
    "The Fillmore Detroit": {
     "status": "ok",
-    "count": 41
+    "count": 42
    },
    "Pine Knob": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 233
+   "count": 224
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 226
+   "count": 216
   }
  },
  "shows": [
@@ -182,7 +182,7 @@
    "presale": [],
    "url": "https://www.livenation.com/event/vv1FOZ_b1faxZdCA8/jewel-an-evening-with-jewel",
    "source": "venue-jsonld",
-   "priority": 88.0,
+   "priority": 80.2,
    "why": "in rotation: Jewel",
    "sources": [
     "venue-page"
@@ -249,21 +249,21 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-christmas-in-the-village-w-john-madel-2026-12-12-left-foot-char",
-   "artist": "Christmas in the Village w/ John & Madeline Piatek",
-   "title": "Christmas in the Village w/ John & Madeline Piatek",
+   "id": "cw-friday-night-live-w-chris-smith-2026-12-11-shady-lane-cel",
+   "artist": "Friday Night Live w/ Chris Smith",
+   "title": "Friday Night Live w/ Chris Smith",
    "matched": [],
    "inRotation": false,
-   "venue": "Left Foot Charley, Tasting Room",
-   "city": "Traverse City",
+   "venue": "Shady Lane Cellars",
+   "city": "Suttons Bay",
    "region": "Northern Michigan",
-   "date": "2026-12-12",
-   "time": "17:00",
-   "daysOut": 4,
+   "date": "2026-12-11",
+   "time": "16:00",
+   "daysOut": 3,
    "window": "soon",
    "onSale": "",
    "presale": [],
-   "url": "https://www.northernexpress.com/calendar/christmas-in-the-village-w-john-madeline-piatek/",
+   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-7/",
    "source": "northern-express",
    "priority": 20.0,
    "why": "local live music",
@@ -271,7 +271,61 @@
     "northern-express"
    ],
    "kind": "community",
-   "firstSeen": "2026-12-07T18:40:18-05:00",
+   "firstSeen": "2026-12-08T12:58:46-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-friday-night-live-w-liz-landry-2026-12-11-shady-lane-cel",
+   "artist": "Friday Night Live w/Liz Landry",
+   "title": "Friday Night Live w/Liz Landry",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Shady Lane Cellars",
+   "city": "Suttons Bay",
+   "region": "Northern Michigan",
+   "date": "2026-12-11",
+   "time": "16:00",
+   "daysOut": 3,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-6/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-08T12:58:46-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-starset-t-h-e-r-e-v-e-l-a-t-1-0-n-s-2027-04-24-the-fillmore-d",
+   "artist": "STARSET - t h e [r e v e l a t 1 0 n s] t 0 u r",
+   "title": "STARSET - t h e [r e v e l a t 1 0 n s] t 0 u r",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-04-24",
+   "time": "17:15",
+   "daysOut": 137,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv1AFZkp7Gkdc_lA4/starset-t-h-e-r-e-v-e-l-a-t-1-0-n-s-t-0-u-r",
+   "source": "venue-jsonld",
+   "priority": 20.0,
+   "why": "local concert room",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-08T12:58:46-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -2340,33 +2394,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-jesse-jefferson-2026-12-12-chateau-grand",
-   "artist": "Jesse Jefferson",
-   "title": "Jesse Jefferson",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Chateau Grand Traverse",
-   "city": "Traverse City",
-   "region": "Northern Michigan",
-   "date": "2026-12-12",
-   "time": "16:00",
-   "daysOut": 4,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/sound-bites-live-music-with-jesse-jefferson-2/",
-   "source": "northern-express",
-   "priority": 5.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-07T04:19:22-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
    "id": "cw-rene-vaca-that-mexican-ot-ages-18-2026-12-20-the-fillmore-d",
    "artist": "Rene Vaca & That Mexican OT (Ages 18+)",
    "title": "Rene Vaca & That Mexican OT (Ages 18+)",
@@ -3241,7 +3268,7 @@
     "Eminem"
    ],
    "priority": 60,
-   "ageDays": 3.7,
+   "ageDays": 3.9,
    "pub": "2026-12-04",
    "old": true
   },
@@ -3254,11 +3281,24 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 3.8,
+   "ageDays": 4.0,
    "pub": "2026-12-04",
    "old": true,
    "alsoCovered": 5
+  },
+  {
+   "title": "KATSEYE reschedules postponed 'THE WILDWORLD TOUR' shows: Chicago on January 6, Detroit on January 8 and Minneapolis on January 10. - Complex",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RMG9aYnIxWGlTdkVUS1pWSWh0MEY3VDNCVVNiV1V4TjhDaDhneURtcEZTLWxianBtTWgzOE1CTlNnR3pVSTVTbVRJYjRSMEtjSE1vcExNelROZXQ5dVBKWVY0Z2RSMEtEOEE?oc=5",
+   "at": "2026-11-25T08:00:00+00:00",
+   "src": "Complex",
+   "artists": [
+    "KATSEYE"
+   ],
+   "priority": 60,
+   "ageDays": 13.4,
+   "pub": "2026-11-25",
+   "old": true
   }
  ],
- "tookSec": 43.2
+ "tookSec": 43.1
 }
