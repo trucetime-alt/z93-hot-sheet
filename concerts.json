@@ -2,12 +2,12 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 5,
+  "newSinceYesterday": 4,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-08T12:58:46-05:00",
+ "updated": "2026-12-08T13:19:13-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 510,
  "sources": {
@@ -75,7 +75,7 @@
    },
    "The Fillmore Detroit": {
     "status": "ok",
-    "count": 42
+    "count": 43
    },
    "Pine Knob": {
     "status": "no-events-in-static-page",
@@ -91,8 +91,14 @@
    }
   },
   "googleNews": {
-   "status": "ok",
-   "count": 224
+   "status": "partial",
+   "count": 70,
+   "errors": [
+    "HTTPError",
+    "HTTPError",
+    "HTTPError",
+    "HTTPError"
+   ]
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +107,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 216
+   "count": 70
   }
  },
  "shows": [
@@ -164,35 +170,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-jewel-an-evening-with-jewel-2027-05-27-the-fillmore-d",
-   "artist": "Jewel",
-   "title": "Jewel - An Evening with Jewel",
-   "matched": [
-    "Jewel"
-   ],
-   "inRotation": true,
-   "venue": "The Fillmore Detroit",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2027-05-27",
-   "time": "19:00",
-   "daysOut": 170,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.livenation.com/event/vv1FOZ_b1faxZdCA8/jewel-an-evening-with-jewel",
-   "source": "venue-jsonld",
-   "priority": 80.2,
-   "why": "in rotation: Jewel",
-   "sources": [
-    "venue-page"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-12-07T13:00:23-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
    "id": "cw-tori-kelly-god-must-really-love-me-wor-2027-04-23-the-fillmore-d",
    "artist": "Tori Kelly",
    "title": "TORI KELLY - GOD MUST REALLY LOVE ME WORLD TOUR",
@@ -222,30 +199,32 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-the-accidentals-with-kaboom-collective-s-2026-12-18-interlochen",
-   "artist": "The Accidentals with Kaboom Collective Studio Orchestra",
-   "title": "The Accidentals with Kaboom Collective Studio Orchestra",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Interlochen",
-   "city": "Interlochen",
-   "region": "Northern Michigan",
-   "date": "2026-12-18",
-   "time": "19:30",
-   "daysOut": 10,
-   "window": "soon",
+   "id": "cw-jewel-an-evening-with-jewel-2027-05-27-the-fillmore-d",
+   "artist": "Jewel",
+   "title": "Jewel - An Evening with Jewel",
+   "matched": [
+    "Jewel"
+   ],
+   "inRotation": true,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-05-27",
+   "time": "19:00",
+   "daysOut": 170,
+   "window": "plan",
    "onSale": "",
    "presale": [],
-   "url": "https://www.interlochen.org/events/accidentals-kaboom-collective-studio-orchestra-2026-12-18",
-   "source": "venue-page",
-   "priority": 31.0,
-   "why": "local concert room",
+   "url": "https://www.livenation.com/event/vv1FOZ_b1faxZdCA8/jewel-an-evening-with-jewel",
+   "source": "venue-jsonld",
+   "priority": 65.2,
+   "why": "in rotation: Jewel",
    "sources": [
-    "interlochen"
+    "venue-page"
    ],
    "kind": "ticketed",
    "firstSeen": "2026-12-07T13:00:23-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "onSaleSoon": false
   },
   {
@@ -330,6 +309,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-the-hu-apocalyptica-2027-04-27-the-fillmore-d",
+   "artist": "The Hu & Apocalyptica",
+   "title": "The Hu & Apocalyptica",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-04-27",
+   "time": "19:00",
+   "daysOut": 140,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv1AFZkpeGkeUHVWl/the-hu-apocalyptica",
+   "source": "venue-jsonld",
+   "priority": 20.0,
+   "why": "local concert room",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-08T13:19:13-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-the-nutcracker-2026-12-11-interlochen",
    "artist": "The Nutcracker",
    "title": "The Nutcracker",
@@ -407,6 +413,33 @@
    ],
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-the-accidentals-with-kaboom-collective-s-2026-12-18-interlochen",
+   "artist": "The Accidentals with Kaboom Collective Studio Orchestra",
+   "title": "The Accidentals with Kaboom Collective Studio Orchestra",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Interlochen",
+   "city": "Interlochen",
+   "region": "Northern Michigan",
+   "date": "2026-12-18",
+   "time": "19:30",
+   "daysOut": 10,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.interlochen.org/events/accidentals-kaboom-collective-studio-orchestra-2026-12-18",
+   "source": "venue-page",
+   "priority": 16.0,
+   "why": "local concert room",
+   "sources": [
+    "interlochen"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-07T13:00:23-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -3258,47 +3291,6 @@
    "onSaleSoon": false
   }
  ],
- "announcements": [
-  {
-   "title": "Eminem Celebrates ‘Relapse’ With a Rare Hometown Concert in Detroit in 2009 - That Eric Alper",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOb0FnSm5rZl9ra1lMZjlzWlZrLUFhUjhWUkdjb3NkRnlhVEg5QWZmTDlncEpxelRVZ29YVlZ4UWJWdU5GcmpjekVKSy1kOWlvNlh6cndiODh0OU5LT2FJajBTeW9rMG11SXJ1QzBZV0dnSGRXWmR5Z1dYVk9kNVVWemU0OEgzRVltXzhvcV9zLXNUYzhsYmsteGMxX21GNF9BdDZZaGlNM3UtNGZ4eXprS2JrY09OUQ?oc=5",
-   "at": "2026-12-04T20:06:54+00:00",
-   "src": "That Eric Alper",
-   "artists": [
-    "Eminem"
-   ],
-   "priority": 60,
-   "ageDays": 3.9,
-   "pub": "2026-12-04",
-   "old": true
-  },
-  {
-   "title": "Ella Langley adds Detroit and 33 other new arena dates to \"The Dandelion Tour\" - CBS News",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNXRLR183M29wLUJ1aDdibU1HSTZFM2liRGFOOEFNdXJnZ2dnb3VJS2JjcTRDcC1XbFkyRlVpVVJWaHNqWVQtZUFSVjZGckswM0hWNUp4THZyWDNoZVlGVTZZNmhrMDZKSzJleEZfLUxzWVM4NXpJVmo1b1dTN0tCX2NMa2xMcnBlU3ZR?oc=5",
-   "at": "2026-12-04T18:48:00+00:00",
-   "src": "CBS News",
-   "artists": [
-    "Ella Langley"
-   ],
-   "priority": 60,
-   "ageDays": 4.0,
-   "pub": "2026-12-04",
-   "old": true,
-   "alsoCovered": 5
-  },
-  {
-   "title": "KATSEYE reschedules postponed 'THE WILDWORLD TOUR' shows: Chicago on January 6, Detroit on January 8 and Minneapolis on January 10. - Complex",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RMG9aYnIxWGlTdkVUS1pWSWh0MEY3VDNCVVNiV1V4TjhDaDhneURtcEZTLWxianBtTWgzOE1CTlNnR3pVSTVTbVRJYjRSMEtjSE1vcExNelROZXQ5dVBKWVY0Z2RSMEtEOEE?oc=5",
-   "at": "2026-11-25T08:00:00+00:00",
-   "src": "Complex",
-   "artists": [
-    "KATSEYE"
-   ],
-   "priority": 60,
-   "ageDays": 13.4,
-   "pub": "2026-11-25",
-   "old": true
-  }
- ],
- "tookSec": 43.1
+ "announcements": [],
+ "tookSec": 71.4
 }

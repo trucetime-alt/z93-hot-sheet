@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-08T12:58:55-05:00",
+ "updated": "2026-12-08T13:19:19-05:00",
  "today": "2026-12-08",
  "horizonDays": 60,
  "horizonEnd": "2027-02-05",
@@ -14,9 +14,9 @@
   "Community"
  ],
  "counts": {
-  "items": 186,
+  "items": 188,
   "bySource": {
-   "northern-express": 156,
+   "northern-express": 158,
    "z93-giveaways": 6,
    "glca": 6,
    "venue-ical": 1,
@@ -29,13 +29,13 @@
    "fillmore": 6
   },
   "byType": {
-   "Community": 82,
+   "Community": 83,
    "Giveaway": 5,
-   "Concert": 99
+   "Concert": 100
   },
   "news": 20,
   "flagged": 72,
-  "newSinceYesterday": 9
+  "newSinceYesterday": 11
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 73,
    "file": "concerts.json",
-   "updated": "2026-12-08T12:58:46-05:00"
+   "updated": "2026-12-08T13:19:13-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -82,7 +82,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 632,
+    "count": 649,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-08/2027-02-05/"
    },
    "news": {
@@ -91,11 +91,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 3,
-    "cached": 166,
+    "fetchedThisRun": 2,
+    "cached": 168,
     "max": 40
    },
-   "calendarSeries": 118
+   "calendarSeries": 120
   }
  },
  "items": [
@@ -4585,6 +4585,38 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-festival-of-trains",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Festival of Trains",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "where": "Creekside Community Church, TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Dec. 19 - Jan. 3. Hours are Mon. through Sat., 10am-6pm, & 1-4pm on Sun., plus Christmas Eve & New Year's Eve from 10am-4pm, & Jan. 1 from noon-4pm; Jan. 2 from 10am-4pm. Santa visits on Sunday, Dec. 10 at 2 pm.",
+   "category": "Entertainment",
+   "price": "$6",
+   "url": "https://www.northernexpress.com/calendar/2026/12/19/festival-of-trains-5/",
+   "moreUrl": "http://www.nmrrclub.org",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 16,
+    "through": "2027-01-03"
+   },
+   "endDate": "2027-01-03",
+   "firstSeen": "2026-12-08T13:19:19-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-08T13:19:19-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-i-want-a-hippopotamus-for-christmas",
    "type": "Community",
    "tag": "holiday",
@@ -4820,6 +4852,33 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-a-celebration-of-light",
+   "type": "Concert",
+   "tag": "music",
+   "group": "concerts",
+   "title": "A Celebration of Light",
+   "date": "2026-12-20",
+   "time": "16:00",
+   "where": "Harbor Springs High School's Performing Arts Center",
+   "who": "A Celebration of Light",
+   "why": "Local live music listeners can catch.",
+   "desc": "Noteable Chamber Choir presents this concert featuring music inspired by the holiday & solstice season.",
+   "category": "Music",
+   "price": "$20 GA",
+   "url": "https://www.northernexpress.com/calendar/2026/12/20/a-celebration-of-light/",
+   "moreUrl": "http://noteablechamberchoir.com",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-08T13:19:19-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-08T13:19:19-05:00",
    "onSaleSoon": false
   },
   {
@@ -6482,5 +6541,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 8.3
+ "tookSec": 6.1
 }
