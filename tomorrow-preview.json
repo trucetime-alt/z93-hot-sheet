@@ -1,7 +1,7 @@
 {
  "version": 1,
- "for": "2026-12-07",
- "built_from": "2026-12-05",
+ "for": "2026-12-09",
+ "built_from": "2026-12-08",
  "note": "Built from schedules and data files only; no research.",
  "items": [
   {
@@ -57,7 +57,7 @@
    "kind": "clock",
    "time": "08:30",
    "host": "truce",
-   "title": "Main Character",
+   "title": "Old vs New",
    "src": "station.json"
   },
   {
@@ -153,12 +153,8 @@
   },
   {
    "kind": "giveaway",
-   "title": "Pick and announce the 3 Jonas Brothers winners.",
-   "src": "giveaways.json"
-  },
-  {
-   "kind": "giveaway",
-   "title": "Secret Santa: listening appointments ",
+   "title": "Gavin DeGraw Ticket Giveaway: listening appointments 08:00, 11:00, 16:00",
+   "note": "Five pairs of tickets to Gavin DeGraw at the National Cherry Festival in July",
    "src": "giveaways.json"
   },
   {
@@ -177,24 +173,16 @@
   {
    "kind": "sponsor",
    "host": "courtney",
-   "title": "🎬 Devette & Ford Insurance Agency read",
-   "note": "Weekend movie recap and must-see movies, presented by Devette & Ford Insurance Agency. From the website, confirm with the hourly log.",
-   "src": "sponsors.json"
-  },
-  {
-   "kind": "sponsor",
-   "host": "courtney",
    "title": "🥪 Jimmy John's read",
    "note": "Courtney's Lunchbox, the all-request hour from noon to 1 PM, with a chance to win Jimmy John's subs. From the website, confirm with the hourly log.",
    "src": "sponsors.json"
   },
   {
-   "kind": "segment",
-   "time": "Monday recap",
+   "kind": "sponsor",
    "host": "courtney",
-   "title": "Weekend movies / must-see",
-   "note": "Devette & Ford Insurance Agency",
-   "src": "schedules.json"
+   "title": "🐾 Paws'd in Time read",
+   "note": "Cherryland Humane Society Pet of the Week, presented by Paws'd in Time. From the website, confirm with the hourly log.",
+   "src": "sponsors.json"
   },
   {
    "kind": "segment",
@@ -228,6 +216,14 @@
   },
   {
    "kind": "segment",
+   "time": "Wednesday",
+   "host": "courtney",
+   "title": "Pet of the Week (Cherryland Humane Society)",
+   "note": "Paws'd in Time",
+   "src": "schedules.json"
+  },
+  {
+   "kind": "segment",
    "time": "2:20 PM",
    "host": "callie",
    "title": "93 Minutes commercial-free",
@@ -243,39 +239,34 @@
    "src": "schedules.json"
   },
   {
-   "kind": "day",
-   "title": "National Pearl Harbor Remembrance Day",
-   "src": "days.json"
+   "kind": "birthday",
+   "title": "Ni-Ki, Japanese singer (2005)",
+   "note": "unverified (Wikipedia)",
+   "src": "https://en.wikipedia.org/wiki/Ni-Ki"
   },
   {
    "kind": "birthday",
-   "title": "Jalen McMillan, American football player (2001)",
+   "title": "Yuna, South Korean rapper, singer and dancer (2003)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Jalen_McMillan"
+   "src": "https://en.wikipedia.org/wiki/Yuna_(singer%2C_born_2003)"
   },
   {
    "kind": "birthday",
-   "title": "Dane Belton, American football player (2000)",
+   "title": "Diāna Ņikitina, Latvian figure skater (2000)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Dane_Belton"
-  },
-  {
-   "kind": "birthday",
-   "title": "Boo Buie, American basketball player (1999)",
-   "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Boo_Buie"
+   "src": "https://en.wikipedia.org/wiki/Di%C4%81na_%C5%85ikitina"
   },
   {
    "kind": "thisday",
-   "title": "2015: The JAXA space probe Akatsuki  entered into orbit around Venus to study the planet's atmosphere, five years after its first attempt failed.",
+   "title": "2022: Members of the European Parliament, including Vice President Eva Kaili (pictured), and their associates are arrested in connection with the Qatar corruption scandal.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/JAXA"
+   "src": "https://en.wikipedia.org/wiki/Member_of_the_European_Parliament"
   },
   {
    "kind": "thisday",
-   "title": "2011: The United States transferred its last base in the Al Anbar Governorate to the Iraqi government, ending the Anbar campaign.",
+   "title": "2017: Same-sex marriage in Australia became legal as the Marriage Amendment (Definition and Religious Freedoms) Act 2017 came into effect.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Al_Anbar_Governorate"
+   "src": "https://en.wikipedia.org/wiki/Same-sex_marriage_in_Australia"
   },
   {
    "kind": "flashback",

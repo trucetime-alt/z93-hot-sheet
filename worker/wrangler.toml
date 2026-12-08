@@ -1,0 +1,11 @@
+name = "hot-sheet-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Only the live app may call this backend. Add more origins with commas.
+ALLOWED_ORIGINS = "https://trucetime-alt.github.io"
+
+[[kv_namespaces]]
+binding = "BINS"
+id = "3352e542e1ce4bf181549daeda3136d0"   # hot-sheet-sync
