@@ -1,0 +1,27 @@
+
+/* +gvclock: Good Vibes daily feature clock. GV only. */
+#gvClock{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#gvClock[hidden],html[data-station="z93"] #gvClock{display:none!important}
+#gvClock .gvf-hd, .gvf-wrap .gvf-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+#gvClock h2, .gvf-wrap h2{margin:0;font-size:1.15em;color:var(--accent);font-weight:900;letter-spacing:-.01em}
+.gvf-sub{font-size:.78em;font-weight:700;color:var(--dim)}
+.gvf-list{display:flex;flex-direction:column;gap:8px}
+.gvf{display:grid;grid-template-columns:minmax(7.2em,auto) 1fr auto;gap:2px 12px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);min-height:52px}
+.gvf-time{font-weight:900;color:var(--accent2);white-space:nowrap;font-size:.95em;line-height:1.25}
+.gvf-main{min-width:0}
+.gvf-title{font-weight:900;line-height:1.25}
+.gvf-who,.gvf-detail{font-size:.82em;color:var(--dim);line-height:1.35;margin-top:1px}
+.gvf-detail a{color:var(--accent2);font-weight:800;overflow-wrap:anywhere}
+.gvf-status{font-weight:900;font-size:.8em;white-space:nowrap;color:var(--accent2);text-align:right;line-height:1.25}
+.gvf.past{opacity:.48}
+.gvf.past .gvf-status{color:var(--dim)}
+.gvf.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.gvf.now .gvf-status{color:var(--accent)}
+.gvf.next{border-color:var(--accent2)}
+.gvf-empty{color:var(--dim);font-weight:700;padding:8px 2px}
+@media (max-width:520px){
+  .gvf{grid-template-columns:1fr auto;gap:2px 8px}
+  .gvf-time{grid-column:1;grid-row:1}
+  .gvf-status{grid-column:2;grid-row:1}
+  .gvf-main{grid-column:1/-1}
+}
