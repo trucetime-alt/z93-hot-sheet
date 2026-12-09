@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-09T07:43:50-05:00",
+ "updated": "2026-12-09T09:03:12-05:00",
  "today": "2026-12-09",
  "horizonDays": 60,
  "horizonEnd": "2027-02-06",
@@ -14,10 +14,10 @@
   "Community"
  ],
  "counts": {
-  "items": 206,
+  "items": 209,
   "bySource": {
-   "northern-express": 177,
-   "z93-giveaways": 4,
+   "northern-express": 179,
+   "z93-giveaways": 5,
    "glca": 6,
    "venue-ical": 1,
    "venue-page": 1,
@@ -29,13 +29,13 @@
    "fillmore": 7
   },
   "byType": {
-   "Community": 98,
+   "Community": 101,
    "Giveaway": 4,
    "Concert": 104
   },
   "news": 20,
-  "flagged": 72,
-  "newSinceYesterday": 28
+  "flagged": 73,
+  "newSinceYesterday": 30
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 74,
    "file": "concerts.json",
-   "updated": "2026-12-09T07:43:48-05:00"
+   "updated": "2026-12-09T09:03:06-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -55,7 +55,7 @@
   },
   "secretSanta": {
    "status": "ok",
-   "count": 0,
+   "count": 1,
    "days": [
     "2026-11-30",
     "2026-12-01",
@@ -63,7 +63,8 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "guests": {
@@ -82,7 +83,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 677,
+    "count": 679,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-09/2027-02-06/"
    },
    "news": {
@@ -91,11 +92,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 188,
+    "fetchedThisRun": 2,
+    "cached": 190,
     "max": 40
    },
-   "calendarSeries": 139
+   "calendarSeries": 141
   }
  },
  "items": [
@@ -223,6 +224,40 @@
     "through": "2026-12-17"
    },
    "endDate": "2026-12-17",
+   "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "gv-secret-santa-2026-12-09",
+   "type": "Community",
+   "group": "z93",
+   "title": "Secret Santa announcement",
+   "date": "2026-12-09",
+   "time": "09:30",
+   "activations": [],
+   "how": "Listeners nominate someone at Z93 Hits dot com",
+   "where": "On air · Cross Talk",
+   "who": "AJ + Courtney",
+   "why": "Today's prize: Mt. Holiday, One Season Ski Pass. All winners also get a Two on the Town 2027 discount card.",
+   "desc": "Mt. Holiday, One Season Ski Pass — All winners also get a Two on the Town 2027 discount card. — From Courtney Rehmer, Nov 16, and AJ's full sheet. AJ and Courtney use the Cross Talk segment at 9:30 to announce it and maybe call the daily winner. Runs weekdays Monday Nov 30 through Tuesday Dec 8. Daily prizes: Mon 11/30 J&S Hamburg (S. Airport and Kingsley), $150 gift card (winner picked — do not show a name or phone); Tue 12/1 Holiday Campground, Free Weekend of Camping; Wed 12/2 Wagner Farms, $200 gift card; Thu 12/3 Mikowski's Meat Market & Deli, $150 gift card; Fri 12/4 Crystal Mountain Resort, $100 gift card; Mon 12/7 Magnum Hospitality, $100 gift card; Tue 12/8 Shanty Creek Resort, One Night Stay. All winners also get a Two on the Town 2027 discount card.",
+   "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
+   "sources": [
+    "z93-giveaways"
+   ],
+   "shifts": [
+    "truce",
+    "courtney"
+   ],
+   "owner": "AJ + Courtney",
+   "ownerEditable": true,
+   "seriesId": "gv-secret-santa",
+   "series": {
+    "day": 8,
+    "of": 8,
+    "ends": "2026-12-09"
+   },
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
@@ -4790,6 +4825,36 @@
    "newSinceYesterday": false
   },
   {
+   "id": "nx-run-local-shop-local-5k",
+   "type": "Community",
+   "tag": "local",
+   "group": "community",
+   "title": "Run Local, Shop Local 5K",
+   "date": "2026-12-19",
+   "time": "09:00",
+   "where": "190 W. Cass St., downtown Cadillac",
+   "who": "Listed by Northern Express",
+   "why": "Community happening up north.",
+   "desc": "",
+   "category": "Athletics",
+   "price": "$25",
+   "url": "https://www.northernexpress.com/calendar/2026/12/19/run-local-shop-local-5k-1/",
+   "moreUrl": "https://runsignup.com/Race/Events/MI/Cadillac/CadillacChristmas5k",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-09T09:03:12-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-09T09:03:12-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-tadl-a-visit-with-santa-jenny-the-storytelling-elf",
    "type": "Community",
    "tag": "holiday",
@@ -5305,6 +5370,33 @@
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-jingle-bell-run",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Jingle Bell Run",
+   "date": "2026-12-20",
+   "time": "17:30",
+   "where": "Park Place Hotel & Conference Center, TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "A nighttime holiday run/walk that tours favorite neighborhood streets bordering downtown TC. Wear your festive holiday costumes. Enjoy complimentary cookies & hot cocoa afterwards.",
+   "category": "Athletics",
+   "price": "$20",
+   "url": "https://www.northernexpress.com/calendar/2026/12/20/jingle-bell-run-5/",
+   "moreUrl": "https://runsignup.com/Race/Events/MI/TraverseCity/JingleBellRun",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-09T09:03:12-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-09T09:03:12-05:00",
    "onSaleSoon": false
   },
   {
@@ -6839,6 +6931,15 @@
    "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/"
   },
   {
+   "id": "nx-run-local-shop-local-5k",
+   "title": "Run Local, Shop Local 5K",
+   "date": "2026-12-19",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/2026/12/19/run-local-shop-local-5k-1/"
+  },
+  {
    "id": "cw-alluvion-presents-bob-james-disimone-2026-12-19-the-alluvion",
    "title": "Alluvion Presents: Bob James & DiSimone Family Holiday Show SOLD OUT",
    "date": "2026-12-19",
@@ -7020,5 +7121,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.8
+ "tookSec": 5.9
 }

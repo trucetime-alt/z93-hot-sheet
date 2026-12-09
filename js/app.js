@@ -3005,7 +3005,9 @@ function weekCalSantaEntry(d, g){   /* v59p-santaprizes */
     const prize=String(raw.prize||raw.title||'').trim();
     const label=[sponsor, prize].filter(Boolean).join(', ');
     const winnerPicked=!!(raw.winnerPicked || String(raw.status||'')==='Winner picked');
-    return {label, winnerPicked, sponsor, prize};
+    const santaName=String(raw.secretSanta||'').trim(), winnerName=String(raw.winner||'').trim();   /* v59u-sswinner: daily Secret Santa + winner names */
+    const winnerLabel=(santaName&&winnerName)?(santaName+' for '+winnerName):(winnerName||santaName);
+    return {label, winnerPicked, sponsor, prize, winnerLabel};
   }catch(e){ return null; }
 }
 function weekCalSantaPrize(d){
@@ -3020,7 +3022,8 @@ function weekCalSantaNote(d, g){
   const bonus=(g && (g.bonusPrize||g.bonus)) || 'All winners also get a Two on the Town 2027 discount card.';
   const e=weekCalSantaEntry(d,g);
   let note='During Cross Talk with Courtney.';
-  if(e&&e.label) note+=" Today's prize: "+e.label+'.';
+  if(e&&e.winnerLabel) note+=" Today's Secret Santa: "+e.winnerLabel+(e.label?' — '+e.label:'')+'.';   /* v59u-sswinner */
+  else if(e&&e.label) note+=" Today's prize: "+e.label+'.';
   else note+=' Announce Secret Santa and call today\'s daily winner.';
   if(bonus) note+=' '+bonus.replace(/\.?$/, '.');
   if(e&&e.winnerPicked) note+=' Winner picked.';
@@ -6367,8 +6370,10 @@ function gvSectionCard(key){ const p=etParts(); const list=allGiveaways().filter
   if(!list.length) return null;
   const box=h('div',{className:'gvcross'});
   for(const g of list){ const sp=gvAsSp(g.id);
+    let gvHead=sp.shortLine||sp.read;
+    try{ if(g.id==='gv-secret-santa'){ const se=weekCalSantaEntry(p.date,g); if(se&&se.winnerLabel) gvHead+=" · Today's Secret Santa: "+se.winnerLabel+(se.label?' — '+se.label:''); } }catch(e){}   /* v59u-sswinner */
     box.append(h('div',{className:'gvk'}, (g.icon||'🎟')+' Giveaway'+(g.tagSection==='cross'?' · during Cross Talk with Courtney':'')),
-      h('div',{className:'gvh'}, sp.shortLine||sp.read), tickButton(sp, ()=>{ if(state.tab===key) rerender(); }),
+      h('div',{className:'gvh'}, gvHead), tickButton(sp, ()=>{ if(state.tab===key) rerender(); }),
       h('button',{type:'button', style:'margin-top:8px;min-height:48px;width:100%', on:{click:()=>openRead(sp.id)}}, 'Open giveaway'));
       try{ if(typeof flagBtn==='function'){ const fid='fl:gv:'+String(g.id||sp.id||''); const row=h('div',{className:'gvkrow', 'data-flag-id':fid}); row.append(flagBtn({id:fid, kind:'giveaway', title:g.name||sp.short||sp.name||'Giveaway', tab:key, jump:{sel:'[data-flag-id="'+fid+'"]', tab:key}})); box.append(row); } }catch(e){}
     }
