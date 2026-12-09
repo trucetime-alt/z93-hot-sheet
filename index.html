@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="hs-build" content="gavinmain+gavinemail+gavinsignups+v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hot Sheet">
+<meta name="application-name" content="Hot Sheet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Z93 Hot Sheet</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" id="evRebuild-css" href="css/events.css">
+<link rel="stylesheet" id="weekcal-css" href="css/weekcal.css">
+<link rel="stylesheet" id="uxfix-phone-css" href="css/phone.css">
+
+<link rel="stylesheet" id="gvclock-css" href="css/gvclock.css">
+</head>
+<body>
+<canvas id="xmasSnow" hidden aria-hidden="true"></canvas>
+<button id="swBanner" type="button">Update available — tap to reload</button>
+<div id="ajUpBack"><div id="ajUp" role="alertdialog" aria-modal="true" aria-labelledby="ajUpTitle" aria-describedby="ajUpWhy">
+<h2 id="ajUpTitle">AJ's doing an update.</h2>
+<p id="ajUpWhy"></p>
+<div class="rowb"><button type="button" id="ajUpReload" hidden>Reload</button><button type="button" id="ajUpOk">OK</button></div>
+</div></div>
+<div id="spBanner" role="alert"><span class="t" id="spBannerText"></span><button id="spBannerBtn">Read it</button><button id="spBannerX" class="alertx" type="button" aria-label="Clear alert" title="Clear" onclick="this.parentNode.classList.remove('on')">✕</button></div>
+<header id="top">
+  <div id="xmasLights" hidden aria-hidden="true"></div>
+  <div id="readStrip" hidden></div>
+  <div id="topFold"><div id="topFoldIn">
+  <div class="row">
+    <div class="brand"><img class="blogo" src="z93-logo.png" alt="Z93" width="166" height="72" decoding="async"><span class="bx">HOT<br class="bbr"> SHEET</span><svg id="xmasWreath" hidden viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="18" r="10.2" fill="none" stroke="#1b6b32" stroke-width="5.2"/><circle cx="16" cy="18" r="10.2" fill="none" stroke="#2f9a4a" stroke-width="2.2" stroke-dasharray="3.2 3.6" stroke-linecap="round"/><circle cx="16" cy="8.2" r="1.35" fill="#c4121b"/><circle cx="23.6" cy="13.2" r="1.2" fill="#c4121b"/><circle cx="22.6" cy="23.4" r="1.2" fill="#c4121b"/><circle cx="9.4" cy="23.4" r="1.2" fill="#c4121b"/><circle cx="8.4" cy="13.2" r="1.2" fill="#c4121b"/><path d="M16 3.2c-2.2 1.8-4.8 1.2-6.2-.1 1.8 2.6 4.4 3.1 6.2 1.6 1.8 1.5 4.4 1 6.2-1.6-1.4 1.3-4 .2-6.2.1z" fill="#c4121b"/><circle cx="16" cy="5.4" r="1.15" fill="#e8c44a"/></svg></div>
+    <div id="daysRow"><span id="dowLabel"></span><div id="guestChips"></div><div id="dayChips"></div></div>
+    <div id="clock">--:--</div>
+  </div>
+  <div id="whoShift" hidden></div>
+  <div id="shiftSched" hidden></div>
+  <details id="weekCal" hidden><summary>This Week at Z93</summary><div id="weekCalBar"></div><div id="weekCalDays"></div></details>
+  <div id="wxGrid"><div id="wxCol">
+  <div id="wx" aria-live="polite">
+    <div class="temp"><span id="wxIcon" aria-hidden="true"></span><span id="wxTemp">--</span></div>
+    <div class="meta"><div class="mcol"><div class="cond" id="wxCond">No weather yet</div><div id="wxLive" class="wxlive"></div><div id="wxSun" class="wxsun"></div></div><div id="studioSlot"></div><div id="wxSponsor"></div><div class="small" id="wxMore"></div></div>
+    <div id="adv"></div>
+    <div id="traffic"></div>
+  </div>
+  <div id="todayWx"><button id="todayBtn" type="button" aria-expanded="false" aria-controls="week" aria-label="Today's forecast. Tap for the rest of the week"><span class="i" aria-hidden="true"></span><span class="lbl"><b>Today</b> <span class="hl"></span> <span class="sf"></span></span><span class="arr" aria-hidden="true">▸</span></button></div>
+  <div id="wxExtra" hidden><div id="wxWW"></div>
+  <div id="hourly" hidden><div class="hhead"><span class="ht">Temps today</span><span id="hourlySrc" class="hs"></span></div><div id="hourlyGraph" role="img" aria-label="Hourly temperatures"></div></div></div>
+  <div id="week" aria-label="Rest of the week" hidden></div>
+  <div id="weekSrc" hidden></div>
+  <div id="radarWrap" hidden>
+  <button id="radarBar" type="button" aria-expanded="false" aria-controls="radarFold"><span class="ri" aria-hidden="true">📡</span><span class="rt">Radar</span><span id="radarBarLbl" class="rs">tap to open</span><span class="arr" aria-hidden="true">▾</span></button>
+  <div id="radarFold"><div class="rfIn">
+  <button id="radarThumb" type="button" aria-label="Open live radar full screen"><div class="rmap"><div class="rin"><img class="rbase" alt=""><img id="radarImg" alt="Live radar, northern Lake Michigan"><img class="rref" alt=""></div><img class="rfb" id="radarFb" alt="NWS Gaylord radar loop (fallback)"></div><span class="lbl" id="radarLbl">RADAR</span><span class="exp">⤢</span><span class="off">Radar offline</span></button>
+  </div></div>
+  </div>
+  </div>
+
+  </div>
+  <div id="extras"><div id="countdowns" style="display:contents"></div><button id="newsChip" class="cdchip newschip" type="button" aria-haspopup="dialog">📰 National headlines<span class="nt" id="newsChipT"></span></button><button id="scoresChip" class="cdchip scoreschip" type="button" aria-haspopup="dialog">🏆 Scores<span class="nt" id="scoresChipT"></span></button><button id="daysChip" class="cdchip dayschip" type="button" aria-haspopup="dialog">📅 Days<span class="nt" id="daysChipT"></span></button></div>
+  <div id="tickerWrap" class="none">
+    <div id="ticker" aria-label="Top talking points"><div id="tickerTrack"></div></div>
+    <button id="tickPause" aria-label="Pause ticker">⏸</button>
+  </div>
+  </div></div>
+</header>
+<input type="file" id="fileIn" accept=".json,application/json" multiple hidden>
+<div id="tabsBar"><button id="menuBtn" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mlab">Menu</span></button><nav id="tabs" role="tablist"></nav><button id="syncDot" type="button" hidden aria-label="Sync status"><i aria-hidden="true"></i><span></span></button></div>
+<div id="r1Bar" hidden aria-label="Now and on deck"></div>
+<details id="morningFold" hidden><summary>Morning show cards (ended 10 AM)</summary><div id="morningFoldBtns"></div></details>
+<div id="scrim" hidden></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
+  <div class="dhead"><div><div id="drawerTitle">Hot Sheet</div><div class="dnote" id="drawerNote"></div></div><button id="drawerClose" type="button" aria-label="Close menu">✕</button></div>
+  <div class="dbody">
+    <div class="dgroup"><div class="dlab">Sheet</div>
+      <div id="controls" class="drow" role="group" aria-label="Hot Sheet date"><span class="ic" aria-hidden="true">📅</span><span class="tx">Hot Sheet date<small>Tap the date to pick one</small></span><button id="prevDay" class="navbtn" type="button" aria-label="Previous weekday">◀</button><button id="dateLabel" type="button" aria-label="Pick a Hot Sheet date">Latest</button><button id="nextDay" class="navbtn" type="button" aria-label="Next weekday">▶</button></div>
+      <label class="drow" for="datePick"><span class="ic" aria-hidden="true">🗓</span><span class="tx">Pick a date</span><input type="date" id="datePick" list="dateList"><datalist id="dateList"></datalist></label>
+      <button class="drow act" id="latestBtn" type="button"><span class="ic" aria-hidden="true">⏭</span><span class="tx">Latest sheet</span></button>
+      <button class="drow act" id="refreshBtn" type="button"><span class="ic" aria-hidden="true">⟳</span><span class="tx">Refresh<small>Newest sheet, headlines, days, sponsors</small></span></button>
+      <button class="drow act" id="fileBtn" type="button"><span class="ic" aria-hidden="true">📂</span><span class="tx">Open file…<small>Load a sheet or -audio JSON</small></span></button>
+    </div>
+    <div class="dgroup"><div class="dlab">Display</div>
+      <div class="drow stepper" role="group" aria-label="Text size"><span class="ic" aria-hidden="true">🔠</span><span class="tx">Text size</span><button id="fontDown" type="button" aria-label="Smaller text">A−</button><output id="fsVal" aria-live="polite">20</output><button id="fontUp" type="button" aria-label="Bigger text">A+</button></div>
+      <button class="drow act" id="flyRow" type="button" role="switch" aria-checked="false"><span class="ic" aria-hidden="true">⤒</span><span class="tx">Full-screen sections<small>Fly away the top block</small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="drow act" id="xmasBtn" type="button" role="switch" aria-checked="false"><span class="ic" aria-hidden="true">❄️</span><span class="tx">Snow & decorations<small>On by default Dec 1–Jan 1</small></span><span class="sw" aria-hidden="true"></span></button>
+    </div>
+    <div class="dgroup"><div class="dlab">Station</div>
+      <button class="drow act z93only" id="gdOpenBtn" type="button"><span class="ic" aria-hidden="true">🎤</span><span class="tx">Gavin DeGraw contest<small>Show info · Tue–Fri 8/11/4 signups · Monday draw, winners 2–5</small></span></button>
+      <button class="drow act" id="logoutBtn" type="button"><span class="ic" aria-hidden="true">🚪</span><span class="tx">Log out / switch user<small>Take this computer off AJ's sheet</small></span></button>
+      <button class="drow act" id="stSwitchBtn" type="button" style="display:none"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go back to the Z93 Hot Sheet</small></span></button>
+      <button class="drow act z93only" id="stSwitchGv" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go to the Good Vibes 107.5 Hot Sheet</small></span></button>   <!-- +promoinbox -->
+      <button class="drow act" id="promoBtn" type="button"><span class="ic" aria-hidden="true">📎</span><span class="tx">Send a promo<small>Upload a JPG, PNG, PDF or TXT for us to review</small></span></button>   <!-- +promoinbox -->
+      <button class="drow act" id="spEditBtn" type="button"><span class="ic" aria-hidden="true">⚙</span><span class="tx">Sponsors<small>Reads, triggers, deadline</small></span></button>
+      <button class="drow act" id="cdEditBtn" type="button"><span class="ic" aria-hidden="true">⏱</span><span class="tx">Countdowns<small>GTA 6 and more</small></span></button>
+      <button class="drow act" id="stEditBtn" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Station reads<small>Once-per-shift reads, liners, kill dates</small></span></button>
+      <button class="drow act" id="gvEditBtn" type="button"><span class="ic" aria-hidden="true">🎟</span><span class="tx">Giveaways<small>Keywords, listening appointments, winners</small></span></button>
+      <button class="drow act" id="egOpenBtn" type="button"><span class="ic" aria-hidden="true">🎁</span><span class="tx">Giveaways<small>Random contests — log, pick, and lock in a winner</small></span></button>
+      <button class="drow act" id="guEditBtn" type="button"><span class="ic" aria-hidden="true">🎙</span><span class="tx">In-studio guests<small>Name, day, time — shows in the top bar</small></span></button>
+      <button class="drow act" id="wcEditBtn" type="button"><span class="ic" aria-hidden="true">📅</span><span class="tx">This Week at Z93<small>Giveaways, contests, remotes, guests</small></span></button>
+      <button class="drow act" id="syncBtn" type="button"><span class="ic" aria-hidden="true">🔄</span><span class="tx">Sync devices<small id="syncRowNote">Off · this device only</small></span></button>
+    </div>
+    <div class="dgroup z93only"><div class="dlab pastlab">Past contests</div>
+      <button class="drow act z93only" id="jqPastBtn" type="button"><span class="ic" aria-hidden="true">🎟</span><span class="tx">Jonas Brothers qualifiers<small>Finished · winners drawn Mon 12/7</small></span></button>
+    </div>
+    <div class="dnote" id="buildNote" style="padding:10px 16px 16px"></div>
+  </div>
+</aside>
+<main>
+  <div id="gvClock" hidden></div>
+  <div id="status" role="status"></div>
+  <section id="view" class="sec"></section>
+</main>
+<nav id="showTabs" aria-label="Show profiles"></nav>
+<div id="hsBuild" aria-hidden="true"></div>
+<div id="readModal" class="modal" role="dialog" aria-label="Sponsor read"><div class="box"><h3 id="readTitle"></h3><div class="readcopy" id="readCopy"></div><div id="readTick"></div><button id="readClose" class="botclose" hidden>Close</button></div></div>
+<div id="cdNewsModal" class="modal" role="dialog" aria-label="Countdown news"><div class="box"><h3 id="cdNewsTitle">News</h3><div id="cdFacts"></div><div class="nmeta" id="cdNewsMeta"></div><ol class="cdnlist" id="cdNewsList"></ol><div class="rowb"><button type="button" id="cdNewsRefresh">↻ Refresh</button><button type="button" id="cdNewsEdit">✎ Edit countdowns</button></div></div></div>
+<div id="stModal" class="modal" role="dialog" aria-label="Station reads editor"><div class="box"><h3>Station reads</h3><div id="stEditor"></div></div></div>
+<div id="gvModal" class="modal" role="dialog" aria-label="Giveaways editor"><div class="box"><h3>Giveaways</h3><div id="gvEditor"></div></div></div>
+<div id="gdScrim" hidden></div>
+<aside id="gdModal" role="dialog" aria-modal="true" aria-labelledby="gdTitle" aria-hidden="true" inert data-no-draft>
+  <div class="jqhead">
+    <div>
+      <h2 id="gdTitle">🎤 Gavin DeGraw signups</h2>
+      <p class="jqnote">Text-to-qualify Tue 12/8–Fri 12/11 · 8 AM, 11 AM, 4 PM · 5 pairs total: Pair 1 given away live Mon 12/7 · Winners 2–5 drawn Mon 12/14. Names, phones and emails sync across your synced devices; never published publicly.</p>
+    </div>
+    <button type="button" id="gdClose" aria-label="Close">✕</button>
+  </div>
+  <div class="jqbody" id="gdBody"></div>
+</aside>
+<div id="egModal" class="modal" role="dialog" aria-label="Giveaways"><div class="box"><button type="button" class="xclose" id="egClose" aria-label="Close">✕</button><h3>🎁 Giveaways</h3><div id="egBody"></div></div></div>
+<div id="jqScrim" hidden></div>
+<aside id="jqPanel" role="dialog" aria-modal="true" aria-labelledby="jqTitle" aria-hidden="true" inert>
+  <div class="jqhead">
+    <div>
+      <h2 id="jqTitle">Jonas Brothers qualifiers</h2>
+      <p class="jqnote">15 listening appointments. Names and phones sync across your synced devices; never published publicly.</p>
+    </div>
+    <button type="button" id="jqClose" aria-label="Close">✕</button>
+  </div>
+  <div class="jqbody" id="jqBody"></div>
+</aside>
+<div id="jqPick" hidden role="dialog" aria-modal="true" aria-labelledby="jqPickTitle" aria-hidden="true">
+  <button type="button" id="jqPickX" aria-label="Close picker">✕</button>
+  <div class="jqpinner">
+    <div class="jqpmeta" id="jqPickMeta"></div>
+    <div class="jqpcountdown" id="jqPickCount" hidden></div>
+    <div class="jqpreel" id="jqPickReel" aria-live="polite">
+      <div class="jqpname" id="jqPickName"></div>
+      <div class="jqptown" id="jqPickTown"></div>
+    </div>
+    <div class="jqplabel" id="jqPickLabel"></div>
+    <h2 id="jqPickTitle" class="vh">Jonas Brothers winner</h2>
+    <div class="jqpacts" id="jqPickActs" hidden>
+      <button type="button" id="jqPickAgain">Redraw</button>
+      <button type="button" id="jqPickClose">Close</button>
+    </div>
+  </div>
+  <div class="jqpconfetti" id="jqPickConfetti" aria-hidden="true"></div>
+</div>
+<div id="guModal" class="modal" role="dialog" aria-label="In-studio guests"><div class="box"><h3>In-studio guests</h3><div id="guEditor"></div></div></div>
+<div id="wcModal" class="modal" role="dialog" aria-label="This Week at Z93"><div class="box"><button type="button" class="xclose" id="wcModalClose" aria-label="Close">✕</button><h3>This Week at Z93</h3><div id="wcEditor"></div></div></div>
+<div id="wcDetail" class="modal" role="dialog" aria-label="Event detail"><div class="box"><button type="button" class="xclose" id="wcDetailClose" aria-label="Close">✕</button><div id="wcDetailBody"></div></div></div>
+<div id="spModal" class="modal" role="dialog" aria-label="Sponsors editor"><div class="box"><h3>Sponsors</h3><div id="spEditor"></div></div></div>
+<div id="cdModal" class="modal" role="dialog" aria-label="Countdowns editor"><div class="box"><h3>Countdowns</h3><div id="cdEditor"></div></div></div>
+<div id="newsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="newsTitle"><div class="box"><div class="nhead"><h3 id="newsTitle">📰 National headlines</h3></div><div class="nmeta" id="newsMeta"></div><ol id="newsList"></ol><div class="rowb"><button id="newsRefresh" type="button">⟳ Refresh</button><button id="newsDone" type="button" hidden>Close</button></div></div></div>
+<div id="wxAlertModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wxAlertTitle"><div class="box"><h3 id="wxAlertTitle" class="wxahd"></h3><div class="wxameta" id="wxAlertMeta"></div><div class="wxabody" id="wxAlertBody"></div><div class="wxahint">Tap to close</div></div></div>
+<div id="scoresModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="scoresTitle"><div class="box"><h3 id="scoresTitle">🏆 Scores</h3><div class="nmeta" id="scoresMeta"></div><div id="scoresList"></div><div class="rowb"><button id="scoresRefresh" type="button">⟳ Refresh</button></div></div></div>
+<div id="daysModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="daysTitle"><div class="box"><h3 id="daysTitle">📅 Days</h3><div class="dbtabs" role="tablist"><button id="daysTabToday" type="button" role="tab" aria-selected="true">Today</button><button id="daysTabTomorrow" type="button" role="tab" aria-selected="false">Tomorrow</button></div><div class="nmeta" id="daysMeta"></div><div id="daysList"></div><div id="daysHist"></div></div></div>
+<div id="saveModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="saveTitle"><div class="box"><h3 id="saveTitle">📥 Save for show</h3><div id="saveBody"></div></div></div>
+<div id="promoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="promoTitle"><div class="box" data-no-draft><h3 id="promoTitle">📎 Send a promo</h3><div id="promoBody"></div></div></div>   <!-- +promoinbox -->
+<div id="syncModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="syncTitle"><div class="box"><h3 id="syncTitle">🔄 Sync devices</h3><div id="syncBody"></div></div></div>
+<div id="r1Modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="r1ModalTitle"><div class="box"><button type="button" class="xclose" id="r1ModalClose" aria-label="Close">✕</button><h3 id="r1ModalTitle"></h3><div id="r1ModalBody"></div></div></div>
+<datalist id="r1SongList"></datalist>
+<div id="toast" role="status"><span id="toastText"></span><button id="toastUndo">Undo</button></div>
+<input type="file" id="importIn" accept=".json,application/json" hidden>
+<div id="dayModal" role="dialog" aria-label="Days of note"><div class="box"><h3 id="dayModalTitle"></h3><div id="dayCards"></div><button class="close botclose" id="dayClose" hidden>Close</button></div></div>
+<div id="radarModal" role="dialog" aria-label="Live radar">
+  <div class="rmap" id="radarBigMap"><div class="rin" id="radarBigIn"><img class="rbase" alt=""><span id="radarFrames"></span><img class="rref" alt=""></div><img class="rfb" id="radarBigFb" alt="NWS Gaylord radar loop (fallback)"></div>
+  <div class="cap" id="radarCap">Live radar</div>
+  <div class="rowb"><button id="radarLoop">▶ Loop last hour</button><button id="radarClose" hidden>Close</button></div>
+</div>
+<button id="flyBtn" type="button" aria-label="Fly away the top" aria-pressed="false">⤒</button>
+<div id="drop">Drop a hot-sheet JSON here</div>
+<script src="js/app.js"></script>
+</body>
+</html>

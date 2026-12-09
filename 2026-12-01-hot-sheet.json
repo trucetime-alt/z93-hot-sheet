@@ -1,0 +1,1556 @@
+{
+ "weather": {
+  "temp": "34°",
+  "cond": "Clear",
+  "advisory": "No advisories",
+  "traffic": "Roads clear",
+  "high": "44°",
+  "low": "32°",
+  "tonight": "Mostly Cloudy",
+  "updated": "2026-12-01T04:06-05:00",
+  "source": [
+   "https://api.weather.gov/stations/KTVC/observations/latest",
+   "https://api.weather.gov/gridpoints/APX/30,46/forecast",
+   "https://api.weather.gov/alerts/active?zone=MIZ026"
+  ],
+  "advisory_detail": {
+   "active": false
+  },
+  "today": "Mostly Cloudy",
+  "icon": "sunny",
+  "week": [
+   {
+    "day": "Tonight",
+    "date": "2026-12-01",
+    "high": null,
+    "low": 28,
+    "short": "Mostly Cloudy",
+    "icon": "cloudy",
+    "pop": 1
+   },
+   {
+    "day": "Tue",
+    "date": "2026-12-01",
+    "high": 44,
+    "low": 31,
+    "short": "Mostly Cloudy",
+    "icon": "cloudy",
+    "pop": 14
+   },
+   {
+    "day": "Wed",
+    "date": "2026-12-02",
+    "high": 51,
+    "low": 41,
+    "short": "Partly Sunny",
+    "icon": "partly",
+    "pop": 4
+   },
+   {
+    "day": "Thu",
+    "date": "2026-12-03",
+    "high": 52,
+    "low": 39,
+    "short": "Partly Sunny",
+    "icon": "partly",
+    "pop": 0
+   },
+   {
+    "day": "Fri",
+    "date": "2026-12-04",
+    "high": 51,
+    "low": 40,
+    "short": "Rain Showers",
+    "icon": "rain",
+    "pop": 93
+   },
+   {
+    "day": "Sat",
+    "date": "2026-12-05",
+    "high": 47,
+    "low": 35,
+    "short": "Mostly Cloudy",
+    "icon": "cloudy",
+    "pop": 10
+   },
+   {
+    "day": "Sun",
+    "date": "2026-12-06",
+    "high": 46,
+    "low": 35,
+    "short": "Mostly Cloudy then Chance Rain Showers",
+    "icon": "rain",
+    "pop": 34
+   }
+  ],
+  "hourly": [
+   {
+    "t": "4 AM",
+    "temp": 30
+   },
+   {
+    "t": "5 AM",
+    "temp": 29
+   },
+   {
+    "t": "6 AM",
+    "temp": 28
+   },
+   {
+    "t": "7 AM",
+    "temp": 28
+   },
+   {
+    "t": "8 AM",
+    "temp": 30
+   },
+   {
+    "t": "9 AM",
+    "temp": 33
+   },
+   {
+    "t": "10 AM",
+    "temp": 36
+   },
+   {
+    "t": "11 AM",
+    "temp": 38
+   },
+   {
+    "t": "12 PM",
+    "temp": 41
+   },
+   {
+    "t": "1 PM",
+    "temp": 43
+   },
+   {
+    "t": "2 PM",
+    "temp": 44
+   },
+   {
+    "t": "3 PM",
+    "temp": 44
+   },
+   {
+    "t": "4 PM",
+    "temp": 43
+   },
+   {
+    "t": "5 PM",
+    "temp": 42
+   },
+   {
+    "t": "6 PM",
+    "temp": 40
+   },
+   {
+    "t": "7 PM",
+    "temp": 39
+   },
+   {
+    "t": "8 PM",
+    "temp": 37
+   },
+   {
+    "t": "9 PM",
+    "temp": 35
+   },
+   {
+    "t": "10 PM",
+    "temp": 33
+   }
+  ],
+  "wind": "S 0-5 mph",
+  "waves": "Bay 2 ft or less (S 10-15 kt) · no marine alerts"
+ },
+ "promo-dance-party": {
+  "id": "promo-dance-party",
+  "title": "PROMO READ: 90s, 2K & TODAY DANCE PARTY",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: 90s, 2K & TODAY DANCE PARTY<br>📣 STATION READ (once per shift): \"Join AJ for the 90s, 2K and Today Dance Party at The Pub and North Bar every Saturday night! It's a double shot of dance with bangers from the 90s and 2000s at The Pub and today's hits at North Bar! Two bars, two vibes! One amazing Saturday night! It's Traverse City's hottest dance party, every Saturday night! Don't miss it!\"<br>🔁 LINER (optional): \"The songs you grew up with... and the songs you're obsessed with RIGHT NOW! Every Saturday at The Pub and North Bar!\"<br>🔁 LINER (optional): \"One night. Two bars. Zero excuses to stay home! It's the 90s, 2k & Today Dance Party!\"",
+  "notes": "Station read verbatim from station-hot-sheet-2026-11-23.txt (kill 12/31). Liners from promos/dance-party.md. Monday: no 'this Saturday' push (Fri/Sat only). Kill 12/31.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "c58c3ee6ca1b",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "promo-secret-santa": {
+  "id": "promo-secret-santa",
+  "title": "PROMO READ: Z93 SECRET SANTA",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: Z93 SECRET SANTA<br>📣 STATION READ (once per shift): \"Be a Secret Santa to somebody this Christmas by signing them up to win some amazing gifts from our merchant partners. Over a thousand dollars in prizes are up for grabs. Head over to Z93 Hits dot com and nominate somebody today!\"",
+  "notes": "Station read from station-hot-sheet-2026-11-23.txt (kill 12/10). Kill 12/10.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "bd41f27e0e20",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "promo-teacher": {
+  "id": "promo-teacher",
+  "title": "PROMO READ: Z93 TEACHER OF THE MONTH",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: Z93 TEACHER OF THE MONTH<br>📣 STATION READ (once per shift): \"Know a teacher who deserves recognition? Nominate them for the Z93 Teacher of the Month award at Z93 Hits dot com. Each month we'll choose a winner, highlight them on the air and award them with a prize package. We'll announce a winner on the third Thursday of each month.\"",
+  "notes": "Station read from station-hot-sheet-2026-11-23.txt (kill TBD).",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "27b82c05f637",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "promo-kurtz": {
+  "id": "promo-kurtz",
+  "title": "PROMO READ: KURTZ CAR STEREO 93-MINUTE PLAYLIST",
+  "category": "Promo",
+  "type": "text",
+  "content": "PROMO READ: KURTZ CAR STEREO 93-MINUTE PLAYLIST<br>📣 STATION READ (once per shift): \"Tune in and turn it up with Kurtz Car Stereo and Z93's 93-minute commercial-free playlist at 10:20, 2:20 and 6:20 every weekday.\"",
+  "notes": "Station read from station-hot-sheet-2026-11-23.txt (kill 12/31).",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "a7487be2d692",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "bit-dashboard": {
+  "id": "bit-dashboard",
+  "title": "Rest of the Story: Dashboard + Jingle Bells tag + Soap and Slay",
+  "category": "AJ's Bit",
+  "type": "text",
+  "content": "REST OF THE STORY: DASHBOARD (Truce performs; word stays hidden until the last beat)<br><br>Here's a word you've probably used this week without a second thought.<br>Picture a country road in the 1840s. Mud everywhere. You're riding in a horse-drawn carriage, and every time that horse picks up its feet, it flings mud and slush right back at you.<br>So carriage makers put a board, or a leather apron, across the front. Its whole job? Stop the muck those hooves kicked up from landing in your lap.<br>Then the horse went away. By the early 1900s, cars took over, and that spot up front kept the old name. Only now it held the gauges. Your speed. Your fuel. Your warning lights.<br>And today, that word means any screen that tells you how things are going. Your bank app. Your fitness tracker. The boss's sales numbers.<br>All because of a board that stopped the mud a horse dashed up.<br>The dashboard.<br>And now you know the rest of the story.<br><br>TAG: DASHING THROUGH THE SNOW (right after the payoff)<br><br>Speaking of dashing. \"Dashing through the snow\" is the same word. Back then, dashing just meant moving fast and hard.<br>James Lord Pierpont put out that song in 1857, and it wasn't even called Jingle Bells. It was \"The One Horse Open Sleigh.\" Open, as in no roof, no doors, no heated seats.<br>And it's not a sweet little carol. It's a hot rod song. Verse three says get a bobtailed horse that does \"two forty,\" hitch him to an open sleigh, and you'll take the lead. Two forty is a mile in two minutes forty seconds. About twenty-two miles an hour, in the snow, with no dashboard to stop the slush.<br>And verse two? They hit a snowbank and wipe out.<br><br>TRUCE'S RIFF: SOAP AND SLAY (his own line, verbatim from his call)<br><br>• \"One horse open sleigh\" misheard as \"one horse soap and sleigh.\"<br>• Spin it into drag queen talk: \"Hey girl, I'm gonna soap and slay.\"<br><br>📚 Etymonline 'dashboard' (1846 carriage sense; motor sense by 1904) https://www.etymonline.com/word/dashboard · Merriam-Webster 'dashboard' (first known use 1842; data-screen sense 2) https://www.merriam-webster.com/dictionary/dashboard · Wikipedia 'Jingle Bells' (copyright Sept 16, 1857, Oliver Ditson & Co., 'The One Horse Open Sleigh'; verse 2 'upsot', verse 3 'Two forty as his speed') https://en.wikipedia.org/wiki/Jingle_Bells · Dates differ (1842 MW vs 1846 Etymonline), so the script says 'the 1840s.' 'Dashing' = dash (v.) 'move quickly,' c. 1300 (Etymonline), same verb as dash-board. Soap and Slay is Truce's own riff, kept verbatim.",
+  "notes": "Verbatim from /workspace/morning-rush/bits/dashboard-rest-of-story.md (Truce asked 11/30 12:33 PM, 5:14 PM, 5:15 PM). Script, tag and riff not rewritten. Sources: Etymonline 'dashboard' (1846 carriage sense; motor sense by 1904) https://www.etymonline.com/word/dashboard · Merriam-Webster 'dashboard' (first known use 1842; data-screen sense 2) https://www.merriam-webster.com/dictionary/dashboard · Wikipedia 'Jingle Bells' (copyright Sept 16, 1857, Oliver Ditson & Co., 'The One Horse Open Sleigh'; verse 2 'upsot', verse 3 'Two forty as his speed') https://en.wikipedia.org/wiki/Jingle_Bells · Dates differ (1842 MW vs 1846 Etymonline), so the script says 'the 1840s.' 'Dashing' = dash (v.) 'move quickly,' c. 1300 (Etymonline), same verb as dash-board. Soap and Slay is Truce's own riff, kept verbatim.",
+  "custom": true,
+  "items": [
+   {
+    "id": "2026-12-01-bit-dashboard-01",
+    "title": "REST OF THE STORY: DASHBOARD",
+    "body": "Here's a word you've probably used this week without a second thought.<br>Picture a country road in the 1840s. Mud everywhere. You're riding in a horse-drawn carriage, and every time that horse picks up its feet, it flings mud and slush right back at you.<br>So carriage makers put a board, or a leather apron, across the front. Its whole job? Stop the muck those hooves kicked up from landing in your lap.<br>Then the horse went away. By the early 1900s, cars took over, and that spot up front kept the old name. Only now it held the gauges. Your speed. Your fuel. Your warning lights.<br>And today, that word means any screen that tells you how things are going. Your bank app. Your fitness tracker. The boss's sales numbers.<br>All because of a board that stopped the mud a horse dashed up.<br>The dashboard.<br>And now you know the rest of the story.",
+    "recap": "AJ told the rest of the story on the word dashboard, from a mud board on a horse carriage to every screen we check.",
+    "article_url": "https://www.etymonline.com/word/dashboard",
+    "article_title": "dashboard (Etymonline)",
+    "jokes": [],
+    "rank": 1,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-bit-dashboard-02",
+    "title": "TAG: DASHING THROUGH THE SNOW",
+    "body": "Speaking of dashing. \"Dashing through the snow\" is the same word. Back then, dashing just meant moving fast and hard.<br>James Lord Pierpont put out that song in 1857, and it wasn't even called Jingle Bells. It was \"The One Horse Open Sleigh.\" Open, as in no roof, no doors, no heated seats.<br>And it's not a sweet little carol. It's a hot rod song. Verse three says get a bobtailed horse that does \"two forty,\" hitch him to an open sleigh, and you'll take the lead. Two forty is a mile in two minutes forty seconds. About twenty-two miles an hour, in the snow, with no dashboard to stop the slush.<br>And verse two? They hit a snowbank and wipe out.",
+    "recap": "AJ tagged it with Jingle Bells, an 1857 hot rod song called The One Horse Open Sleigh.",
+    "article_url": "https://en.wikipedia.org/wiki/Jingle_Bells",
+    "article_title": "Jingle Bells (Wikipedia, citing the 1857 copyright record)",
+    "jokes": [],
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-bit-dashboard-03",
+    "title": "SOAP AND SLAY (Truce's riff)",
+    "body": "\"One horse open sleigh\" misheard as \"one horse soap and sleigh.\"<br>Spin it into drag queen talk: \"Hey girl, I'm gonna soap and slay.\"",
+    "recap": "AJ turned one horse open sleigh into soap and slay.",
+    "article_url": "",
+    "article_title": "",
+    "jokes": [],
+    "rank": 3,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.etymonline.com/word/dashboard",
+  "article_title": "dashboard (Etymonline)",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "99a34e37847c",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "vibe": {
+  "id": "vibe",
+  "title": "Vibe Check",
+  "category": "5AM",
+  "type": "text",
+  "content": "SLOW JAM: COLDPLAY, \"CHRISTMAS LIGHTS\" (2010)<br>• STAT: Released 16 years ago today, Dec. 1, 2010; debuted and peaked at No. 25 on the Billboard Hot 100 (week ending Dec. 18, 2010).<br>• STORY: Coldplay dropped 'Christmas Lights' as a download single on Dec. 1, 2010, with a countdown on their website to 8 PM London time. Chris Martin says he wrote it in December 2008 and played a piece of it, still unfinished, for Steve Kroft on 60 Minutes. It's a slow, piano-and-heart Christmas song, not a jingle-bell one, and today is also Christmas Lights Day. Its 10th-anniversary vinyl went No. 1 on the UK vinyl singles chart in 2020.<br>➜ TAKE: It's sixteen years old today, and it's the right speed for a dark, cloudy December morning.<br>➜ BAIT: Text 231-929-4487: are your lights up yet, or are you waiting for snow?<br>😂 JOKES: Chris Martin wrote a Christmas song in 2008 and released it in 2010. That's how long my outdoor lights take too. / Christmas Lights Day and a Coldplay song. If your lights are still in a knot in the garage, this one's for you.<br>🔗 Christmas Lights (song) (Wikipedia, citing Billboard and the band's site): https://en.wikipedia.org/wiki/Christmas_Lights_(song)<br><br>🚗 DRIVE TEASE: Mostly cloudy and about 28 degrees from 6 to 7 AM, light south wind (NWS hourly). It's below freezing early, so watch for slick spots on bridges and back roads. High near 44, with a 20% chance of a shower between 10 and 1. Sunrise is about 8:00.<br><br>📅 THIS DAY: DEC. 1, 1913: FORD'S MOVING ASSEMBLY LINE STARTS ROLLING (HIGHLAND PARK, MICHIGAN)<br>• On Dec. 1, 1913, Henry Ford installed the first moving assembly line for the mass production of an entire car. It cut the time to build a Model T from more than 12 hours to one hour and 33 minutes. Ford broke the job into 84 steps and trained each worker to do just one. By 1924, the 10-millionth Model T rolled off the Highland Park line.<br>➜ TAKE: Pure Michigan history, and it's the reason that board up front stopped being a mud guard and became your dashboard.<br>😂 JOKES: Ford got a car built in 93 minutes. My kids can't get their shoes on in 93 minutes. / Eighty-four steps, one job each. That's how my family does Christmas dinner cleanup, except 83 of them disappear.<br>⚠️ FLAG: Clean.<br>🔗 Ford's assembly line starts rolling, December 1, 1913 (HISTORY): https://www.history.com/this-day-in-history/december-1/fords-assembly-line-starts-rolling<br><br>💡 FUN FACT: SOME GTA 6 PLAYERS WENT DOZENS OF HOURS WITHOUT SEEING RAIN<br>• Rockstar's new GTA 6 patch fixes a weather bug where some players went dozens of hours into the game and never saw it rain, along with weather that froze in place or flipped too fast. It's one of 100-plus fixes in Title Update 930.087.001, which started rolling out Monday.<br>➜ TAKE: Meanwhile Northern Michigan's been stuck on the 'no snow' setting since Thanksgiving. Somebody patch us.<br>😂 JOKES: Dozens of hours with no rain. That's not a bug, that's a Traverse City July. / They patched the weather in a video game in eleven days. Mother Nature's been 'working on it' since November.<br>⚠️ FLAG: Clean.<br>🔗 Grand Theft Auto 6 Gets Second Update That Fixes Progression Issues, Crashes and Weather Bug (Gadgets 360): https://www.gadgets360.com/games/news/gta-6-second-update-patch-fix-issues-crashes-weather-bug-rockstar-12400502<br><br>🎉 NATIONAL DAYS (Mon Nov 30; verified National Day Calendar + Days of the Year, 3:45 AM ET)<br>• National Day of Giving / Giving Tuesday: Already did the Giving Tuesday FB post yesterday, so keep it to a mention. Bit: 'What's the best gift somebody gave YOU that cost zero dollars?'<br>• Christmas Lights Day (Days of the Year): Slow jam is Coldplay 'Christmas Lights' (out 16 years ago today). Christmas Vacation's 'lotta lights, Dad' and Clark's light-up moment. FB 2A.<br>• National Eat a Red Apple Day: Good Will Hunting's 'How do you like them apples?' (clean line). Snow White 'one bite.' Call-in: Honeycrisp or done with it?<br>• National Pie Day (National Day Calendar, Dec 1): Leftover pie check: is there still Thanksgiving pie in your fridge? Be honest.<br>• National Cookie Cutter Day: The ugliest cookie you ever decorated. 'Mysterious blob' energy.<br>• National Peppermint Bark Day: Peppermint bark vs. peppermint mocha: which one's the real sign of the season?<br>• World Trick Shot Day (first Tuesday of December; Harlem Globetrotters): Call-in: your best trick shot, paper ball into the trash can counts.<br>• Bifocals at the Monitor Liberation Day: For everybody pushing their glasses up to read the screen. 'Readers' jokes.<br>• Wear a Dress Day / National Women Support Women Day (Days of the Year): Light shout-outs only.<br>• Rosa Parks Day (anniversary of her 1955 arrest, Montgomery): Acknowledge respectfully; no bits.<br>• World AIDS Day / Day Without Art: Acknowledge only; no bits.<br>• Antarctica Day: Light: Antarctica is warmer than TC today? (Don't claim it; just a joke setup.)<br>👀 LOOK-AHEAD<br>• WED DEC 2: National Build Joy Day, Business of Popping Corn Day, National Anytime Hawaiian Day, Play Basketball Day, National Skip School Day (don't), Package Protection Day (Days of the Year). 'Christmas with Snoop' airs on NBC after the Rockefeller Center tree lighting Wednesday (per ABC/MemorableTV listing; Days of the Year lists the lighting Dec 3, so confirm before saying a day).<br>• THU DEC 3: Make a Gift Day, National Green Bean Casserole Day, Let's Hug Day, Celebrate Shelter Pets Day, National Roof Over Your Head Day (Days of the Year).<br>• FRI DEC 4: National Cookie Day is Dec 4 on many lists, but today's check only confirmed: Candle Day, Faux Fur Friday, National Dice Day, National Bartender Day, International Cheetah Day, Hanukkah begins at sundown (Days of the Year).",
+  "notes": "Slow jam, drive tease, This Day, Fun Fact, national days + look-ahead.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-01-vibe-01",
+    "title": "SLOW JAM: Christmas Lights",
+    "body": "SLOW JAM: Christmas Lights<br>• Coldplay dropped 'Christmas Lights' as a download single on Dec. 1, 2010, with a countdown on their website to 8 PM London time. Chris Martin says he wrote it in December 2008 and played a piece of it, still unfinished, for Steve Kroft on 60 Minutes. It's a slow, piano-and-heart Christmas song, not a jingle-bell one, and today is also Christmas Lights Day. Its 10th-anniversary vinyl went No. 1 on the UK vinyl singles chart in 2020.<br>➜ TAKE: It's sixteen years old today, and it's the right speed for a dark, cloudy December morning.<br>➜ BAIT: Text 231-929-4487: are your lights up yet, or are you waiting for snow?<br>😂 JOKES: Chris Martin wrote a Christmas song in 2008 and released it in 2010. That's how long my outdoor lights take too. / Christmas Lights Day and a Coldplay song. If your lights are still in a knot in the garage, this one's for you.<br>🔗 Christmas Lights (song) (Wikipedia, citing Billboard and the band's site): https://en.wikipedia.org/wiki/Christmas_Lights_(song)",
+    "recap": "",
+    "article_url": "https://en.wikipedia.org/wiki/Christmas_Lights_(song)",
+    "article_title": "Christmas Lights (song) (Wikipedia, citing Billboard and the band's site)",
+    "jokes": [
+     "Chris Martin wrote a Christmas song in 2008 and released it in 2010. That's how long my outdoor lights take too.",
+     "Christmas Lights Day and a Coldplay song. If your lights are still in a knot in the garage, this one's for you."
+    ],
+    "rank": 1,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-vibe-02",
+    "title": "DEC. 1, 1913: FORD'S MOVING ASSEMBLY LINE STARTS ROLLING (HIGHLAND PARK, MICHIGAN)",
+    "body": "DEC. 1, 1913: FORD'S MOVING ASSEMBLY LINE STARTS ROLLING (HIGHLAND PARK, MICHIGAN)<br>• On Dec. 1, 1913, Henry Ford installed the first moving assembly line for the mass production of an entire car. It cut the time to build a Model T from more than 12 hours to one hour and 33 minutes. Ford broke the job into 84 steps and trained each worker to do just one. By 1924, the 10-millionth Model T rolled off the Highland Park line.<br>➜ TAKE: Pure Michigan history, and it's the reason that board up front stopped being a mud guard and became your dashboard.<br>😂 JOKES: Ford got a car built in 93 minutes. My kids can't get their shoes on in 93 minutes. / Eighty-four steps, one job each. That's how my family does Christmas dinner cleanup, except 83 of them disappear.<br>⚠️ FLAG: Clean.<br>🔗 Ford's assembly line starts rolling, December 1, 1913 (HISTORY): https://www.history.com/this-day-in-history/december-1/fords-assembly-line-starts-rolling",
+    "recap": "",
+    "article_url": "https://www.history.com/this-day-in-history/december-1/fords-assembly-line-starts-rolling",
+    "article_title": "Ford's assembly line starts rolling, December 1, 1913 (HISTORY)",
+    "jokes": [
+     "Ford got a car built in 93 minutes. My kids can't get their shoes on in 93 minutes.",
+     "Eighty-four steps, one job each. That's how my family does Christmas dinner cleanup, except 83 of them disappear."
+    ],
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-vibe-03",
+    "title": "SOME GTA 6 PLAYERS WENT DOZENS OF HOURS WITHOUT SEEING RAIN",
+    "body": "SOME GTA 6 PLAYERS WENT DOZENS OF HOURS WITHOUT SEEING RAIN<br>• Rockstar's new GTA 6 patch fixes a weather bug where some players went dozens of hours into the game and never saw it rain, along with weather that froze in place or flipped too fast. It's one of 100-plus fixes in Title Update 930.087.001, which started rolling out Monday.<br>➜ TAKE: Meanwhile Northern Michigan's been stuck on the 'no snow' setting since Thanksgiving. Somebody patch us.<br>😂 JOKES: Dozens of hours with no rain. That's not a bug, that's a Traverse City July. / They patched the weather in a video game in eleven days. Mother Nature's been 'working on it' since November.<br>⚠️ FLAG: Clean.<br>🔗 Grand Theft Auto 6 Gets Second Update That Fixes Progression Issues, Crashes and Weather Bug (Gadgets 360): https://www.gadgets360.com/games/news/gta-6-second-update-patch-fix-issues-crashes-weather-bug-rockstar-12400502",
+    "recap": "",
+    "article_url": "https://www.gadgets360.com/games/news/gta-6-second-update-patch-fix-issues-crashes-weather-bug-rockstar-12400502",
+    "article_title": "Grand Theft Auto 6 Gets Second Update That Fixes Progression Issues, Crashes and Weather Bug (Gadgets 360)",
+    "jokes": [
+     "Dozens of hours with no rain. That's not a bug, that's a Traverse City July.",
+     "They patched the weather in a video game in eleven days. Mother Nature's been 'working on it' since November."
+    ],
+    "rank": 3,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://en.wikipedia.org/wiki/Christmas_Lights_(song)",
+  "article_title": "Christmas Lights (song) (Wikipedia, citing Billboard and the band's site)",
+  "jokes": [
+   "Chris Martin wrote a Christmas song in 2008 and released it in 2010. That's how long my outdoor lights take too.",
+   "Christmas Lights Day and a Coldplay song. If your lights are still in a knot in the garage, this one's for you."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "5932507ef9a9",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "mood": {
+  "id": "mood",
+  "title": "Mood Boost",
+  "category": "6AM",
+  "type": "text",
+  "content": "MOOD BOOST: JASON MRAZ, \"I'M YOURS\" (2008)<br>• STAT: Peaked at No. 6 on the Billboard Hot 100 and spent 76 weeks on the chart, a record at the time (broke LeAnn Rimes' 69 weeks).<br>• STORY: Mraz played 'I'm Yours' live for years and put out a demo in 2005 before the official single in 2008, off We Sing. We Dance. We Steal Things. It was nominated for Song of the Year at the Grammys and passed a billion Spotify streams in 2021. It's still his biggest U.S. hit, and it's the easiest four minutes of a gray morning.<br>➜ TAKE: Cloudy, 28 degrees, and Jason Mraz is out here acting like it's July on the beach. We need that.<br>➜ BAIT: Text 231-929-4487: what's the song that fixes your mood no matter what?<br>😂 JOKES: Seventy-six weeks on the chart. My gym membership lasted six. / Jason Mraz sounds like a guy who's never once scraped a windshield.<br>⚠️ FLAG: Clean.<br>🔗 I'm Yours (Jason Mraz song) (Wikipedia, citing Billboard): https://en.wikipedia.org/wiki/I%27m_Yours_(Jason_Mraz_song)<br>🔊 No clip pairing; laid-back pick for a gray morning.",
+  "notes": "Laid-back 2000s pick (Truce's taste lane).",
+  "custom": false,
+  "items": [],
+  "article_url": "https://en.wikipedia.org/wiki/I%27m_Yours_(Jason_Mraz_song)",
+  "article_title": "I'm Yours (Jason Mraz song) (Wikipedia, citing Billboard)",
+  "jokes": [
+   "Seventy-six weeks on the chart. My gym membership lasted six.",
+   "Jason Mraz sounds like a guy who's never once scraped a windshield."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "bdf2d3cc3daa",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "buzz": {
+  "id": "buzz",
+  "title": "Daily Buzz",
+  "category": "7AM",
+  "type": "text",
+  "content": "THEIR RING CAMERA CAUGHT A PARTY IN AN EMPTY HOUSE<br>• A Green Lake Township family was in Chicago for Thanksgiving when their Ring camera showed people inside their house. Grand Traverse County deputies went out at 9:20 Saturday night after the camera alerted them.<br>⚠️ FLAG: Record-Eagle is paywalled past the lede. Don't add details (who was inside, arrests, charges) that aren't in those two sentences.<br>🔗 Ring camera shows break-in party (Record-Eagle): https://www.record-eagle.com/news/local_news/ring-camera-shows-break-in-party/article_428f5a6e-5536-4a85-a9ab-8dc09122da2f.html<br>🕒 Published Mon Nov 30, 4:05 PM ET · added 2026-12-01 ~6:57 AM ET<br><br>TREETOPS PUSHES OPENING TO DEC. 18-19<br>• Treetops in Gaylord usually aims to open the first weekend of December, but this year they're targeting the December 18-19 weekend while they wait for colder snowmaking weather. Ski operations director Brad Jacobsen says they need about a week of temps ideally below 25 degrees to build a 15-inch base.<br>⚠️ FLAG: Complementary to Caberfae already on the sheet, not a replacement. Caberfae is hoping for the second weekend of December; Treetops is later. 9&10 also has video: https://www.9and10news.com/video/2026/11/30/northern-michigan-ski-resorts-see-delays-in-opening-day/<br>🔗 Treetops Resort pushes ski season opening date back as crews wait for colder weather (9&10 News): https://www.9and10news.com/2026/11/30/treetops-resort-pushes-ski-season-opening-date-back-as-crews-wait-for-colder-weather/<br>🕒 Published Mon Nov 30, 5:04 PM ET (updated 5:09 PM) · added 2026-12-01 ~6:57 AM ET<br><br>A SOUTH BOARDMAN MAN ALMOST LOST $70,000 TO AN FDIC SCAM<br>• Someone posing as the FDIC called a 55-year-old South Boardman man, claimed $70,000 in wire transfers had been flagged, and told him to withdraw the same amount from other banks at different times. A bank worker spotted the scam and stopped it.<br>⚠️ FLAG: Record-Eagle is paywalled past the lede. Don't add a bank name or say whether he had already withdrawn money.<br>🔗 $70K fraud a near miss (Record-Eagle): https://www.record-eagle.com/news/local_news/70k-fraud-a-near-miss/article_4cfc108b-178b-4be7-96e0-dd08941593b9.html<br>🕒 Published Mon Nov 30, 1:06 PM ET · added 2026-12-01 ~6:57 AM ET<br><br>VANDALS HIT A LITTLE LIBRARY, THE BOARDMAN FOOTBRIDGE, AND A BANK<br>• Over Thanksgiving weekend, vandals damaged a little library, the Boardman River footbridge, and a bank in Traverse City. Police are still looking for suspects.<br>⚠️ FLAG: Record-Eagle is paywalled past the lede. Don't name the bank or invent a damage total.<br>🔗 Vandals hit little library, bridge, business (Record-Eagle): https://www.record-eagle.com/news/local_news/vandals-hit-little-library-bridge-business/article_dc090ae7-dd38-483c-bfc3-1a428cf11eeb.html<br>🕒 Published Mon Nov 30, 2:27 PM ET · added 2026-12-01 ~6:57 AM ET<br><br>⭐ WANTED: WINNIE, NORTHPORT'S 8-FOOT MOOSE<br>• S&J Landscaping in Northport showed up Monday morning to tuck their fiberglass moose, Winnie, away for the winter, and Winnie was gone. Winnie stands over eight feet tall and is worth about $2,000, and he's been the spot where folks stop for pictures. Security video shows two people, a man and a woman, loading him up around 4 PM Sunday, and the business says it has their vehicle's make and model and clear pictures of the woman. Instead of blasting them online, the shop is giving them a chance to bring Winnie back in one piece or call and pay for him.<br>• The grace has a deadline. If Winnie doesn't come home, Kirsten Metcalf says she'll call the Leelanau County Sheriff's Office, file a report and hand over the footage. Bonus: the shop has an honor-system drop box out front that's never had a problem.<br>• WHO: S&J Landscaping, Northport; Kirsten Metcalf. WHAT: Eight-foot fiberglass moose 'Winnie' taken Sunday afternoon; caught on security video. WHERE: Northport, Leelanau County. WHY IT MATTERS: It's the most Up North whodunit of the year, and the business is handling it with class.<br>➜ TAKE: Two people stole an eight-foot moose in broad daylight and thought nobody would notice. In Leelanau County. Where everybody notices everything.<br>➜ BAIT: Text 231-929-4487: what's the weirdest thing you've seen strapped to a car Up North?<br>😂 JOKES: How do you sneak an eight-foot moose out of Northport? You don't. Somebody's aunt already saw you on M-22. / Winnie was supposed to hibernate for the winter. Instead he went on a road trip without telling anybody. Honestly, relatable.<br>⚠️ FLAG: Theft story, but no names, no charges, lighthearted per the business's own tone. Don't speculate on who did it.<br>🔗 Missing moose prompts grace with deadline from business (UpNorthLive): https://upnorthlive.com/news/local/missing-moose-prompts-grace-with-deadline-from-business<br>🕒 Published Mon Nov 30, 5:15 PM ET (updated 5:49 PM) · checked 2026-12-01 ~4 AM ET<br><br>NO SNOW? CABERFAE IS MAKING ITS OWN<br>• It's been a slow, warm start to winter, with less snow than last year, so Caberfae Peaks in Cadillac started making snow last week. Mountain operations manager Tim Meyer says they're 'building our base' whenever temperatures allow, pumping well and pond water up the hill to snow guns that blast it into the air. Last year the season started the first weekend of December; this year Meyer is hoping for the second weekend. And he promises ski resorts will open 'despite what you see out in your yard.'<br>• Meyer says forecasters are predicting a 'Super El Niño,' which is why Caberfae built a big snowmaking system in the first place. Meanwhile NWS has us at 51 Wednesday and 52 Thursday.<br>• WHO: Caberfae Peaks, Tim Meyer. WHAT: Snowmaking underway; hoped-for opening second weekend of December. WHERE: Cadillac, Wexford County. WHY IT MATTERS: Ski families are staring at brown yards wondering if Christmas break is on.<br>➜ TAKE: When Mother Nature won't deliver, Cadillac just makes it in-house. That's the most Michigan thing ever: if it won't snow, we'll build the snow.<br>➜ BAIT: Text 231-929-4487: are you Team 'bring the snow' or Team 'I'll take 50 in December'?<br>😂 JOKES: Caberfae's making snow out of pond water and electricity. That's basically how I make dinner too, a lot of hope and a lot of power. / They said 'building our base.' Same thing I say about my winter weight.<br>🔗 Caberfae Peaks gears up with snowmaking as winter start lags (UpNorthLive): https://upnorthlive.com/news/local/caberfae-peaks-gears-up-with-snowmaking-as-winter-start-lags<br>🕒 Published Sun Nov 29, 12:47 PM ET (updated 1:26 PM) · checked 2026-12-01 ~4 AM ET<br><br>ROOMMATES FOR GRANDMA? GT COUNTY'S HOME SHARE PILOT<br>• Grand Traverse County commissioners vote Wednesday at 9 AM on funding a two-year pilot called the Home Share Network. It pairs older homeowners who have a spare room with vetted people looking for housing, in exchange for rent, help around the house, or just company. Northwest Michigan Community Action Agency would host it, with a dedicated navigator and matching software. The county's Commission on Aging has budgeted $50,000, plus $30,000 in start-up money from the county's marijuana revenue program and the City of Traverse City with AARP Michigan.<br>• Every match has to include at least one person over a set age, so it's built for seniors who want to stay in their homes and need a hand, and it chips at the housing shortage at the same time.<br>• WHO: GT County Senior Housing Collaborative, NMCAA, County Commission on Aging. WHAT: Home Share Network pilot up for funding approval. WHERE: Grand Traverse County; vote Wednesday 9 AM. WHY IT MATTERS: Housing is tight, and a lot of empty-nesters have an empty room.<br>➜ TAKE: It's basically Golden Girls meets the housing crisis, and honestly? I'd watch that show.<br>➜ BAIT: Text 231-929-4487: would you rent a room from a senior, or take one in? What's your one house rule?<br>😂 JOKES: Rent's cheaper, but you will be expected to know every word of the Wheel of Fortune theme. / House rule number one: the thermostat stays at 74 and you will not touch it.<br>⚠️ FLAG: Funding includes county marijuana revenue: fine to say 'county funds' if you'd rather skip it.<br>🔗 County Commissioners to Consider Senior Housing Program, Budget Approval, FOIA Updates (The Ticker): https://www.traverseticker.com/news/county-commissioners-to-consider-senior-housing-program-budget-approval-foia-updates/<br>🕒 Published Tue Dec 1 (The Ticker, Beth Milligan) · checked 2026-12-01 ~4 AM ET<br><br>SEWER MAIN HIT ON SOUTH AIRPORT, 4,500 GALLONS SPILLED<br>• A contractor replacing the force main on South Airport Road accidentally struck the existing sewer main near the entrance to Medalie Park in Garfield Township around 10:45 Monday morning. About 4,500 gallons of sewage got out before crews set up a pump-and-haul bypass to stop it. It's the same 1970s-era 10-inch line that ruptured back on Aug. 25. The county says the new 14-inch main should be finished this week and will replace the whole length of the old one.<br>• Reports differ on one detail: UpNorthLive quotes county officials saying it was contained on land and didn't reach drainages to the bay, while Breaker's city pulse read of the county release says some reached drainages leading to the bay. Don't say either on air; stick to 4,500 gallons, stopped, reported to EGLE and the Health Department.<br>• WHO: Grand Traverse County Department of Public Works. WHAT: Sewer main struck during replacement work; 4,500-gallon overflow; new main due this week. WHERE: South Airport Rd at Medalie Park, Garfield Township. WHY IT MATTERS: That stretch is already a construction zone (Park Dr closed at South Airport, flagger between Racquet Club and Park).<br>➜ TAKE: The old pipe broke in August, and then the crew fixing it bumped it again. That pipe has had a rough year.<br>😂 JOKES: That pipe has been through more this year than a Black Friday shopper. / Good news: the new main's done this week. Bad news: the old one wanted one last word.<br>⚠️ FLAG: Only road/construction story in Buzz. No health warning was issued; don't add one. Bay-drainage detail conflicts between sources, so leave it out.<br>🔗 Sewer line struck during repairs, causing 4,500-gallon overflow on South Airport Road (UpNorthLive): https://upnorthlive.com/news/local/sewer-line-struck-during-repairs-causing-4500-gallon-overflow-on-south-airport-road-grand-traverse-county<br>🕒 Published Mon Nov 30, 6:59 PM ET (updated 7:16 PM); county release via GT Emergency Mgmt 5:29 PM · checked 2026-12-01 ~4 AM ET<br><br>EXCELSIOR SCHOOL CLOSED TODAY: WELL PUMP, NOT SNOW<br>• Excelsior District #1 School in Kalkaska County is closed today, Tuesday, Dec. 1, because of a problem with its well pump. It was also closed Monday, Nov. 30, and the school says the water pump still isn't fixed. The school apologized for the inconvenience. It's the only closing we found this morning; the 9&10 closings desk showed none at 3:42 AM.<br>• It's a one-room-schoolhouse-style district, and it's having a 'no water day' while everybody else is asking when the first snow day's coming.<br>• WHO: Excelsior District #1 School. WHAT: Closed Tue Dec 1 (and Mon Nov 30): well pump issue. WHERE: Kalkaska County. WHY IT MATTERS: Parents there need the heads-up before the bus would have come.<br>➜ TAKE: First closing of the season, and it's not snow, it's plumbing. December, you had one job.<br>😂 JOKES: A 'water pump day.' Kids, enjoy it, because the snow-day committee does not give out bonus days. / Somewhere a kid is praying for the plumber to take his time.<br>⚠️ FLAG: Not on the 9&10 closings desk at 3:42 AM; source is UpNorthLive's Monday story. Recheck before air.<br>🔗 Excelsior District #1 School will be closed Dec. 1 (UpNorthLive): https://upnorthlive.com/news/local/excelsior-district-1-school-will-be-closed-dec-1<br>🕒 Published Mon Nov 30, 4:44 PM ET · checked 2026-12-01 ~4 AM ET<br><br>CYBER MONDAY BROKE THE RECORD (AND GTA HELPED)<br>• Adobe Analytics says Americans were on pace to spend $15.2 to $15.6 billion online on Cyber Monday, the biggest online shopping day of 2026 and the first single day expected to top $15 billion. Through 5 PM Eastern it was already $8.7 billion, up 8.7 percent. Reuters says video games and electronics led, helped by Grand Theft Auto VI and new phones. Buy-now-pay-later on Cyber Monday was expected to cross $1 billion for the first time.<br>• Final numbers come out later today. Black Friday already set its own online record at $13.1 billion.<br>➜ TAKE: We spent fifteen billion dollars in one day, and half of it was on stuff we'll 'return later.'<br>➜ BAIT: Text 231-929-4487: what's the best thing you bought this weekend, and are you keeping it?<br>😂 JOKES: Buy now, pay later crossed a billion dollars. That's not shopping, that's a cliffhanger. / GTA 6 helped push Cyber Monday records. So a lot of people bought a game where you steal cars, with a credit card they'll pay off in 2029.<br>🔗 Cyber Monday sales reach up to $15.6 billion in US despite inflation woes, buoyed by new gadgets (Reuters via Investing.com): https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019<br>🕒 Published Mon Nov 30, 8:17 AM ET (updated 7:24 PM ET) · checked 2026-12-01 ~4 AM ET",
+  "notes": "4 fresh local stories pushed to the top mid-show ~6:57 AM ET (Ring camera party, $70K FDIC scam, TC vandals, Treetops opening delay), then original 5 local + 1 national. Audio JSON unchanged.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-01-buzz-06",
+    "title": "THEIR RING CAMERA CAUGHT A PARTY IN AN EMPTY HOUSE",
+    "rank": 1,
+    "top": true,
+    "verify": "Confirmed",
+    "published": "Mon Nov 30, 4:05 PM ET",
+    "article_title": "Ring camera shows break-in party (Record-Eagle)",
+    "article_url": "https://www.record-eagle.com/news/local_news/ring-camera-shows-break-in-party/article_428f5a6e-5536-4a85-a9ab-8dc09122da2f.html",
+    "recap": "We told the story of a Green Lake Township family whose Ring camera showed a party in their house while they were in Chicago.",
+    "jokes": [
+     "You go to Chicago for Thanksgiving and your house throws its own party. That's a bold RSVP.",
+     "If your Ring cam starts a group chat without you, that's your sign."
+    ],
+    "body": "THEIR RING CAMERA CAUGHT A PARTY IN AN EMPTY HOUSE<br>• A Green Lake Township family was in Chicago for Thanksgiving when their Ring camera showed people inside their house. Grand Traverse County deputies went out at 9:20 Saturday night after the camera alerted them.<br>⚠️ FLAG: Record-Eagle is paywalled past the lede. Don't add details (who was inside, arrests, charges) that aren't in those two sentences.<br>🔗 Ring camera shows break-in party (Record-Eagle): https://www.record-eagle.com/news/local_news/ring-camera-shows-break-in-party/article_428f5a6e-5536-4a85-a9ab-8dc09122da2f.html<br>🕒 Published Mon Nov 30, 4:05 PM ET · added 2026-12-01 ~6:57 AM ET"
+   },
+   {
+    "id": "2026-12-01-buzz-07",
+    "title": "A SOUTH BOARDMAN MAN ALMOST LOST $70,000 TO AN FDIC SCAM",
+    "rank": 5,
+    "verify": "Confirmed",
+    "published": "Mon Nov 30, 1:06 PM ET",
+    "article_title": "$70K fraud a near miss (Record-Eagle)",
+    "article_url": "https://www.record-eagle.com/news/local_news/70k-fraud-a-near-miss/article_4cfc108b-178b-4be7-96e0-dd08941593b9.html",
+    "recap": "We warned about a South Boardman man who almost lost $70,000 to someone posing as the FDIC.",
+    "jokes": [
+     "If the FDIC calls and tells you to run around town pulling cash out of every bank, hang up. That's not how banks work.",
+     "The scammer wanted him to withdraw $70,000 from different banks at different times. That's not the FDIC. That's a scavenger hunt."
+    ],
+    "body": "A SOUTH BOARDMAN MAN ALMOST LOST $70,000 TO AN FDIC SCAM<br>• Someone posing as the FDIC called a 55-year-old South Boardman man, claimed $70,000 in wire transfers had been flagged, and told him to withdraw the same amount from other banks at different times. A bank worker spotted the scam and stopped it.<br>⚠️ FLAG: Record-Eagle is paywalled past the lede. Don't add a bank name or say whether he had already withdrawn money.<br>🔗 $70K fraud a near miss (Record-Eagle): https://www.record-eagle.com/news/local_news/70k-fraud-a-near-miss/article_4cfc108b-178b-4be7-96e0-dd08941593b9.html<br>🕒 Published Mon Nov 30, 1:06 PM ET · added 2026-12-01 ~6:57 AM ET"
+   },
+   {
+    "id": "2026-12-01-buzz-08",
+    "title": "VANDALS HIT A LITTLE LIBRARY, THE BOARDMAN FOOTBRIDGE, AND A BANK",
+    "rank": 6,
+    "verify": "Confirmed",
+    "published": "Mon Nov 30, 2:27 PM ET",
+    "article_title": "Vandals hit little library, bridge, business (Record-Eagle)",
+    "article_url": "https://www.record-eagle.com/news/local_news/vandals-hit-little-library-bridge-business/article_dc090ae7-dd38-483c-bfc3-1a428cf11eeb.html",
+    "recap": "We told the story of Thanksgiving weekend vandals hitting a little library, the Boardman River footbridge, and a bank.",
+    "jokes": [
+     "You can mess with a lot of things Up North. A little library is not one of them.",
+     "They hit a little library and a footbridge. That's not a crime spree. That's a dare to every neighbor on the block."
+    ],
+    "body": "VANDALS HIT A LITTLE LIBRARY, THE BOARDMAN FOOTBRIDGE, AND A BANK<br>• Over Thanksgiving weekend, vandals damaged a little library, the Boardman River footbridge, and a bank in Traverse City. Police are still looking for suspects.<br>⚠️ FLAG: Record-Eagle is paywalled past the lede. Don't name the bank or invent a damage total.<br>🔗 Vandals hit little library, bridge, business (Record-Eagle): https://www.record-eagle.com/news/local_news/vandals-hit-little-library-bridge-business/article_dc090ae7-dd38-483c-bfc3-1a428cf11eeb.html<br>🕒 Published Mon Nov 30, 2:27 PM ET · added 2026-12-01 ~6:57 AM ET"
+   },
+   {
+    "id": "2026-12-01-buzz-09",
+    "title": "TREETOPS PUSHES OPENING TO DEC. 18-19",
+    "rank": 2,
+    "verify": "Confirmed",
+    "published": "Mon Nov 30, 5:04 PM ET (updated 5:09 PM)",
+    "article_title": "Treetops Resort pushes ski season opening date back as crews wait for colder weather (9&10 News)",
+    "article_url": "https://www.9and10news.com/2026/11/30/treetops-resort-pushes-ski-season-opening-date-back-as-crews-wait-for-colder-weather/",
+    "recap": "We told ski families Treetops in Gaylord is now aiming for the December 18-19 weekend.",
+    "jokes": [
+     "Treetops is looking at December 18th. Caberfae's hoping for the 12th. My yard is hoping for any snow at all.",
+     "They need a week of temperatures below 25. Have you met December in Traverse City lately?"
+    ],
+    "body": "TREETOPS PUSHES OPENING TO DEC. 18-19<br>• Treetops in Gaylord usually aims to open the first weekend of December, but this year they're targeting the December 18-19 weekend while they wait for colder snowmaking weather. Ski operations director Brad Jacobsen says they need about a week of temps ideally below 25 degrees to build a 15-inch base.<br>⚠️ FLAG: Complementary to Caberfae already on the sheet, not a replacement. Caberfae is hoping for the second weekend of December; Treetops is later. 9&10 also has video: https://www.9and10news.com/video/2026/11/30/northern-michigan-ski-resorts-see-delays-in-opening-day/<br>🔗 Treetops Resort pushes ski season opening date back as crews wait for colder weather (9&10 News): https://www.9and10news.com/2026/11/30/treetops-resort-pushes-ski-season-opening-date-back-as-crews-wait-for-colder-weather/<br>🕒 Published Mon Nov 30, 5:04 PM ET (updated 5:09 PM) · added 2026-12-01 ~6:57 AM ET"
+   },
+   {
+    "id": "2026-12-01-buzz-01",
+    "title": "WANTED: WINNIE, NORTHPORT'S 8-FOOT MOOSE",
+    "body": "⭐ WANTED: WINNIE, NORTHPORT'S 8-FOOT MOOSE<br>• S&J Landscaping in Northport showed up Monday morning to tuck their fiberglass moose, Winnie, away for the winter, and Winnie was gone. Winnie stands over eight feet tall and is worth about $2,000, and he's been the spot where folks stop for pictures. Security video shows two people, a man and a woman, loading him up around 4 PM Sunday, and the business says it has their vehicle's make and model and clear pictures of the woman. Instead of blasting them online, the shop is giving them a chance to bring Winnie back in one piece or call and pay for him.<br>• The grace has a deadline. If Winnie doesn't come home, Kirsten Metcalf says she'll call the Leelanau County Sheriff's Office, file a report and hand over the footage. Bonus: the shop has an honor-system drop box out front that's never had a problem.<br>• WHO: S&J Landscaping, Northport; Kirsten Metcalf. WHAT: Eight-foot fiberglass moose 'Winnie' taken Sunday afternoon; caught on security video. WHERE: Northport, Leelanau County. WHY IT MATTERS: It's the most Up North whodunit of the year, and the business is handling it with class.<br>➜ TAKE: Two people stole an eight-foot moose in broad daylight and thought nobody would notice. In Leelanau County. Where everybody notices everything.<br>➜ BAIT: Text 231-929-4487: what's the weirdest thing you've seen strapped to a car Up North?<br>😂 JOKES: How do you sneak an eight-foot moose out of Northport? You don't. Somebody's aunt already saw you on M-22. / Winnie was supposed to hibernate for the winter. Instead he went on a road trip without telling anybody. Honestly, relatable.<br>⚠️ FLAG: Theft story, but no names, no charges, lighthearted per the business's own tone. Don't speculate on who did it.<br>🔗 Missing moose prompts grace with deadline from business (UpNorthLive): https://upnorthlive.com/news/local/missing-moose-prompts-grace-with-deadline-from-business<br>🕒 Published Mon Nov 30, 5:15 PM ET (updated 5:49 PM) · checked 2026-12-01 ~4 AM ET",
+    "recap": "We put out the APB on Winnie, the eight-foot fiberglass moose taken from S&J Landscaping in Northport.",
+    "article_url": "https://upnorthlive.com/news/local/missing-moose-prompts-grace-with-deadline-from-business",
+    "article_title": "Missing moose prompts grace with deadline from business (UpNorthLive)",
+    "jokes": [
+     "How do you sneak an eight-foot moose out of Northport? You don't. Somebody's aunt already saw you on M-22.",
+     "Winnie was supposed to hibernate for the winter. Instead he went on a road trip without telling anybody. Honestly, relatable."
+    ],
+    "published": "Mon Nov 30, 5:15 PM ET (updated 5:49 PM)",
+    "top": false,
+    "rank": 3,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-01-buzz-02",
+    "title": "NO SNOW? CABERFAE IS MAKING ITS OWN",
+    "body": "NO SNOW? CABERFAE IS MAKING ITS OWN<br>• It's been a slow, warm start to winter, with less snow than last year, so Caberfae Peaks in Cadillac started making snow last week. Mountain operations manager Tim Meyer says they're 'building our base' whenever temperatures allow, pumping well and pond water up the hill to snow guns that blast it into the air. Last year the season started the first weekend of December; this year Meyer is hoping for the second weekend. And he promises ski resorts will open 'despite what you see out in your yard.'<br>• Meyer says forecasters are predicting a 'Super El Niño,' which is why Caberfae built a big snowmaking system in the first place. Meanwhile NWS has us at 51 Wednesday and 52 Thursday.<br>• WHO: Caberfae Peaks, Tim Meyer. WHAT: Snowmaking underway; hoped-for opening second weekend of December. WHERE: Cadillac, Wexford County. WHY IT MATTERS: Ski families are staring at brown yards wondering if Christmas break is on.<br>➜ TAKE: When Mother Nature won't deliver, Cadillac just makes it in-house. That's the most Michigan thing ever: if it won't snow, we'll build the snow.<br>➜ BAIT: Text 231-929-4487: are you Team 'bring the snow' or Team 'I'll take 50 in December'?<br>😂 JOKES: Caberfae's making snow out of pond water and electricity. That's basically how I make dinner too, a lot of hope and a lot of power. / They said 'building our base.' Same thing I say about my winter weight.<br>🔗 Caberfae Peaks gears up with snowmaking as winter start lags (UpNorthLive): https://upnorthlive.com/news/local/caberfae-peaks-gears-up-with-snowmaking-as-winter-start-lags<br>🕒 Published Sun Nov 29, 12:47 PM ET (updated 1:26 PM) · checked 2026-12-01 ~4 AM ET",
+    "recap": "We told you Caberfae is making its own snow and hopes to open the second weekend of December.",
+    "article_url": "https://upnorthlive.com/news/local/caberfae-peaks-gears-up-with-snowmaking-as-winter-start-lags",
+    "article_title": "Caberfae Peaks gears up with snowmaking as winter start lags (UpNorthLive)",
+    "jokes": [
+     "Caberfae's making snow out of pond water and electricity. That's basically how I make dinner too, a lot of hope and a lot of power.",
+     "They said 'building our base.' Same thing I say about my winter weight."
+    ],
+    "published": "Sun Nov 29, 12:47 PM ET (updated 1:26 PM)",
+    "rank": 7,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-01-buzz-03",
+    "title": "ROOMMATES FOR GRANDMA? GT COUNTY'S HOME SHARE PILOT",
+    "body": "ROOMMATES FOR GRANDMA? GT COUNTY'S HOME SHARE PILOT<br>• Grand Traverse County commissioners vote Wednesday at 9 AM on funding a two-year pilot called the Home Share Network. It pairs older homeowners who have a spare room with vetted people looking for housing, in exchange for rent, help around the house, or just company. Northwest Michigan Community Action Agency would host it, with a dedicated navigator and matching software. The county's Commission on Aging has budgeted $50,000, plus $30,000 in start-up money from the county's marijuana revenue program and the City of Traverse City with AARP Michigan.<br>• Every match has to include at least one person over a set age, so it's built for seniors who want to stay in their homes and need a hand, and it chips at the housing shortage at the same time.<br>• WHO: GT County Senior Housing Collaborative, NMCAA, County Commission on Aging. WHAT: Home Share Network pilot up for funding approval. WHERE: Grand Traverse County; vote Wednesday 9 AM. WHY IT MATTERS: Housing is tight, and a lot of empty-nesters have an empty room.<br>➜ TAKE: It's basically Golden Girls meets the housing crisis, and honestly? I'd watch that show.<br>➜ BAIT: Text 231-929-4487: would you rent a room from a senior, or take one in? What's your one house rule?<br>😂 JOKES: Rent's cheaper, but you will be expected to know every word of the Wheel of Fortune theme. / House rule number one: the thermostat stays at 74 and you will not touch it.<br>⚠️ FLAG: Funding includes county marijuana revenue: fine to say 'county funds' if you'd rather skip it.<br>🔗 County Commissioners to Consider Senior Housing Program, Budget Approval, FOIA Updates (The Ticker): https://www.traverseticker.com/news/county-commissioners-to-consider-senior-housing-program-budget-approval-foia-updates/<br>🕒 Published Tue Dec 1 (The Ticker, Beth Milligan) · checked 2026-12-01 ~4 AM ET",
+    "recap": "We told you about the Home Share pilot pairing GT County seniors with roommates, up for a vote Wednesday.",
+    "article_url": "https://www.traverseticker.com/news/county-commissioners-to-consider-senior-housing-program-budget-approval-foia-updates/",
+    "article_title": "County Commissioners to Consider Senior Housing Program, Budget Approval, FOIA Updates (The Ticker)",
+    "jokes": [
+     "Rent's cheaper, but you will be expected to know every word of the Wheel of Fortune theme.",
+     "House rule number one: the thermostat stays at 74 and you will not touch it."
+    ],
+    "published": "Tue Dec 1 (The Ticker, Beth Milligan)",
+    "rank": 8,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-buzz-04",
+    "title": "SEWER MAIN HIT ON SOUTH AIRPORT, 4,500 GALLONS SPILLED",
+    "body": "SEWER MAIN HIT ON SOUTH AIRPORT, 4,500 GALLONS SPILLED<br>• A contractor replacing the force main on South Airport Road accidentally struck the existing sewer main near the entrance to Medalie Park in Garfield Township around 10:45 Monday morning. About 4,500 gallons of sewage got out before crews set up a pump-and-haul bypass to stop it. It's the same 1970s-era 10-inch line that ruptured back on Aug. 25. The county says the new 14-inch main should be finished this week and will replace the whole length of the old one.<br>• Reports differ on one detail: UpNorthLive quotes county officials saying it was contained on land and didn't reach drainages to the bay, while Breaker's city pulse read of the county release says some reached drainages leading to the bay. Don't say either on air; stick to 4,500 gallons, stopped, reported to EGLE and the Health Department.<br>• WHO: Grand Traverse County Department of Public Works. WHAT: Sewer main struck during replacement work; 4,500-gallon overflow; new main due this week. WHERE: South Airport Rd at Medalie Park, Garfield Township. WHY IT MATTERS: That stretch is already a construction zone (Park Dr closed at South Airport, flagger between Racquet Club and Park).<br>➜ TAKE: The old pipe broke in August, and then the crew fixing it bumped it again. That pipe has had a rough year.<br>😂 JOKES: That pipe has been through more this year than a Black Friday shopper. / Good news: the new main's done this week. Bad news: the old one wanted one last word.<br>⚠️ FLAG: Only road/construction story in Buzz. No health warning was issued; don't add one. Bay-drainage detail conflicts between sources, so leave it out.<br>🔗 Sewer line struck during repairs, causing 4,500-gallon overflow on South Airport Road (UpNorthLive): https://upnorthlive.com/news/local/sewer-line-struck-during-repairs-causing-4500-gallon-overflow-on-south-airport-road-grand-traverse-county<br>🕒 Published Mon Nov 30, 6:59 PM ET (updated 7:16 PM); county release via GT Emergency Mgmt 5:29 PM · checked 2026-12-01 ~4 AM ET",
+    "recap": "We passed along Monday's 4,500-gallon sewer overflow on South Airport Road and this week's new main.",
+    "article_url": "https://upnorthlive.com/news/local/sewer-line-struck-during-repairs-causing-4500-gallon-overflow-on-south-airport-road-grand-traverse-county",
+    "article_title": "Sewer line struck during repairs, causing 4,500-gallon overflow on South Airport Road (UpNorthLive)",
+    "jokes": [
+     "That pipe has been through more this year than a Black Friday shopper.",
+     "Good news: the new main's done this week. Bad news: the old one wanted one last word."
+    ],
+    "published": "Mon Nov 30, 6:59 PM ET (updated 7:16 PM); county release via GT Emergency Mgmt 5:29 PM",
+    "rank": 9,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-01-buzz-05",
+    "title": "EXCELSIOR SCHOOL CLOSED TODAY: WELL PUMP, NOT SNOW",
+    "body": "EXCELSIOR SCHOOL CLOSED TODAY: WELL PUMP, NOT SNOW<br>• Excelsior District #1 School in Kalkaska County is closed today, Tuesday, Dec. 1, because of a problem with its well pump. It was also closed Monday, Nov. 30, and the school says the water pump still isn't fixed. The school apologized for the inconvenience. It's the only closing we found this morning; the 9&10 closings desk showed none at 3:42 AM.<br>• It's a one-room-schoolhouse-style district, and it's having a 'no water day' while everybody else is asking when the first snow day's coming.<br>• WHO: Excelsior District #1 School. WHAT: Closed Tue Dec 1 (and Mon Nov 30): well pump issue. WHERE: Kalkaska County. WHY IT MATTERS: Parents there need the heads-up before the bus would have come.<br>➜ TAKE: First closing of the season, and it's not snow, it's plumbing. December, you had one job.<br>😂 JOKES: A 'water pump day.' Kids, enjoy it, because the snow-day committee does not give out bonus days. / Somewhere a kid is praying for the plumber to take his time.<br>⚠️ FLAG: Not on the 9&10 closings desk at 3:42 AM; source is UpNorthLive's Monday story. Recheck before air.<br>🔗 Excelsior District #1 School will be closed Dec. 1 (UpNorthLive): https://upnorthlive.com/news/local/excelsior-district-1-school-will-be-closed-dec-1<br>🕒 Published Mon Nov 30, 4:44 PM ET · checked 2026-12-01 ~4 AM ET",
+    "recap": "We passed along that Excelsior District #1 in Kalkaska County was closed for a well pump problem.",
+    "article_url": "https://upnorthlive.com/news/local/excelsior-district-1-school-will-be-closed-dec-1",
+    "article_title": "Excelsior District #1 School will be closed Dec. 1 (UpNorthLive)",
+    "jokes": [
+     "A 'water pump day.' Kids, enjoy it, because the snow-day committee does not give out bonus days.",
+     "Somewhere a kid is praying for the plumber to take his time."
+    ],
+    "published": "Mon Nov 30, 4:44 PM ET",
+    "rank": 4,
+    "verify": "Confirmed"
+   },
+   {
+    "id": "2026-12-01-buzz-n1",
+    "title": "CYBER MONDAY BROKE THE RECORD (AND GTA HELPED)",
+    "body": "CYBER MONDAY BROKE THE RECORD (AND GTA HELPED)<br>• Adobe Analytics says Americans were on pace to spend $15.2 to $15.6 billion online on Cyber Monday, the biggest online shopping day of 2026 and the first single day expected to top $15 billion. Through 5 PM Eastern it was already $8.7 billion, up 8.7 percent. Reuters says video games and electronics led, helped by Grand Theft Auto VI and new phones. Buy-now-pay-later on Cyber Monday was expected to cross $1 billion for the first time.<br>• Final numbers come out later today. Black Friday already set its own online record at $13.1 billion.<br>➜ TAKE: We spent fifteen billion dollars in one day, and half of it was on stuff we'll 'return later.'<br>➜ BAIT: Text 231-929-4487: what's the best thing you bought this weekend, and are you keeping it?<br>😂 JOKES: Buy now, pay later crossed a billion dollars. That's not shopping, that's a cliffhanger. / GTA 6 helped push Cyber Monday records. So a lot of people bought a game where you steal cars, with a credit card they'll pay off in 2029.<br>🔗 Cyber Monday sales reach up to $15.6 billion in US despite inflation woes, buoyed by new gadgets (Reuters via Investing.com): https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019<br>🕒 Published Mon Nov 30, 8:17 AM ET (updated 7:24 PM ET) · checked 2026-12-01 ~4 AM ET",
+    "recap": "We ran down the record Cyber Monday numbers, with GTA 6 among the hot sellers.",
+    "article_url": "https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019",
+    "article_title": "Cyber Monday sales reach up to $15.6 billion in US despite inflation woes, buoyed by new gadgets (Reuters via Investing.com)",
+    "jokes": [
+     "Buy now, pay later crossed a billion dollars. That's not shopping, that's a cliffhanger.",
+     "GTA 6 helped push Cyber Monday records. So a lot of people bought a game where you steal cars, with a credit card they'll pay off in 2029."
+    ],
+    "published": "Mon Nov 30, 8:17 AM ET (updated 7:24 PM ET)",
+    "rank": 10,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://upnorthlive.com/news/local/missing-moose-prompts-grace-with-deadline-from-business",
+  "article_title": "Missing moose prompts grace with deadline from business (UpNorthLive)",
+  "jokes": [
+   "How do you sneak an eight-foot moose out of Northport? You don't. Somebody's aunt already saw you on M-22.",
+   "Winnie was supposed to hibernate for the winter. Instead he went on a road trip without telling anybody. Honestly, relatable."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-01T07:08-05:00",
+  "localBench": [
+   {
+    "id": "2026-12-01-bench-01",
+    "title": "KEWEENAW SNOWMOBILE CLUB LOSES 40 MILES OF TRAIL",
+    "body": "KEWEENAW SNOWMOBILE CLUB LOSES 40 MILES OF TRAIL<br>• The Keweenaw Snowmobile Club says about 40 miles of trail sections are closed this season because of vandalism and trespassing. Riders went off-trail through waterways and cut locks and timber to get around barricades, so landowners pulled access to parts of Gay Trail, the Lac La Belle Loop and all of the Freda Loop. Club president Ryan LaPorte says one trail had just been repaired after the 2018 Father's Day flood. The club is asking riders to stay on the trail and know where they are.<br>➜ TAKE: A few bad riders just cost everybody 40 miles. Stay on the trail, people.<br>➜ BAIT: Text 231-929-4487: snowmobilers, where's your favorite trail Up North?<br>😂 JOKES: Forty miles of trail gone because somebody couldn't read a sign. That's my GPS energy. / Cutting a lock to ride a snowmobile with no snow. Bold strategy.<br>🔗 Keweenaw Snowmobile Club loses 40 miles of trail sections after vandalism and trespassing (UpNorthLive): https://upnorthlive.com/news/local/keweenaw-snowmobile-club-loses-40-miles-of-trail-sections-after-vandalism-and-trespassing<br>🕒 Published Mon Nov 30, 6:12 PM ET · checked 2026-12-01 ~4 AM ET",
+    "recap": "We told snowmobilers about the 40 miles of Keweenaw trail lost to trespassing.",
+    "article_url": "https://upnorthlive.com/news/local/keweenaw-snowmobile-club-loses-40-miles-of-trail-sections-after-vandalism-and-trespassing",
+    "article_title": "Keweenaw Snowmobile Club loses 40 miles of trail sections after vandalism and trespassing (UpNorthLive)",
+    "jokes": [
+     "Forty miles of trail gone because somebody couldn't read a sign. That's my GPS energy.",
+     "Cutting a lock to ride a snowmobile with no snow. Bold strategy."
+    ],
+    "published": "Mon Nov 30, 6:12 PM ET"
+   },
+   {
+    "id": "2026-12-01-bench-02",
+    "title": "THE MACKINAW HONORED THE ORIGINAL CHRISTMAS TREE SHIP",
+    "body": "THE MACKINAW HONORED THE ORIGINAL CHRISTMAS TREE SHIP<br>• On its way to Chicago with 1,400 northern Michigan Christmas trees, the crew of the Coast Guard Cutter Mackinaw held a wreath-laying ceremony Monday morning over the wreck of the Rouse Simmons. The schooner went down 114 years ago, on Nov. 23, 1912, with 16 people aboard. Captain Herman Schuenemann used it to haul Christmas trees from the U.P. to Chicago and got the nickname 'Captain Santa' for giving trees to families who couldn't afford them. The modern Christmas Ship tradition is 27 years old.<br>• NOTE: We covered the Christmas Ship sailing Monday; this is the new chapter.<br>➜ TAKE: Every tree on that ship has a 114-year-old backstory. That's heavier than any ornament.<br>😂 JOKES: Captain Santa. Honestly a better nickname than anything I've ever been called at work. / Fourteen hundred trees on one boat. And I can't get one in my SUV without losing a mirror.<br>⚠️ FLAG: Shipwreck with 16 deaths in 1912: keep it respectful, jokes only about the tree logistics.<br>🔗 Coast Guard Cutter Mackinaw holds wreath-laying ceremony over wreck of the Rouse Simmons (UpNorthLive): https://upnorthlive.com/news/local/coast-guard-cutter-mackinaw-holds-wreath-laying-ceremony-over-wreck-of-the-rouse-simmons<br>🕒 Published Mon Nov 30, 6:02 PM ET · checked 2026-12-01 ~4 AM ET",
+    "recap": "We shared the Mackinaw's wreath ceremony over the original Christmas Tree Ship.",
+    "article_url": "https://upnorthlive.com/news/local/coast-guard-cutter-mackinaw-holds-wreath-laying-ceremony-over-wreck-of-the-rouse-simmons",
+    "article_title": "Coast Guard Cutter Mackinaw holds wreath-laying ceremony over wreck of the Rouse Simmons (UpNorthLive)",
+    "jokes": [
+     "Captain Santa. Honestly a better nickname than anything I've ever been called at work.",
+     "Fourteen hundred trees on one boat. And I can't get one in my SUV without losing a mirror."
+    ],
+    "published": "Mon Nov 30, 6:02 PM ET"
+   },
+   {
+    "id": "2026-12-01-bench-03",
+    "title": "NMC'S AURORA CHOIR HEADS TO THE NATIONAL STAGE",
+    "body": "NMC'S AURORA CHOIR HEADS TO THE NATIONAL STAGE<br>• Northwestern Michigan College's all-female choir Aurora has been invited to sing at the American Choral Directors Association National Conference in Minneapolis next March. It's the first NMC ensemble ever invited, and the first from any community college in Michigan. Director Jeffrey Cobb, who's run NMC music since 2011, calls it 'nirvana for choir nerds' and says 'there is no higher honor for a choir.' Cobb last took a choir there in 2001, when he was at TC Central.<br>➜ TAKE: Twenty-five years between invites. That's commitment, and that's Traverse City.<br>😂 JOKES: Nirvana for choir nerds. Not the band. Please don't ask them to do Smells Like Teen Spirit. / First community college in Michigan ever. They're going to be insufferable at the next karaoke night, and they've earned it.<br>⚠️ FLAG: Story is about nine days old (Nov 22); bench only, use as 'in case you missed it.'<br>🔗 'Nirvana for Choir Nerds': NMC Lands a Rare Invite to Prestigious Choral Conference (The Ticker): https://www.traverseticker.com/news/nirvana-for-choir-nerds-nmc-lands-a-rare-invite-to-prestigious-choral-conference/<br>🕒 Published Sun Nov 22 (The Ticker) · checked 2026-12-01 ~4 AM ET",
+    "recap": "We gave a shout to NMC's Aurora choir and its national invite.",
+    "article_url": "https://www.traverseticker.com/news/nirvana-for-choir-nerds-nmc-lands-a-rare-invite-to-prestigious-choral-conference/",
+    "article_title": "'Nirvana for Choir Nerds': NMC Lands a Rare Invite to Prestigious Choral Conference (The Ticker)",
+    "jokes": [
+     "Nirvana for choir nerds. Not the band. Please don't ask them to do Smells Like Teen Spirit.",
+     "First community college in Michigan ever. They're going to be insufferable at the next karaoke night, and they've earned it."
+    ],
+    "published": "Sun Nov 22 (The Ticker)"
+   },
+   {
+    "id": "2026-12-01-bench-04",
+    "title": "CONSUMERS ENERGY CREWS HEADED EAST TO HELP",
+    "body": "CONSUMERS ENERGY CREWS HEADED EAST TO HELP<br>• Consumers Energy says 15 line-worker crews started traveling to New Jersey on Saturday to help restore power after a major Thanksgiving weekend storm. It's the kind of mutual-aid trip Michigan crews make when other states get hammered, and other states return the favor when we get an ice storm. The crews will be gone as long as the restoration takes.<br>➜ TAKE: Fifteen Michigan crews spending their holiday week in New Jersey fixing somebody else's lights. Give a lineman a wave.<br>😂 JOKES: Michigan line workers in New Jersey. They're going to be very confused about the jug handles. / They'll come back with an accent and a strong opinion about Taylor ham.<br>⚠️ FLAG: Description beyond the first two sentences is general context, not from the article; trim to the facts if reading it straight.<br>🔗 Consumers Energy crews travel to New Jersey to help restore power after major storm (UpNorthLive): https://upnorthlive.com/news/local/consumers-energy-crews-travel-to-new-jersey-to-help-restore-power-after-major-storm<br>🕒 Published Sat Nov 28 (UpNorthLive photo story) · checked 2026-12-01 ~4 AM ET",
+    "recap": "We thanked the Consumers crews helping New Jersey after the holiday storm.",
+    "article_url": "https://upnorthlive.com/news/local/consumers-energy-crews-travel-to-new-jersey-to-help-restore-power-after-major-storm",
+    "article_title": "Consumers Energy crews travel to New Jersey to help restore power after major storm (UpNorthLive)",
+    "jokes": [
+     "Michigan line workers in New Jersey. They're going to be very confused about the jug handles.",
+     "They'll come back with an accent and a strong opinion about Taylor ham."
+    ],
+    "published": "Sat Nov 28 (UpNorthLive photo story)"
+   }
+  ],
+  "as_of_src": "file",
+  "as_of_sig": "1e2b4f870c0e",
+  "stale_after": "2026-12-01T19:08-05:00"
+ },
+ "sports": {
+  "id": "sports",
+  "title": "Sports",
+  "category": "Sports",
+  "type": "text",
+  "content": "RED WINGS HOST CALGARY TONIGHT, 7 PM<br>• The Red Wings (10-13-3) host the Calgary Flames (11-15-2) tonight at 7 PM at Little Caesars Arena, on Detroit SportsNet.<br>• Pistons are off tonight; they host Memphis Wednesday at 7.<br>🔗 Calgary Flames at Detroit Red Wings, Dec 1, 2026 (NHL.com): https://www.nhl.com/gamecenter/cgy-vs-det/2026/12/01/2026020436<br><br>MLB LOCKOUT EXPECTED AT MIDNIGHT<br>• Baseball's labor deal expires at 11:59 PM ET tonight, and owners are expected to lock out the players. That freezes trades and free-agent signings, and players on 40-man rosters can't talk to their teams until there's a new deal.<br>• The No. 1 sticking point is a salary cap and floor, which owners want and players oppose. Free-agent deals flew in the days before the deadline. (Clip c06 explains it.)<br>🔗 Here's where CBA negotiations stand ahead of Dec. 1 deadline (MLB.com, Anthony Castrovince, Nov 30): https://www.mlb.com/news/where-do-cba-negotiations-stand-entering-dec-1-2026-deadline<br>😂 JOKES: Red Wings host Calgary tonight. Finally, a Tuesday plan that isn't returning Cyber Monday stuff. / Baseball might lock out tonight. Tigers fans, don't worry, you've had lots of practice waiting.",
+  "notes": "Tuesday: no weekend recap. Red Wings same-day game; MLB lockout is genuine news (CBA expires tonight).",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-01-sports-01",
+    "title": "RED WINGS HOST CALGARY TONIGHT, 7 PM",
+    "body": "RED WINGS HOST CALGARY TONIGHT, 7 PM<br>• The Red Wings (10-13-3) host the Calgary Flames (11-15-2) tonight at 7 PM at Little Caesars Arena, on Detroit SportsNet.<br>• Pistons are off tonight; they host Memphis Wednesday at 7.<br>🔗 Calgary Flames at Detroit Red Wings, Dec 1, 2026 (NHL.com): https://www.nhl.com/gamecenter/cgy-vs-det/2026/12/01/2026020436",
+    "recap": "",
+    "article_url": "https://www.nhl.com/gamecenter/cgy-vs-det/2026/12/01/2026020436",
+    "article_title": "Calgary Flames at Detroit Red Wings, Dec 1, 2026 (NHL.com)",
+    "jokes": [],
+    "rank": 1,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-sports-02",
+    "title": "MLB LOCKOUT EXPECTED AT MIDNIGHT",
+    "body": "MLB LOCKOUT EXPECTED AT MIDNIGHT<br>• Baseball's labor deal expires at 11:59 PM ET tonight, and owners are expected to lock out the players. That freezes trades and free-agent signings, and players on 40-man rosters can't talk to their teams until there's a new deal.<br>• The No. 1 sticking point is a salary cap and floor, which owners want and players oppose. Free-agent deals flew in the days before the deadline. (Clip c06 explains it.)<br>🔗 Here's where CBA negotiations stand ahead of Dec. 1 deadline (MLB.com, Anthony Castrovince, Nov 30): https://www.mlb.com/news/where-do-cba-negotiations-stand-entering-dec-1-2026-deadline",
+    "recap": "",
+    "article_url": "https://www.mlb.com/news/where-do-cba-negotiations-stand-entering-dec-1-2026-deadline",
+    "article_title": "Here's where CBA negotiations stand ahead of Dec. 1 deadline (MLB.com, Anthony Castrovince, Nov 30)",
+    "jokes": [],
+    "rank": 2,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.nhl.com/gamecenter/cgy-vs-det/2026/12/01/2026020436",
+  "article_title": "Calgary Flames at Detroit Red Wings, Dec 1, 2026 (NHL.com)",
+  "jokes": [
+   "Red Wings host Calgary tonight. Finally, a Tuesday plan that isn't returning Cyber Monday stuff.",
+   "Baseball might lock out tonight. Tigers fans, don't worry, you've had lots of practice waiting."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "59c597dce51e",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "events": {
+  "id": "events",
+  "title": "Events",
+  "category": "Daily",
+  "type": "text",
+  "content": "BAR NAPKIN PITCH: GIVING TUESDAY EDITION<br>• Today: TC startup community, live two-minute pitches plus a Startup Expo (The Ticker calendar).<br>🔗 https://www.traverseticker.com/<br><br>TC PHIL CIVIC STRING ORCHESTRAS: 'RING IN THE SEASON'<br>• Today: multi-age string orchestras led by Lynne Tobin and Michael McLean (The Ticker calendar).<br>🔗 https://www.traverseticker.com/<br><br>GIVING TUESDAY FOR TART TRAILS<br>• Today: $1 from every pint at Nocturnal Bloom Brewing goes to TART Trails (The Ticker calendar).<br>🔗 https://www.traverseticker.com/<br><br>GT COUNTY COMMISSION: HOME SHARE PILOT + 2027 BUDGET<br>• Wed Dec 2, 9 AM.<br>🔗 https://www.traverseticker.com/news/county-commissioners-to-consider-senior-housing-program-budget-approval-foia-updates/<br><br>RED WINGS VS. CALGARY<br>• Tonight 7 PM, Little Caesars Arena (Detroit SportsNet).<br>🔗 https://www.nhl.com/gamecenter/cgy-vs-det/2026/12/01/2026020436<br>",
+  "notes": "Community listings; business names OK on air, never on FB art.",
+  "custom": false,
+  "items": [],
+  "article_url": "https://www.traverseticker.com/",
+  "article_title": "BAR NAPKIN PITCH: GIVING TUESDAY EDITION",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "a93f42437880",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "gta6": {
+  "id": "gta6",
+  "title": "GTA 6 Watch",
+  "category": "Daily",
+  "type": "text",
+  "content": "🎮 GTA 6 WATCH: YES, NEWS TODAY<br>• CONFIRMED: Rockstar's second GTA 6 patch (Title Update 930.087.001) started rolling out Monday on PS5 and Xbox with 100-plus fixes: story progress blockers in every chapter, crashes, black screens, autosave, and the weather bug that had some players go dozens of hours without seeing rain (Gadgets 360, Dec 1). (https://www.gadgets360.com/games/news/gta-6-second-update-patch-fix-issues-crashes-weather-bug-rockstar-12400502)<br>• CONFIRMED: The patch also fixed impound lots, so the alarm now goes off when you break in. Stealing your car back from the cops just got harder (Screen Rant, Dec 1, 12:51 AM ET). (https://screenrant.com/gta-6-update-impound-glitch-fix/)<br>• CONFIRMED: Size is about 604 MB on PS5 and 1.6 GB on Xbox (FanboyDestroy, Dec 1). Also fixed: a character stuck 'permanently sweaty.' (https://fanboydestroy.com/games/gta-6-update-930-087-001-fixes-over-100-bugs-ps5-xbox-series-x/)<br>• RETAIL: Reuters says GTA VI helped push Cyber Monday's record online spending (Adobe: $15.2B-$15.6B). (https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019)<br>➜ TAKE: Rockstar fixed the bug where it never rained. Meanwhile, Northern Michigan's been running the same bug on snow since November.<br>😂 JOKES: They fixed a character who was 'permanently sweaty.' Somebody please patch me before my holiday party. / The impound alarm works now. So in GTA, just like real life, getting your car back from the city is the hardest mission in the game.",
+  "notes": "All confirmed (patch notes reporting); no rumors today.",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-01-gta-01",
+    "title": "CONFIRMED:  Rockstar's second GTA 6 patch (Title Update 930.087.001) started roll",
+    "body": "CONFIRMED: Rockstar's second GTA 6 patch (Title Update 930.087.001) started rolling out Monday on PS5 and Xbox with 100-plus fixes: story progress blockers in every chapter, crashes, black screens, autosave, and the weather bug that had some players go dozens of hours without seeing rain (Gadgets 360, Dec 1).",
+    "recap": "",
+    "article_url": "https://www.gadgets360.com/games/news/gta-6-second-update-patch-fix-issues-crashes-weather-bug-rockstar-12400502",
+    "article_title": "",
+    "jokes": [],
+    "rank": 1,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-gta-02",
+    "title": "CONFIRMED:  The patch also fixed impound lots, so the alarm now goes off when you",
+    "body": "CONFIRMED: The patch also fixed impound lots, so the alarm now goes off when you break in. Stealing your car back from the cops just got harder (Screen Rant, Dec 1, 12:51 AM ET).",
+    "recap": "",
+    "article_url": "https://screenrant.com/gta-6-update-impound-glitch-fix/",
+    "article_title": "",
+    "jokes": [],
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-gta-03",
+    "title": "CONFIRMED:  Size is about 604 MB on PS5 and 1.6 GB on Xbox (FanboyDestroy, Dec 1)",
+    "body": "CONFIRMED: Size is about 604 MB on PS5 and 1.6 GB on Xbox (FanboyDestroy, Dec 1). Also fixed: a character stuck 'permanently sweaty.'",
+    "recap": "",
+    "article_url": "https://fanboydestroy.com/games/gta-6-update-930-087-001-fixes-over-100-bugs-ps5-xbox-series-x/",
+    "article_title": "",
+    "jokes": [],
+    "rank": 3,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-gta-04",
+    "title": "RETAIL:  Reuters says GTA VI helped push Cyber Monday's record online spending",
+    "body": "RETAIL: Reuters says GTA VI helped push Cyber Monday's record online spending (Adobe: $15.2B-$15.6B).",
+    "recap": "",
+    "article_url": "https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019",
+    "article_title": "",
+    "jokes": [],
+    "rank": 4,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.gadgets360.com/games/news/gta-6-second-update-patch-fix-issues-crashes-weather-bug-rockstar-12400502",
+  "article_title": "Gadgets 360",
+  "jokes": [
+   "They fixed a character who was 'permanently sweaty.' Somebody please patch me before my holiday party.",
+   "The impound alarm works now. So in GTA, just like real life, getting your car back from the city is the hardest mission in the game."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "c55132ffb0a7",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "lifestyle": {
+  "id": "lifestyle",
+  "title": "Lifestyle",
+  "category": "8AM",
+  "type": "text",
+  "content": "SHOPPERS SPENT BIG, AND A LOT OF IT WAS 'PAY LATER'<br>• Cyber Monday was on track for a record $15.2 to $15.6 billion online, per Adobe Analytics, and Buy Now, Pay Later on the day was expected to cross $1 billion for the first time. Reuters notes higher-income shoppers are driving the big-ticket buys, while lower- and middle-income families are stocking up on everyday staples because grocery and gas prices are still high. Analysts call the shopper 'anxiously resilient.'<br>• LOCAL ANGLE: Up North paychecks don't stretch like downstate ones, and a lot of us split a gift into four payments this weekend. Holiday budget check before December gets away from us.<br>➜ TAKE: 'Anxiously resilient' is the most accurate description of a Michigan mom in December I've ever heard.<br>➜ BAIT: Text 231-929-4487: did you 'pay in four' on anything this weekend? No judgment.<br>😂 JOKES: Pay in four is great until all four payments show up the same week as the electric bill. / 'Anxiously resilient.' That's not a shopper, that's my whole personality from Thanksgiving to New Year's.<br>🔗 Cyber Monday sales reach up to $15.6 billion in US despite inflation woes (Reuters via Investing.com): https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019<br>🕒 Published Mon Nov 30, updated 7:24 PM ET · checked 2026-12-01 ~4 AM ET",
+  "notes": "",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-01-life-01",
+    "title": "SHOPPERS SPENT BIG, AND A LOT OF IT WAS 'PAY LATER'",
+    "body": "SHOPPERS SPENT BIG, AND A LOT OF IT WAS 'PAY LATER'<br>• Cyber Monday was on track for a record $15.2 to $15.6 billion online, per Adobe Analytics, and Buy Now, Pay Later on the day was expected to cross $1 billion for the first time. Reuters notes higher-income shoppers are driving the big-ticket buys, while lower- and middle-income families are stocking up on everyday staples because grocery and gas prices are still high. Analysts call the shopper 'anxiously resilient.'<br>• LOCAL ANGLE: Up North paychecks don't stretch like downstate ones, and a lot of us split a gift into four payments this weekend. Holiday budget check before December gets away from us.<br>➜ TAKE: 'Anxiously resilient' is the most accurate description of a Michigan mom in December I've ever heard.<br>➜ BAIT: Text 231-929-4487: did you 'pay in four' on anything this weekend? No judgment.<br>😂 JOKES: Pay in four is great until all four payments show up the same week as the electric bill. / 'Anxiously resilient.' That's not a shopper, that's my whole personality from Thanksgiving to New Year's.<br>🔗 Cyber Monday sales reach up to $15.6 billion in US despite inflation woes (Reuters via Investing.com): https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019<br>🕒 Published Mon Nov 30, updated 7:24 PM ET · checked 2026-12-01 ~4 AM ET",
+    "recap": "We talked holiday spending and pay-later plans after the record Cyber Monday.",
+    "article_url": "https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019",
+    "article_title": "Cyber Monday sales reach up to $15.6 billion in US despite inflation woes (Reuters via Investing.com)",
+    "jokes": [
+     "Pay in four is great until all four payments show up the same week as the electric bill.",
+     "'Anxiously resilient.' That's not a shopper, that's my whole personality from Thanksgiving to New Year's."
+    ],
+    "published": "Mon Nov 30, updated 7:24 PM ET",
+    "rank": 1,
+    "verify": "Reported"
+   }
+  ],
+  "article_url": "https://www.investing.com/news/economic-indicators/cyber-monday-online-spend-set-to-hit-over-15-billion-adobe-analytics-forecasts-5056019",
+  "article_title": "Cyber Monday sales reach up to $15.6 billion in US despite inflation woes (Reuters via Investing.com)",
+  "jokes": [
+   "Pay in four is great until all four payments show up the same week as the electric bill.",
+   "'Anxiously resilient.' That's not a shopper, that's my whole personality from Thanksgiving to New Year's."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "7a75c8b50a1d",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "officeschool": {
+  "id": "officeschool",
+  "title": "Office & School",
+  "category": "8AM",
+  "type": "text",
+  "content": "OFFICE: MOST WORKERS WOULD TAKE CASH OVER THE PARTY<br>• A new Monster survey of 1,000 U.S. workers says 57 percent would rather have a cash bonus than a company holiday party if the budget were fixed, and only 5 percent would pick the party. An extra paid day off, at 6 percent, beat the party too. Among people whose jobs throw holiday events, 44 percent have made up an excuse to skip one, and 39 percent went mainly because they worried skipping would look bad.<br>➜ TAKE: Five percent picked the party. That's the coworker who brings a karaoke machine from home.<br>➜ BAIT: Text 231-929-4487: cash, a day off, or the party? Be honest, your boss isn't listening. Probably.<br>😂 JOKES: Forty-four percent have faked an excuse. The other 56 percent are better liars. / My excuse is always 'the dog ate my ugly sweater.'<br>🔗 57% of workers would choose cash bonus over company holiday party, Monster survey finds (AZ Big Media): https://azbigmedia.com/business/57-of-workers-would-choose-cash-bonus-over-company-holiday-party-monster-survey-finds/<br>🕒 Published Mon Nov 30, 6:10 PM ET · checked 2026-12-01 ~4 AM ET<br><br>OFFICE: IT'S ALL ABOUT THE FOOD<br>• On the other side, ezCater's holiday party report says 84 percent of employees plan to attend their company party this year, up from 82 percent, and only 4 percent plan to skip. The number one thing people look forward to is the food, at 76 percent, by a wide margin. And 74 percent would rather have a smaller party than no party at all.<br>➜ TAKE: So we'd all take the cash, but if there's a taco bar, we're showing up.<br>➜ BAIT: Text 231-929-4487: what's the one food that gets you to the work party?<br>😂 JOKES: Seventy-six percent are there for the food. The other 24 percent are there for the leftover food. / I'll skip the speeches, but if there's a meatball crockpot, I'm employee of the month.<br>🔗 Holiday parties at work: 2026 trends unwrapped (ezCater): https://www.ezcater.com/company/lp/holiday-party-report/<br>🕒 Published 2026 report (ezCater) · checked 2026-12-01 ~4 AM ET<br><br>SCHOOL: PARENTS SAY 'TALK TO ME, NOT THE WHOLE DISTRICT'<br>• A new report from Project Tomorrow and ClassDojo found 80 percent of school district leaders think families are happy with school communication, but only 56 percent of families say they are. Parents told researchers they want regular, personal updates from their own kid's teacher, not mass emails and push notifications that don't apply to them. Sixty-four percent want to know how schools measure their child's learning beyond tests.<br>➜ TAKE: Parents don't want another all-district robocall about the bake sale. They want one text that says 'your kid did great today.'<br>➜ BAIT: Text 231-929-4487: parents, how many school emails did you get last week, and how many did you actually read?<br>😂 JOKES: My kid's school sends four emails a day. I find out what's actually happening from the kid, at 9 PM, the night before it's due. / Mass email subject line: 'Important!' Content: the lost-and-found is full again.<br>🔗 Schools Think They Do a Good Job Communicating With Families. Parents Disagree. (EdSurge): https://www.edsurge.com/news/schools-think-they-do-a-good-job-communicating-with-families-parents-disagree<br>🕒 Published Mon Nov 30 (EdSurge) · checked 2026-12-01 ~4 AM ET<br><br>SCHOOL: THE NO-WATER DAY<br>• Kalkaska County's Excelsior District #1 School is closed today for the second straight day because of a well pump problem, and the school says the pump still isn't fixed. That's the season's first closing we've seen, and it has nothing to do with snow. NWS has us near 44 today and 51 tomorrow, so the first real snow day is still out there somewhere.<br>➜ TAKE: Kids all over Northern Michigan are about to start praying to the plumbing gods.<br>➜ BAIT: Text 231-929-4487: what's the weirdest reason your school ever closed?<br>😂 JOKES: Snow day, ice day, fog day, and now: pump day. Kids are getting creative with the prayers. / Parents' version: 'Great, so the kids are home and the house water works. Lucky me.'<br>🔗 Excelsior District #1 School will be closed Dec. 1 (UpNorthLive): https://upnorthlive.com/news/local/excelsior-district-1-school-will-be-closed-dec-1<br>🕒 Published Mon Nov 30, 4:44 PM ET · checked 2026-12-01 ~4 AM ET",
+  "notes": "",
+  "custom": false,
+  "items": [
+   {
+    "id": "2026-12-01-os-01",
+    "title": "OFFICE: MOST WORKERS WOULD TAKE CASH OVER THE PARTY",
+    "body": "OFFICE: MOST WORKERS WOULD TAKE CASH OVER THE PARTY<br>• A new Monster survey of 1,000 U.S. workers says 57 percent would rather have a cash bonus than a company holiday party if the budget were fixed, and only 5 percent would pick the party. An extra paid day off, at 6 percent, beat the party too. Among people whose jobs throw holiday events, 44 percent have made up an excuse to skip one, and 39 percent went mainly because they worried skipping would look bad.<br>➜ TAKE: Five percent picked the party. That's the coworker who brings a karaoke machine from home.<br>➜ BAIT: Text 231-929-4487: cash, a day off, or the party? Be honest, your boss isn't listening. Probably.<br>😂 JOKES: Forty-four percent have faked an excuse. The other 56 percent are better liars. / My excuse is always 'the dog ate my ugly sweater.'<br>🔗 57% of workers would choose cash bonus over company holiday party, Monster survey finds (AZ Big Media): https://azbigmedia.com/business/57-of-workers-would-choose-cash-bonus-over-company-holiday-party-monster-survey-finds/<br>🕒 Published Mon Nov 30, 6:10 PM ET · checked 2026-12-01 ~4 AM ET",
+    "recap": "We asked: holiday party, cash bonus or a day off?",
+    "article_url": "https://azbigmedia.com/business/57-of-workers-would-choose-cash-bonus-over-company-holiday-party-monster-survey-finds/",
+    "article_title": "57% of workers would choose cash bonus over company holiday party, Monster survey finds (AZ Big Media)",
+    "jokes": [
+     "Forty-four percent have faked an excuse. The other 56 percent are better liars.",
+     "My excuse is always 'the dog ate my ugly sweater.'"
+    ],
+    "published": "Mon Nov 30, 6:10 PM ET",
+    "rank": 1,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-os-02",
+    "title": "OFFICE: IT'S ALL ABOUT THE FOOD",
+    "body": "OFFICE: IT'S ALL ABOUT THE FOOD<br>• On the other side, ezCater's holiday party report says 84 percent of employees plan to attend their company party this year, up from 82 percent, and only 4 percent plan to skip. The number one thing people look forward to is the food, at 76 percent, by a wide margin. And 74 percent would rather have a smaller party than no party at all.<br>➜ TAKE: So we'd all take the cash, but if there's a taco bar, we're showing up.<br>➜ BAIT: Text 231-929-4487: what's the one food that gets you to the work party?<br>😂 JOKES: Seventy-six percent are there for the food. The other 24 percent are there for the leftover food. / I'll skip the speeches, but if there's a meatball crockpot, I'm employee of the month.<br>🔗 Holiday parties at work: 2026 trends unwrapped (ezCater): https://www.ezcater.com/company/lp/holiday-party-report/<br>🕒 Published 2026 report (ezCater) · checked 2026-12-01 ~4 AM ET",
+    "recap": "We found out the food is why people go to the office party.",
+    "article_url": "https://www.ezcater.com/company/lp/holiday-party-report/",
+    "article_title": "Holiday parties at work: 2026 trends unwrapped (ezCater)",
+    "jokes": [
+     "Seventy-six percent are there for the food. The other 24 percent are there for the leftover food.",
+     "I'll skip the speeches, but if there's a meatball crockpot, I'm employee of the month."
+    ],
+    "published": "2026 report (ezCater)",
+    "rank": 2,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-os-03",
+    "title": "SCHOOL: PARENTS SAY 'TALK TO ME, NOT THE WHOLE DISTRICT'",
+    "body": "SCHOOL: PARENTS SAY 'TALK TO ME, NOT THE WHOLE DISTRICT'<br>• A new report from Project Tomorrow and ClassDojo found 80 percent of school district leaders think families are happy with school communication, but only 56 percent of families say they are. Parents told researchers they want regular, personal updates from their own kid's teacher, not mass emails and push notifications that don't apply to them. Sixty-four percent want to know how schools measure their child's learning beyond tests.<br>➜ TAKE: Parents don't want another all-district robocall about the bake sale. They want one text that says 'your kid did great today.'<br>➜ BAIT: Text 231-929-4487: parents, how many school emails did you get last week, and how many did you actually read?<br>😂 JOKES: My kid's school sends four emails a day. I find out what's actually happening from the kid, at 9 PM, the night before it's due. / Mass email subject line: 'Important!' Content: the lost-and-found is full again.<br>🔗 Schools Think They Do a Good Job Communicating With Families. Parents Disagree. (EdSurge): https://www.edsurge.com/news/schools-think-they-do-a-good-job-communicating-with-families-parents-disagree<br>🕒 Published Mon Nov 30 (EdSurge) · checked 2026-12-01 ~4 AM ET",
+    "recap": "We asked parents about school emails after a report on the communication gap.",
+    "article_url": "https://www.edsurge.com/news/schools-think-they-do-a-good-job-communicating-with-families-parents-disagree",
+    "article_title": "Schools Think They Do a Good Job Communicating With Families. Parents Disagree. (EdSurge)",
+    "jokes": [
+     "My kid's school sends four emails a day. I find out what's actually happening from the kid, at 9 PM, the night before it's due.",
+     "Mass email subject line: 'Important!' Content: the lost-and-found is full again."
+    ],
+    "published": "Mon Nov 30 (EdSurge)",
+    "rank": 3,
+    "verify": "Reported"
+   },
+   {
+    "id": "2026-12-01-os-04",
+    "title": "SCHOOL: THE NO-WATER DAY",
+    "body": "SCHOOL: THE NO-WATER DAY<br>• Kalkaska County's Excelsior District #1 School is closed today for the second straight day because of a well pump problem, and the school says the pump still isn't fixed. That's the season's first closing we've seen, and it has nothing to do with snow. NWS has us near 44 today and 51 tomorrow, so the first real snow day is still out there somewhere.<br>➜ TAKE: Kids all over Northern Michigan are about to start praying to the plumbing gods.<br>➜ BAIT: Text 231-929-4487: what's the weirdest reason your school ever closed?<br>😂 JOKES: Snow day, ice day, fog day, and now: pump day. Kids are getting creative with the prayers. / Parents' version: 'Great, so the kids are home and the house water works. Lucky me.'<br>🔗 Excelsior District #1 School will be closed Dec. 1 (UpNorthLive): https://upnorthlive.com/news/local/excelsior-district-1-school-will-be-closed-dec-1<br>🕒 Published Mon Nov 30, 4:44 PM ET · checked 2026-12-01 ~4 AM ET",
+    "recap": "We asked about the weirdest school closing reasons after Excelsior's pump day.",
+    "article_url": "https://upnorthlive.com/news/local/excelsior-district-1-school-will-be-closed-dec-1",
+    "article_title": "Excelsior District #1 School will be closed Dec. 1 (UpNorthLive)",
+    "jokes": [
+     "Snow day, ice day, fog day, and now: pump day. Kids are getting creative with the prayers.",
+     "Parents' version: 'Great, so the kids are home and the house water works. Lucky me.'"
+    ],
+    "published": "Mon Nov 30, 4:44 PM ET",
+    "rank": 4,
+    "verify": "Confirmed"
+   }
+  ],
+  "article_url": "https://azbigmedia.com/business/57-of-workers-would-choose-cash-bonus-over-company-holiday-party-monster-survey-finds/",
+  "article_title": "57% of workers would choose cash bonus over company holiday party, Monster survey finds (AZ Big Media)",
+  "jokes": [
+   "Forty-four percent have faked an excuse. The other 56 percent are better liars.",
+   "My excuse is always 'the dog ate my ugly sweater.'"
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "231868c77504",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "mental": {
+  "id": "mental",
+  "title": "Mental Health Minute",
+  "category": "8AM",
+  "type": "text",
+  "content": "ASK YOURSELF BY NAME<br><br>Here's one for the drive, and it goes with that dashboard bit. When a warning light pops on in your car, you don't panic, you read it, and then you deal with it. December has a way of lighting up your own dashboard all at once, between the bills, the plans and that one thing at work that's sitting on your chest. So the next time it hits you in the car, try this. Ask yourself the question out loud, but use your own name instead of I. Not, why am I so stressed, but, okay AJ, what's actually going on here, and what's the next thing? It sounds a little goofy, but researchers right here in Michigan, at Michigan State and U of M, found that talking to yourself by name dialed down the brain's emotional reaction within about a second, and it took no extra effort. They think it puts a little distance between you and the problem, like you're coaching a friend instead of drowning in it. So give it one try today, at a red light, by name. And if it helps, text me at 231-929-4487 and tell me how it went.<br><br>📚 Evidence: Talking to yourself in the third person can help you control stressful emotions (MSUToday, Moser & Kross, Scientific Reports 2017): https://msutoday.msu.edu/news/2017/07/talking-to-yourself-in-the-third-person-can-help-you-control-stressful-emotions<br>⚠️ FLAG: Research is lab-based (EEG + fMRI), and the researchers say more study is needed, so the script says 'may' and 'they think.' No clinical claims. Solo, car-friendly, no weather issue.",
+  "notes": "New move: distanced self-talk (ask yourself by name). Not in week-used (Name It to Tame It/affect labeling was Nov 19, a different move).",
+  "custom": false,
+  "items": [],
+  "article_url": "https://msutoday.msu.edu/news/2017/07/talking-to-yourself-in-the-third-person-can-help-you-control-stressful-emotions",
+  "article_title": "Talking to yourself in the third person can help you control stressful emotions (MSUToday, Moser & Kross, Scientific Reports 2017)",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "8fe7e19f87e0",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "verse": {
+  "id": "verse",
+  "title": "Verse Reverse",
+  "category": "9AM",
+  "type": "text",
+  "content": "",
+  "notes": "Not built today.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "a1687280ac7d",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "flash": {
+  "id": "flash",
+  "title": "Flashback",
+  "category": "9AM",
+  "type": "text",
+  "content": "LOVESONG, THE CURE<br>• Released: 1989 (single, Aug. 21, 1989, third single from Disintegration)<br>• Chart peaks: US Billboard Hot 100 No. 2 (October 1989), the Cure's only U.S. top 10; UK No. 18.<br>🎤 SONG STORY: Robert Smith said it was 'an open show of emotion,' and that it took him ten years to feel comfortable singing a straightforward love song (Wikipedia, citing Smith).<br>😂 JOKES: The Cure's only top-10 hit in America is the happy one. Robert Smith was furious. / It took Robert Smith ten years to sing a simple love song. Took me fifteen to say it back to my wife.<br>🔗 Lovesong (The Cure song) (Wikipedia, citing Billboard and Robert Smith): https://en.wikipedia.org/wiki/Lovesong_(The_Cure_song)",
+  "notes": "Backup pick (no flashback-request file today). Requester blank until a listener calls.",
+  "custom": false,
+  "items": [],
+  "article_url": "https://en.wikipedia.org/wiki/Lovesong_(The_Cure_song)",
+  "article_title": "Lovesong (The Cure song) (Wikipedia, citing Billboard and Robert Smith)",
+  "jokes": [
+   "The Cure's only top-10 hit in America is the happy one. Robert Smith was furious.",
+   "It took Robert Smith ten years to sing a simple love song. Took me fifteen to say it back to my wife."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "6f6116fa708f",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "cross": {
+  "id": "cross",
+  "title": "Cross Talk",
+  "category": "9AM",
+  "type": "text",
+  "content": "CROSS TALK: WHO'S THE CLARK GRISWOLD ON YOUR STREET?<br>• It's Christmas Lights Day (Days of the Year) and the first day of December, and it's mild enough to get the ladder out.<br>• Every street has one: the house you can see from space.<br>PROMPT 1: Who's the Clark Griswold in your neighborhood, and how many lights are we talking?<br>PROMPT 2: White lights or colored lights? Pick a side.<br>PROMPT 3: What's your 'lights are up' deadline, or do they stay up till March?<br>📞 Text/call 231-929-4487<br>🔗 Days of the Year, Dec 1: https://www.daysoftheyear.com/days/dec/01/",
+  "notes": "",
+  "custom": false,
+  "items": [],
+  "article_url": "https://www.daysoftheyear.com/days/dec/01/",
+  "article_title": "What national holidays are on Dec 1? (Days of the Year)",
+  "jokes": [
+   "Clark Griswold used 25,000 lights. My electric co-op just felt a chill.",
+   "White lights are classy. Colored lights are fun. Blinking lights are a cry for help."
+  ],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:06-05:00",
+  "as_of_src": "file",
+  "as_of_sig": "d89620a14db0",
+  "stale_after": "2026-12-01T16:06-05:00"
+ },
+ "clips": {
+  "id": "clips",
+  "title": "Trending Audio",
+  "category": "Clips",
+  "type": "text",
+  "content": "15 clips + supercut (c00–c10 original, plus mid-show c11–c15: Rihanna / Snoop Dogg Christmas / Timothée Chalamet sandworms / Georgia Tech couple / Taylor Swift Billboard Top Artist). c00–c10 unchanged. Titles cleaned; c15 added ~6:10 AM ET.<br><br>SHOW OPENER SUPERCUT: CHRISTMAS LIGHTS DAY, IT'S TIME · SHOW OPENER SUPERCUT<br>🎙️ SET UP: No set-up. Dry, no bed. Bites in order: (1) Mariah Carey 'It's time!' (official 2026 'It's Time' video, YouTube 2qIZ1A3P8po, 54.9-58.7); (2) Christmas Vacation 'We're gonna have the best looking house in town, Russ.' (3) 'It's a lot of lights, Dad.' (4) 'I think you might be overdoing it, Dad.' (5) 'Russ, when was the last time I overdid anything?' (YouTube XFtgvOgA96c, fan upload of the film clip); (6) Batman: The Animated Series, Joker sings '...one-horse open sleigh. Jingle bells, Batman smells, Robin laid an egg, the Batmobile lost a wheel and the Joker got away.' (DC official, 8ZHH_q7q8n4). Ends on 'got away' straight into 'Showtime.'<br>🔈 AUDIO SOURCE: Mariah Carey official YouTube; Warner Bros. film via fan upload XFtgvOgA96c; DC official YouTube<br>🔊 IN: Mariah: \"It's time!\"<br>OUT: \"...and the Joker got away.\"<br>~0:26 · PLAY · READY<br>➜ WHY: Christmas Lights Day + Day 1 of December, and the Batman 'one-horse open sleigh' line sets up the Dashing Through the Snow bit.<br>⚠️ FLAG: Bite 1 is Mariah's shout over music; verify it reads as 'It's time' (whisper didn't transcribe it). Christmas Vacation bites from a fan upload (no official clip with these lines found fast). 'Batman smells' = kid-parody, clean.<br>📁 /workspace/morning-rush/clips/2026-12-01/c00-opener-supercut.mp3<br><br>KIMMEL: THE EARTHQUAKE NARRATOR + CYBER MONDAY · FIRST HALF HOUR: LATE-NIGHT<br>🎙️ SET UP: Jimmy Kimmel was back Monday night after the weekend LA earthquake, and his family was right on top of it. \"Here's Kimmel's opening from last night, starting with how he handles an earthquake.\"<br>🔈 AUDIO SOURCE: Jimmy Kimmel Live (ABC) official YouTube ykcEX0Bz49A: 16.1-57.3 (earthquake) + 751.5-760.5 (Cyber Monday). Credit: 'Jimmy Kimmel Live on ABC.'<br>🔊 IN: \"I have to say, you know, we had an earthquake on Saturday morning.\"<br>OUT: \"Congratulations to the corporations, you did it.\"<br>~0:50 · PLAY · READY<br>➜ WHY: Late-night slot (monologue jokes). Rest of the monologue was FCC/Trump politics and a weed-by-mail bit, so only the clean parts were used. PLAY.<br>⚠️ FLAG: Earthquake joke mentions his kids ('the kids were...' mumbled) and hiding under a table; no injuries in the bit. Only one host today: Fallon's Monday monologue was mostly political and didn't transcribe clean, Seth had no new Monday monologue in the feed. Two-piece stitch from one show.<br>📁 /workspace/morning-rush/clips/2026-12-01/c02-late-night-kimmel-earthquake-cyber-monday.mp3<br><br>RYAN MCCOMB: THE 150-POUND FITBIT BADGE · FIRST HALF HOUR: STAND-UP<br>🎙️ SET UP: It's the week everybody's trying to undo Thanksgiving. Comedian Ryan McComb got a fitness badge he did not exactly earn. \"Here's Ryan McComb on Dry Bar Comedy.\"<br>🔈 AUDIO SOURCE: Dry Bar Comedy official YouTube AkDy_VKOXxc, 26.2-75.4 Credit: 'Dry Bar Comedy.'<br>🔊 IN: \"...badge on the Fitbit app for accomplishing things.\"<br>OUT: \"...just remind myself what I'm capable of.\"<br>~0:49 · PLAY · READY<br>➜ WHY: Holiday-weight week, fitness-tracker gifts on Cyber Monday. PLAY.<br>⚠️ FLAG: Weight humor about himself only. Clean. (Same special has a 'cat people' tongue joke and a 'Q in LGBTQ' quesadilla line; both are outside this cut.)<br>📁 /workspace/morning-rush/clips/2026-12-01/c03-standup-ryan-mccomb-fitbit-badge.mp3<br><br>INSIDE EDITION: 75-YEAR-OLD SETS A HANDSTAND RECORD · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: A 75-year-old grandmother just made Guinness for holding a handstand, and she's not done. \"Inside Edition has the story. Give this woman a standing ovation.\"<br>🔈 AUDIO SOURCE: Inside Edition official YouTube mtWPzM0eJGM, 3.1-57.7 Credit: 'Inside Edition.'<br>🔊 IN: \"An Australian woman has made history...\"<br>OUT: \"...a handstand on one arm.\"<br>~0:55 · PLAY · READY<br>➜ WHY: Feel-good, World Trick Shot Day energy, perfect for the 'I can't touch my toes' crowd. PLAY.<br>⚠️ FLAG: Clean. Ends on the narrator; her own 'I could be the oldest' line was left out (end check didn't hear it).<br>📁 /workspace/morning-rush/clips/2026-12-01/c07-inside-edition-75-year-old-handstand.mp3<br><br>TODAY: TRINKET TRADE BOXES ARE EVERYWHERE · BUFFER: PETS & FAMILY<br>🎙️ SET UP: It's like a Little Free Library, but for trinkets: take a tiny treasure, leave one. There are almost 3,000 of these boxes in 19 countries now. \"TODAY went looking for one.\"<br>🔈 AUDIO SOURCE: TODAY (NBC) official YouTube y3tvjiaZ3vc, 14.7-80.0 Credit: 'NBC's TODAY.'<br>🔊 IN: \"They're known as Trinket Trade Boxes...\"<br>OUT: \"Take a trinket, leave a trinket.\"<br>~1:05 · PLAY · READY<br>➜ WHY: Small-town kindness trend; great Giving Tuesday tie and a call-in ('is there one in your neighborhood?'). PLAY.<br>⚠️ FLAG: Clean. A bit long (1:05); trim the mug/slug middle if you need it shorter.<br>📁 /workspace/morning-rush/clips/2026-12-01/c08-today-trinket-trade-boxes.mp3<br><br>CBS MORNINGS: WHY GYM BROS STRUGGLE WITH PILATES · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: Guys who lift heavy keep getting humbled by Pilates. \"CBS Mornings asked a trainer why.\"<br>🔈 AUDIO SOURCE: CBS Mornings official YouTube wiazSHNGs68, 14.5-43.7 Credit: 'CBS Mornings.'<br>🔊 IN: \"Why are some men underestimating Pilates?\"<br>OUT: \"...your flexibility and muscular endurance.\"<br>~0:29 · PLAY · READY<br>➜ WHY: Pairs with the Fitbit bit and New Year's-resolution chatter. TALK-OVER.<br>⚠️ FLAG: Clean.<br>📁 /workspace/morning-rush/clips/2026-12-01/c09-cbs-gym-bros-pilates.mp3<br><br>TODAY: HARRY STYLES LOOKS LIKE SPONGEBOB · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: At his Melbourne show, a fan held up a sign: 'You look like SpongeBob.' Harry saw it. \"TODAY had the moment.\"<br>🔈 AUDIO SOURCE: TODAY (NBC) official YouTube zuhxcW0ulHk, 0.0-21.6 Credit: 'NBC's TODAY.'<br>🔊 IN: \"Harry Styles, the pop superstar...\"<br>OUT: \"...acknowledge the fashion faux pas.\"<br>~0:22 · PLAY · READY<br>➜ WHY: Pop-culture talker for Courtney/Callie. Short TALK-OVER.<br>⚠️ FLAG: Short (22 s): stops before the crowd audio because a garbled crowd line right after could not be verified clean. Ends on narration, not Harry's 'I can't unsee it.'<br>📁 /workspace/morning-rush/clips/2026-12-01/c10-today-harry-styles-spongebob.mp3",
+  "notes": "Late-night: Kimmel only (Fallon Monday monologue political/unclean transcription; no new Seth). c10 cut short on purpose. c05 is international (Mexico) news; Truce's call.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T06:10-05:00",
+  "clips": [
+   {
+    "id": "2026-12-01-c00",
+    "slot": "SHOW OPENER SUPERCUT",
+    "title": "SHOW OPENER SUPERCUT: CHRISTMAS LIGHTS DAY, IT'S TIME",
+    "body": "SHOW OPENER SUPERCUT: CHRISTMAS LIGHTS DAY, IT'S TIME · SHOW OPENER SUPERCUT<br>🎙️ SET UP: No set-up. Dry, no bed. Bites in order: (1) Mariah Carey 'It's time!' (official 2026 'It's Time' video, YouTube 2qIZ1A3P8po, 54.9-58.7); (2) Christmas Vacation 'We're gonna have the best looking house in town, Russ.' (3) 'It's a lot of lights, Dad.' (4) 'I think you might be overdoing it, Dad.' (5) 'Russ, when was the last time I overdid anything?' (YouTube XFtgvOgA96c, fan upload of the film clip); (6) Batman: The Animated Series, Joker sings '...one-horse open sleigh. Jingle bells, Batman smells, Robin laid an egg, the Batmobile lost a wheel and the Joker got away.' (DC official, 8ZHH_q7q8n4). Ends on 'got away' straight into 'Showtime.'<br>🔈 AUDIO SOURCE: Mariah Carey official YouTube; Warner Bros. film via fan upload XFtgvOgA96c; DC official YouTube<br>🔊 IN: Mariah: \"It's time!\"<br>OUT: \"...and the Joker got away.\"<br>~0:26 · PLAY · READY<br>➜ WHY: Christmas Lights Day + Day 1 of December, and the Batman 'one-horse open sleigh' line sets up the Dashing Through the Snow bit.<br>⚠️ FLAG: Bite 1 is Mariah's shout over music; verify it reads as 'It's time' (whisper didn't transcribe it). Christmas Vacation bites from a fan upload (no official clip with these lines found fast). 'Batman smells' = kid-parody, clean.<br>📁 /workspace/morning-rush/clips/2026-12-01/c00-opener-supercut.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c00-opener-supercut.mp3",
+    "file": "c00-opener-supercut.mp3",
+    "ready": true,
+    "duration_sec": 25.7,
+    "duration": "0:26",
+    "secs": 26,
+    "kind": "supercut",
+    "performer": "Mariah Carey; Chevy Chase / Johnny Galecki (Christmas Vacation); Batman: The Animated Series"
+   },
+   {
+    "id": "2026-12-01-c01",
+    "slot": "SUPER-CLIP 6 AM",
+    "title": "UpNorthLive: Winnie the missing moose",
+    "body": "UPNORTHLIVE: WINNIE THE MISSING MOOSE · SUPER-CLIP 6 AM<br>🎙️ SET UP: An eight-foot fiberglass moose named Winnie vanished from in front of a Northport landscaping shop Sunday afternoon, and they've got the whole thing on camera. \"Here's Kirsten Metcalf with S and J Landscaping, talking to UpNorthLive.\"<br>🔈 AUDIO SOURCE: UpNorthLive/WPBN (Marc Schollett), YouTube aYu4O48Qjkc, 58.5-110.2. Credit: 'courtesy of UpNorthLive.'<br>🔊 IN: \"But getting answers these days isn't as hard as it once was.\"<br>OUT: \"We're hoping to avoid that.\"<br>~0:52 · PLAY · READY<br>➜ WHY: Buzz #1. Local whodunit with a happy-ending hook; she's funny and gracious. PLAY.<br>⚠️ FLAG: Another station's audio: get their OK or talk over it. Theft story, no names, no charges. Clean.<br>📁 /workspace/morning-rush/clips/2026-12-01/c01-upnorthlive-winnie-the-moose.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c01-upnorthlive-winnie-the-moose.mp3",
+    "file": "c01-upnorthlive-winnie-the-moose.mp3",
+    "ready": true,
+    "duration_sec": 52.6,
+    "duration": "0:53",
+    "secs": 53,
+    "kind": "news"
+   },
+   {
+    "id": "2026-12-01-c02",
+    "slot": "FIRST HALF HOUR: LATE-NIGHT",
+    "title": "Kimmel: the earthquake narrator + Cyber Monday",
+    "body": "KIMMEL: THE EARTHQUAKE NARRATOR + CYBER MONDAY · FIRST HALF HOUR: LATE-NIGHT<br>🎙️ SET UP: Jimmy Kimmel was back Monday night after the weekend LA earthquake, and his family was right on top of it. \"Here's Kimmel's opening from last night, starting with how he handles an earthquake.\"<br>🔈 AUDIO SOURCE: Jimmy Kimmel Live (ABC) official YouTube ykcEX0Bz49A: 16.1-57.3 (earthquake) + 751.5-760.5 (Cyber Monday). Credit: 'Jimmy Kimmel Live on ABC.'<br>🔊 IN: \"I have to say, you know, we had an earthquake on Saturday morning.\"<br>OUT: \"Congratulations to the corporations, you did it.\"<br>~0:50 · PLAY · READY<br>➜ WHY: Late-night slot (monologue jokes). Rest of the monologue was FCC/Trump politics and a weed-by-mail bit, so only the clean parts were used. PLAY.<br>⚠️ FLAG: Earthquake joke mentions his kids ('the kids were...' mumbled) and hiding under a table; no injuries in the bit. Only one host today: Fallon's Monday monologue was mostly political and didn't transcribe clean, Seth had no new Monday monologue in the feed. Two-piece stitch from one show.<br>📁 /workspace/morning-rush/clips/2026-12-01/c02-late-night-kimmel-earthquake-cyber-monday.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c02-late-night-kimmel-earthquake-cyber-monday.mp3",
+    "file": "c02-late-night-kimmel-earthquake-cyber-monday.mp3",
+    "ready": true,
+    "duration_sec": 50.1,
+    "duration": "0:50",
+    "secs": 50,
+    "kind": "comedy",
+    "performer": "Jimmy Kimmel"
+   },
+   {
+    "id": "2026-12-01-c03",
+    "slot": "FIRST HALF HOUR: STAND-UP",
+    "title": "Ryan McComb: the 150-pound Fitbit badge",
+    "body": "RYAN MCCOMB: THE 150-POUND FITBIT BADGE · FIRST HALF HOUR: STAND-UP<br>🎙️ SET UP: It's the week everybody's trying to undo Thanksgiving. Comedian Ryan McComb got a fitness badge he did not exactly earn. \"Here's Ryan McComb on Dry Bar Comedy.\"<br>🔈 AUDIO SOURCE: Dry Bar Comedy official YouTube AkDy_VKOXxc, 26.2-75.4 Credit: 'Dry Bar Comedy.'<br>🔊 IN: \"...badge on the Fitbit app for accomplishing things.\"<br>OUT: \"...just remind myself what I'm capable of.\"<br>~0:49 · PLAY · READY<br>➜ WHY: Holiday-weight week, fitness-tracker gifts on Cyber Monday. PLAY.<br>⚠️ FLAG: Weight humor about himself only. Clean. (Same special has a 'cat people' tongue joke and a 'Q in LGBTQ' quesadilla line; both are outside this cut.)<br>📁 /workspace/morning-rush/clips/2026-12-01/c03-standup-ryan-mccomb-fitbit-badge.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c03-standup-ryan-mccomb-fitbit-badge.mp3",
+    "file": "c03-standup-ryan-mccomb-fitbit-badge.mp3",
+    "ready": true,
+    "duration_sec": 49.2,
+    "duration": "0:49",
+    "secs": 49,
+    "kind": "comedy",
+    "performer": "Ryan McComb"
+   },
+   {
+    "id": "2026-12-01-c04",
+    "slot": "NEWS",
+    "title": "NBC: Cyber Monday on pace for a record",
+    "body": "NBC: CYBER MONDAY ON PACE FOR A RECORD · NEWS<br>🎙️ SET UP: Adobe says Cyber Monday was on track for a record, over 15 billion dollars online. \"NBC's Brian Cheung on what people were actually buying.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube mM7E6gqm83E, 34.5-80.7 Credit: 'NBC News.'<br>🔊 IN: \"Retailers today turning to big sales to entice shoppers.\"<br>OUT: \"...good deals in an uncertain economy.\"<br>~0:46 · PLAY · READY<br>➜ WHY: Pairs with National Buzz + Lifestyle. TALK-OVER or PLAY.<br>⚠️ FLAG: Names retailers (Best Buy, Walmart, Amazon) with prices: unpaid brand mentions, Truce's call. Reporter name from the clip's sign-off; spelling unverified, so 'NBC News' is the safe credit.<br>📁 /workspace/morning-rush/clips/2026-12-01/c04-nbc-cyber-monday-record.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c04-nbc-cyber-monday-record.mp3",
+    "file": "c04-nbc-cyber-monday-record.mp3",
+    "ready": true,
+    "duration_sec": 46.2,
+    "duration": "0:46",
+    "secs": 46,
+    "kind": "news"
+   },
+   {
+    "id": "2026-12-01-c05",
+    "slot": "NEWS",
+    "title": "NBC: earthquakes rattle North America",
+    "body": "NBC: EARTHQUAKES RATTLE NORTH AMERICA · NEWS<br>🎙️ SET UP: It was a shaky weekend across North America: a 6.8 in southern Mexico, a 4.4 in Nevada, a 7.4 off Alaska and more aftershocks in Southern California. \"NBC Nightly News had the sound.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube -6oS8hx_jfM, 0.0-49.1 Credit: 'NBC News.'<br>🔊 IN: \"Tonight, this powerful 6.8 earthquake rocking Southern Mexico.\"<br>OUT: \"...that began with this 5.0 magnitude quake.\"<br>~0:49 · PLAY · READY<br>➜ WHY: Big national story with natural sound; follows Monday's LA quake clip and Kimmel's earthquake bit. TALK-OVER.<br>⚠️ FLAG: Disaster footage (crumbling church, families evacuating, Alaska tsunami warning later canceled). No deaths mentioned in the cut. International (Mexico), which the curation rules avoid: Truce's call.<br>📁 /workspace/morning-rush/clips/2026-12-01/c05-nbc-earthquakes-north-america.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c05-nbc-earthquakes-north-america.mp3",
+    "file": "c05-nbc-earthquakes-north-america.mp3",
+    "ready": true,
+    "duration_sec": 49.1,
+    "duration": "0:49",
+    "secs": 49,
+    "kind": "news"
+   },
+   {
+    "id": "2026-12-01-c06",
+    "slot": "NEWS",
+    "title": "NBC News NOW: why MLB is headed for a lockout",
+    "body": "NBC NEWS NOW: WHY MLB IS HEADED FOR A LOCKOUT · NEWS<br>🎙️ SET UP: Baseball's labor deal expires at midnight tonight, and owners are expected to lock out the players over a salary cap. \"Here's the quick version of what the fight's about.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube jgmm0cFoti8, 30.0-86.4 Credit: 'NBC News NOW.'<br>🔊 IN: \"MLB owners are pushing for a salary cap.\"<br>OUT: \"They don't want to give that up.\"<br>~0:57 · PLAY · READY<br>➜ WHY: Genuine sports news on a Tuesday (Tigers fans). Explainer, TALK-OVER or PLAY.<br>⚠️ FLAG: Guest is introduced as a USA Today correspondent; name not verified, so don't say it. Labor dispute, not politics. Clean.<br>📁 /workspace/morning-rush/clips/2026-12-01/c06-today-mlb-lockout-explained.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c06-today-mlb-lockout-explained.mp3",
+    "file": "c06-today-mlb-lockout-explained.mp3",
+    "ready": true,
+    "duration_sec": 56.5,
+    "duration": "0:56",
+    "secs": 56,
+    "kind": "news"
+   },
+   {
+    "id": "2026-12-01-c07",
+    "slot": "BUFFER: NEWSY VIRAL",
+    "title": "Inside Edition: 75-year-old sets a handstand record",
+    "body": "INSIDE EDITION: 75-YEAR-OLD SETS A HANDSTAND RECORD · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: A 75-year-old grandmother just made Guinness for holding a handstand, and she's not done. \"Inside Edition has the story. Give this woman a standing ovation.\"<br>🔈 AUDIO SOURCE: Inside Edition official YouTube mtWPzM0eJGM, 3.1-57.7 Credit: 'Inside Edition.'<br>🔊 IN: \"An Australian woman has made history...\"<br>OUT: \"...a handstand on one arm.\"<br>~0:55 · PLAY · READY<br>➜ WHY: Feel-good, World Trick Shot Day energy, perfect for the 'I can't touch my toes' crowd. PLAY.<br>⚠️ FLAG: Clean. Ends on the narrator; her own 'I could be the oldest' line was left out (end check didn't hear it).<br>📁 /workspace/morning-rush/clips/2026-12-01/c07-inside-edition-75-year-old-handstand.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c07-inside-edition-75-year-old-handstand.mp3",
+    "file": "c07-inside-edition-75-year-old-handstand.mp3",
+    "ready": true,
+    "duration_sec": 54.7,
+    "duration": "0:55",
+    "secs": 55,
+    "kind": "buffer"
+   },
+   {
+    "id": "2026-12-01-c08",
+    "slot": "BUFFER: PETS & FAMILY",
+    "title": "TODAY: trinket trade boxes are everywhere",
+    "body": "TODAY: TRINKET TRADE BOXES ARE EVERYWHERE · BUFFER: PETS & FAMILY<br>🎙️ SET UP: It's like a Little Free Library, but for trinkets: take a tiny treasure, leave one. There are almost 3,000 of these boxes in 19 countries now. \"TODAY went looking for one.\"<br>🔈 AUDIO SOURCE: TODAY (NBC) official YouTube y3tvjiaZ3vc, 14.7-80.0 Credit: 'NBC's TODAY.'<br>🔊 IN: \"They're known as Trinket Trade Boxes...\"<br>OUT: \"Take a trinket, leave a trinket.\"<br>~1:05 · PLAY · READY<br>➜ WHY: Small-town kindness trend; great Giving Tuesday tie and a call-in ('is there one in your neighborhood?'). PLAY.<br>⚠️ FLAG: Clean. A bit long (1:05); trim the mug/slug middle if you need it shorter.<br>📁 /workspace/morning-rush/clips/2026-12-01/c08-today-trinket-trade-boxes.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c08-today-trinket-trade-boxes.mp3",
+    "file": "c08-today-trinket-trade-boxes.mp3",
+    "ready": true,
+    "duration_sec": 65.3,
+    "duration": "1:05",
+    "secs": 65,
+    "kind": "buffer"
+   },
+   {
+    "id": "2026-12-01-c09",
+    "slot": "BUFFER: NEWSY VIRAL",
+    "title": "CBS Mornings: why gym bros struggle with Pilates",
+    "body": "CBS MORNINGS: WHY GYM BROS STRUGGLE WITH PILATES · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: Guys who lift heavy keep getting humbled by Pilates. \"CBS Mornings asked a trainer why.\"<br>🔈 AUDIO SOURCE: CBS Mornings official YouTube wiazSHNGs68, 14.5-43.7 Credit: 'CBS Mornings.'<br>🔊 IN: \"Why are some men underestimating Pilates?\"<br>OUT: \"...your flexibility and muscular endurance.\"<br>~0:29 · PLAY · READY<br>➜ WHY: Pairs with the Fitbit bit and New Year's-resolution chatter. TALK-OVER.<br>⚠️ FLAG: Clean.<br>📁 /workspace/morning-rush/clips/2026-12-01/c09-cbs-gym-bros-pilates.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c09-cbs-gym-bros-pilates.mp3",
+    "file": "c09-cbs-gym-bros-pilates.mp3",
+    "ready": true,
+    "duration_sec": 29.2,
+    "duration": "0:29",
+    "secs": 29,
+    "kind": "buffer"
+   },
+   {
+    "id": "2026-12-01-c10",
+    "slot": "BUFFER: NEWSY VIRAL",
+    "title": "TODAY: Harry Styles looks like SpongeBob",
+    "body": "TODAY: HARRY STYLES LOOKS LIKE SPONGEBOB · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: At his Melbourne show, a fan held up a sign: 'You look like SpongeBob.' Harry saw it. \"TODAY had the moment.\"<br>🔈 AUDIO SOURCE: TODAY (NBC) official YouTube zuhxcW0ulHk, 0.0-21.6 Credit: 'NBC's TODAY.'<br>🔊 IN: \"Harry Styles, the pop superstar...\"<br>OUT: \"...acknowledge the fashion faux pas.\"<br>~0:22 · PLAY · READY<br>➜ WHY: Pop-culture talker for Courtney/Callie. Short TALK-OVER.<br>⚠️ FLAG: Short (22 s): stops before the crowd audio because a garbled crowd line right after could not be verified clean. Ends on narration, not Harry's 'I can't unsee it.'<br>📁 /workspace/morning-rush/clips/2026-12-01/c10-today-harry-styles-spongebob.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c10-today-harry-styles-spongebob.mp3",
+    "file": "c10-today-harry-styles-spongebob.mp3",
+    "ready": true,
+    "duration_sec": 21.6,
+    "duration": "0:22",
+    "secs": 22,
+    "kind": "buffer"
+   },
+   {
+    "id": "2026-12-01-c11",
+    "slot": "NEWS: INTERVIEW",
+    "title": "BBC: Rihanna tells the story of the shooting at her home",
+    "body": "BBC: RIHANNA TELLS THE STORY OF THE SHOOTING AT HER HOME · NEWS: INTERVIEW<br>🎙️ SET UP: Rihanna spoke Sunday in Barbados, in conversation with Prime Minister Mia Mottley, about the March shooting at her Los Angeles home. This is her telling it.<br>🔈 AUDIO SOURCE: BBC News; excerpt from the Barbados GIS / CBC recording of the Made in Barbados conversation, Nov. 29, 2026. https://www.bbc.com/news/videos/cmz6qneqwll9o: 0.0-51.1.<br>🔊 IN: \"Being face-to-face with something that was, like, that traumatic\"<br>OUT: \"My daughter was only five months old. She was a newborn.\"<br>~0:51 · PLAY · READY<br>➜ WHY: Truce asked live for her telling the story. First public comments, Nov. 29.<br>⚠️ FLAG: RADIO-CLEAN, no profanity. Sensitive: she describes a shooting at her home while her children were inside, including a five-month-old. Her own words. BBC editorial clip; we end at 'newborn' and do not include a later topic BBC spliced on. PLAY, give it a short intro.<br>📁 /workspace/morning-rush/clips/2026-12-01/c11-rihanna-tells-home-shooting-story.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c11-rihanna-tells-home-shooting-story.mp3",
+    "file": "c11-rihanna-tells-home-shooting-story.mp3",
+    "ready": true,
+    "duration_sec": 51.1,
+    "duration": "0:51",
+    "secs": 51,
+    "kind": "news",
+    "performer": "Rihanna; Prime Minister Mia Mottley",
+    "source": "https://www.bbc.com/news/videos/cmz6qneqwll9o",
+    "source_in_sec": 0.0,
+    "source_out_sec": 51.12,
+    "setup": "Rihanna spoke Sunday in Barbados, in conversation with Prime Minister Mia Mottley, about the March shooting at her Los Angeles home. This is her telling it.",
+    "credit": "BBC News; excerpt from the Barbados GIS / CBC recording of the Made in Barbados conversation, Nov. 29, 2026.",
+    "in_words": "Being face-to-face with something that was, like, that traumatic",
+    "out_words": "My daughter was only five months old. She was a newborn.",
+    "intro_sec": 10
+   },
+   {
+    "id": "2026-12-01-c12",
+    "slot": "COURTNEY · HOLLYWOOD",
+    "title": "Kimmel: Snoop Dogg on Christmas with nine grandkids",
+    "body": "KIMMEL: SNOOP DOGG ON CHRISTMAS WITH NINE GRANDKIDS · COURTNEY · HOLLYWOOD<br>🎙️ SET UP: Snoop was on Kimmel Monday promoting 'Christmas with Snoop,' which airs Wednesday on NBC. Kimmel asked about Christmas at his house.<br>🔈 AUDIO SOURCE: Jimmy Kimmel Live on ABC. https://www.youtube.com/watch?v=Rj9-MRsDwX0: 145.1-191.1.<br>🔊 IN: \"What's it like in your house at Christmas time\"<br>OUT: \"I go to the cheapest stores that I can find. No, I'm just playing. I'm just playing.\"<br>~0:46 · PLAY · READY<br>➜ WHY: Matches Courtney/Callie card: Snoop's Christmas special airs Wednesday.<br>⚠️ FLAG: RADIO-CLEAN. Christmas and nine grandkids only. Later in the same interview he talks about weed and the earthquake; those bits are not in this cut.<br>📁 /workspace/morning-rush/clips/2026-12-01/c12-kimmel-snoop-christmas-grandkids.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c12-kimmel-snoop-christmas-grandkids.mp3",
+    "file": "c12-kimmel-snoop-christmas-grandkids.mp3",
+    "ready": true,
+    "duration_sec": 46.0,
+    "duration": "0:46",
+    "secs": 46,
+    "kind": "late-night",
+    "performer": "Snoop Dogg; Jimmy Kimmel",
+    "source": "https://www.youtube.com/watch?v=Rj9-MRsDwX0",
+    "source_in_sec": 145.12,
+    "source_out_sec": 191.1,
+    "setup": "Snoop was on Kimmel Monday promoting 'Christmas with Snoop,' which airs Wednesday on NBC. Kimmel asked about Christmas at his house.",
+    "credit": "Jimmy Kimmel Live on ABC.",
+    "in_words": "What's it like in your house at Christmas time",
+    "out_words": "I go to the cheapest stores that I can find. No, I'm just playing. I'm just playing.",
+    "intro_sec": 8
+   },
+   {
+    "id": "2026-12-01-c13",
+    "slot": "COURTNEY · HOLLYWOOD",
+    "title": "Kimmel: Timothée Chalamet on riding the Dune sandworms",
+    "body": "KIMMEL: TIMOTHÉE CHALAMET ON RIDING THE DUNE SANDWORMS · COURTNEY · HOLLYWOOD<br>🎙️ SET UP: Timothée Chalamet was on Kimmel Monday ahead of Dune: Part Three (Dec. 18). Kimmel asked how you ride a sandworm.<br>🔈 AUDIO SOURCE: Jimmy Kimmel Live on ABC. https://www.youtube.com/watch?v=HWSL6tfPpTo: 651.3-681.6.<br>🔊 IN: \"Now, sandworms, they're not real, right?\"<br>OUT: \"we had to artificially create the motion in a parking lot, literally... that was something.\"<br>~0:30 · PLAY · READY<br>➜ WHY: Matches Courtney/Callie card: Timothée on Kimmel ahead of Dunesday.<br>⚠️ FLAG: RADIO-CLEAN. No profanity. He jokes Denis Villeneuve wouldn't like him saying they faked the motion in a parking lot.<br>📁 /workspace/morning-rush/clips/2026-12-01/c13-kimmel-chalamet-sandworms.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c13-kimmel-chalamet-sandworms.mp3",
+    "file": "c13-kimmel-chalamet-sandworms.mp3",
+    "ready": true,
+    "duration_sec": 30.4,
+    "duration": "0:30",
+    "secs": 30,
+    "kind": "late-night",
+    "performer": "Timothée Chalamet; Jimmy Kimmel",
+    "source": "https://www.youtube.com/watch?v=HWSL6tfPpTo",
+    "source_in_sec": 651.34,
+    "source_out_sec": 681.65,
+    "setup": "Timothée Chalamet was on Kimmel Monday ahead of Dune: Part Three (Dec. 18). Kimmel asked how you ride a sandworm.",
+    "credit": "Jimmy Kimmel Live on ABC.",
+    "in_words": "Now, sandworms, they're not real, right?",
+    "out_words": "we had to artificially create the motion in a parking lot, literally... that was something.",
+    "intro_sec": 7
+   },
+   {
+    "id": "2026-12-01-c14",
+    "slot": "BUFFER: NEWSY VIRAL",
+    "title": "TODAY: Georgia Tech couple Braden and Talula in the stands",
+    "body": "TODAY: GEORGIA TECH COUPLE BRADEN AND TALULA IN THE STANDS · BUFFER: NEWSY VIRAL<br>🎙️ SET UP: ESPN cameras caught a Georgia Tech couple mid-argument in the stands, and Jesse Palmer telestrated it like a Bachelor rose ceremony. Days later, Braden and Talula came on TODAY to explain.<br>🔈 AUDIO SOURCE: NBC's TODAY. https://www.youtube.com/watch?v=JlLVSK4YWkY: 178.3-249.2.<br>🔊 IN: \"This playoff situation is intense right now, maybe not as intense as this conversation, though.\"<br>OUT: \"If they can survive social media memes, they can survive anything.\"<br>~1:11 · PLAY · READY<br>➜ WHY: Funny around-the-web bit with a real interview, the kind Truce asked for.<br>⚠️ FLAG: RADIO-CLEAN. No profanity. Slightly long (1:11) so the interview payoff stays on. PLAY.<br>📁 /workspace/morning-rush/clips/2026-12-01/c14-today-georgia-tech-couple-feud.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c14-today-georgia-tech-couple-feud.mp3",
+    "file": "c14-today-georgia-tech-couple-feud.mp3",
+    "ready": true,
+    "duration_sec": 70.9,
+    "duration": "1:11",
+    "secs": 71,
+    "kind": "buffer",
+    "performer": "Jesse Palmer; Braden and Talula; TODAY anchors",
+    "source": "https://www.youtube.com/watch?v=JlLVSK4YWkY",
+    "source_in_sec": 178.32,
+    "source_out_sec": 249.2,
+    "setup": "ESPN cameras caught a Georgia Tech couple mid-argument in the stands, and Jesse Palmer telestrated it like a Bachelor rose ceremony. Days later, Braden and Talula came on TODAY to explain.",
+    "credit": "NBC's TODAY.",
+    "in_words": "This playoff situation is intense right now, maybe not as intense as this conversation, though.",
+    "out_words": "If they can survive social media memes, they can survive anything.",
+    "intro_sec": 11
+   },
+   {
+    "id": "2026-12-01-c15",
+    "slot": "COURTNEY · HOLLYWOOD",
+    "title": "StarGlowGossip: Taylor Swift named Billboard's No. 1 Top Artist for a record fifth time",
+    "body": "STARGLOWGOSSIP: TAYLOR SWIFT NAMED BILLBOARD'S NO. 1 TOP ARTIST FOR A RECORD FIFTH TIME · COURTNEY · HOLLYWOOD<br>🎙️ SET UP: Billboard named Taylor Swift its year-end Top Artist of 2026 for a record fifth time. Official Billboard News does not have a package up yet, and she has not commented on this honor in a clip we could find. This is a YouTube recap of that Billboard announcement, not Taylor talking and not official Billboard audio.<br>🔈 AUDIO SOURCE: StarGlowGossip YouTube recap of Billboard's Nov. 30 year-end Top Artists announcement. https://www.youtube.com/watch?v=GYwhrL_VVKg: 0.0-58.8.<br>🔊 IN: \"Taylor Swift just did something no artist in Billboard history has ever done.\"<br>OUT: \"She took the top spot in 2009, again in 2015, then back-to-back in 2023 and 2024. And now, 2026.\"<br>~0:59 · PLAY · READY<br>➜ WHY: Matches the ticker/music story that Taylor Swift was named Billboard's No. 1 Top Artist for a record fifth time.<br>⚠️ FLAG: RADIO-CLEAN. No profanity. Not Taylor's voice and not official Billboard audio — a YouTube recap (StarGlowGossip) of the Billboard year-end announcement. No usable official package or Taylor comment found. PLAY with that credit.<br>📁 /workspace/morning-rush/clips/2026-12-01/c15-billboard-taylor-swift-top-artist-fifth-time.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c15-billboard-taylor-swift-top-artist-fifth-time.mp3",
+    "file": "c15-billboard-taylor-swift-top-artist-fifth-time.mp3",
+    "ready": true,
+    "duration_sec": 58.8,
+    "duration": "0:59",
+    "secs": 59,
+    "kind": "buffer",
+    "performer": "StarGlowGossip recap (not Taylor Swift)",
+    "source": "https://www.youtube.com/watch?v=GYwhrL_VVKg",
+    "source_in_sec": 0.0,
+    "source_out_sec": 58.8,
+    "setup": "Billboard named Taylor Swift its year-end Top Artist of 2026 for a record fifth time. Official Billboard News does not have a package up yet, and she has not commented on this honor in a clip we could find. This is a YouTube recap of that Billboard announcement, not Taylor talking and not official Billboard audio.",
+    "credit": "StarGlowGossip YouTube recap of Billboard's Nov. 30 year-end Top Artists announcement.",
+    "in_words": "Taylor Swift just did something no artist in Billboard history has ever done.",
+    "out_words": "She took the top spot in 2009, again in 2015, then back-to-back in 2023 and 2024. And now, 2026.",
+    "intro_sec": 21
+   }
+  ],
+  "as_of_src": "file",
+  "as_of_sig": "0ef324ecf5ad",
+  "stale_after": "2026-12-01T18:10-05:00"
+ },
+ "newsclips": {
+  "id": "newsclips",
+  "title": "News Audio",
+  "category": "Clips",
+  "type": "text",
+  "content": "UPNORTHLIVE: WINNIE THE MISSING MOOSE · SUPER-CLIP 6 AM<br>🎙️ SET UP: An eight-foot fiberglass moose named Winnie vanished from in front of a Northport landscaping shop Sunday afternoon, and they've got the whole thing on camera. \"Here's Kirsten Metcalf with S and J Landscaping, talking to UpNorthLive.\"<br>🔈 AUDIO SOURCE: UpNorthLive/WPBN (Marc Schollett), YouTube aYu4O48Qjkc, 58.5-110.2. Credit: 'courtesy of UpNorthLive.'<br>🔊 IN: \"But getting answers these days isn't as hard as it once was.\"<br>OUT: \"We're hoping to avoid that.\"<br>~0:52 · PLAY · READY<br>➜ WHY: Buzz #1. Local whodunit with a happy-ending hook; she's funny and gracious. PLAY.<br>⚠️ FLAG: Another station's audio: get their OK or talk over it. Theft story, no names, no charges. Clean.<br>📁 /workspace/morning-rush/clips/2026-12-01/c01-upnorthlive-winnie-the-moose.mp3<br><br>NBC: CYBER MONDAY ON PACE FOR A RECORD · NEWS<br>🎙️ SET UP: Adobe says Cyber Monday was on track for a record, over 15 billion dollars online. \"NBC's Brian Cheung on what people were actually buying.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube mM7E6gqm83E, 34.5-80.7 Credit: 'NBC News.'<br>🔊 IN: \"Retailers today turning to big sales to entice shoppers.\"<br>OUT: \"...good deals in an uncertain economy.\"<br>~0:46 · PLAY · READY<br>➜ WHY: Pairs with National Buzz + Lifestyle. TALK-OVER or PLAY.<br>⚠️ FLAG: Names retailers (Best Buy, Walmart, Amazon) with prices: unpaid brand mentions, Truce's call. Reporter name from the clip's sign-off; spelling unverified, so 'NBC News' is the safe credit.<br>📁 /workspace/morning-rush/clips/2026-12-01/c04-nbc-cyber-monday-record.mp3<br><br>NBC: EARTHQUAKES RATTLE NORTH AMERICA · NEWS<br>🎙️ SET UP: It was a shaky weekend across North America: a 6.8 in southern Mexico, a 4.4 in Nevada, a 7.4 off Alaska and more aftershocks in Southern California. \"NBC Nightly News had the sound.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube -6oS8hx_jfM, 0.0-49.1 Credit: 'NBC News.'<br>🔊 IN: \"Tonight, this powerful 6.8 earthquake rocking Southern Mexico.\"<br>OUT: \"...that began with this 5.0 magnitude quake.\"<br>~0:49 · PLAY · READY<br>➜ WHY: Big national story with natural sound; follows Monday's LA quake clip and Kimmel's earthquake bit. TALK-OVER.<br>⚠️ FLAG: Disaster footage (crumbling church, families evacuating, Alaska tsunami warning later canceled). No deaths mentioned in the cut. International (Mexico), which the curation rules avoid: Truce's call.<br>📁 /workspace/morning-rush/clips/2026-12-01/c05-nbc-earthquakes-north-america.mp3<br><br>NBC NEWS NOW: WHY MLB IS HEADED FOR A LOCKOUT · NEWS<br>🎙️ SET UP: Baseball's labor deal expires at midnight tonight, and owners are expected to lock out the players over a salary cap. \"Here's the quick version of what the fight's about.\"<br>🔈 AUDIO SOURCE: NBC News official YouTube jgmm0cFoti8, 30.0-86.4 Credit: 'NBC News NOW.'<br>🔊 IN: \"MLB owners are pushing for a salary cap.\"<br>OUT: \"They don't want to give that up.\"<br>~0:57 · PLAY · READY<br>➜ WHY: Genuine sports news on a Tuesday (Tigers fans). Explainer, TALK-OVER or PLAY.<br>⚠️ FLAG: Guest is introduced as a USA Today correspondent; name not verified, so don't say it. Labor dispute, not politics. Clean.<br>📁 /workspace/morning-rush/clips/2026-12-01/c06-today-mlb-lockout-explained.mp3",
+  "notes": "",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:20-05:00"
+ },
+ "fb": {
+  "id": "fb",
+  "title": "Facebook Drafts",
+  "category": "FB",
+  "type": "text",
+  "content": "1A · HAVE YOU SEEN WINNIE?<br>Winnie the moose is missing! 🫎 The 8-foot fiberglass moose disappeared from in front of a Northport landscaping shop Sunday afternoon, and they've got it on camera. They're giving whoever took him a chance to bring him home.<br>What's the weirdest thing YOU'VE ever seen strapped to a car Up North? 😂<br>#Northport #LeelanauCounty #UpNorth #NorthernMichigan #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-01/fb1a-have-you-seen-winnie.png<br>📝 Photo: WPBN/UpNorthLive (Winnie, the missing moose). Business name kept OFF the art (not a paying advertiser). Source UpNorthLive Nov 30.<br><br>1B · NO SNOW? THEY'RE MAKING IT<br>Brown yards, 44 degrees, and ski hills making their own snow. ❄️ Caberfae says they're 'building our base' and hoping to open the second weekend of December.<br>Are you ready for snow, or loving this December? ⛷️<br>#PureMichigan #SkiMichigan #UpNorth #NorthernMichigan #Z93<br>📷 MEDIA: (text draft; no art per LEAN PLAN)<br>📝 Source: UpNorthLive Nov 29. Ski hill name in caption is a news reference, not on art.<br><br>2A · CHRISTMAS LIGHTS DAY<br>It's Christmas Lights Day! 🎄✨ Mild weather, no snow on the roof, perfect week to get them up.<br>Where's the BEST light display Up North this year? Tell us the street or town so everybody can drive by! 🚗<br>#ChristmasLights #TraverseCity #UpNorth #HolidayLights #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-01/fb2a-christmas-lights-day.png<br>📝 Clean type card, real Z93 logo, no business names. Days of the Year Dec 1.<br><br>2B · A ROOMMATE FOR GRANDMA?<br>Grand Traverse County votes Wednesday on a Home Share pilot that matches seniors who have a spare room with people who need a place to live. 🏡 Rent, a little help around the house, and some company.<br>Would you do it? 🤔<br>#TraverseCity #GrandTraverseCounty #Housing #UpNorth #Z93<br>📷 MEDIA: (text draft; no art per LEAN PLAN)<br>📝 Source: The Ticker Dec 1.<br><br>3A · JINGLE BELLS, BATMAN SMELLS...<br>OK 90s kids, finish the lyric: 'Jingle bells, Batman smells, Robin...' 🦇🔔<br>What version did YOUR playground sing? 😂<br>#90sKid #Throwback #JingleBells #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-01/fb3a-jingle-bells-batman-smells.png<br>📝 Clean type card. Ties to today's 'dashing through the snow' bit. Never quote lyrics beyond the title line on the art.<br><br>3B · SANTA! I KNOW HIM!<br>December's here, so it's officially movie season. 🎬 What's the movie that STARTS Christmas at your house? Elf, Home Alone, Christmas Vacation... something else? 🍿<br>#Elf #HomeAlone #ChristmasMovies #Z93<br>📷 MEDIA: /workspace/z93/fb/2026-12-01/fb3b-santa-i-know-him.png<br>📝 Official theatrical one-sheets for Elf (New Line, 2003), Home Alone (20th Century Fox, 1990) and National Lampoon's Christmas Vacation (Warner Bros., 1989), shown whole. Draft only.",
+  "notes": "Drafts only. Art per STYLE.md, official Z93 logo, no unpaid businesses on art.",
+  "custom": false,
+  "items": [],
+  "article_url": "",
+  "article_title": "",
+  "jokes": [],
+  "owner": "truce",
+  "as_of": "2026-12-01T04:20-05:00"
+ },
+ "courtney": {
+  "songBattle": [
+   {
+    "id": "court-sb-01",
+    "battleTitle": "Lights On, Volume Up",
+    "a": {
+     "title": "Christmas Lights",
+     "artist": "Coldplay"
+    },
+    "b": {
+     "title": "Christmas Tree Farm",
+     "artist": "Taylor Swift"
+    },
+    "angle": "Christmas Lights Day, and Coldplay's song turns 16 today. Moody lights vs. Taylor's full-sparkle tree farm. Which one gets your house in the mood?"
+   },
+   {
+    "id": "court-sb-02",
+    "battleTitle": "Sponge Song Showdown",
+    "a": {
+     "title": "As It Was",
+     "artist": "Harry Styles"
+    },
+    "b": {
+     "title": "Watermelon Sugar",
+     "artist": "Harry Styles"
+    },
+    "angle": "Harry got told he looks like SpongeBob in Melbourne and loved it. Harry vs. Harry: which one's the better car singalong?"
+   }
+  ],
+  "hollywood": [
+   {
+    "id": "court-hw-01",
+    "headline": "Harry Styles gets told he looks like SpongeBob",
+    "summary": "At his Melbourne show, a fan held up a sign that read 'You look like SpongeBob,' and Harry Styles spotted it and reacted from the stage. TODAY's hosts played the moment Monday; one joked, 'Look, Patrick, Harry Styles looks just like us!'",
+    "as_of": "2026-11-30T12:05-05:00",
+    "article_url": "https://www.broadwayworld.com/bwwtv/article/Harry-Styles-Reacts-to-Fan-Sign-Saying-He-Looks-Like-SpongeBob-20261130",
+    "article_title": "Harry Styles Reacts to Fan Sign Saying He Looks Like SpongeBob (BroadwayWorld)",
+    "jokes": [
+     "Harry Styles looks like SpongeBob. I look like Squidward before coffee.",
+     "He'll wear it again. He's Harry Styles. Next week everybody at the mall has a red tie and shorts."
+    ]
+   },
+   {
+    "id": "court-hw-02",
+    "headline": "Timothée on Kimmel ahead of 'Dunesday'",
+    "summary": "Timothée Chalamet was on Jimmy Kimmel Live Monday ahead of Dune: Part Three, which opens Dec. 18, the same day as Avengers: Doomsday; fans are calling it 'Dunesday.' Chalamet has called it the eeriest of the three films.",
+    "as_of": "2026-11-27T12:00-05:00",
+    "article_url": "https://www.memorabletv.com/news/jimmy-kimmel-live-timothee-chalamet-snoop-dogg-lucy-woodward/",
+    "article_title": "Jimmy Kimmel Live: Timothée Chalamet, Snoop Dogg, Lucy Woodward (MemorableTV)",
+    "jokes": [
+     "Dune and Avengers on the same day. My couch has never been under more pressure.",
+     "Dunesday. Somebody in marketing got a raise for that one."
+    ],
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c13-kimmel-chalamet-sandworms.mp3",
+    "file": "c13-kimmel-chalamet-sandworms.mp3",
+    "clip_id": "2026-12-01-c13",
+    "duration": "0:30",
+    "duration_sec": 30.4,
+    "clipId": "2026-12-01-c13"
+   },
+   {
+    "id": "court-hw-03",
+    "headline": "Snoop's Christmas special airs Wednesday",
+    "summary": "Snoop Dogg was also on Kimmel Monday, promoting 'Christmas with Snoop,' which airs Wednesday on NBC after the Rockefeller Center tree lighting. It's built around a holiday party in his hotel suite with Jamie Foxx and Gwen Stefani. His Snoop biopic from Universal is set for Aug. 6, 2027.",
+    "as_of": "2026-11-27T12:00-05:00",
+    "article_url": "https://www.memorabletv.com/news/jimmy-kimmel-live-timothee-chalamet-snoop-dogg-lucy-woodward/",
+    "article_title": "Jimmy Kimmel Live: Timothée Chalamet, Snoop Dogg, Lucy Woodward (MemorableTV); biopic date: Deadline Nov 9",
+    "jokes": [
+     "Snoop throwing a Christmas party in a hotel suite is the least surprising news of the year.",
+     "Snoop and Martha Stewart should just host every holiday from now on."
+    ],
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c12-kimmel-snoop-christmas-grandkids.mp3",
+    "file": "c12-kimmel-snoop-christmas-grandkids.mp3",
+    "clip_id": "2026-12-01-c12",
+    "duration": "0:46",
+    "duration_sec": 46.0,
+    "clipId": "2026-12-01-c12"
+   },
+   {
+    "id": "court-hw-04",
+    "headline": "Rihanna tells the story of the shooting at her home",
+    "summary": "On Sunday in Barbados, in conversation with Prime Minister Mia Mottley, Rihanna spoke for the first time about the March shooting at her Los Angeles home. She said a bullet hole was right by her temple in the trailer, and that it was terrifying because she didn't know how to get to her kids, including her five-month-old daughter.",
+    "as_of": "2026-12-01T05:50-05:00",
+    "article_url": "https://www.bbc.com/news/videos/cmz6qneqwll9o",
+    "article_title": "Watch: Rihanna describes 'terrifying' Los Angeles home shooting (BBC)",
+    "jokes": [],
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c11-rihanna-tells-home-shooting-story.mp3",
+    "file": "c11-rihanna-tells-home-shooting-story.mp3",
+    "clip_id": "2026-12-01-c11",
+    "duration": "0:51",
+    "duration_sec": 51.1,
+    "clipId": "2026-12-01-c11"
+   },
+   {
+    "id": "court-hw-05",
+    "headline": "The Georgia Tech couple in the stands explain themselves",
+    "summary": "ESPN cameras caught a Georgia Tech couple mid-argument during a dull Wake Forest game, and analyst Jesse Palmer telestrated it like a Bachelor rose ceremony. Days later Braden and Talula came on TODAY: friends didn't even know they were dating, and they say it was a miscommunication.",
+    "as_of": "2026-12-01T05:50-05:00",
+    "article_url": "https://www.youtube.com/watch?v=JlLVSK4YWkY",
+    "article_title": "College Couple’s Feud Caught on Camera With Viral Play-by-Play (TODAY / NBC YouTube)",
+    "jokes": [
+     "If ESPN is telestrating your relationship, maybe just watch the game.",
+     "Two months and one week. If they can survive the memes, they can survive anything."
+    ],
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c14-today-georgia-tech-couple-feud.mp3",
+    "file": "c14-today-georgia-tech-couple-feud.mp3",
+    "clip_id": "2026-12-01-c14",
+    "duration": "1:11",
+    "duration_sec": 70.9,
+    "clipId": "2026-12-01-c14"
+   },
+   {
+    "id": "court-hw-06",
+    "headline": "Taylor Swift named Billboard's No. 1 Top Artist for a record fifth time",
+    "summary": "Billboard named Taylor Swift its year-end Top Artist of 2026, the fifth time she has topped that list (2009, 2015, 2023, 2024, and 2026). She is the only act to lead it five times, powered by The Life of a Showgirl and her catalog.",
+    "as_of": "2026-12-01T06:10-05:00",
+    "article_url": "https://www.billboard.com/lists/taylor-swift-top-artist-2026/",
+    "article_title": "Taylor Swift Is Billboard’s Top Artist of 2026 (Billboard, Keith Caulfield, Nov. 30)",
+    "jokes": [
+     "Fifth time at No. 1. At this point Billboard should just leave her name in ink.",
+     "The only artist to do it five times. Everyone else is fighting for second."
+    ],
+    "clipId": "2026-12-01-c15",
+    "clip_id": "2026-12-01-c15",
+    "file": "c15-billboard-taylor-swift-top-artist-fifth-time.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c15-billboard-taylor-swift-top-artist-fifth-time.mp3",
+    "duration": "0:59",
+    "duration_sec": 58.8
+   }
+  ],
+  "studioLine": [
+   {
+    "id": "court-sl-01",
+    "question": "Christmas Lights Day: are your lights up yet?",
+    "followup": "White or colored, and who on your street goes way overboard?"
+   },
+   {
+    "id": "court-sl-02",
+    "question": "Holiday party: would you take the cash bonus or the party?",
+    "followup": "What's the one food that gets you there anyway?"
+   },
+   {
+    "id": "court-sl-03",
+    "question": "What's the weirdest thing you've ever seen strapped to a car Up North?",
+    "followup": "Bonus points if it was bigger than the car. (Winnie the moose is still missing.)"
+   }
+  ],
+  "clips": [
+   {
+    "file": "/workspace/morning-rush/clips/2026-12-01/c10-today-harry-styles-spongebob.mp3",
+    "title": "TODAY: Harry Styles looks like SpongeBob",
+    "duration": "0:22",
+    "pointer": "2026-12-01-c10",
+    "secs": 22,
+    "duration_sec": 22.0
+   }
+  ]
+ },
+ "callie": {
+  "songInHead": [
+   {
+    "id": "callie-sh-01",
+    "title": "I'm Yours",
+    "artist": "Jason Mraz",
+    "hook": "Well, you done done me and you bet I felt it... sticks in your head all day.",
+    "article_url": "https://en.wikipedia.org/wiki/I%27m_Yours_(Jason_Mraz_song)"
+   }
+  ],
+  "teaParty": [
+   {
+    "id": "callie-tp-01",
+    "headline": "Harry Styles gets told he looks like SpongeBob",
+    "summary": "At his Melbourne show, a fan held up a sign that read 'You look like SpongeBob,' and Harry Styles spotted it and reacted from the stage. TODAY's hosts played the moment Monday; one joked, 'Look, Patrick, Harry Styles looks just like us!'",
+    "article_url": "https://www.broadwayworld.com/bwwtv/article/Harry-Styles-Reacts-to-Fan-Sign-Saying-He-Looks-Like-SpongeBob-20261130",
+    "article_title": "Harry Styles Reacts to Fan Sign Saying He Looks Like SpongeBob (BroadwayWorld)",
+    "jokes": [
+     "Harry Styles looks like SpongeBob. I look like Squidward before coffee.",
+     "He'll wear it again. He's Harry Styles. Next week everybody at the mall has a red tie and shorts."
+    ]
+   },
+   {
+    "id": "callie-tp-02",
+    "headline": "Timothée on Kimmel ahead of 'Dunesday'",
+    "summary": "Timothée Chalamet was on Jimmy Kimmel Live Monday ahead of Dune: Part Three, which opens Dec. 18, the same day as Avengers: Doomsday; fans are calling it 'Dunesday.' Chalamet has called it the eeriest of the three films.",
+    "article_url": "https://www.memorabletv.com/news/jimmy-kimmel-live-timothee-chalamet-snoop-dogg-lucy-woodward/",
+    "article_title": "Jimmy Kimmel Live: Timothée Chalamet, Snoop Dogg, Lucy Woodward (MemorableTV)",
+    "jokes": [
+     "Dune and Avengers on the same day. My couch has never been under more pressure.",
+     "Dunesday. Somebody in marketing got a raise for that one."
+    ],
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c13-kimmel-chalamet-sandworms.mp3",
+    "file": "c13-kimmel-chalamet-sandworms.mp3",
+    "clip_id": "2026-12-01-c13",
+    "duration": "0:30",
+    "duration_sec": 30.4,
+    "clipId": "2026-12-01-c13"
+   },
+   {
+    "id": "callie-tp-03",
+    "headline": "Snoop's Christmas special airs Wednesday",
+    "summary": "Snoop Dogg was also on Kimmel Monday, promoting 'Christmas with Snoop,' which airs Wednesday on NBC after the Rockefeller Center tree lighting. It's built around a holiday party in his hotel suite with Jamie Foxx and Gwen Stefani. His Snoop biopic from Universal is set for Aug. 6, 2027.",
+    "article_url": "https://www.memorabletv.com/news/jimmy-kimmel-live-timothee-chalamet-snoop-dogg-lucy-woodward/",
+    "article_title": "Jimmy Kimmel Live: Timothée Chalamet, Snoop Dogg, Lucy Woodward (MemorableTV); biopic date: Deadline Nov 9",
+    "jokes": [
+     "Snoop throwing a Christmas party in a hotel suite is the least surprising news of the year.",
+     "Snoop and Martha Stewart should just host every holiday from now on."
+    ],
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c12-kimmel-snoop-christmas-grandkids.mp3",
+    "file": "c12-kimmel-snoop-christmas-grandkids.mp3",
+    "clip_id": "2026-12-01-c12",
+    "duration": "0:46",
+    "duration_sec": 46.0,
+    "clipId": "2026-12-01-c12"
+   },
+   {
+    "id": "callie-tp-04",
+    "headline": "Rihanna tells the story of the shooting at her home",
+    "summary": "On Sunday in Barbados, in conversation with Prime Minister Mia Mottley, Rihanna spoke for the first time about the March shooting at her Los Angeles home. She said a bullet hole was right by her temple in the trailer, and that it was terrifying because she didn't know how to get to her kids, including her five-month-old daughter.",
+    "article_url": "https://www.bbc.com/news/videos/cmz6qneqwll9o",
+    "article_title": "Watch: Rihanna describes 'terrifying' Los Angeles home shooting (BBC)",
+    "jokes": [],
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c11-rihanna-tells-home-shooting-story.mp3",
+    "file": "c11-rihanna-tells-home-shooting-story.mp3",
+    "clip_id": "2026-12-01-c11",
+    "duration": "0:51",
+    "duration_sec": 51.1,
+    "clipId": "2026-12-01-c11"
+   },
+   {
+    "id": "callie-tp-05",
+    "headline": "The Georgia Tech couple in the stands explain themselves",
+    "summary": "ESPN cameras caught a Georgia Tech couple mid-argument during a dull Wake Forest game, and analyst Jesse Palmer telestrated it like a Bachelor rose ceremony. Days later Braden and Talula came on TODAY: friends didn't even know they were dating, and they say it was a miscommunication.",
+    "article_url": "https://www.youtube.com/watch?v=JlLVSK4YWkY",
+    "article_title": "College Couple’s Feud Caught on Camera With Viral Play-by-Play (TODAY / NBC YouTube)",
+    "jokes": [
+     "If ESPN is telestrating your relationship, maybe just watch the game.",
+     "Two months and one week. If they can survive the memes, they can survive anything."
+    ],
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c14-today-georgia-tech-couple-feud.mp3",
+    "file": "c14-today-georgia-tech-couple-feud.mp3",
+    "clip_id": "2026-12-01-c14",
+    "duration": "1:11",
+    "duration_sec": 70.9,
+    "clipId": "2026-12-01-c14"
+   },
+   {
+    "id": "callie-tp-06",
+    "headline": "Taylor Swift named Billboard's No. 1 Top Artist for a record fifth time",
+    "summary": "Billboard named Taylor Swift its year-end Top Artist of 2026, the fifth time she has topped that list (2009, 2015, 2023, 2024, and 2026). She is the only act to lead it five times, powered by The Life of a Showgirl and her catalog.",
+    "article_url": "https://www.billboard.com/lists/taylor-swift-top-artist-2026/",
+    "article_title": "Taylor Swift Is Billboard’s Top Artist of 2026 (Billboard, Keith Caulfield, Nov. 30)",
+    "jokes": [
+     "Fifth time at No. 1. At this point Billboard should just leave her name in ink.",
+     "The only artist to do it five times. Everyone else is fighting for second."
+    ],
+    "clipId": "2026-12-01-c15",
+    "clip_id": "2026-12-01-c15",
+    "file": "c15-billboard-taylor-swift-top-artist-fifth-time.mp3",
+    "audio": "/workspace/morning-rush/clips/2026-12-01/c15-billboard-taylor-swift-top-artist-fifth-time.mp3",
+    "duration": "0:59",
+    "duration_sec": 58.8
+   }
+  ],
+  "trendingAudio": [
+   {
+    "id": "callie-ta-01",
+    "title": "TODAY: Harry Styles looks like SpongeBob",
+    "pointer": "2026-12-01-c10"
+   }
+  ],
+  "events": [
+   {
+    "id": "callie-ev-01",
+    "title": "BAR NAPKIN PITCH: GIVING TUESDAY EDITION",
+    "detail": "Today: TC startup community, live two-minute pitches plus a Startup Expo (The Ticker calendar).",
+    "article_url": "https://www.traverseticker.com/"
+   },
+   {
+    "id": "callie-ev-02",
+    "title": "TC PHIL CIVIC STRING ORCHESTRAS: 'RING IN THE SEASON'",
+    "detail": "Today: multi-age string orchestras led by Lynne Tobin and Michael McLean (The Ticker calendar).",
+    "article_url": "https://www.traverseticker.com/"
+   },
+   {
+    "id": "callie-ev-03",
+    "title": "GIVING TUESDAY FOR TART TRAILS",
+    "detail": "Today: $1 from every pint at Nocturnal Bloom Brewing goes to TART Trails (The Ticker calendar).",
+    "article_url": "https://www.traverseticker.com/"
+   }
+  ],
+  "fbDrafts": [
+   {
+    "id": "callie-fb-01",
+    "pointer": "fb",
+    "title": "1A Have you seen Winnie?"
+   }
+  ],
+  "liners": [],
+  "lifestyle": [
+   {
+    "id": "callie-ls-01",
+    "pointer": "2026-12-01-life-01"
+   }
+  ],
+  "localBuzz": [
+   {
+    "id": "callie-lb-01",
+    "pointer": "2026-12-01-buzz-01"
+   }
+  ],
+  "officeSchool": [
+   {
+    "id": "callie-os-01",
+    "pointer": "2026-12-01-os-01"
+   }
+  ]
+ },
+ "_normalized": {
+  "version": 1,
+  "stale_hours": 12
+ }
+}

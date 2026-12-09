@@ -1,0 +1,17 @@
+
+/* v59p-weekcal: tiny inline flags next to times; featured Saturday dance party; compact Jonas row */
+.flagbtn.flagmini{min-height:22px;min-width:22px;height:22px;padding:0 2px;font-size:.78em;border-width:1px;border-radius:6px;line-height:1.15;flex:0 0 auto}
+.wcitw .flagbtn.flagmini,#weekCalDays .flagbtn.flagmini{min-height:22px;min-width:22px;padding:0 2px;font-size:.78em}
+.flagbtn.flagmini.on{border-color:#ff7a59;background:#3a1510;color:#ffc4b4;box-shadow:0 0 0 1px #ff7a59}
+.wcitw{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;max-width:100%}
+.wcit .wcmeta,.wcjtimes{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wcslot{display:inline-flex;align-items:center;gap:1px;margin-right:6px}
+.wcit .wcmeta .tm,.wcit .wcslot .tm,.wcjtimes .tm{display:inline;font-size:.92em}
+.wcit.wcfeat{border-left-width:6px;border-left-color:#f5c542;background:color-mix(in srgb,#f5c542 22%,var(--panel2));box-shadow:0 0 0 1px color-mix(in srgb,#f5c542 60%,transparent)}
+.wcit.wcfeat .wct{font-size:1.06em;font-weight:900}
+#weekCalDays.wcstubs .wcit.wcfeat{min-height:64px}
+#weekCalDays.wcwide .wcit.wcfeat{background:color-mix(in srgb,#f5c542 24%,var(--panel2));border-color:color-mix(in srgb,#f5c542 70%,transparent);border-left-color:#f5c542}
+.wcjrow .wcjtimes{margin-top:2px}
+.wcjmore{background:none;border:0;color:var(--accent);font-weight:800;font-size:.78em;padding:0 2px;min-height:auto;align-self:flex-start;cursor:pointer}
+.wcjextra{font-size:.78em;color:var(--dim);padding:0 6px 4px}
+.wcjsub{margin:1px 0}
