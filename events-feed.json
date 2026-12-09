@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-09T09:03:12-05:00",
+ "updated": "2026-12-09T13:02:03-05:00",
  "today": "2026-12-09",
  "horizonDays": 60,
  "horizonEnd": "2027-02-06",
@@ -14,9 +14,9 @@
   "Community"
  ],
  "counts": {
-  "items": 209,
+  "items": 208,
   "bySource": {
-   "northern-express": 179,
+   "northern-express": 178,
    "z93-giveaways": 5,
    "glca": 6,
    "venue-ical": 1,
@@ -29,13 +29,13 @@
    "fillmore": 7
   },
   "byType": {
-   "Community": 101,
+   "Community": 100,
    "Giveaway": 4,
    "Concert": 104
   },
   "news": 20,
   "flagged": 73,
-  "newSinceYesterday": 30
+  "newSinceYesterday": 25
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 74,
    "file": "concerts.json",
-   "updated": "2026-12-09T09:03:06-05:00"
+   "updated": "2026-12-09T13:01:59-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -83,7 +83,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 679,
+    "count": 678,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-09/2027-02-06/"
    },
    "news": {
@@ -92,11 +92,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 2,
+    "fetchedThisRun": 0,
     "cached": 190,
     "max": 40
    },
-   "calendarSeries": 141
+   "calendarSeries": 140
   }
  },
  "items": [
@@ -240,8 +240,8 @@
    "how": "Listeners nominate someone at Z93 Hits dot com",
    "where": "On air · Cross Talk",
    "who": "AJ + Courtney",
-   "why": "Today's prize: Mt. Holiday, One Season Ski Pass. All winners also get a Two on the Town 2027 discount card.",
-   "desc": "Mt. Holiday, One Season Ski Pass — All winners also get a Two on the Town 2027 discount card. — From Courtney Rehmer, Nov 16, and AJ's full sheet. AJ and Courtney use the Cross Talk segment at 9:30 to announce it and maybe call the daily winner. Runs weekdays Monday Nov 30 through Tuesday Dec 8. Daily prizes: Mon 11/30 J&S Hamburg (S. Airport and Kingsley), $150 gift card (winner picked — do not show a name or phone); Tue 12/1 Holiday Campground, Free Weekend of Camping; Wed 12/2 Wagner Farms, $200 gift card; Thu 12/3 Mikowski's Meat Market & Deli, $150 gift card; Fri 12/4 Crystal Mountain Resort, $100 gift card; Mon 12/7 Magnum Hospitality, $100 gift card; Tue 12/8 Shanty Creek Resort, One Night Stay. All winners also get a Two on the Town 2027 discount card.",
+   "why": "Today's Secret Santa: Gordy Dahlman for Darlene Dahlman — Mt. Holiday, One Season Ski Pass. All winners also get a Two on the Town 2027 discount card.",
+   "desc": "Today's Secret Santa: Gordy Dahlman for Darlene Dahlman — Mt. Holiday, One Season Ski Pass — All winners also get a Two on the Town 2027 discount card. — From Courtney Rehmer, Nov 16, and AJ's full sheet. AJ and Courtney use the Cross Talk segment at 9:30 to announce it and maybe call the daily winner. Runs weekdays Monday Nov 30 through Tuesday Dec 8. Daily prizes: Mon 11/30 J&S Hamburg (S. Airport and Kingsley), $150 gift card (winner picked — do not show a name or phone); Tue 12/1 Holiday Campground, Free Weekend of Camping; Wed 12/2 Wagner Farms, $200 gift card; Thu 12/3 Mikowski's Meat Market & Deli, $150 gift card; Fri 12/4 Crystal Mountain Resort, $100 gift card; Mon 12/7 Magnum Hospitality, $100 gift card; Tue 12/8 Shanty Creek Resort, One Night Stay. All winners also get a Two on the Town 2027 discount card.",
    "url": "https://trucetime-alt.github.io/z93-hot-sheet/giveaways.json",
    "sources": [
     "z93-giveaways"
@@ -1817,7 +1817,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-08T12:58:55-05:00",
-   "newSinceYesterday": true
+   "newSinceYesterday": false
   },
   {
    "id": "cw-jim-hawley-2026-12-11-mari-vineyards",
@@ -2757,7 +2757,7 @@
     "all"
    ],
    "firstSeen": "2026-12-08T12:58:55-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-08T12:58:55-05:00",
    "onSaleSoon": false
   },
@@ -3035,7 +3035,7 @@
    "onSaleSoon": false
   },
   {
-   "id": "nx-author-signings",
+   "id": "nx-in-store-book-signing-with-robert-downes",
    "type": "Community",
    "tag": "stage",
    "group": "community",
@@ -3045,20 +3045,20 @@
    "where": "Horizon Books, TC",
    "who": "Listed by Northern Express",
    "why": "Stage and books: something to do up north.",
-   "desc": "1-3pm: Local author Robert Downes will promote & discuss his newest book, \"Biking Europe.\" 3-5pm: Celebrate the 25th anniversary of \"Beauty is Therapy.\" Co-author Kristen Hains will sign her book.",
+   "desc": "This local author will promote & discuss his newest book, \"Biking Europe.\" His past works will also be available to purchase & be signed.",
    "category": "Other",
    "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/12/author-signings-11/",
-   "moreUrl": "https://horizonbooks.com/events/calendar",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/in-store-book-signing-with-robert-downes/",
+   "moreUrl": "https://horizonbooks.com/event/2026-12-12/robert-downes-store-book-signing",
    "sources": [
     "northern-express"
    ],
    "shifts": [
     "all"
    ],
-   "firstSeen": "2026-12-09T04:36:22-05:00",
-   "newSinceYesterday": true,
-   "announcedAt": "2026-12-09T04:36:22-05:00",
+   "firstSeen": "2026-12-01T13:01:45-05:00",
+   "newSinceYesterday": false,
+   "announcedAt": "2026-12-01T13:01:45-05:00",
    "onSaleSoon": false
   },
   {
@@ -3086,33 +3086,6 @@
    "firstSeen": "2026-12-02T04:05:25-05:00",
    "newSinceYesterday": false,
    "announcedAt": "2026-12-02T04:05:25-05:00",
-   "onSaleSoon": false
-  },
-  {
-   "id": "nx-in-store-book-signing-with-robert-downes",
-   "type": "Community",
-   "tag": "stage",
-   "group": "community",
-   "title": "In-Store Book Signing with Robert Downes",
-   "date": "2026-12-12",
-   "time": "13:00",
-   "where": "Horizon Books, TC",
-   "who": "Listed by Northern Express",
-   "why": "Stage and books: something to do up north.",
-   "desc": "This local author will promote & discuss his newest book, \"Biking Europe.\" His past works will also be available to purchase & be signed.",
-   "category": "Other",
-   "price": "",
-   "url": "https://www.northernexpress.com/calendar/2026/12/12/in-store-book-signing-with-robert-downes/",
-   "moreUrl": "https://horizonbooks.com/event/2026-12-12/robert-downes-store-book-signing",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "firstSeen": "2026-12-01T13:01:45-05:00",
-   "newSinceYesterday": false,
-   "announcedAt": "2026-12-01T13:01:45-05:00",
    "onSaleSoon": false
   },
   {
@@ -4595,7 +4568,7 @@
     "all"
    ],
    "firstSeen": "2026-12-08T12:58:55-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-08T12:58:55-05:00",
    "onSaleSoon": false
   },
@@ -4622,7 +4595,7 @@
     "all"
    ],
    "firstSeen": "2026-12-08T12:58:55-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-08T12:58:55-05:00",
    "onSaleSoon": false
   },
@@ -6598,15 +6571,6 @@
    "url": "https://lansingcenter.com/event/michigan-educational-theatre-association-state-thespian-festival-2/"
   },
   {
-   "id": "cw-friday-night-live-w-liz-landry-2026-12-11-shady-lane-cel",
-   "title": "Friday Night Live w/Liz Landry",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-6/"
-  },
-  {
    "id": "cw-chris-smith-2026-12-11-french-valley",
    "title": "Chris Smith",
    "date": "2026-12-11",
@@ -6614,6 +6578,15 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/chris-smith-314/"
+  },
+  {
+   "id": "cw-friday-night-live-w-liz-landry-2026-12-11-shady-lane-cel",
+   "title": "Friday Night Live w/Liz Landry",
+   "date": "2026-12-11",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-6/"
   },
   {
    "id": "cw-jim-hawley-2026-12-11-mari-vineyards",
@@ -7121,5 +7094,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 5.9
+ "tookSec": 3.6
 }

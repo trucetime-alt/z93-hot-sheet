@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 3,
+  "newSinceYesterday": 2,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-09T09:03:06-05:00",
+ "updated": "2026-12-09T13:01:59-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 516,
+ "artistsWatched": 518,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -91,8 +91,12 @@
    }
   },
   "googleNews": {
-   "status": "ok",
-   "count": 232
+   "status": "partial",
+   "count": 138,
+   "errors": [
+    "HTTPError",
+    "HTTPError"
+   ]
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +105,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 225
+   "count": 132
   }
  },
  "shows": [
@@ -164,6 +168,35 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-jewel-an-evening-with-jewel-2027-05-27-the-fillmore-d",
+   "artist": "Jewel",
+   "title": "Jewel - An Evening with Jewel",
+   "matched": [
+    "Jewel"
+   ],
+   "inRotation": true,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-05-27",
+   "time": "19:00",
+   "daysOut": 169,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv1FOZ_b1faxZdCA8/jewel-an-evening-with-jewel",
+   "source": "venue-jsonld",
+   "priority": 77.2,
+   "why": "in rotation: Jewel",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-07T13:00:23-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-tori-kelly-god-must-really-love-me-wor-2027-04-23-the-fillmore-d",
    "artist": "Tori Kelly",
    "title": "TORI KELLY - GOD MUST REALLY LOVE ME WORLD TOUR",
@@ -193,65 +226,9 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-jewel-an-evening-with-jewel-2027-05-27-the-fillmore-d",
-   "artist": "Jewel",
-   "title": "Jewel - An Evening with Jewel",
-   "matched": [
-    "Jewel"
-   ],
-   "inRotation": true,
-   "venue": "The Fillmore Detroit",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2027-05-27",
-   "time": "19:00",
-   "daysOut": 169,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.livenation.com/event/vv1FOZ_b1faxZdCA8/jewel-an-evening-with-jewel",
-   "source": "venue-jsonld",
-   "priority": 65.2,
-   "why": "in rotation: Jewel",
-   "sources": [
-    "venue-page"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-12-07T13:00:23-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-friday-night-live-w-liz-landry-2026-12-11-shady-lane-cel",
-   "artist": "Friday Night Live w/Liz Landry",
-   "title": "Friday Night Live w/Liz Landry",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Shady Lane Cellars",
-   "city": "Suttons Bay",
-   "region": "Northern Michigan",
-   "date": "2026-12-11",
-   "time": "16:00",
-   "daysOut": 2,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-6/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-08T12:58:46-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-starset-t-h-e-r-e-v-e-l-a-t-1-0-n-s-2027-04-24-the-fillmore-d",
-   "artist": "STARSET - t h e [r e v e l a t 1 0 n s] t 0 u r",
-   "title": "STARSET - t h e [r e v e l a t 1 0 n s] t 0 u r",
+   "id": "cw-wrif-presents-starset-t-h-e-r-e-v-e-2027-04-24-the-fillmore-d",
+   "artist": "WRIF PRESENTS: STARSET - t h e [r e v e l a t 1 0 n s] t 0 u r",
+   "title": "WRIF PRESENTS: STARSET - t h e [r e v e l a t 1 0 n s] t 0 u r",
    "matched": [],
    "inRotation": false,
    "venue": "The Fillmore Detroit",
@@ -263,7 +240,7 @@
    "window": "plan",
    "onSale": "",
    "presale": [],
-   "url": "https://www.livenation.com/event/vv1AFZkp7Gkdc_lA4/starset-t-h-e-r-e-v-e-l-a-t-1-0-n-s-t-0-u-r",
+   "url": "https://www.livenation.com/event/vv1AFZkp7Gkdc_lA4/wrif-presents-starset-t-h-e-r-e-v-e-l-a-t-1-0-n-s-t-0-u-r",
    "source": "venue-jsonld",
    "priority": 20.0,
    "why": "local concert room",
@@ -271,7 +248,7 @@
     "venue-page"
    ],
    "kind": "ticketed",
-   "firstSeen": "2026-12-08T12:58:46-05:00",
+   "firstSeen": "2026-12-09T13:01:59-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -1687,6 +1664,33 @@
    ],
    "kind": "community",
    "firstSeen": "2026-12-06T05:01:06-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-friday-night-live-w-liz-landry-2026-12-11-shady-lane-cel",
+   "artist": "Friday Night Live w/Liz Landry",
+   "title": "Friday Night Live w/Liz Landry",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Shady Lane Cellars",
+   "city": "Suttons Bay",
+   "region": "Northern Michigan",
+   "date": "2026-12-11",
+   "time": "16:00",
+   "daysOut": 2,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-6/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-08T12:58:46-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -3287,19 +3291,6 @@
  ],
  "announcements": [
   {
-   "title": "Eminem Celebrates ‘Relapse’ With a Rare Hometown Concert in Detroit in 2009 - That Eric Alper",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOb0FnSm5rZl9ra1lMZjlzWlZrLUFhUjhWUkdjb3NkRnlhVEg5QWZmTDlncEpxelRVZ29YVlZ4UWJWdU5GcmpjekVKSy1kOWlvNlh6cndiODh0OU5LT2FJajBTeW9rMG11SXJ1QzBZV0dnSGRXWmR5Z1dYVk9kNVVWemU0OEgzRVltXzhvcV9zLXNUYzhsYmsteGMxX21GNF9BdDZZaGlNM3UtNGZ4eXprS2JrY09OUQ?oc=5",
-   "at": "2026-12-04T20:06:54+00:00",
-   "src": "That Eric Alper",
-   "artists": [
-    "Eminem"
-   ],
-   "priority": 60,
-   "ageDays": 4.7,
-   "pub": "2026-12-04",
-   "old": true
-  },
-  {
    "title": "Ella Langley adds Detroit and 33 other new arena dates to \"The Dandelion Tour\" - CBS News",
    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNXRLR183M29wLUJ1aDdibU1HSTZFM2liRGFOOEFNdXJnZ2dnb3VJS2JjcTRDcC1XbFkyRlVpVVJWaHNqWVQtZUFSVjZGckswM0hWNUp4THZyWDNoZVlGVTZZNmhrMDZKSzJleEZfLUxzWVM4NXpJVmo1b1dTN0tCX2NMa2xMcnBlU3ZR?oc=5",
    "at": "2026-12-04T18:48:00+00:00",
@@ -3308,11 +3299,11 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 4.8,
+   "ageDays": 5.0,
    "pub": "2026-12-04",
    "old": true,
    "alsoCovered": 5
   }
  ],
- "tookSec": 42.0
+ "tookSec": 44.4
 }
