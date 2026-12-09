@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-09T05:31:32-05:00",
+ "updated": "2026-12-09T07:43:48-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 516,
  "sources": {
@@ -91,11 +91,8 @@
    }
   },
   "googleNews": {
-   "status": "partial",
-   "count": 163,
-   "errors": [
-    "HTTPError"
-   ]
+   "status": "ok",
+   "count": 232
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -104,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 156
+   "count": 225
   }
  },
  "shows": [
@@ -3298,7 +3295,7 @@
     "Eminem"
    ],
    "priority": 60,
-   "ageDays": 4.6,
+   "ageDays": 4.7,
    "pub": "2026-12-04",
    "old": true
   },
@@ -3317,5 +3314,5 @@
    "alsoCovered": 5
   }
  ],
- "tookSec": 36.1
+ "tookSec": 41.9
 }
