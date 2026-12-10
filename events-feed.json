@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-10T06:34:24-05:00",
+ "updated": "2026-12-10T09:03:32-05:00",
  "today": "2026-12-10",
  "horizonDays": 60,
  "horizonEnd": "2027-02-07",
@@ -35,7 +35,7 @@
   },
   "news": 20,
   "flagged": 74,
-  "newSinceYesterday": 9
+  "newSinceYesterday": 7
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 76,
    "file": "concerts.json",
-   "updated": "2026-12-10T06:34:20-05:00"
+   "updated": "2026-12-10T09:03:30-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -4564,7 +4564,7 @@
     "no-description"
    ],
    "firstSeen": "2026-12-09T09:03:12-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-09T09:03:12-05:00",
    "onSaleSoon": false
   },
@@ -5109,7 +5109,7 @@
     "all"
    ],
    "firstSeen": "2026-12-09T09:03:12-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-09T09:03:12-05:00",
    "onSaleSoon": false
   },
@@ -6906,5 +6906,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 3.7
+ "tookSec": 2.1
 }
