@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 7,
+  "newSinceYesterday": 8,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-10T04:33:14-05:00",
+ "updated": "2026-12-10T04:56:54-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 520,
+ "artistsWatched": 522,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -82,8 +82,8 @@
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
-    "status": "no-events-in-static-page",
-    "count": 0
+    "status": "ok",
+    "count": 7
    },
    "Ford Field": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 221
+   "count": 231
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,10 +101,39 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 214
+   "count": 224
   }
  },
  "shows": [
+  {
+   "id": "cw-trans-siberian-orchestra-2026-12-23-little-caesars",
+   "artist": "Trans-Siberian Orchestra",
+   "title": "Trans-Siberian Orchestra",
+   "matched": [
+    "Trans-Siberian Orchestra"
+   ],
+   "inRotation": true,
+   "venue": "Little Caesars Arena",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2026-12-23",
+   "time": "15:00",
+   "daysOut": 13,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.313presents.com/events/detail/trans-siberian-orchestra",
+   "source": "venue-jsonld",
+   "priority": 97.0,
+   "why": "in rotation: Trans-Siberian Orchestra",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-10T04:56:54-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
   {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
    "artist": "Stella Lefty",
@@ -3343,5 +3372,5 @@
    "alsoCovered": 5
   }
  ],
- "tookSec": 45.0
+ "tookSec": 45.6
 }
