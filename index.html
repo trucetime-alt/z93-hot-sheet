@@ -56,6 +56,7 @@
   <div id="week" aria-label="Rest of the week" hidden></div>
   <div id="weekSrc" hidden></div>
   <div id="radarWrap" hidden>
+  <a id="awRadarBtn" class="awRadar" href="https://www.accuweather.com/en/us/traverse-city/49684/weather-radar/333683" target="_blank" rel="noopener noreferrer"><span class="ai" aria-hidden="true">📡</span><span class="at">AccuWeather Radar</span><span class="ax" aria-hidden="true">↗</span></a>
   <button id="radarBar" type="button" aria-expanded="false" aria-controls="radarFold"><span class="ri" aria-hidden="true">📡</span><span class="rt">Radar</span><span id="radarBarLbl" class="rs">tap to open</span><span class="arr" aria-hidden="true">▾</span></button>
   <div id="radarFold"><div class="rfIn">
   <button id="radarThumb" type="button" aria-label="Open live radar full screen"><div class="rmap"><div class="rin"><img class="rbase" alt=""><img id="radarImg" alt="Live radar, northern Lake Michigan"><img class="rref" alt=""></div><img class="rfb" id="radarFb" alt="NWS Gaylord radar loop (fallback)"></div><span class="lbl" id="radarLbl">RADAR</span><span class="exp">⤢</span><span class="off">Radar offline</span></button>
@@ -184,7 +185,7 @@
 <div id="radarModal" role="dialog" aria-label="Live radar">
   <div class="rmap" id="radarBigMap"><div class="rin" id="radarBigIn"><img class="rbase" alt=""><span id="radarFrames"></span><img class="rref" alt=""></div><img class="rfb" id="radarBigFb" alt="NWS Gaylord radar loop (fallback)"></div>
   <div class="cap" id="radarCap">Live radar</div>
-  <div class="rowb"><button id="radarLoop">▶ Loop last hour</button><button id="radarClose" hidden>Close</button></div>
+  <div class="rowb"><a id="awRadarBig" class="awRadar" href="https://www.accuweather.com/en/us/traverse-city/49684/weather-radar/333683" target="_blank" rel="noopener noreferrer"><span class="ai" aria-hidden="true">📡</span><span class="at">AccuWeather Radar</span> <span class="ax" aria-hidden="true">↗</span></a><button id="radarLoop">▶ Loop last hour</button><button id="radarClose" hidden>Close</button></div>
 </div>
 <button id="flyBtn" type="button" aria-label="Fly away the top" aria-pressed="false">⤒</button>
 <div id="drop">Drop a hot-sheet JSON here</div>
