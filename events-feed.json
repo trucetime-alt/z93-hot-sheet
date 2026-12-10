@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-10T05:11:46-05:00",
+ "updated": "2026-12-10T06:34:24-05:00",
  "today": "2026-12-10",
  "horizonDays": 60,
  "horizonEnd": "2027-02-07",
@@ -14,13 +14,13 @@
   "Community"
  ],
  "counts": {
-  "items": 202,
+  "items": 201,
   "bySource": {
    "northern-express": 171,
    "z93-giveaways": 3,
    "glca": 6,
    "venue-ical": 1,
-   "venue-page": 2,
+   "venue-page": 1,
    "interlochen": 3,
    "odawa": 3,
    "little-river": 2,
@@ -31,11 +31,11 @@
   "byType": {
    "Community": 94,
    "Giveaway": 3,
-   "Concert": 105
+   "Concert": 104
   },
   "news": 20,
-  "flagged": 75,
-  "newSinceYesterday": 10
+  "flagged": 74,
+  "newSinceYesterday": 9
  },
  "sources": {
   "ticketmaster": {
@@ -44,9 +44,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 77,
+   "count": 76,
    "file": "concerts.json",
-   "updated": "2026-12-10T05:11:43-05:00"
+   "updated": "2026-12-10T06:34:20-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -5261,37 +5261,6 @@
    "newSinceYesterday": false
   },
   {
-   "id": "cw-trans-siberian-orchestra-2026-12-23-little-caesars",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Trans-Siberian Orchestra",
-   "date": "2026-12-23",
-   "time": "15:00",
-   "where": "Little Caesars Arena, Detroit",
-   "who": "Trans-Siberian Orchestra",
-   "why": "In rotation: trans-siberian orchestra.",
-   "desc": "",
-   "url": "https://www.313presents.com/events/detail/trans-siberian-orchestra",
-   "ticketUrl": "",
-   "sources": [
-    "venue-page"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Detroit",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": true,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-10T04:56:56-05:00",
-   "newSinceYesterday": true
-  },
-  {
    "id": "cw-pop-superstars-live-2026-12-27-the-fillmore-d",
    "type": "Concert",
    "group": "concerts",
@@ -6783,15 +6752,6 @@
    "url": "https://www.thealluvion.org/tickets/alluvion-presents-breathe-owl-breathe"
   },
   {
-   "id": "cw-trans-siberian-orchestra-2026-12-23-little-caesars",
-   "title": "Trans-Siberian Orchestra",
-   "date": "2026-12-23",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.313presents.com/events/detail/trans-siberian-orchestra"
-  },
-  {
    "id": "cw-pop-superstars-live-2026-12-27-the-fillmore-d",
    "title": "Pop-Superstars Live!",
    "date": "2026-12-27",
@@ -6946,5 +6906,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 2.2
+ "tookSec": 3.7
 }
