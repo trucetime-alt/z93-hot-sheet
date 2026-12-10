@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-10T09:19:05-05:00",
+ "updated": "2026-12-10T13:03:06-05:00",
  "today": "2026-12-10",
  "horizonDays": 60,
  "horizonEnd": "2027-02-07",
@@ -14,9 +14,9 @@
   "Community"
  ],
  "counts": {
-  "items": 201,
+  "items": 202,
   "bySource": {
-   "northern-express": 171,
+   "northern-express": 172,
    "z93-giveaways": 3,
    "glca": 6,
    "venue-ical": 1,
@@ -29,13 +29,13 @@
    "fillmore": 7
   },
   "byType": {
-   "Community": 94,
+   "Community": 95,
    "Giveaway": 3,
    "Concert": 104
   },
   "news": 20,
   "flagged": 74,
-  "newSinceYesterday": 7
+  "newSinceYesterday": 8
  },
  "sources": {
   "ticketmaster": {
@@ -46,7 +46,7 @@
    "status": "ok",
    "count": 76,
    "file": "concerts.json",
-   "updated": "2026-12-10T09:19:02-05:00"
+   "updated": "2026-12-10T13:03:00-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -83,7 +83,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 655,
+    "count": 657,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-10/2027-02-07/"
    },
    "news": {
@@ -92,11 +92,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 190,
+    "fetchedThisRun": 1,
+    "cached": 191,
     "max": 40
    },
-   "calendarSeries": 133
+   "calendarSeries": 134
   }
  },
  "items": [
@@ -5381,6 +5381,38 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-through-the-woods",
+   "type": "Community",
+   "tag": "stage",
+   "group": "community",
+   "title": "Through the Woods",
+   "date": "2027-01-08",
+   "time": "19:30",
+   "where": "Old Town Playhouse, TC",
+   "who": "Listed by Northern Express",
+   "why": "Stage and books: something to do up north.",
+   "desc": "Full Tilt Comedy shows their theatrical side with a two-man, one act play about friendship, growing up, & getting a little lost along the way. They will open the night with some improv.",
+   "category": "Entertainment",
+   "price": "$16 GA",
+   "url": "https://www.northernexpress.com/calendar/2027/01/08/through-the-woods/",
+   "moreUrl": "https://www.oldtownplayhouse.com/performances/special-events/through-the-woods.html",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 2,
+    "through": "2027-01-09"
+   },
+   "endDate": "2027-01-09",
+   "firstSeen": "2026-12-10T13:03:06-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-10T13:03:06-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
    "type": "Concert",
    "group": "concerts",
@@ -6062,7 +6094,7 @@
    "url": "https://www.northernexpress.com/news/feature/meet-the-new-director-at-child-family-services/",
    "pub": "2026-12-05",
    "section": "feature",
-   "summary": "<p>After more than a decade with Child & Family Services (CFS), former executive director Gina Aranki stepped down and her title has been passed to Lisa Drake, whose professional background is in child advocacy. For the past 18 years, Drake has worked as a…",
+   "summary": "<p>After more than 25 years with Child & Family Services (CFS), former executive director Gina Aranki stepped down and her title has been passed to Lisa Drake, whose professional background is in child advocacy. For the past 18 years, Drake has worked as a…",
    "source": "Northern Express",
    "sourceId": "northern-express-news"
   },
@@ -6906,5 +6938,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 3.0
+ "tookSec": 5.8
 }
