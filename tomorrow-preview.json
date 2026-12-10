@@ -1,7 +1,7 @@
 {
  "version": 1,
- "for": "2026-12-10",
- "built_from": "2026-12-09",
+ "for": "2026-12-11",
+ "built_from": "2026-12-10",
  "note": "Built from schedules and data files only; no research.",
  "items": [
   {
@@ -57,7 +57,7 @@
    "kind": "clock",
    "time": "08:30",
    "host": "truce",
-   "title": "AJ's Mini Mix",
+   "title": "Off the Charts",
    "src": "station.json"
   },
   {
@@ -178,6 +178,20 @@
    "src": "sponsors.json"
   },
   {
+   "kind": "sponsor",
+   "host": "courtney",
+   "title": "💛 MI Health & Wellness Center read",
+   "note": "Uplifting story to start the weekend, presented by MI Health & Wellness Center. From the website, confirm with the hourly log.",
+   "src": "sponsors.json"
+  },
+  {
+   "kind": "sponsor",
+   "host": "truce",
+   "title": "⛷️ Shanty Creek Resort (Schuss Mountain) read",
+   "note": "Z93 Off the Charts is brought to you by Schuss Mountain at Shanty Creek Resort. Trade your screen time for ski time at Northern Michigan's most authentic ski re",
+   "src": "sponsors.json"
+  },
+  {
    "kind": "segment",
    "time": "10:20 AM",
    "host": "courtney",
@@ -209,6 +223,14 @@
   },
   {
    "kind": "segment",
+   "time": "Friday",
+   "host": "courtney",
+   "title": "Uplifting story to start the weekend",
+   "note": "MI Health & Wellness Center",
+   "src": "schedules.json"
+  },
+  {
+   "kind": "segment",
    "time": "2:20 PM",
    "host": "callie",
    "title": "93 Minutes commercial-free",
@@ -224,39 +246,34 @@
    "src": "schedules.json"
   },
   {
-   "kind": "day",
-   "title": "Human Rights Day",
-   "src": "days.json"
+   "kind": "birthday",
+   "title": "Onyeka Okongwu, American basketball player (2000)",
+   "note": "unverified (Wikipedia)",
+   "src": "https://en.wikipedia.org/wiki/Onyeka_Okongwu"
   },
   {
    "kind": "birthday",
-   "title": "Ivan Demidov, Russian ice hockey player (2005)",
+   "title": "Matthew Tkachuk, American ice hockey player (1997)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Ivan_Demidov"
+   "src": "https://en.wikipedia.org/wiki/Matthew_Tkachuk"
   },
   {
    "kind": "birthday",
-   "title": "Coby Mayo, American professional baseball player (2001)",
+   "title": "Hailee Steinfeld, American actress, singer and songwriter (1996)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Coby_Mayo"
-  },
-  {
-   "kind": "birthday",
-   "title": "Lucia Bronzetti, Italian tennis player (1998)",
-   "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Lucia_Bronzetti"
+   "src": "https://en.wikipedia.org/wiki/Hailee_Steinfeld"
   },
   {
    "kind": "thisday",
-   "title": "1993: The video game Doom, later considered the \"father\" of the first-person shooter genre, is released.",
+   "title": "2008: American stockbroker Bernie Madoff was arrested and charged with securities fraud in a $64.8 billion Ponzi scheme, the largest in history.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)"
+   "src": "https://en.wikipedia.org/wiki/Bernie_Madoff"
   },
   {
    "kind": "thisday",
-   "title": "1992: Sheikh Zayed bin Sultan Al Nahyan establishes the Marriage Fund in the United Arab Emirates in response to rising wedding prices.",
+   "title": "2008: American stockbroker Bernie Madoff was arrested and charged with securities fraud in a $64.8 billion Ponzi scheme, the largest in history.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Zayed_bin_Sultan_Al_Nahyan"
+   "src": "https://en.wikipedia.org/wiki/Bernie_Madoff"
   },
   {
    "kind": "flashback",
