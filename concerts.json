@@ -2,12 +2,12 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 8,
+  "newSinceYesterday": 9,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-11T10:06:08-05:00",
+ "updated": "2026-12-11T10:26:23-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 534,
  "sources": {
@@ -47,7 +47,7 @@
    },
    "City Opera House": {
     "status": "ok",
-    "count": 22
+    "count": 23
    },
    "The Alluvion": {
     "status": "ok",
@@ -92,9 +92,8 @@
   },
   "googleNews": {
    "status": "partial",
-   "count": 127,
+   "count": 99,
    "errors": [
-    "HTTPError",
     "HTTPError"
    ]
   },
@@ -105,7 +104,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 119
+   "count": 89
   }
  },
  "shows": [
@@ -255,6 +254,33 @@
    ],
    "presentedBy": "Presented by Great Lakes Chamber Orchestra",
    "firstSeen": "2026-12-11T04:34:06-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-tcnewtech-women-take-the-stage-special-2027-01-26-city-opera-hou",
+   "artist": "TCNewTech: Women Take the Stage Special Edition",
+   "title": "TCNewTech: Women Take the Stage Special Edition",
+   "matched": [],
+   "inRotation": false,
+   "venue": "City Opera House",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-26",
+   "time": "",
+   "daysOut": 46,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.cityoperahouse.org/events/tcnewtech-women-take-the-stage-special-edition",
+   "source": "city-opera-house",
+   "priority": 28.0,
+   "why": "local concert room",
+   "sources": [
+    "city-opera-house"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-11T10:26:23-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -3328,11 +3354,11 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 6.8,
+   "ageDays": 6.9,
    "pub": "2026-12-04",
    "old": true,
    "alsoCovered": 5
   }
  ],
- "tookSec": 39.2
+ "tookSec": 37.4
 }

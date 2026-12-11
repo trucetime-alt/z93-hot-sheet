@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-11T10:06:10-05:00",
+ "updated": "2026-12-11T10:26:25-05:00",
  "today": "2026-12-11",
  "horizonDays": 60,
  "horizonEnd": "2027-02-08",
@@ -25,12 +25,12 @@
    "odawa": 3,
    "little-river": 2,
    "alluvion": 10,
-   "city-opera-house": 5,
+   "city-opera-house": 6,
    "fillmore": 7
   },
   "byType": {
-   "Concert": 104,
-   "Community": 89,
+   "Concert": 105,
+   "Community": 88,
    "Giveaway": 2
   },
   "news": 20,
@@ -44,9 +44,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 77,
+   "count": 78,
    "file": "concerts.json",
-   "updated": "2026-12-11T10:06:08-05:00"
+   "updated": "2026-12-11T10:26:23-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -5637,7 +5637,7 @@
   },
   {
    "id": "nx-tcnewtech-pitch-competition-women-take-the-stage-special-edi",
-   "type": "Community",
+   "type": "Concert",
    "tag": "local",
    "group": "community",
    "title": "TCNewTech Pitch Competition: Women Take the Stage Special Edition",
@@ -5652,11 +5652,16 @@
    "url": "https://www.northernexpress.com/calendar/2027/01/26/tcnewtech-pitch-competition-women-take-the-stage-special-edition/",
    "moreUrl": "https://20fathoms.org/event/tcnewtech-pitch-competition-women-in-entrepreneurship-special-edition/",
    "sources": [
-    "northern-express"
+    "northern-express",
+    "city-opera-house"
    ],
    "shifts": [
     "all"
    ],
+   "links": [
+    "https://www.cityoperahouse.org/events/tcnewtech-women-take-the-stage-special-edition"
+   ],
+   "dupMerged": 1,
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
@@ -6735,5 +6740,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.3
+ "tookSec": 1.5
 }
