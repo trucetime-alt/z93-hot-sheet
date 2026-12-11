@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-11T04:34:06-05:00",
+ "updated": "2026-12-11T04:58:13-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 531,
+ "artistsWatched": 533,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -91,8 +91,11 @@
    }
   },
   "googleNews": {
-   "status": "ok",
-   "count": 183
+   "status": "partial",
+   "count": 163,
+   "errors": [
+    "HTTPError"
+   ]
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +104,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 175
+   "count": 154
   }
  },
  "shows": [
@@ -153,7 +156,7 @@
    "presale": [],
    "url": "https://www.livenation.com/event/vv1keZvPG_GA5ZP8L/wrif-presents-daughtry-20-years-unplugged-tour",
    "source": "venue-jsonld",
-   "priority": 88.0,
+   "priority": 95,
    "why": "in rotation: Daughtry",
    "sources": [
     "venue-page"
@@ -3340,8 +3343,8 @@
    "ageDays": 6.6,
    "pub": "2026-12-04",
    "old": true,
-   "alsoCovered": 6
+   "alsoCovered": 5
   }
  ],
- "tookSec": 36.9
+ "tookSec": 37.4
 }

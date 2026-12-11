@@ -1,71 +1,71 @@
 {
  "version": 1,
- "updated": "2026-12-10T12:59:49-05:00",
- "updatedMs": 1796925589725,
+ "updated": "2026-12-11T04:55:59-05:00",
+ "updatedMs": 1796982959599,
  "games": [
   {
-   "id": "401921886",
-   "league": "mens-college-basketball",
+   "id": "401938680",
+   "league": "nba",
    "sport": "basketball",
-   "atMs": 1796866920000,
+   "atMs": 1796947200000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "120",
-    "abbr": "MD",
-    "name": "Maryland",
-    "score": "66",
+    "id": "20",
+    "abbr": "PHI",
+    "name": "76ers",
+    "score": "93",
     "winner": false,
     "rank": null,
-    "record": "5-6"
+    "record": "18-7"
    },
    "away": {
-    "id": "127",
-    "abbr": "MSU",
-    "name": "Michigan St",
-    "score": "76",
+    "id": "8",
+    "abbr": "DET",
+    "name": "Pistons",
+    "score": "110",
     "winner": true,
-    "rank": 4,
-    "record": "9-1"
+    "rank": null,
+    "record": "15-8"
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921886/michigan-st-maryland",
-   "weight": 50,
-   "line": "No. 4 Michigan State defeats Maryland 76-66"
+   "link": "https://www.espn.com/nba/game/_/gameId/401938680/pistons-76ers",
+   "weight": 40,
+   "line": "Jenkins, Collins lead short-handed Pistons to rout of 76ers"
   },
   {
-   "id": "401892891",
-   "league": "nhl",
-   "sport": "hockey",
-   "atMs": 1796860800000,
+   "id": "401873109",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1796951700000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "11",
-    "abbr": "NJ",
-    "name": "Devils",
-    "score": "7",
-    "winner": true,
-    "rank": null,
-    "record": ""
-   },
-   "away": {
-    "id": "5",
-    "abbr": "DET",
-    "name": "Red Wings",
-    "score": "1",
+    "id": "17",
+    "abbr": "NE",
+    "name": "Patriots",
+    "score": "9",
     "winner": false,
     "rank": null,
-    "record": ""
+    "record": "7-6"
    },
-   "detroit": true,
+   "away": {
+    "id": "16",
+    "abbr": "MIN",
+    "name": "Vikings",
+    "score": "10",
+    "winner": true,
+    "rank": null,
+    "record": "10-3"
+   },
+   "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nhl/game/_/gameId/401892891/red-wings-devils",
-   "weight": 40,
-   "line": "Nico Hischier has a hat trick as the Devils rout the Red Wings 7-1 for their 9th win in a row"
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873109/vikings-patriots",
+   "weight": 15,
+   "line": "Patriots' offense sputters in 10-9 loss to Vikings"
   }
  ],
  "local": [
