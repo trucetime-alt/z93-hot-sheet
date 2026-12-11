@@ -1,7 +1,7 @@
 {
  "version": 1,
- "for": "2026-12-11",
- "built_from": "2026-12-10",
+ "for": "2026-12-14",
+ "built_from": "2026-12-11",
  "note": "Built from schedules and data files only; no research.",
  "items": [
   {
@@ -57,7 +57,7 @@
    "kind": "clock",
    "time": "08:30",
    "host": "truce",
-   "title": "Off the Charts",
+   "title": "Main Character",
    "src": "station.json"
   },
   {
@@ -153,8 +153,7 @@
   },
   {
    "kind": "giveaway",
-   "title": "Gavin DeGraw Ticket Giveaway: listening appointments 08:00, 11:00, 16:00",
-   "note": "Five pairs of tickets to Gavin DeGraw at the National Cherry Festival in July",
+   "title": "Pick and announce the 5 Gavin DeGraw winners.",
    "src": "giveaways.json"
   },
   {
@@ -173,23 +172,24 @@
   {
    "kind": "sponsor",
    "host": "courtney",
-   "title": "🥪 Jimmy John's read",
-   "note": "Courtney's Lunchbox, the all-request hour from noon to 1 PM, with a chance to win Jimmy John's subs. From the website, confirm with the hourly log.",
+   "title": "🎬 Devette & Ford Insurance Agency read",
+   "note": "Weekend movie recap and must-see movies, presented by Devette & Ford Insurance Agency. From the website, confirm with the hourly log.",
    "src": "sponsors.json"
   },
   {
    "kind": "sponsor",
    "host": "courtney",
-   "title": "💛 MI Health & Wellness Center read",
-   "note": "Uplifting story to start the weekend, presented by MI Health & Wellness Center. From the website, confirm with the hourly log.",
+   "title": "🥪 Jimmy John's read",
+   "note": "Courtney's Lunchbox, the all-request hour from noon to 1 PM, with a chance to win Jimmy John's subs. From the website, confirm with the hourly log.",
    "src": "sponsors.json"
   },
   {
-   "kind": "sponsor",
-   "host": "truce",
-   "title": "⛷️ Shanty Creek Resort (Schuss Mountain) read",
-   "note": "Z93 Off the Charts is brought to you by Schuss Mountain at Shanty Creek Resort. Trade your screen time for ski time at Northern Michigan's most authentic ski re",
-   "src": "sponsors.json"
+   "kind": "segment",
+   "time": "Monday recap",
+   "host": "courtney",
+   "title": "Weekend movies / must-see",
+   "note": "Devette & Ford Insurance Agency",
+   "src": "schedules.json"
   },
   {
    "kind": "segment",
@@ -223,14 +223,6 @@
   },
   {
    "kind": "segment",
-   "time": "Friday",
-   "host": "courtney",
-   "title": "Uplifting story to start the weekend",
-   "note": "MI Health & Wellness Center",
-   "src": "schedules.json"
-  },
-  {
-   "kind": "segment",
    "time": "2:20 PM",
    "host": "callie",
    "title": "93 Minutes commercial-free",
@@ -247,33 +239,33 @@
   },
   {
    "kind": "birthday",
-   "title": "Onyeka Okongwu, American basketball player (2000)",
+   "title": "Joshua Rush, American actor and activist (2001)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Onyeka_Okongwu"
+   "src": "https://en.wikipedia.org/wiki/Joshua_Rush"
   },
   {
    "kind": "birthday",
-   "title": "Matthew Tkachuk, American ice hockey player (1997)",
+   "title": "Lonnie Walker IV, American basketball player (1998)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Matthew_Tkachuk"
+   "src": "https://en.wikipedia.org/wiki/Lonnie_Walker_IV"
   },
   {
    "kind": "birthday",
-   "title": "Hailee Steinfeld, American actress, singer and songwriter (1996)",
+   "title": "Kim Ji-woong, South Korean singer and actor (1998)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Hailee_Steinfeld"
+   "src": "https://en.wikipedia.org/wiki/Kim_Ji-woong"
   },
   {
    "kind": "thisday",
-   "title": "2008: American stockbroker Bernie Madoff was arrested and charged with securities fraud in a $64.8 billion Ponzi scheme, the largest in history.",
+   "title": "1981: The Knesset passed the Golan Heights Law, extending Israeli \"laws, jurisdiction and administration\" to the Golan Heights, effectively annexing the territory internationally recognized as part of Syria.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Bernie_Madoff"
+   "src": "https://en.wikipedia.org/wiki/Knesset"
   },
   {
    "kind": "thisday",
-   "title": "2008: American stockbroker Bernie Madoff was arrested and charged with securities fraud in a $64.8 billion Ponzi scheme, the largest in history.",
+   "title": "1972: Upon completing the third extra-vehicular activity of Apollo 17, American astronaut Gene Cernan became the last person to date to walk on the Moon.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Bernie_Madoff"
+   "src": "https://en.wikipedia.org/wiki/Extravehicular_activity"
   },
   {
    "kind": "flashback",
