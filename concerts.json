@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-11T04:58:13-05:00",
+ "updated": "2026-12-11T05:34:57-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 533,
  "sources": {
@@ -91,11 +91,8 @@
    }
   },
   "googleNews": {
-   "status": "partial",
-   "count": 163,
-   "errors": [
-    "HTTPError"
-   ]
+   "status": "ok",
+   "count": 232
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -104,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 154
+   "count": 223
   }
  },
  "shows": [
@@ -3340,11 +3337,11 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 6.6,
+   "ageDays": 6.7,
    "pub": "2026-12-04",
    "old": true,
    "alsoCovered": 5
   }
  ],
- "tookSec": 37.4
+ "tookSec": 39.7
 }
