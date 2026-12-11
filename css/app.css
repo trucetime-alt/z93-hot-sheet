@@ -1520,3 +1520,29 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
 .bdknown{font-size:.9em;line-height:1.38;margin-top:4px}
 .bdborn{font-size:.72em;color:var(--dim);margin-top:3px}
 .bdln{font-size:.74em;display:inline-block;margin-top:3px}
+
+/* v59y-otc: 🎸 Off the Charts backlog triage */
+.otcchip{background:#10262b;border-color:#2fb8c9;white-space:nowrap}
+.otcchip .nt{font-size:.85em;color:var(--accent);font-weight:900}
+.otcchip .nt:empty{display:none}
+.otcsumrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.otcsum{font-weight:900;font-size:.95em}
+.otchide{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line2,var(--line));background:var(--panel2);color:var(--text);font-weight:800}
+.otchide[hidden]{display:none}
+.otccard{border:1px solid var(--line);border-left-width:5px;border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--bg)}
+.otccard.keep{border-color:#2fb86a;background:#0e2216}
+.otccard.remix{border-color:#e0a21b;background:#241c08}
+.otccard.trash{border-color:#7a7a7a;background:#161616;opacity:.7}
+.otccard.gone{display:none}
+.otchd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.otcn{font-weight:900;color:var(--accent)}
+.otcnm{font-weight:900;font-size:1.05em;flex:1 1 220px}
+.otcst{font-size:.8em;font-weight:900;opacity:.85}
+.otcyt{display:inline-block;margin:6px 0 2px}
+.otcrow{margin:6px 0;line-height:1.4;font-size:.93em}
+.otcread{border-left:3px solid var(--accent);padding-left:8px}
+.otcbtns{display:flex;gap:8px;margin-top:10px}
+.otcb{flex:1 1 0;min-height:48px;border-radius:10px;border:2px solid var(--line2,var(--line));background:var(--panel2);color:var(--text);font-weight:900;font-size:.9em}
+.otcb.keep.on{background:#2fb86a;border-color:#2fb86a;color:#06150c}
+.otcb.remix.on{background:#e0a21b;border-color:#e0a21b;color:#1f1500}
+.otcb.trash.on{background:#8a8a8a;border-color:#8a8a8a;color:#111}

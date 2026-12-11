@@ -13,7 +13,7 @@ const HS_STATIONS={
     hideSections:['fb','mental'] /* AJ 12/2: hide only Z93-sponsored/branded (Mental Health Minute, FB drafts); keep all other content, relabel by purpose */,
     relabel:{buzz:{title:'🔥 Local Buzz', category:'Top local stories'}, vibe:{title:'🧭 Show Opener', category:'Show starters'}},
     lineupNote:'Weekdays on air: Charlie D 6a-10a · Dave Gauthier 10a-2p · Rich Nadeau 2p-6p (wccw.fm/onair). Listener line 231-946-1075.',
-    hide:{promos:1, stationReads:1, sponsors:1, studioLine:1, giveaways:1, guests:1, weekCal:1, z93Events:1, hosts:1, showClock:1, countdowns:1, saveForShow:1, flags:1, showWrap:1, who:1, sync:1, stationEditors:1}}
+    hide:{otc:1, promos:1, stationReads:1, sponsors:1, studioLine:1, giveaways:1, guests:1, weekCal:1, z93Events:1, hosts:1, showClock:1, countdowns:1, saveForShow:1, flags:1, showWrap:1, who:1, sync:1, stationEditors:1}}
 };
 const HS_REAL_LS=window.localStorage;
 const HS_STATION_LSKEY='hs:stationId';
@@ -2578,7 +2578,7 @@ $('#cdEditBtn').onclick=openCdEditor;
 $('#cdModal').addEventListener('click',e=>{ if(e.target.id==='cdModal') $('#cdModal').classList.remove('on'); });
 $('#readModal').addEventListener('click',e=>{ if(e.target.id==='readModal') $('#readModal').classList.remove('on'); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return; if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof closeGavin==='function') closeGavin();   /* +gavinsignups */
-    ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#bdaysModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
+    ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#bdaysModal','#otcModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
 
 /* ---------- fly-away top ---------- */
 let flown = LS.getItem('hs:flown')==='1';
@@ -3050,6 +3050,89 @@ if($('#bdaysChip')){
   $('#bdaysModal').addEventListener('click',e=>{ if(e.target.id==='bdaysModal') closeBdays(); });
   setTimeout(bdBarUpdate, 0);
   setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {bdList, bdSheetBirthdays, bdSplitHist, openBdays, closeBdays, bdRender, bdBarUpdate}); }, 0);
+}
+
+/* v59y-otc: 🎸 Off the Charts backlog. AJ triages song picks (KEEP / REMIX / TRASH) right here.
+   Picks come from otc-backlog.json (built from prep's .md by tools/otc_backlog.py). A tap paints just that card, saves on this device
+   and posts to the station backend (hot-sheet-api /otc); prep reads the same choices back with GET /otc. No story re-render. */
+var OTC_API=HS_API ? HS_API+'/otc' : '';
+var otcData=null, otcSel=lsGet('hs:otc',{}), otcHideTrash=!!lsGet('hs:otcHideTrash',false), otcRefs={}, otcLoading=false, otcPushT=null;
+const OTC_CH=[['keep','KEEP','✅'],['remix','REMIX','🔧'],['trash','TRASH','🗑️']];
+function otcChoice(id){ const s=otcSel[id]; return (s && s.c) || 'undecided'; }
+function otcCounts(){ const n={keep:0,remix:0,trash:0,undecided:0}; ((otcData&&otcData.picks)||[]).forEach(p=>{ n[otcChoice(p.id)]++; }); return n; }
+function otcSave(){ try{ LS.setItem('hs:otc',JSON.stringify(otcSel)); }catch(e){} }
+function otcPaintCard(p){
+  const r=otcRefs[p.id]; if(!r) return; const c=otcChoice(p.id);
+  r.card.className='otccard '+c+(otcHideTrash && c==='trash'?' gone':'');
+  r.btns.forEach(([k,b])=>{ const on=k===c; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); });
+  r.state.textContent = c==='undecided' ? 'Undecided' : (OTC_CH.find(x=>x[0]===c)[2]+' '+c.toUpperCase());
+}
+function otcPaintSummary(){
+  const n=otcCounts(), t=((otcData&&otcData.picks)||[]).length;
+  const el=$('#otcSum'); if(el) el.textContent=n.keep+' kept · '+n.remix+' remix · '+n.trash+' trashed · '+n.undecided+' undecided';
+  const chip=$('#otcChipT'); if(chip) chip.textContent = t && n.undecided ? ' · '+n.undecided : '';
+  const hb=$('#otcHide'); if(hb){ hb.textContent=(otcHideTrash?'Show':'Hide')+' trashed'+(n.trash?' ('+n.trash+')':''); hb.setAttribute('aria-pressed',String(otcHideTrash)); hb.hidden=!n.trash && !otcHideTrash; }
+}
+function otcPush(p){   /* post one pick to the station backend; keep it marked unsent until it lands, retry later */
+  const s=otcSel[p.id]; if(!s || !OTC_API || !isHttp) return;
+  fetch(OTC_API+'/'+encodeURIComponent(p.id),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({choice:s.c,at:s.at,artist:p.artist,title:p.title}),cache:'no-store'})
+    .then(r=>{ if(r.ok){ const cur=otcSel[p.id]; if(cur && cur.at===s.at){ delete cur.u; otcSave(); } } }).catch(()=>{});
+}
+function otcPick(id, c){
+  const p=((otcData&&otcData.picks)||[]).find(x=>x.id===id); if(!p) return;
+  const nc = otcChoice(id)===c ? 'undecided' : c;   /* tap the lit button again = back to undecided */
+  otcSel[id]={c:nc, at:Date.now(), u:1}; otcSave();
+  otcPaintCard(p); otcPaintSummary(); try{ tapHaptic(); }catch(e){}
+  otcPush(p);
+}
+function otcCard(p){
+  const card=h('div',{className:'otccard undecided'});
+  const hd=h('div',{className:'otchd'}, h('span',{className:'otcn'}, String(p.n||'')), h('span',{className:'otcnm'}, p.artist+' · “'+p.title+'”'+(p.year?' ('+p.year+')':'')));
+  const state=h('span',{className:'otcst'}, 'Undecided'); hd.append(state); card.append(hd);
+  if(p.url) card.append(h('a',{href:p.url,target:'_blank',rel:'noopener',className:'dbln otcyt'}, '▶ Listen on YouTube ↗'+(p.linkNote?' ('+p.linkNote+')':'')));
+  const bar=h('div',{className:'otcbtns',role:'group','aria-label':'Your call on '+p.title}); const btns=[];
+  OTC_CH.forEach(([k,lab,ic])=>{ const b=h('button',{type:'button',className:'otcb '+k,'aria-pressed':'false'}, ic+' '+lab); b.onclick=()=>otcPick(p.id,k); bar.append(b); btns.push([k,b]); });
+  card.append(bar);
+  if(p.pitch) card.append(h('div',{className:'otcrow'}, h('b',{}, 'Pitch '), p.pitch));
+  if(p.read) card.append(h('div',{className:'otcrow otcread'}, h('b',{}, 'On-air read '), p.read));
+  if(p.clean) card.append(h('div',{className:'otcrow otcclean'}, h('b',{}, 'Clean? '), p.clean));
+  otcRefs[p.id]={card,btns,state}; return card;
+}
+function otcBuild(){
+  const L=$('#otcList'); if(!L || !otcData) return; L.innerHTML=''; otcRefs={};
+  (otcData.picks||[]).forEach(p=>{ L.append(otcCard(p)); otcPaintCard(p); });
+  if(!(otcData.picks||[]).length) L.append(h('div',{className:'dim dbnote'}, 'No picks loaded yet.'));
+  $('#otcMeta').textContent=(otcData.picks||[]).length+' picks · tap again to undo';
+  if(otcData.note) L.prepend(h('details',{className:'dbmore'}, h('summary',{}, 'Notes from prep'), h('div',{className:'dim dbnote'}, otcData.note)));
+  if((otcData.dropped||[]).length){ const dd=h('details',{className:'dbmore'}, h('summary',{}, 'Considered and dropped ('+otcData.dropped.length+')')); otcData.dropped.forEach(x=>dd.append(h('div',{className:'dim dbnote'}, x))); L.append(dd); }
+  otcPaintSummary();
+}
+async function otcMerge(){   /* pull the shared choices (another device, or prep's reset); newest tap wins; push anything still unsent */
+  if(!OTC_API || !isHttp || !otcData) return;
+  try{
+    const r=await fetch(OTC_API+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return; const j=await r.json(); let changed=false;
+    (j.picks||[]).forEach(x=>{ const at=Date.parse(x.updatedAt)||0, cur=otcSel[x.id]; if(!otcRefs[x.id]) return;
+      if(!cur || (!cur.u && at>cur.at)){ if(!cur || cur.c!==x.choice){ otcSel[x.id]={c:x.choice,at}; changed=true; } } });
+    if(changed){ otcSave(); (otcData.picks||[]).forEach(otcPaintCard); otcPaintSummary(); }
+    (otcData.picks||[]).forEach(p=>{ const s=otcSel[p.id]; if(s && s.u) otcPush(p); });
+  }catch(e){}
+}
+async function otcLoad(){
+  if(otcLoading) return; otcLoading=true;
+  try{ const j=await fetchJson('otc-backlog.json'); if(j && Array.isArray(j.picks)){ const first=!otcData; const same=otcData && JSON.stringify(otcData.picks)===JSON.stringify(j.picks); otcData=j; try{ LS.setItem('hs:otcData',JSON.stringify(j)); }catch(e){} if(first||!same) otcBuild(); else otcPaintSummary(); } }
+  catch(e){ if(!otcData){ const c=lsGet('hs:otcData',null); if(c){ otcData=c; otcBuild(); } } }
+  otcLoading=false; if(!otcData) $('#otcMeta').textContent='Picks not available right now.'; else otcMerge();
+}
+function openOtc(){ $('#otcModal').classList.add('on'); if(otcData) otcBuild(); else{ const c=lsGet('hs:otcData',null); if(c){ otcData=c; otcBuild(); } else $('#otcMeta').textContent='Loading picks…'; } $('#otcModal').scrollTop=0; otcLoad(); }
+function closeOtc(){ $('#otcModal').classList.remove('on'); try{ $('#otcChip').focus({preventScroll:true}); }catch(e){} }
+if($('#otcChip') && hsHides('otc')) $('#otcChip').remove();   /* Z93 segment: not on the Good Vibes view */
+if($('#otcChip')){
+  $('#otcChip').onclick=openOtc;
+  $('#otcModal').addEventListener('click',e=>{ if(e.target.id==='otcModal') closeOtc(); });
+  $('#otcHide').onclick=()=>{ otcHideTrash=!otcHideTrash; lsSet('hs:otcHideTrash',otcHideTrash); ((otcData&&otcData.picks)||[]).forEach(otcPaintCard); otcPaintSummary(); };
+  addEventListener('online',()=>{ if(otcData) otcMerge(); });
+  setTimeout(()=>{ if(isHttp) otcLoad(); },1500);   /* so the chip can show how many are still undecided */
+  setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {openOtc, closeOtc, otcPick, otcCounts, otcLoad}); }, 0);
 }
 
 /* ---------- in-studio guests (dated list, local overlay + sync) ---------- */
@@ -5230,7 +5313,7 @@ addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#wxAlertModal') && $(
 /* ================= pinned top ✕ on every overlay ================= */
 (function(){
   const map=[['#readModal',()=>$('#readModal').classList.remove('on')],['#spModal',()=>$('#spModal').classList.remove('on')],['#cdModal',()=>$('#cdModal').classList.remove('on')],
-    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#daysModal',()=>closeDays()],['#bdaysModal',()=>closeBdays()],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
+    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#daysModal',()=>closeDays()],['#bdaysModal',()=>closeBdays()],['#otcModal',()=>closeOtc()],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
     ['#radarModal',()=>closeRadar()]];
   for(const [sel,fn] of map){ const m=$(sel); if(!m) continue; const host=m.querySelector('.box')||m;
     const b=h('button',{className:'xclose', type:'button', 'aria-label':'Close'}, '✕'); if(sel==='#newsModal') b.id='newsClose'; b.onclick=()=>{ tapHaptic(); fn(); }; host.prepend(b); }

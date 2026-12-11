@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 7,
+  "newSinceYesterday": 8,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-11T06:47:13-05:00",
+ "updated": "2026-12-11T09:04:24-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 533,
+ "artistsWatched": 534,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -62,9 +62,8 @@
     "count": 8
    },
    "Great Lakes Center for the Arts": {
-    "status": "failed",
-    "error": "URLError",
-    "count": 0
+    "status": "ok",
+    "count": 6
    },
    "Northern Express live music": {
     "status": "ok",
@@ -79,7 +78,8 @@
     "count": 43
    },
    "Pine Knob": {
-    "status": "no-events-in-static-page",
+    "status": "failed",
+    "error": "URLError",
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
@@ -93,7 +93,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 234
+   "count": 165
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -102,7 +102,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 224
+   "count": 155
   }
  },
  "shows": [
@@ -220,6 +220,39 @@
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-messiah-by-candlelight-2026-12-11-great-lakes-ce",
+   "artist": "Messiah by Candlelight",
+   "title": "Messiah by Candlelight",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Great Lakes Center for the Arts",
+   "city": "Bay Harbor",
+   "region": "Northern Michigan",
+   "date": "2026-12-11",
+   "time": "19:00",
+   "daysOut": 0,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.greatlakescfa.org/events/detail/messiah-by-candlelight-2026",
+   "source": "glcfa",
+   "priority": 28.0,
+   "why": "local concert room",
+   "sources": [
+    "glcfa"
+   ],
+   "kind": "ticketed",
+   "ticketUrl": "https://glcorchestra.ludus.com/show_page.php?show_id=200530183",
+   "onSaleStatus": "on sale now",
+   "categories": [
+    "holiday"
+   ],
+   "presentedBy": "Presented by Great Lakes Chamber Orchestra",
+   "firstSeen": "2026-12-11T04:34:06-05:00",
+   "newSinceYesterday": true,
    "onSaleSoon": false
   },
   {
@@ -603,6 +636,39 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-family-holiday-pops-2026-12-12-great-lakes-ce",
+   "artist": "Family Holiday Pops",
+   "title": "Family Holiday Pops",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Great Lakes Center for the Arts",
+   "city": "Bay Harbor",
+   "region": "Northern Michigan",
+   "date": "2026-12-12",
+   "time": "15:00",
+   "daysOut": 1,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.greatlakescfa.org/events/detail/family-holiday-pops",
+   "source": "glcfa",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "glcfa"
+   ],
+   "kind": "ticketed",
+   "ticketUrl": "https://glcorchestra.ludus.com/show_page.php?show_id=200530185",
+   "onSaleStatus": "on sale now",
+   "categories": [
+    "holiday"
+   ],
+   "presentedBy": "Presented by Great Lakes Chamber Orchestra",
+   "firstSeen": "2026-12-04T04:31:58-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-an-afternoon-with-jeff-daniels-2026-12-13-city-opera-hou",
    "artist": "An Afternoon with Jeff Daniels",
    "title": "An Afternoon with Jeff Daniels",
@@ -657,6 +723,38 @@
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-an-evening-with-jeff-daniels-2026-12-14-great-lakes-ce",
+   "artist": "An Evening with Jeff Daniels",
+   "title": "An Evening with Jeff Daniels",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Great Lakes Center for the Arts",
+   "city": "Bay Harbor",
+   "region": "Northern Michigan",
+   "date": "2026-12-14",
+   "time": "19:00",
+   "daysOut": 3,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.greatlakescfa.org/events/detail/an-evening-with-jeff-daniels",
+   "source": "glcfa",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "glcfa"
+   ],
+   "kind": "ticketed",
+   "ticketUrl": "https://greatlakescfa.wufoo.com/forms/z12fiwzt0x64u8c/",
+   "onSaleStatus": "on sale now",
+   "categories": [
+    "holiday"
+   ],
+   "firstSeen": "2026-12-05T04:58:19-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -716,6 +814,39 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-the-nutcracker-2026-12-19-great-lakes-ce",
+   "artist": "The Nutcracker",
+   "title": "The Nutcracker",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Great Lakes Center for the Arts",
+   "city": "Bay Harbor",
+   "region": "Northern Michigan",
+   "date": "2026-12-19",
+   "time": "",
+   "daysOut": 8,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.greatlakescfa.org/events/detail/the-nutcracker-2026",
+   "source": "glcfa",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "glcfa"
+   ],
+   "kind": "ticketed",
+   "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/events/a0SQi000005aKF3MAM",
+   "onSaleStatus": "on sale now",
+   "categories": [
+    "holiday"
+   ],
+   "presentedBy": "Presented by Crooked Tree Arts Center School of Ballet",
+   "firstSeen": "2026-12-06T05:01:06-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-kristin-key-the-chosen-family-christmas-2026-12-20-city-opera-hou",
    "artist": "Kristin Key: The Chosen Family Christmas featuring The Carlile Family Band",
    "title": "Kristin Key: The Chosen Family Christmas featuring The Carlile Family Band",
@@ -769,6 +900,38 @@
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-michael-cavanaugh-s-a-merry-rockin-chri-2026-12-22-great-lakes-ce",
+   "artist": "Michael Cavanaugh's A Merry Rockin' Christmas",
+   "title": "Michael Cavanaugh's A Merry Rockin' Christmas",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Great Lakes Center for the Arts",
+   "city": "Bay Harbor",
+   "region": "Northern Michigan",
+   "date": "2026-12-22",
+   "time": "19:00",
+   "daysOut": 11,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.greatlakescfa.org/events/detail/michael-cavanaugh-christmas",
+   "source": "glcfa",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "glcfa"
+   ],
+   "kind": "ticketed",
+   "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/instances/a0FQi000009qJREMA2",
+   "onSaleStatus": "on sale now",
+   "categories": [
+    "holiday"
+   ],
+   "firstSeen": "2026-12-07T04:19:22-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -966,6 +1129,36 @@
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-12-04T13:03:44-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-a-tribute-night-to-the-eagles-2027-01-23-great-lakes-ce",
+   "artist": "A Tribute Night to the Eagles",
+   "title": "A Tribute Night to the Eagles",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Great Lakes Center for the Arts",
+   "city": "Bay Harbor",
+   "region": "Northern Michigan",
+   "date": "2027-01-23",
+   "time": "19:30",
+   "daysOut": 43,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.greatlakescfa.org/events/detail/a-tribute-night-to-the-eagles",
+   "source": "glcfa",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "glcfa"
+   ],
+   "kind": "ticketed",
+   "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/events/a0SQi000005xYafMAE",
+   "onSaleStatus": "on sale now",
+   "presentedBy": "Rental Event",
+   "firstSeen": "2026-12-07T04:19:22-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -3124,19 +3317,6 @@
  ],
  "announcements": [
   {
-   "title": "Eminem Celebrates ‘Relapse’ With a Rare Hometown Concert in Detroit in 2009 - That Eric Alper",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOb0FnSm5rZl9ra1lMZjlzWlZrLUFhUjhWUkdjb3NkRnlhVEg5QWZmTDlncEpxelRVZ29YVlZ4UWJWdU5GcmpjekVKSy1kOWlvNlh6cndiODh0OU5LT2FJajBTeW9rMG11SXJ1QzBZV0dnSGRXWmR5Z1dYVk9kNVVWemU0OEgzRVltXzhvcV9zLXNUYzhsYmsteGMxX21GNF9BdDZZaGlNM3UtNGZ4eXprS2JrY09OUQ?oc=5",
-   "at": "2026-12-04T20:06:54+00:00",
-   "src": "That Eric Alper",
-   "artists": [
-    "Eminem"
-   ],
-   "priority": 60,
-   "ageDays": 6.7,
-   "pub": "2026-12-04",
-   "old": true
-  },
-  {
    "title": "Ella Langley adds Detroit and 33 other new arena dates to \"The Dandelion Tour\" - CBS News",
    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNXRLR183M29wLUJ1aDdibU1HSTZFM2liRGFOOEFNdXJnZ2dnb3VJS2JjcTRDcC1XbFkyRlVpVVJWaHNqWVQtZUFSVjZGckswM0hWNUp4THZyWDNoZVlGVTZZNmhrMDZKSzJleEZfLUxzWVM4NXpJVmo1b1dTN0tCX2NMa2xMcnBlU3ZR?oc=5",
    "at": "2026-12-04T18:48:00+00:00",
@@ -3145,11 +3325,11 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 6.7,
+   "ageDays": 6.8,
    "pub": "2026-12-04",
    "old": true,
-   "alsoCovered": 6
+   "alsoCovered": 5
   }
  ],
- "tookSec": 41.2
+ "tookSec": 52.3
 }
