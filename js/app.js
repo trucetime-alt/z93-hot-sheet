@@ -2713,15 +2713,17 @@ function dbParseBullet(line){
 /* the NATIONAL DAYS bullets from today's sheet (the same list that closes the Vibe Check) */
 function dbSheetDays(date){
   const txt=dbSheetText(date); if(!txt) return [];
-  const m=txt.match(/NATIONAL DAYS?\b[^\n]*\n((?:[ \t]*[•\-*·][^\n]*(?:\n|$))+)/i);
-  if(m){ return m[1].split('\n').map(dbParseBullet).filter(Boolean); }
-  /* older sheets: one line, "NATIONAL DAYS (optional note): A · B · C" or "A, B and C" */
-  const im=txt.match(/NATIONAL DAYS?\b(?:\s*\([^)]*\))?\s*:\s*([^\n]+)/i); if(!im) return [];
+  /* v59w-daysfix: only the real NATIONAL DAYS heading (start of a line, caps), never a story that says "National Day Calendar" */
+  const m=txt.match(/(?:^|\n)[^\S\n]*(?:\S{1,3}[^\S\n]*)?NATIONAL DAYS?\b(?:[^\S\n]*\([^)\n]*\))?[^\S\n]*:?[^\S\n]*\n((?:[ \t]*[•\-*·][^\n]*(?:\n|$))+)/);
+  if(m){ const r=m[1].split('\n').map(dbParseBullet).filter(Boolean); if(r.length) return r; }
+  /* one line, "NATIONAL DAYS (optional note): A · B · C" or "A, B and C"; extra ". Also: X" names count too */
+  const im=txt.match(/(?:^|\n)[^\S\n]*(?:\S{1,3}[^\S\n]*)?NATIONAL DAYS?\b(?:\s*\([^)]*\))?\s*:\s*([^\n]+)/) || txt.match(/NATIONAL DAYS?\b(?:\s*\([^)]*\))?\s*:\s*([^\n]+)/i); if(!im) return [];
+  im[1]=im[1].replace(/\.?\s+Also\s*:\s*/gi,' · ');
   let parts;
   if(/\s[·•]\s/.test(im[1])) parts=im[1].split(/\s+[·•]\s+/);
   else { parts=im[1].split(/\s*[;,]\s*/); const last=parts[parts.length-1], k=last.split(/\s+and\s+/i);
     if(k.length===2 && (parts.length>1 || /\b(day|week|month)\s*$/i.test(k[0]))) parts=parts.slice(0,-1).concat(k); }
-  return parts.map(x=>x.replace(/<[^>]+>/g,'').replace(/[.\s]+$/,'').trim()).filter(x=>x && x.length>2 && x.length<90).map(name=>({name, src:'', angle:'', clipIds:[], quiet:false, talkOnly:false}));
+  return parts.map(x=>x.replace(/<[^>]+>/g,'').replace(/[.\s]+$/,'').trim()).filter(x=>x && x.length>2 && x.length<90).map(x=>{ const pm=x.match(/^(.*?)\s*\(([^()]{1,60})\)\s*$/); return {name:pm?pm[1]:x, src:'', angle:pm?pm[2]:'', clipIds:[], quiet:false, talkOnly:false}; });
 }
 /* tomorrow's line from the sheet's LOOK-AHEAD block, as plain text */
 function dbLookAhead(date){
