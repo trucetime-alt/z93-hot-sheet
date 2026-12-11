@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-11T05:57:15-05:00",
+ "updated": "2026-12-11T06:07:22-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 533,
  "sources": {
@@ -86,13 +86,14 @@
     "count": 0
    },
    "Ford Field": {
-    "status": "no-events-in-static-page",
+    "status": "failed",
+    "error": "URLError",
     "count": 0
    }
   },
   "googleNews": {
    "status": "ok",
-   "count": 231
+   "count": 233
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +102,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 221
+   "count": 224
   }
  },
  "shows": [
@@ -3340,8 +3341,8 @@
    "ageDays": 6.7,
    "pub": "2026-12-04",
    "old": true,
-   "alsoCovered": 6
+   "alsoCovered": 5
   }
  ],
- "tookSec": 39.6
+ "tookSec": 39.3
 }

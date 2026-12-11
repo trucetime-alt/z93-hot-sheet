@@ -2578,7 +2578,7 @@ $('#cdEditBtn').onclick=openCdEditor;
 $('#cdModal').addEventListener('click',e=>{ if(e.target.id==='cdModal') $('#cdModal').classList.remove('on'); });
 $('#readModal').addEventListener('click',e=>{ if(e.target.id==='readModal') $('#readModal').classList.remove('on'); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return; if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof closeGavin==='function') closeGavin();   /* +gavinsignups */
-    ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
+    ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#bdaysModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
 
 /* ---------- fly-away top ---------- */
 let flown = LS.getItem('hs:flown')==='1';
@@ -2877,6 +2877,180 @@ $('#daysTabTomorrow').onclick=()=>{ dbWhich='tomorrow'; dbRender(); dbLoadHist(d
 $('#daysModal').addEventListener('click',e=>{ if(e.target.id==='daysModal') closeDays(); });
 setTimeout(daybarUpdate, 0);
 setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {dbList, dbClipsFor, dbSheetDays, dbParseBullet, dbLookAhead, dbSheetHistory, dbNorm, openDays, closeDays, daybarUpdate, dbRender, dbSetHist:(mm,x)=>{ dbHistM[mm]=x; dbHistTried[mm]=1; }}); }, 0);   // test hooks
+/* v59x-bdays: parse celebrity birthdays prep wrote on the sheet (forgiving) */
+const BD_MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const BD_STOP=/^(?:😂|🔗|🕒|💡|📅|🎉|☀️|👀|🎵|🚗|⚠|➜|🔑|📱|🔗|🌊|🏫|🚧|⚡|━━)|^(?:JOKES|LOOK-?AHEAD|THIS DAY|NATIONAL DAYS?|FUN FACT|OPENER|BITS|DRIVE TEASE)\b/i;
+function bdYearFrom(s, date){
+  s=String(s||'');
+  let m=s.match(/\b(?:born|b\.)\s*(?:on\s+)?(?:[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+)?((?:18|19|20)\d{2})\b/i) || s.match(/\(((?:18|19|20)\d{2})\)/);
+  if(m) return +m[1];
+  m=s.match(/\b(?:[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+)((?:18|19|20)\d{2})\b/); if(m) return +m[1];
+  return 0;
+}
+function bdCleanName(n){ return String(n||'').replace(/^[\s•\-*·🎂]+/,'').replace(/[*_]+/g,'').replace(/[\s,:;–—-]+$/,'').trim(); }
+function bdLooksName(n){
+  if(!n || n.length<2 || n.length>60) return false;
+  if(/\d/.test(n)) return false;
+  if(/\b(day|week|month|unicef|national|international|world)\b/i.test(n)) return false;
+  const w=n.split(/\s+/); if(w.length>6) return false;
+  return /[A-Za-z]/.test(n);
+}
+/* one "Name 71 (note)" / "Name, 71" / "Name turns 71" / "Name (1982) – actress" piece */
+function bdParsePiece(p, date){
+  let t=String(p||'').replace(/^[\s•\-*·]+/,'').trim(); if(!t) return null;
+  let note='';
+  t=t.replace(/\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*/g, (m,inner)=>{ inner=inner.trim(); if(/^\d{1,3}$/.test(inner)) return ' '+inner+' '; note+=(note?' · ':'')+inner; return ' '; }).replace(/\s+/g,' ').trim();
+  let name='', age=0, year=0, known='';
+  let m=t.match(/^(.{2,60}?)\s*(?:,\s*|\s+|[\s]*[–—:-]\s*)?(?:turns|turned|is|celebrates)?\s*(\d{1,3})\b\s*(?:years old|today)?\s*(.*)$/i);
+  if(m && bdLooksName(bdCleanName(m[1]))){ name=bdCleanName(m[1]); age=+m[2]; known=m[3].replace(/^[\s,–—:-]+/,'').trim(); }
+  else {
+    m=t.match(/^(.{2,60}?)\s*,?\s*(?:born\s+(?:in\s+)?)?((?:18|19|20)\d{2})\b\s*(.*)$/i);
+    if(m && bdLooksName(bdCleanName(m[1]))){ name=bdCleanName(m[1]); year=+m[2]; known=m[3].replace(/^[\s,–—:-]+/,'').trim(); }
+    else { name=bdCleanName(t.split(/\s+[–—]\s+|,\s*/)[0]); known=t.slice(name.length).replace(/^[\s,–—:-]+/,''); if(!bdLooksName(name)) return null; }
+  }
+  if(!year) year=bdYearFrom(note+' '+known, date);
+  if(age && (age<1 || age>120)) age=0;
+  if(/died|passed|late\b/i.test(note)) return null;
+  return {name, age, year, known, note, sheet:true};
+}
+function bdStripParens(t, keepNotes){
+  return String(t).replace(/\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*/g, (m,inner)=>{ inner=inner.trim(); if(/^\d{1,3}$/.test(inner)) return ' '+inner+' '; return keepNotes ? ' ('+inner+') ' : ' '; }).replace(/[ \t]+/g,' ');
+}
+function bdSplitPieces(line){
+  /* "A 71. B 61 (x). C 64." -> split on ". " before a capital; keep "Jr." etc. */
+  line=bdStripParens(line,false);
+  return String(line).replace(/(\d)\s*,\s*(?=[A-ZÀ-Þ])/g,'$1; ').split(/\s*[•·;]\s*|(?<=\d\)?)\s*\.\s+(?=[A-ZÀ-Þ"“])|\.\s*$/).map(x=>x.trim()).filter(Boolean);
+}
+function bdSheetBirthdays(txt, date){
+  const out=[]; if(!txt) return out;
+  const lines=String(txt).split('\n').map(x=>x.replace(/<[^>]+>/g,'').trim());
+  const push=x=>{ if(x && !out.some(y=>y.name.toLowerCase()===x.name.toLowerCase())) out.push(x); };
+  for(let i=0;i<lines.length;i++){
+    const L=lines[i];
+    const hd=L.match(/^(?:\S{1,3}\s*)?(?:CELEBRITY\s+|CELEB\s+|FAMOUS\s+|STAR\s+)?BIRTHDAYS?(?:\s+TODAY)?\b\s*(?:\([^)]*\))?\s*:?\s*(.*)$/i);
+    if(hd && !/https?:\/\//.test(L) && !/\bBIRTHDAYS?\s+(?:ON|OF|IN)\b/i.test(L) && !/\bBIRTHDAY\s+(?:MONTH|WEEK)\b/i.test(L) && !/NATIONAL DAYS/i.test(L)){
+      const body=[]; if(hd[1]) body.push(hd[1]);
+      for(let j=i+1;j<lines.length && j<i+12;j++){ const n=lines[j]; if(!n) { if(body.length) break; else continue; } if(BD_STOP.test(n) || /https?:\/\//.test(n) || /^(?:famous|celebrity) birthdays\b/i.test(n)) break; if(!/^[•\-*·]/.test(n) && !/\d/.test(n)) break; body.push(n); }
+      body.forEach(b=>{ if(/^[\s•\-*·]*ages?\s+(?:as of|are)\b/i.test(b)) return; bdSplitPieces(b).forEach(p=>push(bdParsePiece(p,date))); });
+      continue;
+    }
+    /* "📅 THIS DAY: NICKI MINAJ WAS BORN, DEC. 8, 1982" */
+    const td=L.match(/THIS DAY\s*:?\s*(.{2,70}?)\s+(?:WAS|IS)\s+BORN\b(.*)$/i);
+    if(td){
+      let name=bdCleanName(td[1].replace(/^(?:📅\s*)?/,''));
+      if(name===name.toUpperCase()) name=name.toLowerCase().replace(/(^|[\s\-'])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+      const year=bdYearFrom(td[2]+' '+L, date);
+      let known='';
+      for(let j=i+1;j<lines.length && j<i+6;j++){ const n=lines[j]; if(BD_STOP.test(n)) break; if(/^[•\-*·]/.test(n) && /singer|rapper|actor|actress|musician|comedian|player|host|band|songwriter|athlete|model/i.test(n)){ known=n.replace(/^[•\-*·]\s*/,''); break; } }
+      if(bdLooksName(name)) push({name, age:0, year, known:'', note:'', sheet:true, thisDay:true});
+      continue;
+    }
+  }
+  return out;
+}
+
+/* v59x-bdays: 🎂 Celebrity Birthdays button right next to 📅 Days. One tap = who was born that day: name, age they turn, who they are.
+   People prep put on today's sheet come first (marked "on today's sheet"), then the history library (history-days-MM.json: births, plus Michigan born).
+   Light: builds only the small list inside its own modal; never re-renders the story views. */
+let bdWhich='today';
+function bdNormName(n){ return String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/["“”'’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+/* "Hailee Steinfeld, American actress, singer and songwriter" / "Jim Harrison (American poet, novelist (1937–2016))" -> name + who they are */
+function bdSplitHist(text){
+  let t=dbCleanHist(text); let name=t, known='';
+  const pm=t.match(/^(.+?)\s*\((.+)\)\s*$/);
+  if(pm){ name=pm[1]; known=pm[2]; }
+  else { const i=t.indexOf(', '); if(i>0){ name=t.slice(0,i); known=t.slice(i+2); } }
+  known=known.replace(/\s*\((?:born\s+)?\d{4}(?:\s*[–-]\s*\d{4})?\)\s*/gi,' ').replace(/\s+/g,' ').trim();
+  if(known && /^[a-z]/.test(known)) known=known[0].toUpperCase()+known.slice(1);
+  return {name:name.trim(), known};
+}
+function bdDiedYear(text){ const m=String(text||'').match(/\((?:[^()]*?)\b\d{4}\s*[–-]\s*(\d{4})\)/); return m?+m[1]:0; }
+function bdHistPeople(date){
+  const rec=dbHistRec(date); if(!rec) return null;
+  const out=[];
+  (rec.births||[]).forEach(x=>{ const s=bdSplitHist(x.text); out.push({name:s.name, known:s.known, year:Number(x.year)||0, dead:!!x.dead||!!bdDiedYear(x.text), died:bdDiedYear(x.text), url:x.url||'', mi:false}); });
+  (rec.mi||[]).forEach(x=>{ if(x.kind!=='born') return; const s=bdSplitHist(x.text); const k=bdNormName(s.name); const dup=out.find(o=>bdNormName(o.name)===k);
+    if(dup){ dup.mi=true; if(x.dead) dup.dead=true; if(!dup.died) dup.died=bdDiedYear(x.text); return; }
+    out.push({name:s.name, known:s.known, year:Number(x.year)||0, dead:!!x.dead||!!bdDiedYear(x.text), died:bdDiedYear(x.text), url:x.url||'', mi:true}); });
+  return out;
+}
+function bdAge(p, date){
+  const y=parseYmd(date).getFullYear();
+  if(p.year && y-p.year>0 && y-p.year<130) return y-p.year;
+  if(p.age) return p.age;
+  return 0;
+}
+function bdList(date){
+  const hist=bdHistPeople(date)||[];
+  const sheet=date===todayET() ? bdSheetBirthdays(dbSheetText(date), date) : [];
+  const out=[], used=new Set();
+  sheet.forEach(s=>{
+    const k=bdNormName(s.name); const hit=hist.find(h=>bdNormName(h.name)===k) || hist.find(h=>{ const a=bdNormName(h.name); return a && k && (a.endsWith(' '+k) || k.endsWith(' '+a)); });
+    if(hit) used.add(bdNormName(hit.name));
+    out.push({name:s.name, known:s.known || (hit?hit.known:''), year:s.year || (hit?hit.year:0), age:s.age, dead:hit?hit.dead:false, died:hit?hit.died:0, url:hit?hit.url:'', mi:hit?hit.mi:false, sheet:true, note:s.note});
+  });
+  hist.forEach(h=>{ if(used.has(bdNormName(h.name))) return; out.push(Object.assign({sheet:false}, h)); });
+  return {list:out, loaded:!!dbHistRec(date), sheetN:sheet.length};
+}
+function bdCard(p, date){
+  const c=h('div',{className:'bdcard'+(p.sheet?' sheet':'')+(p.dead?' late':'')});
+  const hd=h('div',{className:'bdhd'}, h('span',{className:'bdnm'}, dbTxt(p.name)));
+  const age=bdAge(p,date);
+  if(age) hd.append(h('span',{className:'bdage'}, (p.dead?'would be ':'turns ')+age));
+  if(p.sheet) hd.append(h('span',{className:'bdk sheet'}, "⭐ on today's sheet"));
+  if(p.mi) hd.append(h('span',{className:'bdk'}, '🌲 Michigan'));
+  if(p.dead) hd.append(h('span',{className:'bdk'}, '🕯️ passed'+(p.died?' '+p.died:'')));
+  c.append(hd);
+  const known=p.known || '';
+  if(known) c.append(h('div',{className:'bdknown'}, dbTxt(known)));
+  if(p.year) c.append(h('div',{className:'bdborn'}, 'Born '+p.year));
+  if(p.url) c.append(h('a',{href:p.url,target:'_blank',rel:'noopener',className:'dbln bdln'}, 'Source ↗'));
+  return c;
+}
+function bdRender(){
+  const m=$('#bdaysModal'); if(!m) return;
+  const date=dbDate(bdWhich), d=parseYmd(date);
+  $('#bdaysTitle').textContent='🎂 Celebrity Birthdays · '+FULLDAYS[d.getDay()]+', '+MONS[d.getMonth()]+' '+d.getDate();
+  $('#bdaysTabToday').setAttribute('aria-selected', String(bdWhich==='today')); $('#bdaysTabToday').classList.toggle('on', bdWhich==='today');
+  $('#bdaysTabTomorrow').setAttribute('aria-selected', String(bdWhich==='tomorrow')); $('#bdaysTabTomorrow').classList.toggle('on', bdWhich==='tomorrow');
+  const r=bdList(date), L=$('#bdaysList'); L.innerHTML='';
+  const live=r.list.filter(p=>!p.dead), late=r.list.filter(p=>p.dead);
+  $('#bdaysMeta').textContent=(live.length+(live.length===1?' person':' people')+' born '+(bdWhich==='today'?'today':'tomorrow'))
+    +(r.sheetN?' · '+r.sheetN+' on today\'s sheet':'')+(bdWhich==='today' && !state.sheet?' · sheet not loaded':'');
+  live.forEach(p=>L.append(bdCard(p,date)));
+  if(late.length){ const dt=h('details',{className:'dbmore bdlate'}, h('summary',{}, '🕯️ Born this day, since passed ('+late.length+')')); late.forEach(p=>dt.append(bdCard(p,date))); L.append(dt); }
+  if(!r.list.length) L.append(h('div',{className:'dim dbnote'}, r.loaded ? 'No birthdays on file for '+nice(date)+'.' : (dbHistBusy?'Loading birthdays…':(isHttp?'Birthdays not available right now.':'Birthdays need the web version.'))));
+  else L.append(h('div',{className:'dim dbnote'}, 'History library: Wikipedia/Wikidata, not checked by Hot Sheet. Confirm before air.'));
+}
+function bdRefresh(){
+  const m=$('#bdaysModal'); if(!m || !m.classList.contains('on')) return;
+  try{ if(typeof hsShouldDefer==='function' && hsShouldDefer()){ hsRenderQ.set('bdays',{fn:bdRefresh,self:null,args:[]}); return; } }catch(e){}
+  const top=m.scrollTop; bdRender(); m.scrollTop=top;
+}
+function bdEnsureHist(date){   /* resolves once the month file is in (dbLoadHist returns early if another caller already started it) */
+  return Promise.resolve().then(()=>dbLoadHist(date)).catch(()=>{}).then(()=>{
+    if(dbHistRec(date) || !isHttp) return;
+    return new Promise(res=>{ let n=0; const t=setInterval(()=>{ n++; if(dbHistRec(date) || !dbHistBusy || n>40){ clearInterval(t); res(); } }, 150); });
+  });
+}
+function bdBarUpdate(){
+  const chip=$('#bdaysChip'); if(!chip) return;
+  const t=todayET();
+  if(!dbHistRec(t) && isHttp){ bdEnsureHist(t).then(()=>{ try{ bdBarUpdate(); }catch(e){} bdRefresh(); }).catch(()=>{}); }
+  let n=0; try{ n=bdList(t).list.filter(p=>!p.dead).length; }catch(e){}
+  $('#bdaysChipT').textContent = n ? ' · '+n : '';
+  chip.setAttribute('aria-label','Celebrity birthdays today'+(n?', '+n:''));
+}
+function openBdays(which){ bdWhich=which==='tomorrow'?'tomorrow':'today'; $('#bdaysModal').classList.add('on'); bdRender(); bdEnsureHist(dbDate(bdWhich)).then(()=>{ bdRefresh(); bdBarUpdate(); }).catch(()=>{}); $('#bdaysModal').scrollTop=0; }
+function closeBdays(){ $('#bdaysModal').classList.remove('on'); try{ $('#bdaysChip').focus({preventScroll:true}); }catch(e){} }
+if($('#bdaysChip')){
+  $('#bdaysChip').onclick=()=>openBdays('today');
+  $('#bdaysTabToday').onclick=()=>{ bdWhich='today'; bdRender(); };
+  $('#bdaysTabTomorrow').onclick=()=>{ bdWhich='tomorrow'; bdRender(); bdEnsureHist(dbDate('tomorrow')).then(()=>bdRefresh()).catch(()=>{}); };
+  $('#bdaysModal').addEventListener('click',e=>{ if(e.target.id==='bdaysModal') closeBdays(); });
+  setTimeout(bdBarUpdate, 0);
+  setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {bdList, bdSheetBirthdays, bdSplitHist, openBdays, closeBdays, bdRender, bdBarUpdate}); }, 0);
+}
 
 /* ---------- in-studio guests (dated list, local overlay + sync) ---------- */
 var guDefaults={version:1, guests:[]};
@@ -5056,7 +5230,7 @@ addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#wxAlertModal') && $(
 /* ================= pinned top ✕ on every overlay ================= */
 (function(){
   const map=[['#readModal',()=>$('#readModal').classList.remove('on')],['#spModal',()=>$('#spModal').classList.remove('on')],['#cdModal',()=>$('#cdModal').classList.remove('on')],
-    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#daysModal',()=>closeDays()],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
+    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#daysModal',()=>closeDays()],['#bdaysModal',()=>closeBdays()],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
     ['#radarModal',()=>closeRadar()]];
   for(const [sel,fn] of map){ const m=$(sel); if(!m) continue; const host=m.querySelector('.box')||m;
     const b=h('button',{className:'xclose', type:'button', 'aria-label':'Close'}, '✕'); if(sel==='#newsModal') b.id='newsClose'; b.onclick=()=>{ tapHaptic(); fn(); }; host.prepend(b); }
