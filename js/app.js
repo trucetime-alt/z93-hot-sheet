@@ -739,10 +739,14 @@ async function loadAudioVariant(){
 
 /* ---------- sponsors (trigger-based reads, one read per sponsor per show) + countdowns ---------- */
 const TZ='America/New_York';
+let __etFmt=null;   /* v59v-fastpin: build the Intl formatter once; constructing it per call cost ~1 ms and ran thousands of times per render */
+let __etMemo={k:-1,v:null};   /* v59v-fastpin: same-second calls share one result (fresh copy each time) */
 function etParts(d=nowDate()){
-  const o={}; new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'})
+  const __k=Math.floor(+d/1000); if(__etMemo.k===__k && __etMemo.v) return Object.assign({},__etMemo.v);
+  const o={}; (__etFmt||(__etFmt=new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'})))
     .formatToParts(d).forEach(p=>o[p.type]=p.value);
-  return {date:o.year+'-'+o.month+'-'+o.day, hm:(o.hour==='24'?'00':o.hour)+':'+o.minute, dow:DAYS.indexOf(o.weekday)};
+  const __r={date:o.year+'-'+o.month+'-'+o.day, hm:(o.hour==='24'?'00':o.hour)+':'+o.minute, dow:DAYS.indexOf(o.weekday)};
+  if(!isNaN(__k)) __etMemo={k:__k,v:__r}; return Object.assign({},__r);
 }
 const fmtTime=iso=>new Date(iso).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',timeZone:TZ});
 const fmtStamp=iso=>new Date(iso).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:TZ})+' ET';
@@ -1279,6 +1283,34 @@ function storyPinned(id, prof){
   return false;
 }
 function storySavedRec(id, prof){ const p=prof||storyKeepProf(); return (storyKeep.saves[p]||{})[id]||null; }
+/* v59v-fastpin: pin / save / flag update the tapped card at once and skip the full-view rebuild
+   (rebuilding ~900 news cards took seconds on a phone). A rebuild, when still needed, runs after paint or when AJ pauses. */
+function skIds(it){ const ids=new Set(); try{ storyKeepIdsOf(it).forEach(i=>ids.add(i)); }catch(e){} try{ ids.add(storyKeepId(it)); }catch(e){} if(it&&it._keepId) ids.add(it._keepId); try{ const r=storyPinRec(it); if(r) ids.add(r.id); }catch(e){} return ids; }
+function skCards(it){ const ids=skIds(it); return [...document.querySelectorAll('[data-keep-id]')].filter(c=>ids.has(c.getAttribute('data-keep-id'))); }
+function skPaint(btn, on, onTxt, offTxt, onTitle, offTitle){ if(!btn) return; btn.className=on?'on':''; btn.setAttribute('aria-pressed',String(!!on)); btn.title=on?onTitle:offTitle; btn.textContent=on?onTxt:offTxt; }
+let skQuietT=0;
+function skQuietRerender(ms){ clearTimeout(skQuietT); skQuietT=setTimeout(()=>{ if(document.querySelector('.ncard.open')){ skQuietRerender(ms); return; } try{ rerender(); }catch(e){} }, ms||1500); }
+function skAfterPaint(fn){ requestAnimationFrame(()=>setTimeout(()=>{ try{ fn(); }catch(e){ console.warn('fastpin', e); } }, 0)); }
+/* Returns true when the screen was fully handled in place. */
+function skFast(kind, it, on){
+  const cards=skCards(it); if(!cards.length) return false;
+  let inNews=state.tab==='news', ok=true;
+  cards.forEach(card=>{
+    const bar=card.querySelector('.skbar'); const btn=bar&&bar.querySelector('[data-sk="'+kind+'"]');
+    if(!btn){ ok=false; return; }
+    if(kind==='pin'){ skPaint(btn,on,'📌 Pinned','📌 Pin','Unpin this story','Pin this story to the top of the section'); card.classList.toggle('pinned', !!on); }
+    else { skPaint(btn,on,'📥 Saved','📥 Save','Remove from saved','Save this story into tomorrow, like a held clip'); }
+    if(kind==='pin' && on){
+      if(inNews && card.classList.contains('ncard')){
+        const par=card.parentNode; if(!par){ ok=false; return; }
+        const head=par.querySelector(':scope > .nsub'); const lastPin=[...par.querySelectorAll(':scope > .ncard.pinned')].filter(c=>c!==card).pop();
+        const ref=lastPin||head; if(ref){ ref.after(card); card.hidden=false; } else ok=false;
+      } else ok=false;
+    }
+  });
+  if(kind==='pin' && !on && ok && inNews) skQuietRerender(1500);   /* unpinned card settles back into its natural spot once AJ pauses */
+  return ok;
+}
 function pinStory(it, on, sec, col){
   const p=storyKeepProf();
   storyKeep.pins[p]=storyKeep.pins[p]||{};
@@ -1290,12 +1322,12 @@ function pinStory(it, on, sec, col){
     try{ Object.values(storyKeep.pins[p]||{}).forEach(r=>{ if(r && (drop.has(r.id) || (typeof b59Same==='function' && b59Same(it||{}, r.snap||r)))) drop.add(r.id); }); }catch(e){}
     drop.forEach(k=>delete storyKeep.pins[p][k]);
     if(!Object.keys(storyKeep.pins[p]).length) delete storyKeep.pins[p];
-    storyKeepSave(); if(typeof rerender==='function') rerender(); toast('Unpinned'); return false;
+    storyKeepSave(); toast('Unpinned'); if(!skFast('pin', it, false)) skAfterPaint(()=>{ if(typeof rerender==='function') rerender(); }); return false;
   }
   const snap=storyKeepSnap(it, sec, col); snap.id=id;
   storyKeep.pins[p][id]={id, sec:snap.sec, col:snap.col, at:new Date().toISOString(), snap};
   const ids=Object.keys(storyKeep.pins[p]); if(ids.length>40){ ids.slice(0,-40).forEach(k=>delete storyKeep.pins[p][k]); }
-  storyKeepSave(); try{ b59LogAct(it, sec||'news', col||'', 'pin', true); }catch(e){} if(typeof rerender==='function') rerender(); toast('📌 Pinned to the top'); return true;
+  storyKeepSave(); toast('📌 Pinned to the top'); const __fast=skFast('pin', it, true); skAfterPaint(()=>{ try{ b59LogAct(it, sec||'news', col||'', 'pin', true); }catch(e){} if(!__fast && typeof rerender==='function') rerender(); }); return true;
 }
 function saveStory(it, on, sec, col){
   const p=storyKeepProf(); const id=it.id&&String(it.id).indexOf('k:')===0?it.id:storyKeepId(it);
@@ -1304,7 +1336,7 @@ function saveStory(it, on, sec, col){
     const rec=storyKeep.saves[p][id]; delete storyKeep.saves[p][id];
     if(rec && rec.savedId && typeof savedMap!=='undefined' && savedMap[rec.savedId] && savedMap[rec.savedId].src==='story'){ delete savedMap[rec.savedId]; if(typeof saveStore==='function') saveStore(); }
     if(!Object.keys(storyKeep.saves[p]).length) delete storyKeep.saves[p];
-    storyKeepSave(); if(typeof rerender==='function') rerender(); toast('Removed from saved'); return false;
+    storyKeepSave(); toast('Removed from saved'); if(!skFast('save', it, false)) skAfterPaint(()=>{ if(typeof rerender==='function') rerender(); }); return false;
   }
   const today=(typeof etParts==='function'?etParts().date:new Date().toISOString().slice(0,10));
   const appear=typeof dateAdd==='function'?dateAdd(today,1):today;
@@ -1315,7 +1347,7 @@ function saveStory(it, on, sec, col){
     if(typeof saveStore==='function') saveStore();
   }
   storyKeep.saves[p][id]={id, sec:snap.sec, col:snap.col, savedAt:new Date().toISOString(), fromDate:today, appearOn:appear, savedId:sid, snap};
-  storyKeepSave(); try{ b59LogAct(it, sec||'news', col||'', 'save', true); }catch(e){} if(typeof rerender==='function') rerender(); toast('📥 Saved for tomorrow · also in the Saved tab'); return true;
+  storyKeepSave(); toast('📥 Saved for tomorrow · also in the Saved tab'); const __fast=skFast('save', it, true); skAfterPaint(()=>{ try{ b59LogAct(it, sec||'news', col||'', 'save', true); }catch(e){} if(!__fast && typeof rerender==='function') rerender(); }); return true;
 }
 function storyKeepBar(it, sec, col){
   const id=storyKeepId(it);
@@ -1323,8 +1355,8 @@ function storyKeepBar(it, sec, col){
   const pinOn=!!pinRec;
   const sav=storySavedRec(id) || (pinRec && storySavedRec(pinRec.id));
   const bar=h('div',{className:'skbar'});
-  bar.append(h('button',{type:'button', className:pinOn?'on':'', 'aria-pressed':String(pinOn), title:pinOn?'Unpin this story':'Pin this story to the top of the section', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); pinStory(it, !pinOn, sec, col); }}}, pinOn?'📌 Pinned':'📌 Pin'));
-  if(!hsHides('saveForShow')) bar.append(h('button',{type:'button', className:sav?'on':'', 'aria-pressed':String(!!sav), title:sav?'Remove from saved':'Save this story into tomorrow, like a held clip', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); saveStory(it, !sav, sec, col); }}}, sav?'📥 Saved':'📥 Save'));
+  bar.append(h('button',{type:'button', 'data-sk':'pin', className:pinOn?'on':'', 'aria-pressed':String(pinOn), title:pinOn?'Unpin this story':'Pin this story to the top of the section', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); pinStory(it, !storyPinRec(it), sec, col); }}}, pinOn?'📌 Pinned':'📌 Pin'));
+  if(!hsHides('saveForShow')) bar.append(h('button',{type:'button', 'data-sk':'save', className:sav?'on':'', 'aria-pressed':String(!!sav), title:sav?'Remove from saved':'Save this story into tomorrow, like a held clip', on:{click:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); saveStory(it, !(storySavedRec(id) || (storyPinRec(it) && storySavedRec(storyPinRec(it).id))), sec, col); }}}, sav?'📥 Saved':'📥 Save'));
   try{ b59Buttons(bar, it, sec, col); }catch(e){ console.warn('b59 buttons', e); }
   try{ if(!hsHides('flags') && typeof flagBtn==='function'){ const fid=(typeof storyKeepId==='function'?storyKeepId(it):'')||id; const kind=(sec==='buzz'?'buzz':(sec==='events'?'event':'news')); bar.append(flagBtn({id:fid, kind, title:it.title||it.head||'', tab:sec==='buzz'?'buzz':'news', col:col||'', jump:{keepId:fid, tab:sec==='buzz'?'buzz':'news', col:col||''}})); } }catch(e){}
   if(it.savedFrom) bar.append(h('span',{className:'stag-saved'}, 'Saved from '+(typeof nice==='function'?nice(it.savedFrom):it.savedFrom)));
@@ -1391,13 +1423,35 @@ function flagToggle(spec, on){
   if(on===false || (on==null && has)){
     delete m[rec.id];
     if(!Object.keys(m).length){ const b=flagBucket(); delete b[flagDay()]; }
-    flagSave(); flagRefresh(); if(typeof toast==='function') toast('Unflagged'); return false;
+    flagSave(); flagPaint(rec.id,false); if(typeof toast==='function') toast('Unflagged'); flagRefresh(true); return false;
   }
   if(!has){ const used=Object.values(m).map(x=>x.n||0); rec.n=(used.length?Math.max.apply(null,used):0)+1; rec.at=new Date().toISOString(); }
   else { rec.n=m[rec.id].n; rec.at=m[rec.id].at; }
-  m[rec.id]=rec; flagSave(); flagRefresh(); if(typeof toast==='function') toast('🚩 Flagged · Vibe Check'); try{ if(typeof ajNoteAdd==='function' && !has) ajNoteAdd('flag', rec.title, rec.id, rec.tab||''); }catch(e){} return true;
+  m[rec.id]=rec; flagSave(); flagPaint(rec.id,true); if(typeof toast==='function') toast('🚩 Flagged · Vibe Check'); flagRefresh(true); skAfterPaint(()=>{ try{ if(typeof ajNoteAdd==='function' && !has) ajNoteAdd('flag', rec.title, rec.id, rec.tab||''); }catch(e){} }); return true;
 }
-function flagRefresh(){
+/* v59v-fastpin: flip every visible flag button for this id in place */
+let __flagPainted=false;
+function flagPaint(id, on){
+  __flagPainted=false;
+  document.querySelectorAll('.flagbtn[data-flag-id]').forEach(b=>{ if(b.getAttribute('data-flag-id')!==id) return; __flagPainted=true;
+    const mini=b.classList.contains('flagmini'); b.classList.toggle('on',!!on); b.setAttribute('aria-pressed',String(!!on));
+    b.title=on?'Unflag — remove from What we\'re working on':'Flag for What we\'re working on (Vibe Check)';
+    { const al=b.getAttribute('aria-label')||''; b.setAttribute('aria-label', on?al.replace(/^Flag /,'Unflag ').replace(/ for Vibe Check$/,''):al.replace(/^Unflag /,'Flag ')+(/ for Vibe Check$/.test(al)?'':' for Vibe Check')); }
+    b.textContent=mini?'🚩':(on?'🚩 Flagged':'🚩 Flag'); });
+}
+function flagRefresh(fast){
+  if(fast===true && __flagPainted && state.tab!=='vibe'){
+    /* the tapped button is already updated: refresh the small panels and tab bar after paint, skip the full rebuild */
+    skAfterPaint(()=>{
+      try{ if(typeof renderCountdowns==='function') renderCountdowns(); }catch(e){}
+      try{ if(typeof renderWeather==='function') renderWeather(); }catch(e){}
+      try{ if(typeof renderWeekCal==='function') renderWeekCal(); }catch(e){}
+      try{ if(typeof renderReadStrip==='function') renderReadStrip(); }catch(e){}
+      try{ if(typeof renderTabs==='function') renderTabs(); }catch(e){}
+    });
+    return;
+  }
+  if(fast===true && __flagPainted===false){ skAfterPaint(()=>flagRefresh()); return; }
   try{ if(typeof renderCountdowns==='function') renderCountdowns(); }catch(e){}
   try{ if(typeof renderWeather==='function') renderWeather(); }catch(e){}
   try{ if(typeof renderWeekCal==='function') renderWeekCal(); }catch(e){}
