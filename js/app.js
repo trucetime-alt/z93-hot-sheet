@@ -3124,10 +3124,28 @@ async function otcLoad(){
   otcLoading=false; if(!otcData) $('#otcMeta').textContent='Picks not available right now.'; else otcMerge();
 }
 function openOtc(){ $('#otcModal').classList.add('on'); if(otcData) otcBuild(); else{ const c=lsGet('hs:otcData',null); if(c){ otcData=c; otcBuild(); } else $('#otcMeta').textContent='Loading picks…'; } $('#otcModal').scrollTop=0; otcLoad(); }
-function closeOtc(){ $('#otcModal').classList.remove('on'); try{ $('#otcChip').focus({preventScroll:true}); }catch(e){} }
-if($('#otcChip') && hsHides('otc')) $('#otcChip').remove();   /* Z93 segment: not on the Good Vibes view */
-if($('#otcChip')){
-  $('#otcChip').onclick=openOtc;
+function closeOtc(){ $('#otcModal').classList.remove('on'); }
+/* v59z-otcmenu: AJ (12/11 7:49 PM): no extra top-bar button. The backlog lives where Off the Charts already is: in the ☰ Sections pull-down
+   (every day, so he can triage ahead), and as a small link inside the Friday Off the Charts section. Hidden on Good Vibes. */
+function otcMenuSync(){
+  const p=document.getElementById('secPanel'), nav=document.getElementById('tabs'); if(!p || !nav || hsHides('otc')) return;
+  let b=document.getElementById('otcMenuBtn');
+  if(!b){ b=h('button',{type:'button', id:'otcMenuBtn', 'aria-haspopup':'dialog'}, h('span',{}, '🎸 Off the Charts backlog'), h('span',{className:'cat'}, 'Keep · Remix · Trash')); b.onclick=()=>{ const sb=document.getElementById('secBtn'); try{ if(sb && sb.getAttribute('aria-expanded')==='true') sb.click(); }catch(e){} openOtc(); }; }
+  const oc=[...nav.querySelectorAll('button[role=tab]')].find(x=>/^off the charts$/i.test((x.childNodes[0]&&x.childNodes[0].textContent||'').trim()));
+  const want = oc ? oc.nextSibling : (nav.firstChild===b ? b.nextSibling : nav.firstChild);
+  if(oc ? b.previousSibling!==oc : false) nav.insertBefore(b, oc.nextSibling);
+  else if(!oc && b.parentNode!==nav) nav.insertBefore(b, nav.firstChild);
+  else if(!b.parentNode) nav.append(b);
+}
+function otcSectionLink(){
+  if(hsHides('otc') || !state || state.tab!=='offcharts') return;
+  const view=$('#view'); if(!view || view.querySelector('.otcseclink')) return;
+  const a=h('button',{type:'button', className:'otcseclink', 'aria-haspopup':'dialog'}, '🎸 Off the Charts backlog (keep / remix / trash)');
+  a.onclick=openOtc; const hd=view.querySelector('h2'); if(hd) hd.after(a); else view.prepend(a);
+}
+try{ const _rv=renderView; renderView=function(){ const r=_rv.apply(this,arguments); try{ otcSectionLink(); }catch(e){} return r; }; }catch(e){}
+setTimeout(()=>{ const nav=document.getElementById('tabs'); if(nav){ otcMenuSync(); try{ new MutationObserver(()=>otcMenuSync()).observe(nav,{childList:true}); }catch(e){} } }, 0);
+if($('#otcModal')){
   $('#otcModal').addEventListener('click',e=>{ if(e.target.id==='otcModal') closeOtc(); });
   $('#otcHide').onclick=()=>{ otcHideTrash=!otcHideTrash; lsSet('hs:otcHideTrash',otcHideTrash); ((otcData&&otcData.picks)||[]).forEach(otcPaintCard); otcPaintSummary(); };
   addEventListener('online',()=>{ if(otcData) otcMerge(); });
