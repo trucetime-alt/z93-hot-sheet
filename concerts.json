@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 11,
+  "newSinceYesterday": 10,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-12T04:59:01-05:00",
+ "updated": "2026-12-12T08:55:34-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 543,
+ "artistsWatched": 547,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -82,8 +82,8 @@
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
-    "status": "ok",
-    "count": 7
+    "status": "no-events-in-static-page",
+    "count": 0
    },
    "Ford Field": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 166
+   "count": 198
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 159
+   "count": 192
   }
  },
  "shows": [
@@ -160,35 +160,6 @@
    ],
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-trans-siberian-orchestra-2026-12-23-little-caesars",
-   "artist": "Trans-Siberian Orchestra",
-   "title": "Trans-Siberian Orchestra",
-   "matched": [
-    "Trans-Siberian Orchestra"
-   ],
-   "inRotation": true,
-   "venue": "Little Caesars Arena",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2026-12-23",
-   "time": "15:00",
-   "daysOut": 11,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.313presents.com/events/detail/trans-siberian-orchestra",
-   "source": "venue-jsonld",
-   "priority": 82.0,
-   "why": "in rotation: Trans-Siberian Orchestra",
-   "sources": [
-    "venue-page"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-12-10T04:56:54-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -327,33 +298,6 @@
    "why": "local concert room",
    "sources": [
     "odawa"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-12-12T04:59:01-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-wwe-holiday-live-tour-2026-12-29-little-caesars",
-   "artist": "WWE",
-   "title": "WWE® Holiday Live Tour",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Little Caesars Arena",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2026-12-29",
-   "time": "19:30",
-   "daysOut": 17,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.313presents.com/events/detail/wwe-live",
-   "source": "venue-jsonld",
-   "priority": 23.0,
-   "why": "big local venue",
-   "sources": [
-    "venue-page"
    ],
    "kind": "ticketed",
    "firstSeen": "2026-12-12T04:59:01-05:00",
@@ -2862,11 +2806,25 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 7.6,
+   "ageDays": 7.8,
    "pub": "2026-12-04",
    "old": true,
    "alsoCovered": 3
+  },
+  {
+   "title": "Boosie, Webbie, Juvenile, Ying Yang Twins, Waka Flocka to play Detroit - AOL.com",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWm1aOU5xaTltbDg3S3pGTFIya2tsSmJNQ0Qtdk5zRHNiOHhCUUVqSVpOcTI0dThFb2JvTzNBekRydWk4cTVZcFZZbngxeGk3eW9MWkE4ZEc4eDdhcC1ob01xRmlfWktXWHZJNEdnWW10TVVCSkUwUV9SNExmY2tCN093?oc=5",
+   "at": "2026-12-09T16:54:07+00:00",
+   "src": "AOL.com",
+   "artists": [
+    "Juvenile",
+    "Ying Yang Twins"
+   ],
+   "priority": 45.2,
+   "ageDays": 2.9,
+   "pub": "2026-12-09",
+   "old": false
   }
  ],
- "tookSec": 35.3
+ "tookSec": 38.5
 }
