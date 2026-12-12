@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T19:51-05:00",
+ "generated": "2026-12-12T04:58-05:00",
  "rule": "Notable only: US federal holidays, major UN international days, and widely recognized US/cultural observances (curated allowlist in tools/national_days.py). No novelty days.",
  "sources": {
   "un": "https://www.un.org/en/observances/list-days-weeks",
@@ -8,20 +8,6 @@
   "cross_check": "Wikipedia date pages, Holidays and observances"
  },
  "dates": {
-  "2026-11-11": [
-   {
-    "key": "veterans",
-    "name": "Veterans Day",
-    "icon": "🎖️",
-    "kind": "Federal holiday",
-    "checks": {
-     "opm": true,
-     "wikipedia_date_page": true
-    },
-    "angle": "Shout out a veteran in your family.",
-    "opm": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
-   }
-  ],
   "2026-11-12": [],
   "2026-11-13": [],
   "2026-11-14": [
@@ -347,7 +333,8 @@
     "angle": "What's the one resolution you're actually keeping this year?",
     "opm": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
    }
-  ]
+  ],
+  "2027-01-02": []
  },
  "info": {
   "thanksgiving": {
@@ -360,7 +347,7 @@
    "what": "The International Volunteer Day for Economic and Social Development, more commonly referred to as International Volunteer Day (IVD), is an international observance mandated by the UN General Assembly in 1985.",
    "why": "It offers an opportunity for volunteer-involving organizations and individual volunteers to promote volunteerism, encourage governments to support volunteer efforts, and recognize volunteer contributions to the achievement of the Sustainable Development Goals (SDGs) at local, national, and international levels. International Volunteer Day is marked and supported by the United Nations Volunteers (UNV).",
    "source": "https://en.wikipedia.org/wiki/International_Volunteer_Day",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   "aids": {
    "what": "World AIDS Day, designated on 1 December every year since 1988, is an international day dedicated to raising awareness of the AIDS pandemic caused by the spread of HIV infection and mourning those who have died of the disease.",
@@ -416,12 +403,6 @@
    "source": "https://en.wikipedia.org/wiki/World_Toilet_Day",
    "fetched": "2026-11-25"
   },
-  "veterans": {
-   "what": "Veterans Day is a federal holiday in the United States observed annually on November 11, for honoring military veterans of the United States Armed Forces.",
-   "why": "It coincides with holidays in several countries, including Armistice Day and Remembrance Day, which also occur on the anniversary of the end of World War I. Major hostilities of World War I were formally ended at the 11th hour of the 11th day of the 11th month of 1918 when the Armistice with Germany went into effect.",
-   "source": "https://en.wikipedia.org/wiki/Veterans_Day",
-   "fetched": "2026-11-18"
-  },
   "givingtuesday": {
    "what": "GivingTuesday is the Tuesday after Thanksgiving in the United States.",
    "why": "It is touted as a \"global generosity movement unleashing the power of people and organizations to transform their communities and the world\". An organization of the same name is an independent 501(c)(3) nonprofit that supports the global movement.",
@@ -462,43 +443,43 @@
    "what": "National Pearl Harbor Remembrance Day, also referred to as Pearl Harbor Remembrance Day or Pearl Harbor Day, is observed annually in the United States on December 7, to remember and honor the 2,403 Americans who were killed in the Japanese surprise attack on Pearl Harbor in Hawaii on December 7, 1941, which led to the United States declaring war on Japan the next day and thus entering World War II.",
    "why": "",
    "source": "https://en.wikipedia.org/wiki/National_Pearl_Harbor_Remembrance_Day",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   "humanrights": {
    "what": "Human Rights Day (HRD) is celebrated annually around the world on 10 December.",
    "why": "",
    "source": "https://en.wikipedia.org/wiki/Human_Rights_Day",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   "xmaseve": {
    "what": "Christmas Eve is the evening or entire day before Christmas, the festival commemorating the birth of Jesus Christ.",
    "why": "Christmas Eve is widely recognized as a full or partial holiday in anticipation of Christmas Day, which is observed around the world. Together, both days are considered one of the most culturally significant celebrations in Christendom and Western society.",
    "source": "https://en.wikipedia.org/wiki/Christmas_Eve",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   "christmas": {
    "what": "Christmas is a religious and cultural celebration commemorating the birth of Jesus Christ, observed primarily on December 25 among billions of people around the world.",
    "why": "A liturgical feast central to Christianity, Christmas preparation begins on the First Sunday of Advent. Advent is followed by Christmastide, which historically in the West lasts twelve days and culminates on Twelfth Night.",
    "source": "https://en.wikipedia.org/wiki/Christmas",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   "kwanzaa": {
    "what": "Kwanzaa is an annual celebration of African-American culture from December 26 to January 1, culminating in a communal feast called Karamu, usually on the sixth day.",
    "why": "It was created by activist Maulana Karenga based on Karenga's research of African harvest festival traditions from various parts of West, East, and Southeast Africa. A 2009 estimate placed the number of Americans who celebrate Kwanzaa between 500,000 and 2,000,000.",
    "source": "https://en.wikipedia.org/wiki/Kwanzaa",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   "nye": {
    "what": "New Year's Eve in the Gregorian calendar refers to the evening—or commonly the entire day—of the last day of the year: 31 December.",
    "why": "In many countries, New Year's Eve is celebrated with dancing, eating, drinking, and watching or lighting fireworks. Many Christians attend a watchnight service to mark the occasion.",
    "source": "https://en.wikipedia.org/wiki/New_Year's_Eve",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   "newyear": {
    "what": "In the Gregorian calendar, New Year's Day is the first day of the calendar year, 1 January.",
    "why": "Most solar calendars, such as the Gregorian and Julian calendars, begin the year regularly at or near the northern winter solstice. In contrast, cultures and religions that observe a lunisolar or lunar calendar celebrate their Lunar New Year at varying points relative to the solar year.",
    "source": "https://en.wikipedia.org/wiki/New_Year's_Day",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  }
 }
