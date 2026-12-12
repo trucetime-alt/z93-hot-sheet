@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 10,
+  "newSinceYesterday": 9,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-12T08:55:34-05:00",
+ "updated": "2026-12-12T13:02:27-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 547,
+ "artistsWatched": 551,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -91,8 +91,12 @@
    }
   },
   "googleNews": {
-   "status": "ok",
-   "count": 198
+   "status": "partial",
+   "count": 138,
+   "errors": [
+    "HTTPError",
+    "HTTPError"
+   ]
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +105,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 192
+   "count": 137
   }
  },
  "shows": [
@@ -248,33 +252,6 @@
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-tcnewtech-women-take-the-stage-special-2027-01-26-city-opera-hou",
-   "artist": "TCNewTech: Women Take the Stage Special Edition",
-   "title": "TCNewTech: Women Take the Stage Special Edition",
-   "matched": [],
-   "inRotation": false,
-   "venue": "City Opera House",
-   "city": "Traverse City",
-   "region": "Northern Michigan",
-   "date": "2027-01-26",
-   "time": "",
-   "daysOut": 45,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.cityoperahouse.org/events/tcnewtech-women-take-the-stage-special-edition",
-   "source": "city-opera-house",
-   "priority": 28.0,
-   "why": "local concert room",
-   "sources": [
-    "city-opera-house"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-12-11T10:26:23-05:00",
-   "newSinceYesterday": true,
    "onSaleSoon": false
   },
   {
@@ -1181,6 +1158,33 @@
    "onSaleStatus": "on sale now",
    "presentedBy": "Rental Event",
    "firstSeen": "2026-12-07T04:19:22-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-tcnewtech-women-take-the-stage-special-2027-01-26-city-opera-hou",
+   "artist": "TCNewTech: Women Take the Stage Special Edition",
+   "title": "TCNewTech: Women Take the Stage Special Edition",
+   "matched": [],
+   "inRotation": false,
+   "venue": "City Opera House",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-01-26",
+   "time": "",
+   "daysOut": 45,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.cityoperahouse.org/events/tcnewtech-women-take-the-stage-special-edition",
+   "source": "city-opera-house",
+   "priority": 13.0,
+   "why": "local concert room",
+   "sources": [
+    "city-opera-house"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-11T10:26:23-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -2796,35 +2800,6 @@
    "onSaleSoon": false
   }
  ],
- "announcements": [
-  {
-   "title": "Ella Langley adds Detroit and 33 other new arena dates to \"The Dandelion Tour\" - CBS News",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNXRLR183M29wLUJ1aDdibU1HSTZFM2liRGFOOEFNdXJnZ2dnb3VJS2JjcTRDcC1XbFkyRlVpVVJWaHNqWVQtZUFSVjZGckswM0hWNUp4THZyWDNoZVlGVTZZNmhrMDZKSzJleEZfLUxzWVM4NXpJVmo1b1dTN0tCX2NMa2xMcnBlU3ZR?oc=5",
-   "at": "2026-12-04T18:48:00+00:00",
-   "src": "CBS News",
-   "artists": [
-    "Ella Langley"
-   ],
-   "priority": 60,
-   "ageDays": 7.8,
-   "pub": "2026-12-04",
-   "old": true,
-   "alsoCovered": 3
-  },
-  {
-   "title": "Boosie, Webbie, Juvenile, Ying Yang Twins, Waka Flocka to play Detroit - AOL.com",
-   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWm1aOU5xaTltbDg3S3pGTFIya2tsSmJNQ0Qtdk5zRHNiOHhCUUVqSVpOcTI0dThFb2JvTzNBekRydWk4cTVZcFZZbngxeGk3eW9MWkE4ZEc4eDdhcC1ob01xRmlfWktXWHZJNEdnWW10TVVCSkUwUV9SNExmY2tCN093?oc=5",
-   "at": "2026-12-09T16:54:07+00:00",
-   "src": "AOL.com",
-   "artists": [
-    "Juvenile",
-    "Ying Yang Twins"
-   ],
-   "priority": 45.2,
-   "ageDays": 2.9,
-   "pub": "2026-12-09",
-   "old": false
-  }
- ],
- "tookSec": 38.5
+ "announcements": [],
+ "tookSec": 36.2
 }
