@@ -1546,3 +1546,7 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
 .otcb.keep.on{background:#2fb86a;border-color:#2fb86a;color:#06150c}
 .otcb.remix.on{background:#e0a21b;border-color:#e0a21b;color:#1f1500}
 .otcb.trash.on{background:#8a8a8a;border-color:#8a8a8a;color:#111}
+
+/* v59z-otcmenu: backlog entry in the ☰ Sections pull-down + link inside the Friday Off the Charts section */
+#otcMenuBtn{border:1px dashed #2fb8c9}
+.otcseclink{display:inline-block;margin:2px 0 10px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid #2fb8c9;background:#10262b;color:var(--text);font-weight:800;font-size:.9em}

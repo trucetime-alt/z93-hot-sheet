@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-11T12:58:55-05:00",
+ "updated": "2026-12-11T19:52:27-05:00",
  "today": "2026-12-11",
  "horizonDays": 60,
  "horizonEnd": "2027-02-08",
@@ -14,11 +14,11 @@
   "Community"
  ],
  "counts": {
-  "items": 195,
+  "items": 184,
   "bySource": {
    "venue-ical": 1,
    "venue-page": 1,
-   "northern-express": 167,
+   "northern-express": 156,
    "z93-giveaways": 2,
    "glca": 6,
    "interlochen": 3,
@@ -29,13 +29,13 @@
    "fillmore": 7
   },
   "byType": {
-   "Concert": 105,
-   "Community": 88,
+   "Concert": 90,
+   "Community": 92,
    "Giveaway": 2
   },
   "news": 20,
-  "flagged": 73,
-  "newSinceYesterday": 11
+  "flagged": 57,
+  "newSinceYesterday": 23
  },
  "sources": {
   "ticketmaster": {
@@ -44,9 +44,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 78,
+   "count": 61,
    "file": "concerts.json",
-   "updated": "2026-12-11T12:58:54-05:00"
+   "updated": "2026-12-11T19:52:19-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -83,7 +83,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 633,
+    "count": 640,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-11/2027-02-08/"
    },
    "news": {
@@ -92,11 +92,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 192,
+    "fetchedThisRun": 5,
+    "cached": 197,
     "max": 40
    },
-   "calendarSeries": 129
+   "calendarSeries": 134
   }
  },
  "items": [
@@ -746,37 +746,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-chris-smith-2026-12-11-french-valley",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Chris Smith",
-   "date": "2026-12-11",
-   "time": "16:00",
-   "where": "French Valley Vineyard, Cedar",
-   "who": "Chris Smith",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/chris-smith-314/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-christmas-holiday-benefit-concert-give-a-little-rock-a-lot",
    "type": "Concert",
    "tag": "music",
@@ -802,99 +771,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-friday-night-live-w-liz-landry-2026-12-11-shady-lane-cel",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Friday Night Live w/Liz Landry",
-   "date": "2026-12-11",
-   "time": "16:00",
-   "where": "Shady Lane Cellars, Suttons Bay",
-   "who": "Friday Night Live w/Liz Landry",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-6/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-08T12:58:55-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-jim-hawley-2026-12-11-mari-vineyards",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Jim Hawley",
-   "date": "2026-12-11",
-   "time": "16:00",
-   "where": "Mari Vineyards, Traverse City",
-   "who": "Jim Hawley",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/jim-hawley-249/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-yule-harmony-2026-12-11-northern-latit",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Yule Harmony",
-   "date": "2026-12-11",
-   "time": "16:45",
-   "where": "Northern Latitudes Distillery, Lake Leelanau",
-   "who": "Yule Harmony",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/yule-harmony/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "nx-season-of-lights",
@@ -929,37 +805,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-the-nightcrawlers-2026-12-11-st-ambrose-ce",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Nightcrawlers",
-   "date": "2026-12-11",
-   "time": "17:00",
-   "where": "St. Ambrose Cellars, Beulah",
-   "who": "The Nightcrawlers",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/the-nightcrawlers-8/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-village-of-alanson-holiday-open-house",
    "type": "Community",
    "tag": "holiday",
@@ -987,101 +832,8 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-amanda-jane-music-2026-12-11-the-lark-loung",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Amanda Jane Music",
-   "date": "2026-12-11",
-   "time": "17:30",
-   "where": "The Lark Lounge, Cheboygan",
-   "who": "Amanda Jane Music",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/amanda-jane-music-2/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-keith-scott-2026-12-11-iron-fish-dist",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Keith Scott",
-   "date": "2026-12-11",
-   "time": "17:30",
-   "where": "Iron Fish Distillery, Thompsonville",
-   "who": "Keith Scott",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/keith-scott-82/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-pete-kehoe-2026-12-11-northern-light",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Pete Kehoe",
-   "date": "2026-12-11",
-   "time": "17:30",
-   "where": "Northern Lights Recreation, Harbor Springs",
-   "who": "Pete Kehoe",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/pete-kehoe-118/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-16th-annual-presentation-of-phil-klines-unsilent-night",
-   "type": "Concert",
+   "type": "Community",
    "tag": "arts",
    "group": "community",
    "title": "16th Annual Presentation of Phil Kline's Unsilent Night",
@@ -1101,45 +853,10 @@
    "shifts": [
     "all"
    ],
-   "links": [
-    "https://www.northernexpress.com/calendar/16th-annual-presentation-of-phil-klines-unsilent-night-1/"
-   ],
-   "dupMerged": 1,
    "firstSeen": "2026-12-01T13:01:45-05:00",
    "newSinceYesterday": false,
    "announcedAt": "2026-12-01T13:01:45-05:00",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-blair-miller-2026-12-11-old-mission-di",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Blair Miller",
-   "date": "2026-12-11",
-   "time": "18:00",
-   "where": "Old Mission Distilling, Seven Hills, Traverse City",
-   "who": "Blair Miller",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/blair-miller-470/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "nx-christmas-in-the-city",
@@ -1167,254 +884,6 @@
    "newSinceYesterday": false,
    "announcedAt": "2026-11-30T18:57:57-05:00",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-derek-boik-2026-12-11-brandy-s-harbo",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Derek Boik",
-   "date": "2026-12-11",
-   "time": "18:00",
-   "where": "Brandy's Harbortown, Bay Harbor",
-   "who": "Derek Boik",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/derek-boik-47/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-eric-dane-jaqua-2026-12-11-snowbelt-brewi",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Eric Dane Jaqua",
-   "date": "2026-12-11",
-   "time": "18:00",
-   "where": "Snowbelt Brewing Co., Gaylord",
-   "who": "Eric Dane Jaqua",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/eric-dane-jaqua-1/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-hot-flat-pop-2026-12-11-middlecoast-br",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Hot Flat Pop",
-   "date": "2026-12-11",
-   "time": "18:00",
-   "where": "MiddleCoast Brewing Co., Traverse City",
-   "who": "Hot Flat Pop",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/hot-flat-pop-16/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-luke-woltanski-john-piatek-2026-12-11-bel-lago-viney",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Luke Woltanski & John Piatek",
-   "date": "2026-12-11",
-   "time": "18:00",
-   "where": "Bel Lago Vineyard, Winery & Cidery, Cedar",
-   "who": "Luke Woltanski & John Piatek",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/live-music-at-bel-lago-luke-woltanski-john-piatek/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-nik-patrick-2026-12-11-nocturnal-bloo",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Nik & Patrick",
-   "date": "2026-12-11",
-   "time": "18:00",
-   "where": "Nocturnal Bloom Brewing, Traverse City",
-   "who": "Nik & Patrick",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/nik-patrick/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-the-cheap-dates-2026-12-11-turtle-creek-c",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Cheap Dates",
-   "date": "2026-12-11",
-   "time": "18:00",
-   "where": "Turtle Creek Casino & Hotel, Williamsburg",
-   "who": "The Cheap Dates",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/the-cheap-dates/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-weston-buchan-2026-12-11-lake-ann-brewi",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Weston Buchan",
-   "date": "2026-12-11",
-   "time": "18:30",
-   "where": "Lake Ann Brewing Co., Lake Ann Brewing Co.",
-   "who": "Weston Buchan",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/weston-buchan-18/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-broken-tip-jar-2026-12-11-bowright-whisk",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Broken Tip Jar",
-   "date": "2026-12-11",
-   "time": "19:00",
-   "where": "Bowright Whiskey, Tasting Room, Lake City",
-   "who": "Broken Tip Jar",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/broken-tip-jar-at-bowright-whiskey-in-lake-city-1/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "nx-messiah-by-candelight",
@@ -1475,68 +944,6 @@
    "newSinceYesterday": true
   },
   {
-   "id": "cw-michelle-keyboard-2026-12-11-castle-farms",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Michelle Keyboard",
-   "date": "2026-12-11",
-   "time": "19:00",
-   "where": "Castle Farms, The Castle Pub, Charlevoix",
-   "who": "Michelle Keyboard",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/michelle-keyboard-2/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-mike-ridley-2026-12-11-noggin-room-pu",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Mike Ridley",
-   "date": "2026-12-11",
-   "time": "19:00",
-   "where": "Noggin Room Pub, Petoskey",
-   "who": "Mike Ridley",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/mike-ridley-304/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-northwest-michigan-ballet-theatre-presents-the-nutcracker",
    "type": "Community",
    "tag": "arts",
@@ -1567,68 +974,6 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-the-nvrndz-2026-12-11-the-pub",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The NVRNDZ",
-   "date": "2026-12-11",
-   "time": "19:00",
-   "where": "The Pub, Traverse City",
-   "who": "The NVRNDZ",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/the-nvrndz/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-the-timebombs-x-15-pieces-of-flair-2026-12-11-the-workshop-b",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Timebombs x 15 Pieces of Flair",
-   "date": "2026-12-11",
-   "time": "19:00",
-   "where": "The Workshop Brewing Co., Traverse City",
-   "who": "The Timebombs x 15 Pieces of Flair",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/the-timebombs-x-15-pieces-of-flair/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "nx-downtown-sound-tbd-a-capella",
@@ -1717,37 +1062,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-sandy-the-bandits-2026-12-11-the-hayloft-in",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Sandy & The Bandits",
-   "date": "2026-12-11",
-   "time": "19:30",
-   "where": "The Hayloft Inn, Traverse City",
-   "who": "Sandy & The Bandits",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/sandy-the-bandits-25/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-the-nutcracker",
    "type": "Concert",
    "tag": "music",
@@ -1785,37 +1099,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-the-shifties-2026-12-11-muskrat-distil",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "The Shifties",
-   "date": "2026-12-11",
-   "time": "20:00",
-   "where": "Muskrat Distilling, Boyne City",
-   "who": "The Shifties",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/the-shifties-42/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
    "type": "Concert",
    "group": "concerts",
@@ -1844,37 +1127,6 @@
     "no-description"
    ],
    "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-risque-2026-12-11-kilkenny-s-iri",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Risque",
-   "date": "2026-12-11",
-   "time": "21:30",
-   "where": "Kilkenny's Irish Public House, Traverse City",
-   "who": "Risque",
-   "why": "Local live music.",
-   "desc": "",
-   "url": "https://www.northernexpress.com/calendar/risque-44/",
-   "ticketUrl": "",
-   "sources": [
-    "northern-express"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "community",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-06T05:03:35-05:00",
    "newSinceYesterday": false
   },
   {
@@ -2172,6 +1424,11 @@
    "shifts": [
     "all"
    ],
+   "series": {
+    "dates": 3,
+    "through": "2026-12-31"
+   },
+   "endDate": "2026-12-31",
    "firstSeen": "2026-12-02T12:59:47-05:00",
    "newSinceYesterday": false,
    "announcedAt": "2026-12-02T12:59:47-05:00",
@@ -2780,6 +2037,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-bayside-travellers-holiday-contra-dance",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "Bayside Travellers Holiday Contra Dance",
+   "date": "2026-12-12",
+   "time": "17:30",
+   "where": "Bethlehem Lutheran Church, TC",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "Holiday Potluck Dinner: 5:30pm. Bring a dish to share. Beginner Workshop: 7pm. Dances: 7:30-10pm. Dances called by Pat Reeser & Dave Goodwin with music by Mike Ross & John Hatton. No partner or experience necessary.",
+   "category": "Entertainment",
+   "price": "$10/person suggested donation",
+   "url": "https://www.northernexpress.com/calendar/2026/12/12/bayside-travellers-holiday-contra-dance/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-11T19:52:27-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-blair-miller-2026-12-12-iron-fish-dist",
    "type": "Concert",
    "group": "concerts",
@@ -3175,6 +2459,37 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-wink-solo-2026-12-12-old-mission-di",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Wink Solo",
+   "date": "2026-12-12",
+   "time": "19:00",
+   "where": "Old Mission Distilling, Seven Hills, Traverse City",
+   "who": "Wink Solo",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/wink-solo-131/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true
+  },
+  {
    "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
    "type": "Concert",
    "group": "concerts",
@@ -3205,6 +2520,68 @@
    ],
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false
+  },
+  {
+   "id": "cw-saxu4ia-2026-12-12-muskrat-distil",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "SAXU4IA",
+   "date": "2026-12-12",
+   "time": "20:00",
+   "where": "Muskrat Distilling, Boyne City",
+   "who": "SAXU4IA",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/saxu4ia-17/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true
+  },
+  {
+   "id": "cw-risque-2026-12-12-kilkenny-s-iri",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Risque",
+   "date": "2026-12-12",
+   "time": "21:30",
+   "where": "Kilkenny's Irish Public House, Traverse City",
+   "who": "Risque",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/risque-44/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true
   },
   {
    "id": "nx-karl-manke-in-store-book-signing",
@@ -3359,6 +2736,37 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-nik-patrick-2026-12-13-nocturnal-bloo",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Nik & Patrick",
+   "date": "2026-12-13",
+   "time": "14:00",
+   "where": "Nocturnal Bloom Brewing, Traverse City",
+   "who": "Nik & Patrick",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/nik-patrick-1/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true
   },
   {
    "id": "cw-alluvion-presents-claudia-schmidt-alb-2026-12-13-the-alluvion",
@@ -3674,6 +3082,37 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-locals-christmas-w-jingle-all-the-way-w-2026-12-15-fireside-loung",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Locals Christmas w/ Jingle All the Way w/ the 3 BFFs",
+   "date": "2026-12-15",
+   "time": "18:00",
+   "where": "Fireside Lounge, Bellaire",
+   "who": "Locals Christmas w/ Jingle All the Way w/ the 3 BFFs",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/locals-christmas-w-jingle-all-the-way-w-the-3-bffs/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true
+  },
+  {
    "id": "nx-holiday-crafts-cocktails-with-up-north-pride-mammoth-distill",
    "type": "Community",
    "tag": "holiday",
@@ -3753,6 +3192,37 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-jazz-jam-w-ron-getz-2026-12-16-the-workshop-b",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Jazz Jam w/ Ron Getz",
+   "date": "2026-12-16",
+   "time": "18:00",
+   "where": "The Workshop Brewing Co., Traverse City",
+   "who": "Jazz Jam w/ Ron Getz",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/jazz-jam-w-ron-getz-17/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true
   },
   {
    "id": "nx-carols-and-cookies",
@@ -3863,6 +3333,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-mens-night-in-elk-rapids",
+   "type": "Community",
+   "tag": "local",
+   "group": "community",
+   "title": "Men's Night in Elk Rapids",
+   "date": "2026-12-17",
+   "time": "17:00",
+   "where": "Downtown Elk Rapids & Ames St.",
+   "who": "Listed by Northern Express",
+   "why": "Community happening up north.",
+   "desc": "Exclusive shopping specials, complimentary drinks & snacks & more.",
+   "category": "Other",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/17/mens-night-in-elk-rapids/",
+   "moreUrl": "https://business.elkrapidschamber.org/events/details/men-s-night-in-elk-rapids-55232",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-11T19:52:27-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-holiday-lights-fundraiser-runwalk",
    "type": "Community",
    "tag": "giving",
@@ -3917,6 +3414,37 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-open-acoustic-jam-session-2026-12-17-bowright-whisk",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Open Acoustic Jam Session",
+   "date": "2026-12-17",
+   "time": "18:00",
+   "where": "Bowright Whiskey, Tasting Room, Lake City",
+   "who": "Open Acoustic Jam Session",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/open-acoustic-jam-session-at-bowright-whiskey-in-lake-city-6/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true
+  },
+  {
    "id": "nx-christmas-movie-mashup",
    "type": "Community",
    "tag": "holiday",
@@ -3969,6 +3497,37 @@
    "newSinceYesterday": false,
    "announcedAt": "2026-12-09T04:36:22-05:00",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-dominic-fortuna-2026-12-17-the-wigwam",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Dominic Fortuna",
+   "date": "2026-12-17",
+   "time": "19:30",
+   "where": "The Wigwam, Indian River",
+   "who": "Dominic Fortuna",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/dominic-fortuna-167/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true
   },
   {
    "id": "nx-sounds-of-the-season",
@@ -4139,6 +3698,33 @@
    "firstSeen": "2026-12-09T04:36:22-05:00",
    "newSinceYesterday": false,
    "announcedAt": "2026-12-09T04:36:22-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-traverse-city-philharmonic-string-quartet",
+   "type": "Concert",
+   "tag": "music",
+   "group": "concerts",
+   "title": "Traverse City Philharmonic String Quartet",
+   "date": "2026-12-18",
+   "time": "18:00",
+   "where": "Oliver Art Center, Frankfort",
+   "who": "Traverse City Philharmonic String Quartet",
+   "why": "Local live music listeners can catch.",
+   "desc": "Join the Oliver Art Center & the \"TC Phil\" for a free program of festive holiday music - both classical & popular.",
+   "category": "Music",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2026/12/18/traverse-city-philharmonic-string-quartet/",
+   "moreUrl": "https://www.tickettailor.com/events/oliverart/2566375",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-11T19:52:27-05:00",
    "onSaleSoon": false
   },
   {
@@ -4946,6 +4532,33 @@
    "newSinceYesterday": false
   },
   {
+   "id": "nx-12-days-of-tudor-christmas",
+   "type": "Community",
+   "tag": "holiday",
+   "group": "community",
+   "title": "12 Days of Tudor Christmas",
+   "date": "2026-12-22",
+   "time": "15:00",
+   "where": "Glen Lake Community Library, Empire",
+   "who": "Listed by Northern Express",
+   "why": "Holiday happening listeners ask about.",
+   "desc": "This documentary explores the centuries-old celebrations that have helped shape many of the beloved holiday customs.",
+   "category": "Film/Theater/Art",
+   "price": "Free",
+   "url": "https://www.northernexpress.com/calendar/2026/12/22/12-days-of-tudor-christmas/",
+   "moreUrl": "http://www.glenlakelibrary.net",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-11T19:52:27-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-solstice-silent-disco",
    "type": "Concert",
    "tag": "music",
@@ -5066,6 +4679,33 @@
    "newSinceYesterday": false
   },
   {
+   "id": "nx-freshwater-concerts-larry-mccray",
+   "type": "Concert",
+   "tag": "music",
+   "group": "concerts",
+   "title": "Freshwater Concerts: Larry McCray",
+   "date": "2026-12-29",
+   "time": "20:00",
+   "where": "Freshwater Art Gallery & Concert Venue, Boyne City",
+   "who": "Freshwater Concerts: Larry McCray",
+   "why": "Local live music listeners can catch.",
+   "desc": "Blues powerhouse Larry McCray just released his new album, \"Blue Mary.\" Hear his acoustic blues performed with this band! Tickets: 231-582-2588. Please bring food items or make a financial contribution during the concert to the Good Neighbor Food Pantry.",
+   "category": "Music",
+   "price": "$45",
+   "url": "https://www.northernexpress.com/calendar/2026/12/29/freshwater-concerts-larry-mccray/",
+   "moreUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "firstSeen": "2026-12-11T19:52:27-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-11T19:52:27-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-family-tradition-2026-12-31-little-river-c",
    "type": "Concert",
    "group": "concerts",
@@ -5182,7 +4822,7 @@
    },
    "endDate": "2027-01-09",
    "firstSeen": "2026-12-10T13:03:06-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-10T13:03:06-05:00",
    "onSaleSoon": false
   },
@@ -6091,150 +5731,6 @@
    "url": "https://lansingcenter.com/event/michigan-educational-theatre-association-state-thespian-festival-2/"
   },
   {
-   "id": "cw-chris-smith-2026-12-11-french-valley",
-   "title": "Chris Smith",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/chris-smith-314/"
-  },
-  {
-   "id": "cw-friday-night-live-w-liz-landry-2026-12-11-shady-lane-cel",
-   "title": "Friday Night Live w/Liz Landry",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/friday-night-live-at-shady-lane-cellars-6/"
-  },
-  {
-   "id": "cw-jim-hawley-2026-12-11-mari-vineyards",
-   "title": "Jim Hawley",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/jim-hawley-249/"
-  },
-  {
-   "id": "cw-yule-harmony-2026-12-11-northern-latit",
-   "title": "Yule Harmony",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/yule-harmony/"
-  },
-  {
-   "id": "cw-the-nightcrawlers-2026-12-11-st-ambrose-ce",
-   "title": "The Nightcrawlers",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/the-nightcrawlers-8/"
-  },
-  {
-   "id": "cw-amanda-jane-music-2026-12-11-the-lark-loung",
-   "title": "Amanda Jane Music",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/amanda-jane-music-2/"
-  },
-  {
-   "id": "cw-keith-scott-2026-12-11-iron-fish-dist",
-   "title": "Keith Scott",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/keith-scott-82/"
-  },
-  {
-   "id": "cw-pete-kehoe-2026-12-11-northern-light",
-   "title": "Pete Kehoe",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/pete-kehoe-118/"
-  },
-  {
-   "id": "cw-blair-miller-2026-12-11-old-mission-di",
-   "title": "Blair Miller",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/blair-miller-470/"
-  },
-  {
-   "id": "cw-derek-boik-2026-12-11-brandy-s-harbo",
-   "title": "Derek Boik",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/derek-boik-47/"
-  },
-  {
-   "id": "cw-eric-dane-jaqua-2026-12-11-snowbelt-brewi",
-   "title": "Eric Dane Jaqua",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/eric-dane-jaqua-1/"
-  },
-  {
-   "id": "cw-hot-flat-pop-2026-12-11-middlecoast-br",
-   "title": "Hot Flat Pop",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/hot-flat-pop-16/"
-  },
-  {
-   "id": "cw-luke-woltanski-john-piatek-2026-12-11-bel-lago-viney",
-   "title": "Luke Woltanski & John Piatek",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/live-music-at-bel-lago-luke-woltanski-john-piatek/"
-  },
-  {
-   "id": "cw-nik-patrick-2026-12-11-nocturnal-bloo",
-   "title": "Nik & Patrick",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/nik-patrick/"
-  },
-  {
-   "id": "cw-the-cheap-dates-2026-12-11-turtle-creek-c",
-   "title": "The Cheap Dates",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/the-cheap-dates/"
-  },
-  {
-   "id": "cw-weston-buchan-2026-12-11-lake-ann-brewi",
-   "title": "Weston Buchan",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/weston-buchan-18/"
-  },
-  {
    "id": "cw-messiah-by-candlelight-2026-12-11-great-lakes-ce",
    "title": "Messiah by Candlelight",
    "date": "2026-12-11",
@@ -6244,69 +5740,6 @@
    "url": "https://www.greatlakescfa.org/events/detail/messiah-by-candlelight-2026"
   },
   {
-   "id": "cw-broken-tip-jar-2026-12-11-bowright-whisk",
-   "title": "Broken Tip Jar",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/broken-tip-jar-at-bowright-whiskey-in-lake-city-1/"
-  },
-  {
-   "id": "cw-michelle-keyboard-2026-12-11-castle-farms",
-   "title": "Michelle Keyboard",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/michelle-keyboard-2/"
-  },
-  {
-   "id": "cw-mike-ridley-2026-12-11-noggin-room-pu",
-   "title": "Mike Ridley",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/mike-ridley-304/"
-  },
-  {
-   "id": "cw-the-nvrndz-2026-12-11-the-pub",
-   "title": "The NVRNDZ",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/the-nvrndz/"
-  },
-  {
-   "id": "cw-the-timebombs-x-15-pieces-of-flair-2026-12-11-the-workshop-b",
-   "title": "The Timebombs x 15 Pieces of Flair",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/the-timebombs-x-15-pieces-of-flair/"
-  },
-  {
-   "id": "cw-sandy-the-bandits-2026-12-11-the-hayloft-in",
-   "title": "Sandy & The Bandits",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/sandy-the-bandits-25/"
-  },
-  {
-   "id": "cw-the-shifties-2026-12-11-muskrat-distil",
-   "title": "The Shifties",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/the-shifties-42/"
-  },
-  {
    "id": "cw-yankee-station-band-at-victories-2026-12-11-odawa-casino",
    "title": "Yankee Station Band at Victories",
    "date": "2026-12-11",
@@ -6314,15 +5747,6 @@
     "no-description"
    ],
    "url": "https://www.odawacasino.com/entertainment/yankee-station-band-victories-december-11/"
-  },
-  {
-   "id": "cw-risque-2026-12-11-kilkenny-s-iri",
-   "title": "Risque",
-   "date": "2026-12-11",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.northernexpress.com/calendar/risque-44/"
   },
   {
    "id": "nx-blessing-of-the-skis-snowboards",
@@ -6478,6 +5902,15 @@
    "url": "https://www.northernexpress.com/calendar/savage-soul-1/"
   },
   {
+   "id": "cw-wink-solo-2026-12-12-old-mission-di",
+   "title": "Wink Solo",
+   "date": "2026-12-12",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/wink-solo-131/"
+  },
+  {
    "id": "cw-the-alluvion-jazz-series-presents-marcu-2026-12-12-the-alluvion",
    "title": "The Alluvion Jazz Series Presents: Marcus Elliot's Africa/Brass - John Coltrane Tribute",
    "date": "2026-12-12",
@@ -6485,6 +5918,33 @@
     "no-description"
    ],
    "url": "https://www.thealluvion.org/tickets/alluvion-jazz-series-marcus-elliot-africa-brass-coltrane"
+  },
+  {
+   "id": "cw-saxu4ia-2026-12-12-muskrat-distil",
+   "title": "SAXU4IA",
+   "date": "2026-12-12",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/saxu4ia-17/"
+  },
+  {
+   "id": "cw-risque-2026-12-12-kilkenny-s-iri",
+   "title": "Risque",
+   "date": "2026-12-12",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/risque-44/"
+  },
+  {
+   "id": "cw-nik-patrick-2026-12-13-nocturnal-bloo",
+   "title": "Nik & Patrick",
+   "date": "2026-12-13",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/nik-patrick-1/"
   },
   {
    "id": "cw-alluvion-presents-claudia-schmidt-alb-2026-12-13-the-alluvion",
@@ -6521,6 +5981,42 @@
     "no-description"
    ],
    "url": "https://www.greatlakescfa.org/events/detail/an-evening-with-jeff-daniels"
+  },
+  {
+   "id": "cw-locals-christmas-w-jingle-all-the-way-w-2026-12-15-fireside-loung",
+   "title": "Locals Christmas w/ Jingle All the Way w/ the 3 BFFs",
+   "date": "2026-12-15",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/locals-christmas-w-jingle-all-the-way-w-the-3-bffs/"
+  },
+  {
+   "id": "cw-jazz-jam-w-ron-getz-2026-12-16-the-workshop-b",
+   "title": "Jazz Jam w/ Ron Getz",
+   "date": "2026-12-16",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/jazz-jam-w-ron-getz-17/"
+  },
+  {
+   "id": "cw-open-acoustic-jam-session-2026-12-17-bowright-whisk",
+   "title": "Open Acoustic Jam Session",
+   "date": "2026-12-17",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/open-acoustic-jam-session-at-bowright-whiskey-in-lake-city-6/"
+  },
+  {
+   "id": "cw-dominic-fortuna-2026-12-17-the-wigwam",
+   "title": "Dominic Fortuna",
+   "date": "2026-12-17",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/dominic-fortuna-167/"
   },
   {
    "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
@@ -6740,5 +6236,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.0
+ "tookSec": 8.5
 }
