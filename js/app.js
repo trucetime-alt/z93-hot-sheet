@@ -2578,7 +2578,7 @@ $('#cdEditBtn').onclick=openCdEditor;
 $('#cdModal').addEventListener('click',e=>{ if(e.target.id==='cdModal') $('#cdModal').classList.remove('on'); });
 $('#readModal').addEventListener('click',e=>{ if(e.target.id==='readModal') $('#readModal').classList.remove('on'); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return; if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof closeGavin==='function') closeGavin();   /* +gavinsignups */
-    ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#bdaysModal','#otcModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
+    ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#bdaysModal','#otcModal','#chartsModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
 
 /* ---------- fly-away top ---------- */
 let flown = LS.getItem('hs:flown')==='1';
@@ -3151,6 +3151,109 @@ if($('#otcModal')){
   addEventListener('online',()=>{ if(otcData) otcMerge(); });
   setTimeout(()=>{ if(isHttp) otcLoad(); },1500);   /* so the chip can show how many are still undecided */
   setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {openOtc, closeOtc, otcPick, otcCounts, otcLoad}); }, 0);
+}
+
+/* v59z-charts: 📈 Charts. Weekly music charts in one panel, one tab per chart (Billboard Hot 100 today;
+   Mediabase Top 40 / building charts later). Data comes from the `charts-data` branch, which
+   .github/workflows/charts.yml refreshes on Tuesdays when Billboard posts. Each device keeps its copy and
+   only asks again once the next chart is due (the Tuesday after chartDate's Saturday is 3 days later),
+   so a normal week costs one small fetch per device. To add a chart: add it to CHARTS in
+   .github/scripts/fetch-charts.mjs, then add a row here with the same id. */
+const HS_CHARTS=[
+  {id:'hot-100', name:'Billboard Hot 100', short:'Hot 100', cadenceDays:7,
+   urls:['https://raw.githubusercontent.com/trucetime-alt/z93-hot-sheet/charts-data/charts/hot-100.json',
+         'https://raw.githubusercontent.com/mhollingshead/billboard-hot-100/main/recent.json'],   /* 2nd = public mirror, used only if ours is missing */
+   link:'https://www.billboard.com/charts/hot-100/'},
+];
+var chData={}, chSel=lsGet('hs:chartSel', HS_CHARTS[0].id), chBusy={}, chErr={}, chQ='';
+if(!HS_CHARTS.some(c=>c.id===chSel)) chSel=HS_CHARTS[0].id;
+HS_CHARTS.forEach(c=>{ const v=lsGet('hs:chart:'+c.id, null); if(v && Array.isArray(v.entries)) chData[c.id]=v; });
+function chNorm(j){   /* our file, or the mirror's {date, data:[{song,artist,this_week,...}]} */
+  if(j && Array.isArray(j.entries)) return {chartDate:j.chartDate, source:j.source, entries:j.entries};
+  if(j && Array.isArray(j.data)){ const n=x=>{ const v=parseInt(x,10); return v>0?v:null; };
+    return {chartDate:j.date, source:'Billboard via public mirror', entries:j.data.map(x=>({rank:n(x.this_week), title:String(x.song||''), artist:String(x.artist||''), last:n(x.last_week), peak:n(x.peak_position), weeks:n(x.weeks_on_chart)}))}; }
+  return null;
+}
+function chDueAt(c, d){   /* when the chart after this one should be out: chartDate (a Saturday) - 4 days + cadence, 1 PM ET */
+  if(!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.chartDate||'')) return 0;
+  return Date.parse(d.chartDate+'T18:00:00Z') + ((c.cadenceDays||7)-4)*864e5;
+}
+function chNeedsFetch(c, force){
+  const d=chData[c.id]; if(force || !d) return true;
+  if(Date.now() < chDueAt(c,d)) return false;              /* this week's chart is still the newest one */
+  return Date.now()-(d.triedAt||0) > 2*3600e3;              /* due: look again, at most every 2 hours */
+}
+async function chLoad(c, force){
+  if(!isHttp || chBusy[c.id] || !chNeedsFetch(c, force)) return;
+  chBusy[c.id]=1; chPaintIfOpen(c.id);
+  let got=null, bad=[];
+  for(const u of c.urls){
+    try{ const ac=new AbortController(), to=setTimeout(()=>ac.abort(),15000);
+      const r=await fetch(u,{cache:'no-store', signal:ac.signal}); clearTimeout(to);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const n=chNorm(await r.json()); if(!n || !n.entries.length) throw new Error('empty');
+      if(!got || n.chartDate>got.chartDate) got=n;
+      if(got.chartDate && Date.now() < chDueAt(c,got)) break;   /* fresh enough, skip the mirror */
+    }catch(e){ bad.push(u); }
+  }
+  const old=chData[c.id];
+  if(got && (!old || got.chartDate>=old.chartDate)){ chData[c.id]=Object.assign(got,{triedAt:Date.now(), gotAt:Date.now()}); chErr[c.id]=0; }
+  else if(old){ old.triedAt=Date.now(); if(!got) chErr[c.id]=Date.now(); }
+  else chErr[c.id]=Date.now();
+  if(chData[c.id]) lsSet('hs:chart:'+c.id, chData[c.id]);
+  chBusy[c.id]=0; chPaintChip(); chPaintIfOpen(c.id);
+}
+function chMove(e){
+  if(!e.last) return (e.weeks||0)>1 ? ['re','RE'] : ['new','NEW'];
+  const d=e.last-e.rank; return d>0 ? ['up','▲'+d] : d<0 ? ['down','▼'+(-d)] : ['same','='];
+}
+function chNiceDate(ymd){ const d=parseYmd(ymd); return MONS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(); }
+function chPaintChip(){
+  const chip=$('#chartsChip'); if(!chip) return;
+  const c=HS_CHARTS.length===1?HS_CHARTS[0]:null; const lab=chip.querySelector('.cl'), sh=chip.querySelector('.cs'); if(lab) lab.textContent = c ? c.name : 'Charts'; if(sh) sh.textContent = c ? (c.short||c.name) : 'Charts';
+  const d=chData[HS_CHARTS[0].id], top=d && d.entries[0];
+  $('#chartsChipT').textContent = top ? ' · #1 '+top.artist.replace(/\s+(featuring|feat\.|ft\.|with|&|x|,)\s.*$/i,'') : '';
+  chip.setAttribute('aria-label', (c?c.name:'Charts')+(top?', number one is '+top.title+' by '+top.artist:''));
+}
+function chRender(){
+  const c=HS_CHARTS.find(x=>x.id===chSel)||HS_CHARTS[0], d=chData[c.id];
+  $('#chartsTitle').textContent='📈 '+c.name;
+  const T=$('#chartsTabs'); T.innerHTML=''; T.hidden=HS_CHARTS.length<2;
+  HS_CHARTS.forEach(x=>{ const b=h('button',{type:'button',role:'tab','aria-selected':String(x.id===c.id),className:x.id===c.id?'on':''}, x.short||x.name);
+    b.onclick=()=>{ chSel=x.id; lsSet('hs:chartSel',chSel); chRender(); chLoad(x); }; T.append(b); });
+  const M=$('#chartsMeta');
+  M.textContent = d ? 'Week of '+chNiceDate(d.chartDate)+' · '+d.entries.filter(e=>!e.last).length+' new or returning'
+      +(chBusy[c.id]?' · checking for a newer chart…':(Date.now()>=chDueAt(c,d)?' · new chart due, will check again soon':' · next chart Tue '+chNiceDate(new Date(chDueAt(c,d)).toISOString().slice(0,10)).replace(/, \d{4}$/,'')))
+      +(chErr[c.id]?' · ⚠ could not reach the chart just now':'')
+    : (chBusy[c.id]?'Loading…':'⚠ Chart not available right now. Check your connection.');
+  const L=$('#chartsList'); L.innerHTML='';
+  if(!d) return;
+  const q=chQ.trim().toLowerCase();
+  const rows=d.entries.filter(e=>!q || (e.title+' '+e.artist).toLowerCase().includes(q) || String(e.rank)===q);
+  const frag=document.createDocumentFragment();
+  rows.forEach(e=>{ const [k,mv]=chMove(e);
+    frag.append(h('div',{className:'chrow'+(e.rank<=10?' top':'')},
+      h('span',{className:'chrk'}, String(e.rank)),
+      h('span',{className:'chmv '+k, title: k==='new'?'New this week':k==='re'?'Re-entry':'Last week #'+e.last}, mv),
+      h('span',{className:'chsong'}, h('b',{}, e.title), h('span',{className:'chart'}, e.artist)),
+      h('span',{className:'chst'}, (e.peak?'Peak '+e.peak:'')+(e.weeks?' · '+e.weeks+(e.weeks===1?' wk':' wks'):''))));
+  });
+  L.append(frag);
+  if(!rows.length) L.append(h('div',{className:'dim dbnote'}, 'Nothing on the '+(c.short||c.name)+' matches “'+chQ.trim()+'”.'));
+  L.append(h('div',{className:'dim dbnote'}, 'Source: ', h('a',{href:c.link,target:'_blank',rel:'noopener'}, (d.source||'Billboard')+' ↗')));
+}
+function chPaintIfOpen(id){ if($('#chartsModal').classList.contains('on') && (!id || id===chSel)) chRender(); }
+function openCharts(){ $('#chartsModal').classList.add('on'); chRender(); $('#chartsModal').scrollTop=0; const c=HS_CHARTS.find(x=>x.id===chSel); if(c) chLoad(c); }
+function closeCharts(){ $('#chartsModal').classList.remove('on'); try{ $('#chartsChip').focus({preventScroll:true}); }catch(e){} }
+if($('#chartsChip') && hsHides('charts')) $('#chartsChip').remove();
+if($('#chartsChip')){
+  $('#chartsChip').onclick=openCharts;
+  $('#chartsModal').addEventListener('click',e=>{ if(e.target.id==='chartsModal') closeCharts(); });
+  $('#chartsFind').addEventListener('input',e=>{ chQ=e.target.value; chRender(); });
+  chPaintChip();
+  setTimeout(()=>{ HS_CHARTS.forEach(c=>chLoad(c)); }, 2500);   /* only fetches when a newer chart is due */
+  addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') HS_CHARTS.forEach(c=>chLoad(c)); });
+  setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {openCharts, closeCharts, chNorm, chDueAt, chNeedsFetch, chMove, chLoad, chData:()=>chData}); }, 0);
 }
 
 /* ---------- in-studio guests (dated list, local overlay + sync) ---------- */
@@ -5331,7 +5434,7 @@ addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#wxAlertModal') && $(
 /* ================= pinned top ✕ on every overlay ================= */
 (function(){
   const map=[['#readModal',()=>$('#readModal').classList.remove('on')],['#spModal',()=>$('#spModal').classList.remove('on')],['#cdModal',()=>$('#cdModal').classList.remove('on')],
-    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#daysModal',()=>closeDays()],['#bdaysModal',()=>closeBdays()],['#otcModal',()=>closeOtc()],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
+    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#daysModal',()=>closeDays()],['#bdaysModal',()=>closeBdays()],['#otcModal',()=>closeOtc()],['#chartsModal',()=>closeCharts()],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
     ['#radarModal',()=>closeRadar()]];
   for(const [sel,fn] of map){ const m=$(sel); if(!m) continue; const host=m.querySelector('.box')||m;
     const b=h('button',{className:'xclose', type:'button', 'aria-label':'Close'}, '✕'); if(sel==='#newsModal') b.id='newsClose'; b.onclick=()=>{ tapHaptic(); fn(); }; host.prepend(b); }
