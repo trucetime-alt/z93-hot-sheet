@@ -1,15 +1,47 @@
 {
  "version": 1,
- "updated": "2026-12-12T13:00:20-05:00",
- "updatedMs": 1797098420579,
+ "updated": "2026-12-13T04:57:14-05:00",
+ "updatedMs": 1797155834515,
  "games": [
   {
-   "id": "401892905",
+   "id": "401924813",
+   "league": "mens-college-basketball",
+   "sport": "basketball",
+   "atMs": 1797102000000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "127",
+    "abbr": "MSU",
+    "name": "Michigan St",
+    "score": "83",
+    "winner": true,
+    "rank": 4,
+    "record": "10-1"
+   },
+   "away": {
+    "id": "2771",
+    "abbr": "MRMK",
+    "name": "Merrimack",
+    "score": "55",
+    "winner": false,
+    "rank": null,
+    "record": "4-8"
+   },
+   "detroit": true,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401924813/merrimack-michigan-st",
+   "weight": 50,
+   "line": "Jordan Scott scores career-high 20 points, leads No. 4 Michigan State to an 83-55 win over Merrimack"
+  },
+  {
+   "id": "401892916",
    "league": "nhl",
    "sport": "hockey",
-   "atMs": 1797033600000,
+   "atMs": 1797120000000,
    "state": "post",
-   "detail": "Final/OT",
+   "detail": "Final/SO",
    "home": {
     "id": "5",
     "abbr": "DET",
@@ -20,9 +52,9 @@
     "record": ""
    },
    "away": {
-    "id": "13",
-    "abbr": "NYR",
-    "name": "Rangers",
+    "id": "26",
+    "abbr": "FLA",
+    "name": "Panthers",
     "score": "5",
     "winner": true,
     "rank": null,
@@ -31,9 +63,9 @@
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nhl/game/_/gameId/401892905/rangers-red-wings",
+   "link": "https://www.espn.com/nhl/game/_/gameId/401892916/panthers-red-wings",
    "weight": 40,
-   "line": "Cuylle scores his second goal of game at 1:25 of OT to lift Rangers past Red Wings, 5-4"
+   "line": "Lundell scores only shootout goal as Panthers hang on to beat Red Wings 5-4"
   }
  ],
  "local": [
