@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-14T08:59:33-05:00",
+ "updated": "2026-12-14T12:58:29-05:00",
  "today": "2026-12-14",
  "horizonDays": 60,
  "horizonEnd": "2027-02-11",
@@ -14,27 +14,26 @@
   "Community"
  ],
  "counts": {
-  "items": 126,
+  "items": 125,
   "bySource": {
    "northern-express": 99,
    "glca": 4,
    "z93-giveaways": 2,
-   "interlochen": 2,
    "z93-events": 2,
-   "odawa": 2,
    "alluvion": 8,
    "city-opera-house": 5,
    "fillmore": 8,
-   "little-river": 1
+   "little-river": 1,
+   "interlochen": 2
   },
   "byType": {
-   "Community": 66,
+   "Community": 65,
    "Concert": 58,
    "Giveaway": 2
   },
   "news": 20,
-  "flagged": 41,
-  "newSinceYesterday": 9
+  "flagged": 40,
+  "newSinceYesterday": 10
  },
  "sources": {
   "ticketmaster": {
@@ -43,9 +42,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 45,
+   "count": 43,
    "file": "concerts.json",
-   "updated": "2026-12-14T08:59:31-05:00"
+   "updated": "2026-12-14T12:58:28-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -1342,16 +1341,11 @@
    "url": "https://www.northernexpress.com/calendar/2026/12/17/sounds-of-the-season-7/",
    "moreUrl": "https://www.interlochen.org/events/sounds-season-2026-12-17",
    "sources": [
-    "northern-express",
-    "interlochen"
+    "northern-express"
    ],
    "shifts": [
     "all"
    ],
-   "links": [
-    "https://www.interlochen.org/events/sounds-season-2026-12-17"
-   ],
-   "dupMerged": 1,
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
@@ -1807,16 +1801,11 @@
    "url": "https://www.northernexpress.com/calendar/2026/12/18/the-accidentals-with-kaboom-collective-studio-orchestra/",
    "moreUrl": "https://www.interlochen.org/events/accidentals-kaboom-collective-studio-orchestra-2026-12-18",
    "sources": [
-    "northern-express",
-    "interlochen"
+    "northern-express"
    ],
    "shifts": [
     "all"
    ],
-   "links": [
-    "https://www.interlochen.org/events/accidentals-kaboom-collective-studio-orchestra-2026-12-18"
-   ],
-   "dupMerged": 1,
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
@@ -1875,37 +1864,6 @@
    "newSinceYesterday": false,
    "announcedAt": "2026-12-09T04:36:22-05:00",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Deckhand at Victories",
-   "date": "2026-12-18",
-   "time": "21:00",
-   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
-   "who": "Deckhand at Victories",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/",
-   "ticketUrl": "",
-   "sources": [
-    "odawa"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "nx-run-local-shop-local-5k",
@@ -3012,37 +2970,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-mega-80-s-at-victories-2027-01-02-odawa-casino",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Mega 80’s at Victories",
-   "date": "2027-01-02",
-   "time": "21:00",
-   "where": "Odawa Casino · Victories Sports & Entertainment, Petoskey",
-   "who": "Mega 80’s at Victories",
-   "why": "Local concert room.",
-   "desc": "",
-   "url": "https://www.odawacasino.com/entertainment/mega-80s-victories-january-2/",
-   "ticketUrl": "",
-   "sources": [
-    "odawa"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Northern Michigan",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-07T04:21:53-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-learn-to-crochet",
    "type": "Community",
    "tag": "arts",
@@ -3250,7 +3177,7 @@
   },
   {
    "id": "nx-dr-martin-luther-king-jr-day-performance",
-   "type": "Community",
+   "type": "Concert",
    "tag": "arts",
    "group": "community",
    "title": "Dr. Martin Luther King Jr. Day Performance",
@@ -3265,11 +3192,16 @@
    "url": "https://www.northernexpress.com/calendar/2027/01/18/dr-martin-luther-king-jr-day-performance-2/",
    "moreUrl": "https://www.interlochen.org/events/dr-martin-luther-king-jr-day-performance-2027-01-18",
    "sources": [
-    "northern-express"
+    "northern-express",
+    "interlochen"
    ],
    "shifts": [
     "all"
    ],
+   "links": [
+    "https://www.interlochen.org/events/dr-martin-luther-king-jr-day-performance-2027-01-18"
+   ],
+   "dupMerged": 1,
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false,
    "announcedAt": "",
@@ -3363,6 +3295,37 @@
    ],
    "firstSeen": "2026-11-30T14:58:58-05:00",
    "newSinceYesterday": false
+  },
+  {
+   "id": "cw-one-act-festival-2027-01-22-interlochen",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "One-Act Festival",
+   "date": "2027-01-22",
+   "time": "19:30",
+   "where": "Interlochen, Interlochen",
+   "who": "One-Act Festival",
+   "why": "Local concert room.",
+   "desc": "",
+   "url": "https://www.interlochen.org/events/one-act-festival-2027-01-22",
+   "ticketUrl": "",
+   "sources": [
+    "interlochen"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-14T12:58:29-05:00",
+   "newSinceYesterday": true
   },
   {
    "id": "cw-a-conversation-with-pete-buttigieg-2027-01-22-city-opera-hou",
@@ -4127,15 +4090,6 @@
    "url": "https://www.northernexpress.com/calendar/off-duty-9/"
   },
   {
-   "id": "cw-deckhand-at-victories-2026-12-18-odawa-casino",
-   "title": "Deckhand at Victories",
-   "date": "2026-12-18",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.odawacasino.com/entertainment/deckhand-victories-december-18/"
-  },
-  {
    "id": "nx-run-local-shop-local-5k",
    "title": "Run Local, Shop Local 5K",
    "date": "2026-12-19",
@@ -4253,15 +4207,6 @@
    "url": "https://www.lrcr.com/event/family-tradition-1"
   },
   {
-   "id": "cw-mega-80-s-at-victories-2027-01-02-odawa-casino",
-   "title": "Mega 80’s at Victories",
-   "date": "2027-01-02",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.odawacasino.com/entertainment/mega-80s-victories-january-2/"
-  },
-  {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
    "title": "Stella Lefty: Long Way Home Tour",
    "date": "2027-01-09",
@@ -4296,6 +4241,15 @@
     "no-description"
    ],
    "url": "https://www.livenation.com/event/vv1AFZkfIGkddZ4Or/dylan-scott"
+  },
+  {
+   "id": "cw-one-act-festival-2027-01-22-interlochen",
+   "title": "One-Act Festival",
+   "date": "2027-01-22",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.interlochen.org/events/one-act-festival-2027-01-22"
   },
   {
    "id": "cw-alluvion-presents-tae-the-neighborly-2027-01-22-the-alluvion",
@@ -4398,5 +4352,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.2
+ "tookSec": 1.0
 }
