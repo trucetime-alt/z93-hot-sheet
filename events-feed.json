@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-14T07:27:19-05:00",
+ "updated": "2026-12-14T07:54:00-05:00",
  "today": "2026-12-14",
  "horizonDays": 60,
  "horizonEnd": "2027-02-11",
@@ -14,7 +14,7 @@
   "Community"
  ],
  "counts": {
-  "items": 129,
+  "items": 126,
   "bySource": {
    "northern-express": 99,
    "glca": 4,
@@ -25,17 +25,16 @@
    "alluvion": 8,
    "city-opera-house": 5,
    "fillmore": 8,
-   "venue-page": 3,
    "little-river": 1
   },
   "byType": {
    "Community": 66,
-   "Concert": 61,
+   "Concert": 58,
    "Giveaway": 2
   },
   "news": 20,
-  "flagged": 44,
-  "newSinceYesterday": 10
+  "flagged": 41,
+  "newSinceYesterday": 9
  },
  "sources": {
   "ticketmaster": {
@@ -44,9 +43,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 48,
+   "count": 45,
    "file": "concerts.json",
-   "updated": "2026-12-14T07:27:18-05:00"
+   "updated": "2026-12-14T07:53:59-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -2897,37 +2896,6 @@
    "newSinceYesterday": false
   },
   {
-   "id": "cw-trans-siberian-orchestra-2026-12-23-little-caesars",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "Trans-Siberian Orchestra",
-   "date": "2026-12-23",
-   "time": "15:00",
-   "where": "Little Caesars Arena, Detroit",
-   "who": "Trans-Siberian Orchestra",
-   "why": "In rotation: trans-siberian orchestra.",
-   "desc": "",
-   "url": "https://www.313presents.com/events/detail/trans-siberian-orchestra",
-   "ticketUrl": "",
-   "sources": [
-    "venue-page"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Detroit",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": true,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-10T04:56:56-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "cw-pop-superstars-live-2026-12-27-the-fillmore-d",
    "type": "Concert",
    "group": "concerts",
@@ -2956,37 +2924,6 @@
     "no-description"
    ],
    "firstSeen": "2026-11-30T14:58:58-05:00",
-   "newSinceYesterday": false
-  },
-  {
-   "id": "cw-wwe-holiday-live-tour-2026-12-29-little-caesars",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "WWE® Holiday Live Tour",
-   "date": "2026-12-29",
-   "time": "19:30",
-   "where": "Little Caesars Arena, Detroit",
-   "who": "WWE",
-   "why": "Big local venue.",
-   "desc": "",
-   "url": "https://www.313presents.com/events/detail/wwe-live",
-   "ticketUrl": "",
-   "sources": [
-    "venue-page"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Detroit",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-12T05:02:04-05:00",
    "newSinceYesterday": false
   },
   {
@@ -3163,37 +3100,6 @@
    "newSinceYesterday": false,
    "announcedAt": "2026-12-10T13:03:06-05:00",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-katseye-2027-01-08-little-caesars",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "KATSEYE",
-   "date": "2027-01-08",
-   "time": "20:00",
-   "where": "Little Caesars Arena, Detroit",
-   "who": "KATSEYE",
-   "why": "In rotation: katseye.",
-   "desc": "",
-   "url": "https://www.313presents.com/events/detail/katseye",
-   "ticketUrl": "",
-   "sources": [
-    "venue-page"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Detroit",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": true,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-14T04:39:26-05:00",
-   "newSinceYesterday": true
   },
   {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
@@ -4329,15 +4235,6 @@
    "url": "https://www.thealluvion.org/tickets/alluvion-presents-breathe-owl-breathe"
   },
   {
-   "id": "cw-trans-siberian-orchestra-2026-12-23-little-caesars",
-   "title": "Trans-Siberian Orchestra",
-   "date": "2026-12-23",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.313presents.com/events/detail/trans-siberian-orchestra"
-  },
-  {
    "id": "cw-pop-superstars-live-2026-12-27-the-fillmore-d",
    "title": "Pop-Superstars Live!",
    "date": "2026-12-27",
@@ -4345,15 +4242,6 @@
     "no-description"
    ],
    "url": "https://www.livenation.com/event/vvG1OZ_2XUVF-j/pop-superstars-live"
-  },
-  {
-   "id": "cw-wwe-holiday-live-tour-2026-12-29-little-caesars",
-   "title": "WWE® Holiday Live Tour",
-   "date": "2026-12-29",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.313presents.com/events/detail/wwe-live"
   },
   {
    "id": "cw-family-tradition-2026-12-31-little-river-c",
@@ -4372,15 +4260,6 @@
     "no-description"
    ],
    "url": "https://www.odawacasino.com/entertainment/mega-80s-victories-january-2/"
-  },
-  {
-   "id": "cw-katseye-2027-01-08-little-caesars",
-   "title": "KATSEYE",
-   "date": "2027-01-08",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.313presents.com/events/detail/katseye"
   },
   {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
@@ -4519,5 +4398,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.0
+ "tookSec": 1.4
 }
