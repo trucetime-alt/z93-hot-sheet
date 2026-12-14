@@ -1,5 +1,30 @@
 {
  "version": 1,
  "note": "Calendar events for the week view. Fields: id, date (YYYY-MM-DD), time (HH:MM, optional), endTime (HH:MM, optional: shows as a range), title, icon, note, onlyShift (optional), url (optional).",
- "events": []
+ "events": [
+  {
+   "id": "sugar-ray-tickets-on-sale",
+   "date": "2026-12-18",
+   "time": "09:00",
+   "title": "Sugar Ray tickets on sale (cherryfestival.org)",
+   "icon": "🎟️",
+   "note": "National Cherry Festival: Sugar Ray tickets go on sale Fri Dec 18 at 9 AM at cherryfestival.org only. Embargoed until 7:00 AM Mon Dec 14.",
+   "url": "https://cherryfestival.org"
+  },
+  {
+   "id": "sugar-ray-pair2-winner",
+   "date": "2026-12-21",
+   "title": "Sugar Ray pair 2 winner announced (Morning Rush)",
+   "icon": "🎟️",
+   "note": "Winner day follows the Gavin DeGraw pattern (following Monday morning); not confirmed by Chris."
+  },
+  {
+   "id": "sugar-ray-ncf-2027",
+   "date": "2027-07-05",
+   "title": "Sugar Ray at the National Cherry Festival, Pepsi Bayside Music Stage",
+   "icon": "🎶",
+   "note": "Monday, July 5, 2027. NCF runs July 3-10, 2027. Outside the 60-day events feed horizon.",
+   "url": "https://cherryfestival.org"
+  }
+ ]
 }
