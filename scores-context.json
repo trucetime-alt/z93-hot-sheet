@@ -1,239 +1,335 @@
 {
  "version": 1,
- "updated": "2026-12-13T13:11:06-05:00",
- "updatedMs": 1797185466934,
+ "updated": "2026-12-14T05:01:36-05:00",
+ "updatedMs": 1797242496304,
  "games": [
   {
    "id": "401873117",
    "league": "nfl",
    "sport": "football",
    "atMs": 1797184800000,
-   "state": "in",
-   "detail": "13:08 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "8",
     "abbr": "DET",
     "name": "Lions",
-    "score": "0",
-    "winner": false,
+    "score": "31",
+    "winner": true,
     "rank": null,
-    "record": "9-3"
+    "record": "10-3"
    },
    "away": {
     "id": "10",
     "abbr": "TEN",
     "name": "Titans",
-    "score": "0",
+    "score": "24",
     "winner": false,
     "rank": null,
-    "record": "2-10"
+    "record": "2-11"
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873117/titans-lions",
    "weight": 55,
-   "line": ""
+   "line": "Lions top Titans 31-24, pull into 2nd-place tie with Vikings before next week's matchup in Minnesota"
   },
   {
-   "id": "401924813",
-   "league": "mens-college-basketball",
+   "id": "401910100",
+   "league": "nba",
    "sport": "basketball",
-   "atMs": 1797102000000,
+   "atMs": 1797199200000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "127",
-    "abbr": "MSU",
-    "name": "Michigan St",
-    "score": "83",
+    "id": "11",
+    "abbr": "IND",
+    "name": "Pacers",
+    "score": "122",
     "winner": true,
-    "rank": 4,
-    "record": "10-1"
+    "rank": null,
+    "record": "10-15"
    },
    "away": {
-    "id": "2771",
-    "abbr": "MRMK",
-    "name": "Merrimack",
-    "score": "55",
+    "id": "8",
+    "abbr": "DET",
+    "name": "Pistons",
+    "score": "108",
     "winner": false,
     "rank": null,
-    "record": "4-8"
+    "record": "15-9"
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401924813/merrimack-michigan-st",
-   "weight": 50,
-   "line": "Jordan Scott scores career-high 20 points, leads No. 4 Michigan State to an 83-55 win over Merrimack"
+   "link": "https://www.espn.com/nba/game/_/gameId/401910100/pistons-pacers",
+   "weight": 40,
+   "line": "Ivica Zubac scores 28 as the Pacers beat the Pistons 122-108"
   },
   {
-   "id": "401892916",
-   "league": "nhl",
-   "sport": "hockey",
-   "atMs": 1797120000000,
+   "id": "401873122",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1797211200000,
    "state": "post",
-   "detail": "Final/SO",
+   "detail": "Final",
    "home": {
-    "id": "5",
-    "abbr": "DET",
-    "name": "Red Wings",
-    "score": "4",
+    "id": "9",
+    "abbr": "GB",
+    "name": "Packers",
+    "score": "37",
     "winner": false,
     "rank": null,
-    "record": ""
+    "record": "7-6"
    },
    "away": {
-    "id": "26",
-    "abbr": "FLA",
-    "name": "Panthers",
-    "score": "5",
+    "id": "2",
+    "abbr": "BUF",
+    "name": "Bills",
+    "score": "40",
     "winner": true,
     "rank": null,
-    "record": ""
+    "record": "11-2"
    },
-   "detroit": true,
+   "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nhl/game/_/gameId/401892916/panthers-red-wings",
-   "weight": 40,
-   "line": "Lundell scores only shootout goal as Panthers hang on to beat Red Wings 5-4"
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
+   "weight": 15,
+   "line": "Josh Allen, Bills overcome 17-point deficit to beat Packers 40-37"
+  },
+  {
+   "id": "401873120",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1797197100000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "25",
+    "abbr": "SF",
+    "name": "49ers",
+    "score": "27",
+    "winner": true,
+    "rank": null,
+    "record": "12-1"
+   },
+   "away": {
+    "id": "14",
+    "abbr": "LAR",
+    "name": "Rams",
+    "score": "12",
+    "winner": false,
+    "rank": null,
+    "record": "7-6"
+   },
+   "detroit": false,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873120/rams-49ers",
+   "weight": 15,
+   "line": "The 49ers clinch the NFC West with a 27-12 victory over the Rams"
+  },
+  {
+   "id": "401873121",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1797197100000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "26",
+    "abbr": "SEA",
+    "name": "Seahawks",
+    "score": "38",
+    "winner": true,
+    "rank": null,
+    "record": "8-5"
+   },
+   "away": {
+    "id": "19",
+    "abbr": "NYG",
+    "name": "Giants",
+    "score": "10",
+    "winner": false,
+    "rank": null,
+    "record": "7-5-1"
+   },
+   "detroit": false,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873121/giants-seahawks",
+   "weight": 15,
+   "line": "Jaxon Smith-Njigba catches 3 of Sam Darnold's 5 TD passes as Seahawks rout Giants 38-10"
+  },
+  {
+   "id": "401873118",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1797195900000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "13",
+    "abbr": "LV",
+    "name": "Raiders",
+    "score": "18",
+    "winner": false,
+    "rank": null,
+    "record": "5-8"
+   },
+   "away": {
+    "id": "24",
+    "abbr": "LAC",
+    "name": "Chargers",
+    "score": "41",
+    "winner": true,
+    "rank": null,
+    "record": "2-11"
+   },
+   "detroit": false,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873118/chargers-raiders",
+   "weight": 15,
+   "line": "Justin Herbert accounts for 4 TDs as Chargers beat Raiders 41-18 in Shane Day's play-calling debut"
   },
   {
    "id": "401873119",
    "league": "nfl",
    "sport": "football",
    "atMs": 1797184800000,
-   "state": "in",
-   "detail": "10:21 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "4",
     "abbr": "CIN",
     "name": "Bengals",
-    "score": "3",
-    "winner": false,
+    "score": "30",
+    "winner": true,
     "rank": null,
-    "record": "8-4"
+    "record": "9-4"
    },
    "away": {
     "id": "12",
     "abbr": "KC",
     "name": "Chiefs",
-    "score": "0",
+    "score": "20",
     "winner": false,
     "rank": null,
-    "record": "9-3"
+    "record": "9-4"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873119/chiefs-bengals",
    "weight": 15,
-   "line": ""
+   "line": "Burrow, Bengals hold off Mahomes, Chiefs 30-20"
   },
   {
    "id": "401873110",
    "league": "nfl",
    "sport": "football",
    "atMs": 1797184800000,
-   "state": "in",
-   "detail": "9:26 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "5",
     "abbr": "CLE",
     "name": "Browns",
-    "score": "0",
-    "winner": false,
+    "score": "27",
+    "winner": true,
     "rank": null,
-    "record": "7-5"
+    "record": "8-5"
    },
    "away": {
     "id": "1",
     "abbr": "ATL",
     "name": "Falcons",
-    "score": "0",
+    "score": "13",
     "winner": false,
     "rank": null,
-    "record": "3-9"
+    "record": "3-10"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873110/falcons-browns",
    "weight": 15,
-   "line": ""
+   "line": "Shedeur Sanders shines as Browns spoil Stefanski's return to Cleveland with 27-13 win over Falcons"
   },
   {
    "id": "401873111",
    "league": "nfl",
    "sport": "football",
    "atMs": 1797184800000,
-   "state": "in",
-   "detail": "12:07 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "15",
     "abbr": "MIA",
     "name": "Dolphins",
-    "score": "0",
+    "score": "23",
     "winner": false,
     "rank": null,
-    "record": "1-11"
+    "record": "1-12"
    },
    "away": {
     "id": "3",
     "abbr": "CHI",
     "name": "Bears",
-    "score": "3",
-    "winner": false,
+    "score": "29",
+    "winner": true,
     "rank": null,
-    "record": "10-2"
+    "record": "11-2"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873111/bears-dolphins",
    "weight": 15,
-   "line": ""
+   "line": "Williams' highlight-reel TD pass helps Bears hold off Dolphins 29-23 and extend win streak to 8"
   },
   {
    "id": "401873112",
    "league": "nfl",
    "sport": "football",
    "atMs": 1797184800000,
-   "state": "in",
-   "detail": "11:37 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "20",
     "abbr": "NYJ",
     "name": "Jets",
-    "score": "0",
+    "score": "22",
     "winner": false,
     "rank": null,
-    "record": "4-8"
+    "record": "4-9"
    },
    "away": {
     "id": "7",
     "abbr": "DEN",
     "name": "Broncos",
-    "score": "0",
-    "winner": false,
+    "score": "24",
+    "winner": true,
     "rank": null,
-    "record": "9-3"
+    "record": "10-3"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873112/broncos-jets",
    "weight": 15,
-   "line": ""
+   "line": "Bo Nix sparks a frantic late rally as Broncos stun Jets 24-22 on last-second kick by Wil Lutz"
   },
   {
    "id": "401873114",
    "league": "nfl",
    "sport": "football",
    "atMs": 1797184800000,
-   "state": "in",
-   "detail": "11:02 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "21",
     "abbr": "PHI",
@@ -241,119 +337,151 @@
     "score": "0",
     "winner": false,
     "rank": null,
-    "record": "4-8"
+    "record": "4-9"
    },
    "away": {
     "id": "11",
     "abbr": "IND",
     "name": "Colts",
-    "score": "0",
-    "winner": false,
+    "score": "27",
+    "winner": true,
     "rank": null,
-    "record": "3-9"
+    "record": "4-9"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873114/colts-eagles",
    "weight": 15,
-   "line": ""
+   "line": "Anthony Richardson throws 3 TD passes and Colts hand Eagles their first shutout in 9 years, 27-0"
   },
   {
    "id": "401873113",
    "league": "nfl",
    "sport": "football",
    "atMs": 1797184800000,
-   "state": "in",
-   "detail": "8:40 - 1st",
+   "state": "post",
+   "detail": "Final/OT",
    "home": {
     "id": "28",
     "abbr": "WSH",
     "name": "Commanders",
-    "score": "0",
-    "winner": false,
+    "score": "22",
+    "winner": true,
     "rank": null,
-    "record": "5-6-1"
+    "record": "6-6-1"
    },
    "away": {
     "id": "34",
     "abbr": "HOU",
     "name": "Texans",
-    "score": "7",
+    "score": "19",
     "winner": false,
     "rank": null,
-    "record": "5-7"
+    "record": "5-8"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873113/texans-commanders",
    "weight": 15,
-   "line": ""
+   "line": "Jayden Daniels and the Commanders lean on rushing attack to beat the Texans 22-19 in overtime"
   },
   {
    "id": "401873115",
    "league": "nfl",
    "sport": "football",
    "atMs": 1797184800000,
-   "state": "in",
-   "detail": "10:54 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "29",
     "abbr": "CAR",
     "name": "Panthers",
-    "score": "6",
-    "winner": false,
+    "score": "52",
+    "winner": true,
     "rank": null,
-    "record": "6-6"
+    "record": "7-6"
    },
    "away": {
     "id": "18",
     "abbr": "NO",
     "name": "Saints",
-    "score": "0",
+    "score": "35",
     "winner": false,
     "rank": null,
-    "record": "3-9"
+    "record": "3-10"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873115/saints-panthers",
    "weight": 15,
-   "line": ""
+   "line": "Bryce Young and Chuba Hubbard combine for 7 TDs as Panthers defeat Saints 52-35"
   },
   {
    "id": "401873116",
    "league": "nfl",
    "sport": "football",
    "atMs": 1797184800000,
-   "state": "in",
-   "detail": "13:14 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "33",
     "abbr": "BAL",
     "name": "Ravens",
-    "score": "0",
+    "score": "32",
     "winner": false,
     "rank": null,
-    "record": "4-8"
+    "record": "4-9"
    },
    "away": {
     "id": "27",
     "abbr": "TB",
     "name": "Buccaneers",
-    "score": "0",
-    "winner": false,
+    "score": "33",
+    "winner": true,
     "rank": null,
-    "record": "4-8"
+    "record": "5-8"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873116/buccaneers-ravens",
    "weight": 15,
-   "line": ""
+   "line": "Mayfield's TD pass to Otton on final play gives Bucs 33-32 win, hands Ravens 8th straight loss"
+  },
+  {
+   "id": "401921705",
+   "league": "mens-college-basketball",
+   "sport": "basketball",
+   "atMs": 1797193800000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "248",
+    "abbr": "HOU",
+    "name": "Houston",
+    "score": "63",
+    "winner": false,
+    "rank": 1,
+    "record": "11-1"
+   },
+   "away": {
+    "id": "99",
+    "abbr": "LSU",
+    "name": "LSU",
+    "score": "76",
+    "winner": true,
+    "rank": 14,
+    "record": "11-0"
+   },
+   "detroit": false,
+   "postseason": false,
+   "note": "Houston Hoopfest",
+   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921705/lsu-houston",
+   "weight": 10,
+   "line": "No. 14 LSU knocks off top-ranked Houston 76-63 in a matchup of unbeaten teams"
   }
  ],
  "local": [
