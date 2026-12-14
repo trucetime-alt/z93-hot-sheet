@@ -5591,7 +5591,7 @@ function clipFillDur(el, p, url){
 function clipPickMeta(x){
   return {duration:x.duration, duration_sec:x.duration_sec, secs:x.secs, kind:x.kind||'', intro_sec:x.intro_sec,
     performer:x.performer||'', comedian:x.comedian||'', artist:x.artist||'', who:x.who||'', speaker:x.speaker||'', source:x.source||'', credit:x.credit||'',
-    setup:x.setup||x.set_up||'', leadIn:x.leadIn||x.leadin||'', summary:x.summary||'', flag:x.flag||'', skip:!!x.skip};
+    setup:x.setup||x.set_up||'', leadIn:x.leadIn||x.leadin||'', describer:x.describer||'', summary:x.summary||'', flag:x.flag||'', skip:!!x.skip};
 }
 function clipPicks(key){
   const v=state.sheet && state.sheet[key]; if(!isSection(v)) return [];
@@ -5755,7 +5755,12 @@ function renderClipTracker(view, opts){ opts=opts||{};
     const tags=h('div',{className:'ctags cctrls'}, pinCtl, h('span',{className:'ctk'}, airCtl, typeof holdBtn==='function'?holdBtn(p):null));
     const main=h('div',{className:'cmain'});
     const setupTxt=(typeof clipSetupOf==='function'?clipSetupOf(p):'')||String(p.setup||p.leadIn||p.leadin||p.summary||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-    if(setupTxt) main.append(h('div',{className:'csetup'}, setupTxt));
+    const two=(typeof clipLinesOf==='function')?clipLinesOf(p):null;   /* +cliplines */
+    if(two){ const tb=h('div',{className:'csetup clines'});
+      if(two.d) tb.append(h('div',{className:'cline cwhat'}, h('span',{className:'clab'}, 'What it is: '), two.d));
+      if(two.l) tb.append(h('div',{className:'cline clead'}, h('span',{className:'clab'}, 'Lead-in: '), two.l));
+      main.append(tb); }
+    else if(setupTxt) main.append(h('div',{className:'csetup'}, setupTxt));
     const flagTxt=String(p.flag||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
     if(flagTxt) main.append(h('div',{className:'cflag'+(p.skip?' skip':'')}, flagTxt));
     main.append(h('div',{className:'ctitle'}, ...clipTitleParts(p)));
@@ -6310,6 +6315,18 @@ function clipPrefixStrip(t){
 function storyTok(t, loose){
   t=clipPrefixStrip(String(t||'').toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(/[’']/g,''));
   return new Set(t.split(/[^a-z0-9]+/).map(w=>w.replace(/^(\d+)(?:st|nd|rd|th)$/,'$1')).filter(w=>w && !CLIP_STOP.has(w) && !CLIP_WEAK.has(w) && (w.length>=4 || /^\d{2,}$/.test(w) || /^(st|ra|nfl|snl|tvc|gas)$/.test(w))));
+}
+/* +cliplines: every trending/news audio clip card shows two labeled lines, "What it is:" (describer) and "Lead-in:" (leadIn). Missing ones fall back to a "DESCRIBER: … LEAD-IN: …" setup string; otherwise the old single setup line stays. */
+function clipLinesOf(p){
+  if(!p) return null;
+  const clean=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  let d=clean(p.describer), l=clean(p.leadIn||p.leadin||p.lead_in);
+  const setup=clean(p.setup||p.set_up);
+  const m=setup.match(/^\s*(?:\ud83c\udf99\ufe0f?\s*)?(?:SET\s*UP:\s*)?DESCRIBER:\s*([\s\S]*?)\s*LEAD[- ]?IN:\s*([\s\S]*)$/i);
+  if(m){ if(!d) d=m[1].trim(); if(!l) l=m[2].trim(); }
+  d=d.replace(/^DESCRIBER:\s*/i,''); l=l.replace(/^LEAD[- ]?IN:\s*/i,'');
+  if(!d && !l) return null;
+  return {d, l};
 }
 function clipSetupOf(p){
   if(!p) return '';

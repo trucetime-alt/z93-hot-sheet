@@ -1565,3 +1565,10 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
 .gdslim .gsnote{font-size:.7em;font-weight:600;line-height:1.35;margin:4px 0;color:#e6dcff;white-space:pre-wrap}
 .gdslim .gsnote.full{opacity:.8;border-top:1px dashed #665;padding-top:6px}
 .gdslim .gslink{display:block;width:100%;min-height:48px;margin-top:8px;font-weight:800}
+
+/* +cliplines: What it is / Lead-in on audio clip cards */
+.csetup.clines{display:block}
+.clines .cline{margin:0 0 6px}
+.clines .clab{font-weight:900;color:#ffd27a;letter-spacing:.01em}
+.clines .cwhat{font-size:.9em;font-weight:600;color:var(--dim,#c9c9c9);line-height:1.35}
+.clines .clead{font-size:1.12em;font-weight:800;line-height:1.4;color:var(--text);padding:6px 9px;border-left:4px solid #ffb020;border-radius:6px;background:rgba(255,176,32,.08)}
