@@ -2360,6 +2360,27 @@ function renderStudio(){ if(hsHides('studioLine')){ const sl=document.getElement
   slot.append(h('button',{className:'studiochip', type:'button', title:due.length?'Studio line · tap for the sponsor read':'Studio line', on:{click:()=>{ if(due[0]) openRead(due[0].id); }}},
     h('span',{className:'ph'}, '📞 '+line), ...due.map(s=>h('span',{className:'sp'}, s.icon?h('span',{'aria-hidden':'true'},s.icon):null, h('span',{}, s.read))),
     ...(!due.length && all.length ? [h('span',{className:'done'}, '✓ '+all.map(s=>s.short||s.name).join(', ')+' read')] : []))); }
+/* +sugarray: daily-sheet promo-* cards (e.g. promo-sugarray, promo-gavin) were kept out of the swipe slider for #readStrip but never drawn there. Draw them at the top of #readStrip in sheet order, tap to open the read. Skips promo cards whose station read chip is already in the strip (Dance Party, Teacher of the Month, Kurtz). */
+function sheetPromoAll(){ const s=state.sheet; const out=[]; if(!s || typeof s!=='object') return out;
+  for(const [k,v] of Object.entries(s)){ if(!/^promo[-_]/i.test(k) || !v || typeof v!=='object') continue;
+    out.push({id:'sheet:'+k, key:k, title:String(v.title||k).replace(/^\s*promo\s*reads?\s*:\s*/i,'').trim()||k, text:String(v.content||v.body||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'')}); }
+  return out; }
+function sheetPromoReads(){
+  const live=(typeof liveStationReads==='function') ? liveStationReads() : [];
+  return sheetPromoAll().filter(p=>{ const slug=p.key.replace(/^promo[-_]/i,'').toLowerCase();
+    if(slug && live.some(r=>String(r.id||'').toLowerCase().includes(slug))) return false;
+    return !isRead(p.id); }); }
+function openSheetPromo(id){ const p=sheetPromoAll().find(x=>x.id===id); if(!p) return;
+  $('#readTitle').textContent='\ud83d\udce3 '+p.title;
+  const copy=$('#readCopy'); copy.textContent=''; if(typeof richText==='function') richText(copy, p.text); else copy.textContent=p.text;
+  const t=$('#readTick'); t.innerHTML='';
+  const done=isRead(id);
+  const b=h('button',{className:'tickbtn'+(done?' done':''), type:'button'}, h('span',{className:'tbox'}, done?'\u2713':''), done?'Read this shift \u2713 '+fmtTime(readAt(id))+' \u00b7 tap to undo':'Read this shift');
+  b.setAttribute('aria-pressed', String(done));
+  b.onclick=()=>{ setRead(id, !isRead(id)); $('#readModal').classList.remove('on'); renderReadStrip(); };
+  t.append(b);
+  const log=$('#readGvLog'); if(log) log.innerHTML='';
+  $('#readModal').classList.add('on'); }
 function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementById('readStrip'); if(rs){ rs.hidden=true; rs.innerHTML=''; } return; } const box=$('#readStrip'); if(!box) return; const rp=readPhase(); const sh=currentShift();
   const live=(rp!=='off' && rp!=='over');
   const stl=(live && typeof liveStationReads==='function') ? liveStationReads().filter(r=>!isRead(r.id)).map(r=>stAsSp(r.id)) : [];
@@ -2373,8 +2394,9 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
     return inFirst && (rp==='early'||rp==='warn');
   }) : [];
   const jqShow=typeof jqInSeason==='function' && jqInSeason();
-  const list=[...gvl, ...sps, ...stl];
-  const was=box.hidden; const sig=ph+'|'+(sh?sh.id+(sh.ended?':ended':''):'none')+'|'+(hot?'hot':'')+'|'+((typeof gdStripShow==='function'&&gdStripShow())?'gd':'')+'|'+list.map(x=>x.id+(x.giveaway&&typeof gvWinTag==='function'?':'+gvWinTag(x):'')).join(',');
+  const prl=(typeof sheetPromoReads==='function') ? sheetPromoReads() : [];   /* +sugarray */
+  const list=[...prl.map(p=>({id:p.id, name:p.title, short:p.title, icon:'📣', read:p.text, promoCard:true})), ...gvl, ...sps, ...stl];
+  const was=box.hidden;   const sig=(state.date||'')+'|'+(state.sheet?'s':'')+'|'+ph+'|'+(sh?sh.id+(sh.ended?':ended':''):'none')+'|'+(hot?'hot':'')+'|'+((typeof gdStripShow==='function'&&gdStripShow())?'gd':'')+'|'+list.map(x=>x.id+(x.giveaway&&typeof gvWinTag==='function'?':'+gvWinTag(x):'')).join(',');
   if(box.dataset.sig===sig && !box.hidden===!!(list.length||(typeof gdStripShow==='function'&&gdStripShow()))) return;
   box.dataset.sig=sig; box.innerHTML=''; box.className=(ph==='over'?'early':ph)+(hot?' gvhot':'');
   if(!list.length && !(typeof gdStripShow==='function'&&gdStripShow())){ box.hidden=true; if(!was) setHdr(); return; }
@@ -2384,9 +2406,9 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
   for(const sp of list){
     const showCopy=ph==='warn' || ph==='due' || !!sp.giveaway;
     const per=readFreq(sp.id)==='shift';
-    const rsb=h('div',{className:'rsb'+(sp.station?' st':'')+(sp.giveaway?' gv':'')+(sp.announce?' gvwin':'')});
+    const rsb=h('div',{className:'rsb'+(sp.station?' st':'')+(sp.giveaway?' gv':'')+(sp.announce?' gvwin':'')+(sp.promoCard?' pr':''), 'data-read-id':sp.id});
     rsb.append(
-      h('button',{className:'rsn', type:'button', title:'Open the read', on:{click:()=>openRead(sp.id)}},
+      h('button',{className:'rsn', type:'button', on:{click:()=>sp.promoCard?openSheetPromo(sp.id):openRead(sp.id)}},
         h('span',{className:'ri','aria-hidden':'true'}, sp.icon||'⭐'), h('span',{className:'rn'}, sp.short||sp.name),
         sp.giveaway ? h('span',{className:'rtag'}, typeof gvWinTag==='function'?gvWinTag(sp):(sp.announce?'winners':'1/day')) : (sp.station || per ? h('span',{className:'rtag'}, per?'once/shift':'1/day') : null),
         showCopy ? h('span',{className:'rc'+((sp.station||sp.giveaway)?' long':'')}, sp.giveaway ? (sp.shortLine||sp.read) : (sp.station ? readable(sp.read) : sp.read)) : null),
