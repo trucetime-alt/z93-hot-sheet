@@ -2360,6 +2360,57 @@ function renderStudio(){ if(hsHides('studioLine')){ const sl=document.getElement
   slot.append(h('button',{className:'studiochip', type:'button', title:due.length?'Studio line · tap for the sponsor read':'Studio line', on:{click:()=>{ if(due[0]) openRead(due[0].id); }}},
     h('span',{className:'ph'}, '📞 '+line), ...due.map(s=>h('span',{className:'sp'}, s.icon?h('span',{'aria-hidden':'true'},s.icon):null, h('span',{}, s.read))),
     ...(!due.length && all.length ? [h('span',{className:'done'}, '✓ '+all.map(s=>s.short||s.name).join(', ')+' read')] : []))); }
+/* +sugarray: daily-sheet promo-* cards (e.g. promo-sugarray, promo-gavin) were kept out of the swipe slider for #readStrip but never drawn there. Draw them at the top of #readStrip in sheet order, tap to open the read. Skips promo cards whose station read chip is already in the strip (Dance Party, Teacher of the Month, Kurtz). */
+function sheetPromoAll(){ const s=state.sheet; const out=[]; if(!s || typeof s!=='object') return out;
+  for(const [k,v] of Object.entries(s)){ if(!/^promo[-_]/i.test(k) || !v || typeof v!=='object') continue;
+    out.push({id:'sheet:'+k, key:k, title:String(v.title||k).replace(/^\s*promo\s*reads?\s*:\s*/i,'').trim()||k, text:String(v.content||v.body||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'')}); }
+  return out; }
+function sheetPromoReads(){
+  const live=(typeof liveStationReads==='function') ? liveStationReads() : [];
+  return sheetPromoAll().filter(p=>{ const slug=p.key.replace(/^promo[-_]/i,'').toLowerCase();
+    if(slug && live.some(r=>String(r.id||'').toLowerCase().includes(slug))) return false;
+    return !isRead(p.id); }); }
+function openSheetPromo(id){ const p=sheetPromoAll().find(x=>x.id===id); if(!p) return;
+  $('#readTitle').textContent='\ud83d\udce3 '+p.title;
+  const copy=$('#readCopy'); copy.textContent=''; if(gavinSlimIs(p)) gavinSlimFill(copy, p); else if(typeof richText==='function') richText(copy, p.text); else copy.textContent=p.text;   /* +gavinslim */
+  const t=$('#readTick'); t.innerHTML='';
+  const done=isRead(id);
+  const b=h('button',{className:'tickbtn'+(done?' done':''), type:'button'}, h('span',{className:'tbox'}, done?'\u2713':''), done?'Read this shift \u2713 '+fmtTime(readAt(id))+' \u00b7 tap to undo':'Read this shift');
+  b.setAttribute('aria-pressed', String(done));
+  b.onclick=()=>{ setRead(id, !isRead(id)); $('#readModal').classList.remove('on'); renderReadStrip(); };
+  t.append(b);
+  const log=$('#readGvLog'); if(log) log.innerHTML='';
+  $('#readModal').classList.add('on'); }
+/* +gavinslim: one lean Gavin entry on winner day. The promo-gavin sheet card and the giveaways.json winners chip said the same thing, and the promo card dumped its whole read on the strip. Merge them: slim strip lines, big lines in the opened read, the board note + full text behind More. Data is untouched. */
+function gavinSlimIs(p){ return !!(p && /^promo[-_]gavin/i.test(p.key||'')); }
+function gavinSlimWinners(){ const out=[]; try{ if(typeof gdLoad==='function'){ const o=gdLoad(); const wk=(typeof gdWinKeys==='function')?gdWinKeys(o):[]; for(const k of wk){ const w=o.win[k]; const n=String((w&&w.n)||'').trim(); if(n && !(typeof gdIsNW==='function' && gdIsNW(n))) out.push({ord:(+k)+2, name:n}); } } }catch(e){} return out; }
+function gavinSlimGiveaway(){ try{ return allGiveaways().find(x=>x.id==='gv-gavin-degraw')||null; }catch(e){ return null; } }
+function gavinSlimPairs(){ const g=gavinSlimGiveaway(); return (g && +g.pairs) ? +g.pairs : 5; }
+function gavinSlimPrize(){ const g=gavinSlimGiveaway(); return (g && g.prize) ? String(g.prize) : ''; }
+function gavinSlimShow(){ const g=gavinSlimGiveaway(); return (g && g.eventName) ? String(g.eventName) : ''; }
+function gavinSlimStripLines(){ const n=gavinSlimPairs(), w=gavinSlimWinners(); return 'Announce the '+n+' winners today \u00b7 '+n+' pairs of tickets'+(w.length?' \u00b7 '+w.length+' winner name'+(w.length===1?'':'s')+' in the Gavin panel':''); }
+function gavinSlimFill(copy, p){
+  const n=gavinSlimPairs(), w=gavinSlimWinners();
+  const box=h('div',{className:'gdslim', id:'gdSlimRead'});
+  box.append(h('div',{className:'gsl big'}, '\ud83c\udfc6 Announce the '+n+' Gavin DeGraw winners today'));
+  const prize=gavinSlimPrize();
+  box.append(h('div',{className:'gsl'}, '\ud83c\udf9f '+(prize || (n+' pairs of tickets'))));
+  const lines=String(p.text||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const rd=lines.find(x=>/WINNERS READ/i.test(x));
+  const m=rd && rd.match(/"([\s\S]+)"/);
+  const readTxt=m?m[1]:(rd?rd.replace(/^[^:]*:\s*/,''):'');
+  if(w.length){ const wl=h('div',{className:'gswins'}); wl.append(h('div',{className:'gsl'}, 'Winners picked in the Gavin panel:')); for(const x of w) wl.append(h('div',{className:'gsl big'}, x.ord+'. '+x.name)); box.append(wl); }
+  else if(/\[NAME 1\]/.test(readTxt)) box.append(h('div',{className:'gsl sm'}, 'Names: fill in from the studio'));
+  if(readTxt) box.append(h('div',{className:'gsread'}, '\ud83d\udce3 '+readTxt));
+  const more=h('details',{className:'gsmore'}, h('summary',{}, 'More \u00b7 board note + full text'));
+  const show=gavinSlimShow(); if(show) more.append(h('div',{className:'gsnote'}, '\ud83d\udcc5 '+show));
+  for(const l of lines){ if(l===rd) continue; if(/^PROMO READ:/i.test(l)) continue; more.append(h('div',{className:'gsnote'}, l)); }
+  more.append(h('div',{className:'gsnote full'}, p.text));
+  const g=gavinSlimGiveaway(); if(g && g.announceText) more.append(h('div',{className:'gsnote'}, g.announceText));
+  box.append(more);
+  box.append(h('button',{type:'button', className:'gslink', on:{click:()=>{ $('#readModal').classList.remove('on'); if(typeof openGavin==='function') openGavin(); }}}, '\ud83c\udfa4 Open Gavin contest panel (winners, signups)'));
+  copy.textContent=''; copy.append(box);
+}
 function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementById('readStrip'); if(rs){ rs.hidden=true; rs.innerHTML=''; } return; } const box=$('#readStrip'); if(!box) return; const rp=readPhase(); const sh=currentShift();
   const live=(rp!=='off' && rp!=='over');
   const stl=(live && typeof liveStationReads==='function') ? liveStationReads().filter(r=>!isRead(r.id)).map(r=>stAsSp(r.id)) : [];
@@ -2373,8 +2424,10 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
     return inFirst && (rp==='early'||rp==='warn');
   }) : [];
   const jqShow=typeof jqInSeason==='function' && jqInSeason();
-  const list=[...gvl, ...sps, ...stl];
-  const was=box.hidden; const sig=ph+'|'+(sh?sh.id+(sh.ended?':ended':''):'none')+'|'+(hot?'hot':'')+'|'+((typeof gdStripShow==='function'&&gdStripShow())?'gd':'')+'|'+list.map(x=>x.id+(x.giveaway&&typeof gvWinTag==='function'?':'+gvWinTag(x):'')).join(',');
+  const prl=(typeof sheetPromoReads==='function') ? sheetPromoReads() : [];   /* +sugarray */
+  if(prl.some(gavinSlimIs)){ for(let i=gvl.length-1;i>=0;i--){ if(gvl[i] && gvl[i].announce && gvl[i].giveawayId==='gv-gavin-degraw') gvl.splice(i,1); } }   /* +gavinslim: merged into the promo-gavin card */
+  const list=[...prl.map(p=>({id:p.id, name:p.title, short:p.title, icon:'📣', read:p.text, promoCard:true})), ...gvl, ...sps, ...stl];
+  const was=box.hidden;   const sig=(state.date||'')+'|'+(state.sheet?'s':'')+'|'+ph+'|'+(sh?sh.id+(sh.ended?':ended':''):'none')+'|'+(hot?'hot':'')+'|'+((typeof gdStripShow==='function'&&gdStripShow())?'gd':'')+'|'+list.map(x=>x.id+(x.giveaway&&typeof gvWinTag==='function'?':'+gvWinTag(x):'')).join(',');
   if(box.dataset.sig===sig && !box.hidden===!!(list.length||(typeof gdStripShow==='function'&&gdStripShow()))) return;
   box.dataset.sig=sig; box.innerHTML=''; box.className=(ph==='over'?'early':ph)+(hot?' gvhot':'');
   if(!list.length && !(typeof gdStripShow==='function'&&gdStripShow())){ box.hidden=true; if(!was) setHdr(); return; }
@@ -2384,12 +2437,12 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
   for(const sp of list){
     const showCopy=ph==='warn' || ph==='due' || !!sp.giveaway;
     const per=readFreq(sp.id)==='shift';
-    const rsb=h('div',{className:'rsb'+(sp.station?' st':'')+(sp.giveaway?' gv':'')+(sp.announce?' gvwin':'')});
+    const rsb=h('div',{className:'rsb'+(sp.station?' st':'')+(sp.giveaway?' gv':'')+(sp.announce?' gvwin':'')+(sp.promoCard?' pr':'')+(sp.promoCard && gavinSlimIs(sheetPromoAll().find(x=>x.id===sp.id))?' gslim':''), 'data-read-id':sp.id});
     rsb.append(
-      h('button',{className:'rsn', type:'button', title:'Open the read', on:{click:()=>openRead(sp.id)}},
+      h('button',{className:'rsn', type:'button', on:{click:()=>sp.promoCard?openSheetPromo(sp.id):openRead(sp.id)}},
         h('span',{className:'ri','aria-hidden':'true'}, sp.icon||'⭐'), h('span',{className:'rn'}, sp.short||sp.name),
         sp.giveaway ? h('span',{className:'rtag'}, typeof gvWinTag==='function'?gvWinTag(sp):(sp.announce?'winners':'1/day')) : (sp.station || per ? h('span',{className:'rtag'}, per?'once/shift':'1/day') : null),
-        showCopy ? h('span',{className:'rc'+((sp.station||sp.giveaway)?' long':'')}, sp.giveaway ? (sp.shortLine||sp.read) : (sp.station ? readable(sp.read) : sp.read)) : null),
+        (sp.promoCard && gavinSlimIs(sheetPromoAll().find(x=>x.id===sp.id))) ? h('span',{className:'rc long gslimrc'}, gavinSlimStripLines()) : showCopy ? h('span',{className:'rc'+((sp.station||sp.giveaway)?' long':'')}, sp.giveaway ? (sp.shortLine||sp.read) : (sp.station ? readable(sp.read) : sp.read)) : null),   /* +gavinslim */
       h('button',{className:'rsk', type:'button', 'aria-label':'Mark '+(sp.short||sp.name)+' read', title:per?'Done: hide until the next shift':'Done: hide until next show day', on:{click:()=>{ tapHaptic(); setRead(sp.id,true); }}}, '✓'));
     try{ if(sp.giveaway && typeof flagBtn==='function'){ const fid='fl:gv:'+String(sp.id||''); rsb.setAttribute('data-flag-id', fid); rsb.append(flagBtn({id:fid, kind:'giveaway', title:sp.short||sp.name||'Giveaway', tab:sp.tagSection||'', jump:{sel:'[data-flag-id="'+fid+'"]', tab:sp.tagSection||''}})); } }catch(e){}
     box.append(rsb);

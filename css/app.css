@@ -1551,6 +1551,21 @@ body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;b
 #otcMenuBtn{border:1px dashed #2fb8c9}
 .otcseclink{display:inline-block;margin:2px 0 10px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid #2fb8c9;background:#10262b;color:var(--text);font-weight:800;font-size:.9em}
 
+/* +gavinslim: lean Gavin winners entry */
+#readStrip .rsb.gslim{flex:1 1 100%;border-color:#f59e0b;background:#3a2306}
+#readStrip .rsb.gslim .rsn{flex:1;flex-wrap:wrap;font-size:.95em;min-height:52px;padding:6px 10px;color:#fff3d6}
+#readStrip .rsb.gslim .rsn .rc.gslimrc{display:block;flex-basis:100%;font-size:.95em;font-weight:800;color:#ffe9b8;line-height:1.3;-webkit-line-clamp:unset;overflow:visible}
+.gdslim .gsl{font-size:.95em;font-weight:800;line-height:1.3;margin:4px 0;color:#ffe9b8}
+.gdslim .gsl.big{font-size:1.2em;font-weight:900;color:#fff3d6}
+.gdslim .gsl.sm{font-size:.8em;font-weight:700;color:#ffd27a}
+.gdslim .gswins{margin:8px 0;padding:6px 10px;border-radius:8px;background:rgba(255,176,32,.15)}
+.gdslim .gsread{font-size:.95em;font-weight:800;line-height:1.35;margin:12px 0 8px;padding:8px 10px;border-left:4px solid #ffb020;background:rgba(255,176,32,.08)}
+.gdslim .gsmore{margin:8px 0}
+.gdslim .gsmore summary{min-height:44px;display:flex;align-items:center;font-size:.75em;font-weight:800;color:#ffd27a;cursor:pointer}
+.gdslim .gsnote{font-size:.7em;font-weight:600;line-height:1.35;margin:4px 0;color:#e6dcff;white-space:pre-wrap}
+.gdslim .gsnote.full{opacity:.8;border-top:1px dashed #665;padding-top:6px}
+.gdslim .gslink{display:block;width:100%;min-height:48px;margin-top:8px;font-weight:800}
+
 /* v59z-charts: 📈 Billboard Hot 100 (and later charts) */
 .chartschip{background:#14182e;border-color:#5b7cff;white-space:nowrap}
 .chartschip .nt{font-size:.85em;color:var(--accent);font-weight:900}
