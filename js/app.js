@@ -7436,6 +7436,14 @@ function renderSugar(){ var body=document.getElementById('sugBody'); if(!body) r
   var snap=sugSnapTyping();
   var o=sugLoad(); body.innerHTML='';
   body.append(sugShowInfo());
+  /* +sugarsounder: Sugar Ray contest sounder (12/14 c18 hype sounder, 0:39) in the Sugar Ray panel, Z93 only. */
+  if(!(typeof HS_ST!=='undefined' && HS_ST && HS_ST.id && HS_ST.id!=='z93')){
+    var ssbox=h('div',{className:'ed gdsounder',id:'sugSounder'});
+    ssbox.append(h('div',{style:'font-weight:900'}, 'Sugar Ray contest sounder'));
+    ssbox.append(h('div',{className:'hint'}, 'Every Morning → Fly chorus → Someday → "When it\'s over, can I still come over?" → Z93 tag'));
+    if(typeof makePlayer==='function') ssbox.append(makePlayer('Sugar Ray contest sounder', 'sugar-ray-contest-sounder.mp3', '', true, 'sugar-ray-contest-sounder', 39));
+    body.append(ssbox);
+  }
   var total=Object.keys(o.q).filter(function(i){return !sugIsNW(o.q[i].n);}).length;
   var poolAll=sugEligible(o,false).length, poolLeft=sugEligible(o,true).length;
   var wk=sugWinKeys(o), nWon=wk.length, canPick=nWon<SUG_WIN_MAX;
