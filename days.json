@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T12:57-05:00",
+ "generated": "2026-12-15T04:35-05:00",
  "rule": "Notable only: US federal holidays, major UN international days, and widely recognized US/cultural observances (curated allowlist in tools/national_days.py). No novelty days.",
  "sources": {
   "un": "https://www.un.org/en/observances/list-days-weeks",
@@ -8,19 +8,6 @@
   "cross_check": "Wikipedia date pages, Holidays and observances"
  },
  "dates": {
-  "2026-11-14": [
-   {
-    "key": "diabetes",
-    "name": "World Diabetes Day",
-    "icon": "🩸",
-    "kind": "UN international day",
-    "checks": {
-     "un": true,
-     "wikipedia_date_page": true
-    },
-    "un_list": "https://www.un.org/en/observances/list-days-weeks"
-   }
-  ],
   "2026-11-15": [
    {
     "key": "recycles",
@@ -334,7 +321,8 @@
   ],
   "2027-01-02": [],
   "2027-01-03": [],
-  "2027-01-04": []
+  "2027-01-04": [],
+  "2027-01-05": []
  },
  "info": {
   "thanksgiving": {
@@ -409,12 +397,6 @@
    "source": "https://en.wikipedia.org/wiki/GivingTuesday",
    "fetched": "2026-12-08"
   },
-  "diabetes": {
-   "what": "World Diabetes Day (WDD) is the primary global awareness campaign focusing on diabetes mellitus and is held on 14 November each year.",
-   "why": "",
-   "source": "https://en.wikipedia.org/wiki/World_Diabetes_Day",
-   "fetched": "2026-11-21"
-  },
   "nativeheritage": {
    "what": "Native American Heritage Day is a civil holiday observed on the day after Thanksgiving in the United States.",
    "why": "",
@@ -449,37 +431,37 @@
    "what": "Human Rights Day (HRD) is celebrated annually around the world on 10 December.",
    "why": "",
    "source": "https://en.wikipedia.org/wiki/Human_Rights_Day",
-   "fetched": "2026-12-14"
+   "fetched": "2026-12-15"
   },
   "xmaseve": {
    "what": "Christmas Eve is the evening or entire day before Christmas, the festival commemorating the birth of Jesus Christ.",
    "why": "Christmas Eve is widely recognized as a full or partial holiday in anticipation of Christmas Day, which is observed around the world. Together, both days are considered one of the most culturally significant celebrations in Christendom and Western society.",
    "source": "https://en.wikipedia.org/wiki/Christmas_Eve",
-   "fetched": "2026-12-14"
+   "fetched": "2026-12-15"
   },
   "christmas": {
    "what": "Christmas is a religious and cultural celebration commemorating the birth of Jesus Christ, observed primarily on December 25 among billions of people around the world.",
    "why": "A liturgical feast central to Christianity, Christmas preparation begins on the First Sunday of Advent. Advent is followed by Christmastide, which historically in the West lasts twelve days and culminates on Twelfth Night.",
    "source": "https://en.wikipedia.org/wiki/Christmas",
-   "fetched": "2026-12-14"
+   "fetched": "2026-12-15"
   },
   "kwanzaa": {
    "what": "Kwanzaa is an annual celebration of African-American culture from December 26 to January 1, culminating in a communal feast called Karamu, usually on the sixth day.",
    "why": "It was created by activist Maulana Karenga based on Karenga's research of African harvest festival traditions from various parts of West, East, and Southeast Africa. A 2009 estimate placed the number of Americans who celebrate Kwanzaa between 500,000 and 2,000,000.",
    "source": "https://en.wikipedia.org/wiki/Kwanzaa",
-   "fetched": "2026-12-14"
+   "fetched": "2026-12-15"
   },
   "nye": {
    "what": "New Year's Eve in the Gregorian calendar refers to the evening—or commonly the entire day—of the last day of the year: 31 December.",
    "why": "In many countries, New Year's Eve is celebrated with dancing, eating, drinking, and watching or lighting fireworks. Many Christians attend a watchnight service to mark the occasion.",
    "source": "https://en.wikipedia.org/wiki/New_Year's_Eve",
-   "fetched": "2026-12-14"
+   "fetched": "2026-12-15"
   },
   "newyear": {
    "what": "In the Gregorian calendar, New Year's Day is the first day of the calendar year, 1 January.",
    "why": "Most solar calendars, such as the Gregorian and Julian calendars, begin the year regularly at or near the northern winter solstice. In contrast, cultures and religions that observe a lunisolar or lunar calendar celebrate their Lunar New Year at varying points relative to the solar year.",
    "source": "https://en.wikipedia.org/wiki/New_Year's_Day",
-   "fetched": "2026-12-14"
+   "fetched": "2026-12-15"
   }
  }
 }
