@@ -9263,7 +9263,13 @@ function r1CourtBattle(view){ const c=r1Court(); const list=c&&Array.isArray(c.s
   view.append(box); }
 /* ---- Clip pad: color by type, length + talk-up, one page per host ---- */
 let r1PadPage=null;
-function r1ClipKind(c){ if(c.kind) return c.kind; const t=((c.slot||'')+' '+(c.title||'')).toUpperCase();
+/* +padcolor: pad buttons only have colors for these kinds; map aliases and fall back so no button is ever left black */
+const R1_PAD_KINDS=['opener','trending','comedy','late-night','news','guest'];
+const R1_PAD_ALIAS={supercut:'opener',latenight:'late-night','late night':'late-night',standup:'comedy','stand-up':'comedy',interview:'guest',artist:'guest',celebrity:'guest',station:'guest',sounder:'guest',buffer:'trending',pets:'trending',viral:'trending',sports:'news'};
+function r1PadKind(k,c){ k=String(k||'').toLowerCase().trim().replace(/_/g,'-'); if(R1_PAD_ALIAS[k]) k=R1_PAD_ALIAS[k]; if(R1_PAD_KINDS.includes(k)) return k;
+  const t=((c&&c.slot||'')+' '+(c&&c.title||'')+' '+k).toUpperCase();
+  return /SUPERCUT|OPENER/.test(t)?'opener':/LATE-?\s?NIGHT|KIMMEL|FALLON/.test(t)?'late-night':/STAND-?\s?UP|COMEDY|DRY BAR/.test(t)?'comedy':/NEWS|ANCHOR|CNN|ABC|FOX/.test(t)?'news':/INTERVIEW|GUEST/.test(t)?'guest':'trending'; }
+function r1ClipKind(c){ if(c.kind) return r1PadKind(c.kind,c); const t=((c.slot||'')+' '+(c.title||'')).toUpperCase();
   return /SUPERCUT|OPENER/.test(t)?'opener':/LATE-?\s?NIGHT|KIMMEL|FALLON/.test(t)?'late-night':/STAND-?\s?UP|COMEDY|DRY BAR/.test(t)?'comedy':/NEWS|ANCHOR|CNN|ABC|FOX/.test(t)?'news':'trending'; }
 function r1ClipDur(c){ const s=typeof clipSecsOf==='function'?clipSecsOf(c):0; if(s && typeof fmt==='function') return fmt(s); if(c.duration && !/^\d+(\.\d+)?$/.test(String(c.duration))) return c.duration; const m=String(c.title||'').match(/\((?:TIGHT\s+)?(\d+:\d{2})\)/i); return m?m[1]:''; }
 function hsClipFileOf(c){ return String((c&&(c.file||c.audio||c.path||c.id))||'').split('/').pop(); }
