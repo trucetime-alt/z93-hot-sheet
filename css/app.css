@@ -1589,3 +1589,26 @@ body.sug-open{overflow:hidden}
 #sugModal input[type=tel],#sugModal select{width:100%;background:#0d1115;color:var(--text);border:1px solid var(--line2);border-radius:var(--r-sm);padding:10px;min-height:48px;font-size:1em}#sugModal .gdrow button,#sugModal .gdwin button{min-height:44px;min-width:44px}#sugModal .hint{font-size:.78em;color:var(--dim);font-weight:700;margin:4px 0}
 #sugModal .box{max-width:640px}
 #sugModal label{display:block;font-weight:800;margin:10px 0 4px}
+
+/* v59z-billboard: 📊 Billboard chart panel + ☰ Sections entry */
+#bbMenuBtn{border:1px dashed #e0a21b}
+#bbModal .bbtabs{display:flex;gap:8px;margin:2px 0 6px}
+#bbModal .bbtabs[hidden]{display:none}
+#bbModal .bbtabs button{flex:1 1 0;min-height:44px;border-radius:10px;border:1px solid var(--line2,var(--line));background:var(--panel2);color:var(--text);font-weight:900;font-size:.9em}
+#bbModal .bbtabs button.on{background:var(--accent);color:#111;border-color:var(--accent)}
+#bbModal .bblnk{color:var(--accent);font-weight:800}
+#bbModal .bbrow{display:grid;grid-template-columns:2em minmax(0,1fr) 3.2em 2.6em 2.6em;gap:6px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+#bbModal .bbhead{font-size:.72em;font-weight:900;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;padding:4px 2px}
+#bbModal .bbrk{font-weight:900;color:var(--accent);text-align:center;font-size:1.1em}
+#bbModal .bbhead .bbrk{font-size:1em;color:var(--dim)}
+#bbModal .bbsong{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+#bbModal .bbt{font-weight:800;overflow-wrap:anywhere}
+#bbModal .bba{font-size:.85em;opacity:.8;overflow-wrap:anywhere}
+#bbModal .bbmv,#bbModal .bbpk,#bbModal .bbwk{text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+#bbModal .bbhead .bbmv,#bbModal .bbhead .bbpk,#bbModal .bbhead .bbwk{font-weight:900}
+#bbModal .bbm-up{color:#3fd07a}
+#bbModal .bbm-down{color:#ff5a5a}
+#bbModal .bbm-new{color:#ffd23f;font-size:.8em}
+#bbModal .bbm-re{color:#7cc4ff;font-size:.8em}
+#bbModal .bbm-same,#bbModal .bbm-none{opacity:.7}
+@media (max-width:380px){ #bbModal .bbrow{grid-template-columns:1.7em minmax(0,1fr) 2.8em 2.3em 2.3em;gap:4px} }

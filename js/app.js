@@ -2632,7 +2632,7 @@ $('#cdEditBtn').onclick=openCdEditor;
 $('#cdModal').addEventListener('click',e=>{ if(e.target.id==='cdModal') $('#cdModal').classList.remove('on'); });
 $('#readModal').addEventListener('click',e=>{ if(e.target.id==='readModal') $('#readModal').classList.remove('on'); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return; if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof closeGavin==='function') closeGavin(); if(typeof sugOpenFlag!=='undefined'&&sugOpenFlag&&typeof closeSugar==='function') closeSugar();   /* +gavinsignups */
-    ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#bdaysModal','#otcModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
+    ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#bdaysModal','#otcModal','#bbModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
 
 /* ---------- fly-away top ---------- */
 let flown = LS.getItem('hs:flown')==='1';
@@ -3205,6 +3205,85 @@ if($('#otcModal')){
   addEventListener('online',()=>{ if(otcData) otcMerge(); });
   setTimeout(()=>{ if(isHttp) otcLoad(); },1500);   /* so the chip can show how many are still undecided */
   setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {openOtc, closeOtc, otcPick, otcCounts, otcLoad}); }, 0);
+}
+
+/* v59z-billboard: 📊 Billboard chart. Reads billboard.json (written by prep). Shape: {chart, week, source, entries:[{rank,title,artist,last,peak,weeks}]}
+   or, when several charts, a top-level "charts" array of those objects. Missing values show a dash; nothing is invented. Visible on every station view. */
+var bbData=null, bbSel=0, bbLoading=false;
+function bbCharts(j){
+  if(!j || typeof j!=='object') return [];
+  const arr = Array.isArray(j.charts) ? j.charts : [j];
+  return arr.filter(c=>c && typeof c==='object' && Array.isArray(c.entries));
+}
+function bbVal(v){ return (v===null || v===undefined || v==='') ? '–' : String(v); }
+function bbNum(v){ if(v===null||v===undefined||v==='') return null; const n=Number(v); return Number.isFinite(n) ? n : null; }
+function bbWeek(w){
+  if(!w) return '–';
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(w)); if(!m) return String(w);
+  const d=new Date(+m[1], +m[2]-1, +m[3]);
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+function bbMove(e){
+  const l=e.last, r=bbNum(e.rank);
+  const ls = (typeof l==='string') ? l.trim().toLowerCase() : '';
+  if(ls==='new') return {t:'NEW', c:'new'};
+  if(ls==='re' || ls==='re-entry' || ls==='reentry') return {t:'RE', c:'re'};
+  const ln=bbNum(l);
+  if(ln===null || r===null) return {t:'–', c:'none'};
+  if(ln===r) return {t:'=', c:'same'};
+  return ln>r ? {t:'▲'+(ln-r), c:'up'} : {t:'▼'+(r-ln), c:'down'};
+}
+function bbShort(name){ return String(name||'Chart').replace(/^billboard\s+/i,''); }
+function bbBuild(){
+  const L=$('#bbList'), T=$('#bbTabs'), M=$('#bbMeta'); if(!L) return;
+  const charts=bbCharts(bbData);
+  L.innerHTML=''; T.innerHTML='';
+  if(!charts.length){ T.hidden=true; M.textContent=''; L.append(h('div',{className:'dim dbnote'}, bbData ? 'No chart loaded yet.' : 'Chart not available right now.')); return; }
+  if(bbSel>=charts.length) bbSel=0;
+  T.hidden = charts.length<2;
+  charts.forEach((c,i)=>{ const b=h('button',{type:'button', role:'tab', 'aria-selected':String(i===bbSel), className:i===bbSel?'on':''}, bbShort(c.chart)); b.onclick=()=>{ bbSel=i; bbBuild(); }; T.append(b); });
+  const c=charts[bbSel];
+  M.innerHTML='';
+  M.append(h('span',{}, bbVal(c.chart)+' · Week of '+bbWeek(c.week)));
+  if(c.source && /^https?:\/\//i.test(String(c.source))){ M.append(' · '); M.append(h('a',{href:String(c.source), target:'_blank', rel:'noopener', className:'bblnk'}, 'Source ↗')); }
+  const head=h('div',{className:'bbrow bbhead'}, h('span',{className:'bbrk'}, '#'), h('span',{className:'bbsong'}, 'Song'), h('span',{className:'bbmv'}, 'Move'), h('span',{className:'bbpk'}, 'Peak'), h('span',{className:'bbwk'}, 'Wks'));
+  L.append(head);
+  c.entries.forEach(e=>{
+    if(!e || typeof e!=='object') return;
+    const mv=bbMove(e);
+    const row=h('div',{className:'bbrow'},
+      h('span',{className:'bbrk'}, bbVal(e.rank)),
+      h('span',{className:'bbsong'}, h('span',{className:'bbt'}, bbVal(e.title)), h('span',{className:'bba'}, bbVal(e.artist))),
+      h('span',{className:'bbmv bbm-'+mv.c}, mv.t),
+      h('span',{className:'bbpk'}, bbVal(e.peak)),
+      h('span',{className:'bbwk'}, bbVal(e.weeks)));
+    L.append(row);
+  });
+  if(!c.entries.length) L.append(h('div',{className:'dim dbnote'}, 'No entries for this chart.'));
+}
+async function bbLoad(){
+  if(bbLoading) return; bbLoading=true;
+  try{ const j=await fetchJson('billboard.json'); if(bbCharts(j).length){ bbData=j; try{ LS.setItem('hs:bbData',JSON.stringify(j)); }catch(e){} bbBuild(); } else if(!bbData){ bbData=j; bbBuild(); } }
+  catch(e){ if(!bbData){ const c=lsGet('hs:bbData',null); if(c) bbData=c; } bbBuild(); }
+  bbLoading=false;
+}
+function openBb(){ const m=$('#bbModal'); if(!m) return; m.classList.add('on'); if(!bbData){ const c=lsGet('hs:bbData',null); if(c) bbData=c; } if(bbData) bbBuild(); else $('#bbMeta').textContent='Loading chart…'; m.scrollTop=0; bbLoad(); }
+function closeBb(){ const m=$('#bbModal'); if(m) m.classList.remove('on'); }
+function bbMenuSync(){
+  const p=document.getElementById('secPanel'), nav=document.getElementById('tabs'); if(!p || !nav) return;
+  let b=document.getElementById('bbMenuBtn');
+  if(!b){ b=h('button',{type:'button', id:'bbMenuBtn', 'aria-haspopup':'dialog'}, h('span',{}, '📊 Billboard chart'), h('span',{className:'cat'}, 'Hot 100 · Pop Airplay')); b.onclick=()=>{ const sb=document.getElementById('secBtn'); try{ if(sb && sb.getAttribute('aria-expanded')==='true') sb.click(); }catch(e){} openBb(); }; }
+  const otc=document.getElementById('otcMenuBtn');
+  const oc=[...nav.querySelectorAll('button[role=tab]')].find(x=>/^off the charts$/i.test((x.childNodes[0]&&x.childNodes[0].textContent||'').trim()));
+  const anchor = (otc && otc.parentNode===nav) ? otc : ((oc && oc.parentNode===nav) ? oc : null);
+  if(anchor){ if(b.previousSibling!==anchor || b.parentNode!==nav) nav.insertBefore(b, anchor.nextSibling); }
+  else if(b.parentNode!==nav) nav.insertBefore(b, nav.firstChild);
+}
+setTimeout(()=>{ const nav=document.getElementById('tabs'); if(nav){ bbMenuSync(); try{ new MutationObserver(()=>bbMenuSync()).observe(nav,{childList:true}); }catch(e){} } }, 0);
+if($('#bbModal')){
+  $('#bbModal').addEventListener('click',e=>{ if(e.target.id==='bbModal') closeBb(); });
+  setTimeout(()=>{ if(isHttp) bbLoad(); },1800);
+  setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {openBb, closeBb, bbCharts, bbMove}); }, 0);
 }
 
 /* ---------- in-studio guests (dated list, local overlay + sync) ---------- */
@@ -5386,7 +5465,7 @@ addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#wxAlertModal') && $(
 /* ================= pinned top ✕ on every overlay ================= */
 (function(){
   const map=[['#readModal',()=>$('#readModal').classList.remove('on')],['#spModal',()=>$('#spModal').classList.remove('on')],['#cdModal',()=>$('#cdModal').classList.remove('on')],
-    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#daysModal',()=>closeDays()],['#bdaysModal',()=>closeBdays()],['#otcModal',()=>closeOtc()],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
+    ['#newsModal',()=>closeNews()],['#wxAlertModal',()=>closeWxAlert()],['#dayModal',()=>$('#dayModal').classList.remove('on')],['#scoresModal',()=>$('#scoresModal').classList.remove('on')],['#daysModal',()=>closeDays()],['#bdaysModal',()=>closeBdays()],['#otcModal',()=>closeOtc()],['#bbModal',()=>closeBb()],['#syncModal',()=>$('#syncModal').classList.remove('on')],['#stModal',()=>$('#stModal').classList.remove('on')],['#gvModal',()=>$('#gvModal').classList.remove('on')],['#guModal',()=>$('#guModal').classList.remove('on')],['#cdNewsModal',()=>$('#cdNewsModal').classList.remove('on')],['#saveModal',()=>$('#saveModal').classList.remove('on')],
     ['#radarModal',()=>closeRadar()]];
   for(const [sel,fn] of map){ const m=$(sel); if(!m) continue; const host=m.querySelector('.box')||m;
     const b=h('button',{className:'xclose', type:'button', 'aria-label':'Close'}, '✕'); if(sel==='#newsModal') b.id='newsClose'; b.onclick=()=>{ tapHaptic(); fn(); }; host.prepend(b); }
