@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 3,
+  "newSinceYesterday": 2,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-15T09:45:23-05:00",
+ "updated": "2026-12-15T13:01:21-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 575,
+ "artistsWatched": 576,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -75,7 +75,7 @@
    },
    "The Fillmore Detroit": {
     "status": "ok",
-    "count": 38
+    "count": 40
    },
    "Pine Knob": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 196
+   "count": 155
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 187
+   "count": 150
   }
  },
  "shows": [
@@ -251,83 +251,56 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-dr-martin-luther-king-jr-day-performan-2027-01-18-interlochen",
-   "artist": "Dr. Martin Luther King Jr. Day Performance",
-   "title": "Dr. Martin Luther King Jr. Day Performance",
+   "id": "cw-mayday-parade-2027-05-15-the-fillmore-d",
+   "artist": "Mayday Parade",
+   "title": "Mayday Parade",
    "matched": [],
    "inRotation": false,
-   "venue": "Interlochen",
-   "city": "Interlochen",
-   "region": "Northern Michigan",
-   "date": "2027-01-18",
-   "time": "19:30",
-   "daysOut": 34,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-05-15",
+   "time": "18:00",
+   "daysOut": 151,
    "window": "plan",
    "onSale": "",
    "presale": [],
-   "url": "https://www.interlochen.org/events/dr-martin-luther-king-jr-day-performance-2027-01-18",
-   "source": "venue-page",
-   "priority": 31.0,
+   "url": "https://www.livenation.com/event/vv17OZ_bGkl-3hBo/mayday-parade",
+   "source": "venue-jsonld",
+   "priority": 20.0,
    "why": "local concert room",
    "sources": [
-    "interlochen"
+    "venue-page"
    ],
    "kind": "ticketed",
-   "firstSeen": "2026-12-14T12:58:28-05:00",
+   "firstSeen": "2026-12-15T13:01:21-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
   {
-   "id": "cw-one-act-festival-2027-01-22-interlochen",
-   "artist": "One-Act Festival",
-   "title": "One-Act Festival",
+   "id": "cw-reel-big-fish-turn-the-radio-off-30th-2027-07-11-the-fillmore-d",
+   "artist": "Reel Big Fish - Turn The Radio Off 30th Anniversary Celebration",
+   "title": "Reel Big Fish - Turn The Radio Off 30th Anniversary Celebration",
    "matched": [],
    "inRotation": false,
-   "venue": "Interlochen",
-   "city": "Interlochen",
-   "region": "Northern Michigan",
-   "date": "2027-01-22",
-   "time": "19:30",
-   "daysOut": 38,
-   "window": "plan",
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-07-11",
+   "time": "18:30",
+   "daysOut": 208,
+   "window": "far",
    "onSale": "",
    "presale": [],
-   "url": "https://www.interlochen.org/events/one-act-festival-2027-01-22",
-   "source": "venue-page",
-   "priority": 31.0,
+   "url": "https://www.livenation.com/event/vv17OZ_bGkIY_-3-/reel-big-fish-turn-the-radio-off-30th-anniversary-celebration",
+   "source": "venue-jsonld",
+   "priority": 20.0,
    "why": "local concert room",
    "sources": [
-    "interlochen"
+    "venue-page"
    ],
    "kind": "ticketed",
-   "firstSeen": "2026-12-14T12:58:28-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-cinderella-2027-02-12-interlochen",
-   "artist": "Cinderella",
-   "title": "Cinderella",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Interlochen",
-   "city": "Interlochen",
-   "region": "Northern Michigan",
-   "date": "2027-02-12",
-   "time": "19:30",
-   "daysOut": 59,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.interlochen.org/events/cinderella-2027-02-12",
-   "source": "venue-page",
-   "priority": 31.0,
-   "why": "local concert room",
-   "sources": [
-    "interlochen"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-12-14T12:58:28-05:00",
+   "firstSeen": "2026-12-15T13:01:21-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -355,6 +328,87 @@
    ],
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-dr-martin-luther-king-jr-day-performan-2027-01-18-interlochen",
+   "artist": "Dr. Martin Luther King Jr. Day Performance",
+   "title": "Dr. Martin Luther King Jr. Day Performance",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Interlochen",
+   "city": "Interlochen",
+   "region": "Northern Michigan",
+   "date": "2027-01-18",
+   "time": "19:30",
+   "daysOut": 34,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.interlochen.org/events/dr-martin-luther-king-jr-day-performance-2027-01-18",
+   "source": "venue-page",
+   "priority": 16.0,
+   "why": "local concert room",
+   "sources": [
+    "interlochen"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-14T12:58:28-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-one-act-festival-2027-01-22-interlochen",
+   "artist": "One-Act Festival",
+   "title": "One-Act Festival",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Interlochen",
+   "city": "Interlochen",
+   "region": "Northern Michigan",
+   "date": "2027-01-22",
+   "time": "19:30",
+   "daysOut": 38,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.interlochen.org/events/one-act-festival-2027-01-22",
+   "source": "venue-page",
+   "priority": 16.0,
+   "why": "local concert room",
+   "sources": [
+    "interlochen"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-14T12:58:28-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-cinderella-2027-02-12-interlochen",
+   "artist": "Cinderella",
+   "title": "Cinderella",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Interlochen",
+   "city": "Interlochen",
+   "region": "Northern Michigan",
+   "date": "2027-02-12",
+   "time": "19:30",
+   "daysOut": 59,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.interlochen.org/events/cinderella-2027-02-12",
+   "source": "venue-page",
+   "priority": 16.0,
+   "why": "local concert room",
+   "sources": [
+    "interlochen"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-14T12:58:28-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -2441,11 +2495,11 @@
     "Ella Langley"
    ],
    "priority": 60,
-   "ageDays": 11.3,
+   "ageDays": 11.4,
    "pub": "2026-12-04",
    "old": true,
    "alsoCovered": 4
   }
  ],
- "tookSec": 39.0
+ "tookSec": 39.5
 }
