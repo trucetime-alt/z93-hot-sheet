@@ -1,0 +1,56 @@
+name: Weekly charts
+
+# Billboard posts the new Hot 100 on Tuesdays (chart dated the Saturday after). This pulls it a few
+# times Tuesday afternoon/evening and once Wednesday in case it posts late, and commits it to the
+# `charts-data` branch only when the chart changed. The app reads it from there and caches it until
+# the next Tuesday, so nobody's device hits Billboard. Run it by hand from the Actions tab any time.
+on:
+  schedule:
+    - cron: '30 17 * * 2'   # Tue 12:30 PM ET
+    - cron: '30 21 * * 2'   # Tue 4:30 PM ET
+    - cron: '0 13 * * 3'    # Wed 8 AM ET
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: charts
+  cancel-in-progress: false
+
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check out the charts-data branch
+        run: |
+          if git ls-remote --exit-code --heads origin charts-data >/dev/null; then
+            git fetch --depth 1 origin charts-data
+            git worktree add data FETCH_HEAD
+          else
+            git worktree add --detach data
+            git -C data checkout --orphan charts-data
+            git -C data rm -rf --quiet .
+            printf 'Weekly chart data for the Hot Sheet, written by .github/workflows/charts.yml on main.\n' > data/README.md
+          fi
+
+      - name: Fetch charts
+        run: node .github/scripts/fetch-charts.mjs data/charts
+
+      - name: Commit if anything changed
+        working-directory: data
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "No chart changes."; exit 0; fi
+          git -c user.name="Hot Sheet charts" -c user.email="hot-sheet@users.noreply.github.com" \
+            commit -q -m "Charts update $(date -u +%Y-%m-%d)"
+          git push origin HEAD:refs/heads/charts-data
