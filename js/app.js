@@ -59,7 +59,7 @@ html[data-station="gv1075"] #morningFold, html[data-station="gv1075"] #ajToday, 
 html[data-station="gv1075"] #stModal, html[data-station="gv1075"] #gvModal, html[data-station="gv1075"] #guModal, html[data-station="gv1075"] #wcModal,
 html[data-station="gv1075"] #wcDetail, html[data-station="gv1075"] #spModal, html[data-station="gv1075"] #cdModal, html[data-station="gv1075"] #jqPanel, html[data-station="gv1075"] #jqScrim, html[data-station="gv1075"] #jqPick,
 html[data-station="gv1075"] #saveModal, html[data-station="gv1075"] #spEditBtn, html[data-station="gv1075"] #cdEditBtn, html[data-station="gv1075"] #stEditBtn,
-html[data-station="gv1075"] #gdOpenBtn, html[data-station="gv1075"] #gdModal, html[data-station="gv1075"] #gdScrim, html[data-station="gv1075"] #gvEditBtn, html[data-station="gv1075"] #guEditBtn, html[data-station="gv1075"] #wcEditBtn, html[data-station="gv1075"] #syncBtn,
+html[data-station="gv1075"] #gdOpenBtn, html[data-station="gv1075"] #sugOpenBtn, html[data-station="gv1075"] #sugModal, html[data-station="gv1075"] #sugScrim, html[data-station="gv1075"] #gdModal, html[data-station="gv1075"] #gdScrim, html[data-station="gv1075"] #gvEditBtn, html[data-station="gv1075"] #guEditBtn, html[data-station="gv1075"] #wcEditBtn, html[data-station="gv1075"] #syncBtn,
 html[data-station="gv1075"] .z93only, html[data-station="gv1075"] #tmrwBtn, html[data-station="gv1075"] .r1ptab, html[data-station="gv1075"] .workon, html[data-station="gv1075"] .flagbtn, html[data-station="gv1075"] .jqopen, html[data-station="gv1075"] .gvjqbtn{display:none!important}
 html[data-station="gv1075"] .brand .gvmark{display:flex;flex-direction:column;align-items:flex-start;line-height:.95;color:var(--accent);font-weight:900;letter-spacing:.03em;font-size:.82em}
 html[data-station="gv1075"] .brand .gvmark i{font-style:normal;color:var(--accent2);font-size:.9em;letter-spacing:.08em}
@@ -2447,6 +2447,7 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
     try{ if(sp.giveaway && typeof flagBtn==='function'){ const fid='fl:gv:'+String(sp.id||''); rsb.setAttribute('data-flag-id', fid); rsb.append(flagBtn({id:fid, kind:'giveaway', title:sp.short||sp.name||'Giveaway', tab:sp.tagSection||'', jump:{sel:'[data-flag-id="'+fid+'"]', tab:sp.tagSection||''}})); } }catch(e){}
     box.append(rsb);
   }
+  if(typeof sugStripShow==='function' && sugStripShow()) box.append(sugOpenBtn());   /* +sugarcontest */
   if(typeof gdStripShow==='function' && gdStripShow()) box.append(gdOpenBtn());   /* +gavinmain: Gavin took Jonas's top-strip spot; Jonas is in ☰ Menu → Past contests */
   box.hidden=false; setHdr(); }
 function fmt12(hm){ const [H,M]=String(hm).split(':').map(Number); return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?' AM':' PM'); }
@@ -2630,7 +2631,7 @@ function openCdEditor(){
 $('#cdEditBtn').onclick=openCdEditor;
 $('#cdModal').addEventListener('click',e=>{ if(e.target.id==='cdModal') $('#cdModal').classList.remove('on'); });
 $('#readModal').addEventListener('click',e=>{ if(e.target.id==='readModal') $('#readModal').classList.remove('on'); });
-addEventListener('keydown',e=>{ if(e.key==='Escape'){ if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return; if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof closeGavin==='function') closeGavin();   /* +gavinsignups */
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return; if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof closeGavin==='function') closeGavin(); if(typeof sugOpenFlag!=='undefined'&&sugOpenFlag&&typeof closeSugar==='function') closeSugar();   /* +gavinsignups */
     ['#readModal','#spModal','#cdModal','#scoresModal','#syncModal','#stModal','#gvModal','#guModal','#cdNewsModal','#saveModal','#newsModal','#wxAlertModal','#r1Modal','#wcModal','#wcDetail','#dayModal','#daysModal','#bdaysModal','#otcModal','#egModal','#gdModal'].forEach(m=>{ const el=$(m); if(el) el.classList.remove('on'); }); if(typeof closeRadar==='function') closeRadar(); const who=document.getElementById('whoModal'); if(who) who.remove(); } });
 
 /* ---------- fly-away top ---------- */
@@ -3463,13 +3464,14 @@ function weekCalCollect(p=etParts()){ if(hsHides('weekCal')) return [];
       if(g.id==='gv-secret-santa') continue;   /* v59p-weekcal: shown as a 9:30 announcement, not a giveaway row */
       const start=ymdOrEmpty(g.start), end=ymdOrEmpty(g.end), ev=ymdOrEmpty(g.event), an=ymdOrEmpty(g.announce);
       const dates=new Set();
-      if(start){
+      const archG=g.archived===true;   /* +sugarcontest: archived contests only keep their event date */
+      if(start && !archG){
         const last=end||start;
         let d=start;
         for(let n=0;n<60 && d<=last;n++){ if(days.has(d)) dates.add(d); d=dateAdd(d,1); }
       }
       if(ev) dates.add(ev);
-      if(an) dates.add(an);
+      if(an && !archG) dates.add(an);
       const times=(Array.isArray(g.activationTimes)?g.activationTimes:[]).map(t=>String(t||'').slice(0,5)).filter(t=>/^\d{2}:\d{2}$/.test(t));
       const type=(g.type==='contest' || /contest/i.test(g.name||'') || /contest/i.test(g.short||''))?'contest':'giveaway';
       for(const d of dates){
@@ -5914,7 +5916,7 @@ handleShareLaunch();
 const SYNC_API=HS_API ? HS_API+'/bin' : 'https://extendsclass.com/api/json-storage/bin';
 var syncRetryN=0, syncRetryT=null;
 var syncCfg=hsHides('sync')?null:lsGet('hs:sync', null); var syncMeta=lsGet('hs:syncMeta', {stamps:{}, last:{}}); var syncBusy=false, syncAgain=false, syncT=null;
-function syncAllowPhoneKey(k){ return typeof k==='string' && (k.indexOf('jn:')===0 || k.indexOf('jnw:')===0 || k.indexOf('gd:')===0 || k.indexOf('gdw:')===0 || k.indexOf('gwq:')===0 || k.indexOf('gww:')===0); }   /* v59p-jonassync +giveaways: phones only on qualifier/winner keys, never gwa: */
+function syncAllowPhoneKey(k){ return typeof k==='string' && (k.indexOf('jn:')===0 || k.indexOf('jnw:')===0 || k.indexOf('gd:')===0 || k.indexOf('gdw:')===0 || k.indexOf('su:')===0 || k.indexOf('suw:')===0 || k.indexOf('gwq:')===0 || k.indexOf('gww:')===0); }   /* v59p-jonassync +giveaways: phones only on qualifier/winner keys, never gwa: */
 function syncStringify(body){ function walk(v, allow){ if(v==null || typeof v!=='object') return v; if(Array.isArray(v)) return v.map(x=>walk(x, allow)); const out={}; for(const [k,val] of Object.entries(v)){ if(k==='phone' && !allow) continue; out[k]=walk(val, allow || syncAllowPhoneKey(k)); } return out; } return JSON.stringify(walk(body, false)); }
 function syncSnap(){ const m={};
   for(const [id,o] of Object.entries(spOv.items||{})) m['sp:'+id]=o;
@@ -5935,6 +5937,7 @@ function syncSnap(){ const m={};
   /* Trending audio pins (hs:audioPins:<profileId>) stay on this device, per host: never put in the shared bin, no who/when */
   if(typeof jqSyncSnap==='function') jqSyncSnap(m);   /* v59p-jonassync */
   if(typeof gdSyncSnap==='function') gdSyncSnap(m);   /* v59t-gavin */
+  if(typeof sugSyncSnap==='function') sugSyncSnap(m);   /* +sugarcontest: su:/suk:/suw: */
   if(typeof egSyncSnap==='function') egSyncSnap(m);   /* +giveaways: gwa:/gwq:/gww: — not gw: (scrubbed) */
   for(const [id,o] of Object.entries(b59Chase||{})) m['ch:'+id]=o;
   for(const [pf,r] of Object.entries((typeof b59MP!=='undefined'&&b59MP)||{})) for(const [id,o] of Object.entries(r||{})) m['mpl:'+pf+':'+id]=o;
@@ -5974,6 +5977,7 @@ function syncApply(key, val){ const del=(val==='~'||val===undefined); const i=ke
   if((kind==='evp'||kind==='evh'||kind==='evo') && typeof evSyncApply==='function'){ evSyncApply(kind, rest, val, del); return; }   /* evRebuild */
   if((kind==='jn'||kind==='jnd'||kind==='jns'||kind==='jnw') && typeof jqSyncApply==='function'){ jqSyncApply(kind, rest, val, del); return; }   /* v59p-jonassync */
   if((kind==='gd'||kind==='gdk'||kind==='gdw') && typeof gdSyncApply==='function'){ gdSyncApply(kind, rest, val, del); return; }   /* v59t-gavin */
+  if((kind==='su'||kind==='suk'||kind==='suw') && typeof sugSyncApply==='function'){ sugSyncApply(kind, rest, val, del); return; }   /* +sugarcontest */
   if((kind==='gwa'||kind==='gwq'||kind==='gww') && typeof egSyncApply==='function'){ egSyncApply(kind, rest, val, del); return; }   /* +giveaways */
   if(kind==='sp'){ spOv.items=spOv.items||{}; if(del) delete spOv.items[rest]; else spOv.items[rest]=val; }
   else if(kind==='ss'){ spOv.settings=spOv.settings||{}; if(del) delete spOv.settings[rest]; else spOv.settings[rest]=val; }
@@ -6056,7 +6060,7 @@ const SYNC_BIN_MAX=HS_API?1048576:102400, SYNC_BIN_HEADROOM=4096;   /* v59u-ownb
 const SYNC_PRUNE_RE=/^(rd|cl|lu|ai|hd|sk|bx|sx|mp|gm|rx|od|bk|gi|rl|ajn):(\d{4}-\d{2}-\d{2})(?:#[^:]+)?(?::|$)/;   /* v59p-caliview: ajn: dated notes */
 function syncPruneCut(){ try{ const d=(typeof etParts==='function'&&etParts().date)||''; if(d){ const t=new Date(d+'T12:00:00-05:00'); t.setDate(t.getDate()-14); return t.toISOString().slice(0,10); } }catch(e){} return new Date(Date.now()-14*864e5).toISOString().slice(0,10); }
 function syncDatedKey(k){ const m=String(k||'').match(SYNC_PRUNE_RE); return m?m[2]:''; }
-function syncProtectedKey(k){ return /^(jn|jnd|jns|jnw|gd|gdk|gdw|gwa|gwq|gww|sp|ss|cd|pair|sv):/.test(k); }
+function syncProtectedKey(k){ return /^(jn|jnd|jns|jnw|gd|gdk|gdw|su|suk|suw|gwa|gwq|gww|sp|ss|cd|pair|sv):/.test(k); }
 function syncBodyOf(items){ return (typeof syncStringify==='function'?syncStringify:JSON.stringify)({app:'z93-hot-sheet', v:1, at:new Date().toISOString(), items:items}); }
 function syncPrune(items){ const cut=syncPruneCut(); let n=0;
   for(const k of Object.keys(items)){ const m=k.match(SYNC_PRUNE_RE); if(m && m[2]<cut){ delete items[k]; n++; } } return n; }
@@ -6090,7 +6094,7 @@ async function syncNow(){ if(hsHides('sync')) return;   /* v59r-goodvibes */
     if(pulledWriters.length && typeof hsAjNoteFromPulled==='function') hsAjNoteFromPulled(pulledWriters);
     if(pushNeeded) await syncReq('PUT', {app:'z93-hot-sheet', v:1, at:new Date().toISOString(), items:merged});
     syncCfg.lastOk=Date.now(); syncCfg.err=''; lsSet('hs:sync', syncCfg); syncRetryN=0; clearTimeout(syncRetryT);
-    if(pulled){ refreshSponsorUI(true); renderCountdowns(); if(typeof jqOpen!=='undefined'&&jqOpen&&typeof renderJonasQual==='function') renderJonasQual(); if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof renderGavin==='function') renderGavin(); if(typeof egOpen!=='undefined'&&egOpen&&typeof renderEasyGives==='function') renderEasyGives(); if(state.tab==='liners'||state.tab==='wrap'||state.tab==='saved'||state.tab==='clips'||state.tab==='cross'||state.tab==='vibe'||state.tab==='mood'||state.tab==='flash'||state.tab==='buzz'||state.tab==='lifestyle'||state.tab==='battle'||state.tab==='movies'||state.tab==='news') rerender(); }
+    if(pulled){ refreshSponsorUI(true); renderCountdowns(); if(typeof jqOpen!=='undefined'&&jqOpen&&typeof renderJonasQual==='function') renderJonasQual(); if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof renderGavin==='function') renderGavin(); if(typeof sugOpenFlag!=='undefined'&&sugOpenFlag&&typeof renderSugar==='function') renderSugar(); if(typeof egOpen!=='undefined'&&egOpen&&typeof renderEasyGives==='function') renderEasyGives(); if(state.tab==='liners'||state.tab==='wrap'||state.tab==='saved'||state.tab==='clips'||state.tab==='cross'||state.tab==='vibe'||state.tab==='mood'||state.tab==='flash'||state.tab==='buzz'||state.tab==='lifestyle'||state.tab==='battle'||state.tab==='movies'||state.tab==='news') rerender(); }
   }catch(e){ syncCfg.err=String(e.message||e); lsSet('hs:sync', syncCfg); syncRetryN=Math.min(syncRetryN+1,6); clearTimeout(syncRetryT); syncRetryT=setTimeout(syncNow, Math.min(5000*Math.pow(2,syncRetryN-1), 60000)); }   // auto-retry with backoff
   syncBusy=false; renderSyncState(); if(syncAgain){ syncAgain=false; syncNow(); } }
 window.__hsSyncSoon=()=>{ if(hsHides('sync') || !syncCfg) return; syncMark(); clearTimeout(syncT); syncT=setTimeout(syncNow, 1500); };
@@ -6727,7 +6731,7 @@ function parseActTimes(s){ return String(s||'').split(/[,;/]+/).map(x=>x.trim())
   const m=t.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i); if(!m) return t;
   let H=+m[1]; const M=m[2]||'00'; const ap=(m[3]||'').toLowerCase(); if(ap==='pm'&&H<12) H+=12; if(ap==='am'&&H===12) H=0; return String(H).padStart(2,'0')+':'+M; }); }
 function hmToMin(hm){ const [H,M]=String(hm||'').split(':').map(Number); return (H||0)*60+(M||0); }
-function gvLive(g, p=etParts()){ if(!g || g.active===false) return false;
+function gvLive(g, p=etParts()){ if(!g || g.active===false || g.archived===true) return false;   /* +sugarcontest: archived = finished contest */
   const start=ymdOrEmpty(g.start); if(start && p.date<start) return false;
   const end=ymdOrEmpty(g.end), ann=ymdOrEmpty(g.announce);
   const last=[end,ann].filter(Boolean).sort().pop();
@@ -6796,9 +6800,11 @@ function openGvEditor(){
     const todayTicks=liveGiveawayTicks();
     if(todayTicks.length){ box.append(h('label',{},'Today\'s giveaway ticks ('+etParts().date+')'));
       for(const sp of todayTicks) box.append(h('div',{className:'ed'}, h('div',{style:'font-weight:900'}, (sp.icon||'🎟')+' '+(sp.short||sp.name)), tickButton(sp, ()=>draw()))); }
+    const archBox=h('details',{className:'ed', id:'gvArch'}); let archN=0;   /* +sugarcontest: finished / archived giveaways fold into one collapsed block */
     work.forEach((g,i)=>{
       const last=[ymdOrEmpty(g.end),ymdOrEmpty(g.announce)].filter(Boolean).sort().pop(); const expired=!!last && etParts().date>last;
-      box.append(h('div',{className:'ed'+(expired?' expired':'')},
+      const isArch=(g.archived===true) || expired; if(isArch) archN++;
+      (isArch?archBox:box).append(h('div',{className:'ed'+(expired?' expired':'')},
         expired?h('div',{className:'sts'},'⌛ Past the end / announce date, hidden from the sheet'):null,
         h('label',{},'Name'), h('input',{type:'text', value:g.name||'', on:{input:e=>g.name=e.target.value}}),
         h('label',{},'Short name + icon'), h('div',{className:'row', style:'flex-wrap:nowrap'},
@@ -6829,6 +6835,7 @@ function openGvEditor(){
         (gvLogsWinners(g)?gvWinLogEl(g.id):null),
         h('div',{className:'rowb'}, h('button',{type:'button', className:'danger', on:{click:()=>{ if(confirm('Delete '+(g.name||'this giveaway')+'?')){ work.splice(i,1); draw(); } }}}, '🗑 Delete giveaway'))));
     });
+    if(archN){ archBox.prepend(h('summary',{style:'font-weight:900;min-height:44px'}, '📦 Archived / finished ('+archN+')')); box.append(archBox); }
     const nt=h('input',{type:'text', placeholder:'Optional note for the change log'});
     box.append(h('div',{className:'rowb'}, h('button',{type:'button', on:{click:()=>{ work.push({id:'gv-'+uid(), name:'New giveaway', short:'', icon:'🎟', prize:'', pairs:'', start:etParts().date, end:'', activationTimes:[], keywords:{}, announce:'', announceText:'', event:'', eventName:'', studioLine:true, onlyShift:'', logWinners:false, mention:'', tagSection:'', notes:'', active:true}); draw(); }}}, '➕ Add giveaway')),
       h('label',{},'Note'), nt,
@@ -7169,6 +7176,7 @@ function renderGavin(){ var body=document.getElementById('gdBody'); if(!body) re
 }
 function openGavin(){ var m=document.getElementById('gdModal'), scrim=document.getElementById('gdScrim'); if(!m) return;
   if(typeof jqOpen!=='undefined'&&jqOpen&&typeof closeJonasQual==='function') closeJonasQual();
+  if(typeof sugOpenFlag!=='undefined'&&sugOpenFlag&&typeof closeSugar==='function') closeSugar();
   gdOpenFlag=true; gdEditId=null; renderGavin();
   if(scrim){ scrim.hidden=false; }
   m.inert=false; m.setAttribute('aria-hidden','false');
@@ -7180,7 +7188,7 @@ function closeGavin(){ if(typeof hsPickOpen!=='undefined'&&hsPickOpen&&typeof cl
   m.inert=true; m.setAttribute('aria-hidden','true'); if(scrim) scrim.classList.remove('on');
   var wait=(typeof jqMotionOff==='function'&&jqMotionOff())?0:230; setTimeout(function(){ if(!gdOpenFlag&&scrim) scrim.hidden=true; },wait);
   var b=document.getElementById('gdOpenBtn'); if(b&&b.focus&&document.activeElement&&m.contains(document.activeElement)) b.focus({preventScroll:true}); }
-(function bindJonasPast(){ var b=document.getElementById('jqPastBtn'); if(b) b.addEventListener('click',function(){ closeDrawer(false,true); if(typeof closeGavin==='function') closeGavin(); openJonasQual(); }); })();
+(function bindJonasPast(){ var b=document.getElementById('jqPastBtn'); if(b) b.addEventListener('click',function(){ closeDrawer(false,true); if(typeof closeGavin==='function') closeGavin(); if(typeof closeSugar==='function') closeSugar(); openJonasQual(); }); })();
 (function bindGavin(){ var b=document.getElementById('gdOpenBtn'); if(b) b.addEventListener('click',function(){ closeDrawer(false,true); openGavin(); });
   var c=document.getElementById('gdClose'); if(c) c.addEventListener('click',closeGavin);
   var panel=document.getElementById('gdModal'), scrim=document.getElementById('gdScrim');
@@ -7200,6 +7208,319 @@ function closeGavin(){ if(typeof hsPickOpen!=='undefined'&&hsPickOpen&&typeof cl
     panel.addEventListener('touchend',function(){ if(x0===null) return; var fast=dx>40 && (Date.now()-t0)<250;
       panel.classList.remove('dragging'); panel.style.transform=''; if(scrim) scrim.style.opacity='';
       if(horiz && (dx>panel.offsetWidth*0.3 || fast)) closeGavin(); x0=null; }); }
+})();
+
+/* ================= Sugar Ray text-to-qualify tracker (clone of the Sugar Ray panel, 12/15: hs:sugarQual local; qualifiers sync privately as su:<id>, keywords suk:<day>, winners suw:<n>; never in any repo/_site file) ================= */
+var SUG_KEY='hs:sugarQual';
+var SUG_DAYS=['2026-12-15','2026-12-16','2026-12-17','2026-12-18'];
+var SUG_DAYN={'2026-12-15':'Tue 12/15','2026-12-16':'Wed 12/16','2026-12-17':'Thu 12/17','2026-12-18':'Fri 12/18'};
+var SUG_SLOTS=['08:00','11:00','16:00'];
+var SUG_KW0={'2026-12-15':["FLY","EVERY MORNING","SOMEDAY"],'2026-12-16':["WHEN IT'S OVER","FALLS APART","ABRACADABRA"],'2026-12-17':["RPM","ANSWER THE PHONE","EVERY MORNING"],'2026-12-18':["FLY","SOMEDAY","WHEN IT'S OVER"]};
+var sugEditId=null, sugOpenFlag=false;
+function sugLoad(){ var o=null; try{ o=JSON.parse(LS.getItem(SUG_KEY)); }catch(e){ o=null; } var b={v:1, kw:{}, q:{}, win:{}}; if(!o||typeof o!=='object') return b;
+  if(o.kw&&typeof o.kw==='object') for(var d in o.kw){ if(Array.isArray(o.kw[d])) b.kw[d]=o.kw[d].map(function(x){return String(x||'');}).slice(0,3); }
+  if(o.q&&typeof o.q==='object') for(var id in o.q){ var r=o.q[id]; if(r&&typeof r==='object') b.q[id]=sugRec(id,r); }
+  if(o.win&&typeof o.win==='object') for(var n in o.win){ var w=o.win[n]; if(w&&typeof w==='object') b.win[n]=sugWin(n,w); }
+  return b; }
+function sugRec(id,r){ var o={id:id, n:String(r.n||''), p:String(r.p||''), k:String(r.k||''), d:String(r.d||''), s:String(r.s||''), x:String(r.x||''), a:r.a||null, t:+r.t||0}; if(r.lk===true||r.lk===false) o.lk=r.lk; if(r.la) o.la=r.la; if(String(r.e||'').trim()) o.e=String(r.e).trim(); return o; }   /* +gavinemail: e = email, only carried when set */   /* +gavinsignups: lk/la = per-signup lock, only carried when set */
+function sugWin(n,w){ return {n:String(w.n||''), p:String(w.p||''), k:String(w.k||''), d:String(w.d||''), s:String(w.s||''), id:String(w.id||''), c:!!w.c, a:w.a||null, t:+w.t||0, locked:!!w.locked, e:String(w.e||'').trim()}; }
+function sugSaveQuiet(o){ try{ LS.setItem(SUG_KEY, JSON.stringify(o)); }catch(e){} }
+function sugSave(o){ sugSaveQuiet(o); if(window.__hsSyncSoon) window.__hsSyncSoon(); }
+function sugKwOf(data,d,si){ var a=data.kw[d]; var v=a&&a[si]!=null&&String(a[si]).trim()?a[si]:(SUG_KW0[d]||[])[si]; return String(v||''); }
+function sugDigits(p){ return String(p||'').replace(/\D/g,''); }
+function sugHitLabel(d,s){ return (SUG_DAYN[d]||d)+' · '+fmt12(s); }
+function sugAllHits(){ var out=[]; SUG_DAYS.forEach(function(d){ SUG_SLOTS.forEach(function(s,i){ out.push({d:d,s:s,i:i}); }); }); return out; }
+function sugNearestHit(){ var p=etParts(), now=p.date+'T'+p.hm, hits=sugAllHits(), pick=hits[0];
+  for(var i=0;i<hits.length;i++){ var st=new Date(hits[i].d+'T'+hits[i].s+':00-05:00').getTime()-20*60000, nowMs=new Date(p.date+'T'+p.hm+':00-05:00').getTime(); if(st<=nowMs) pick=hits[i]; }
+  return pick; }
+/* sync: qualifiers gd:<id> (compact), keywords gdk:<day> (array, no phone), winners gdw:<n>; phones allowed only on gd:/gdw: records */
+function sugSyncSnap(m){ var o=sugLoad();
+  for(var id in o.q){ var r=o.q[id]; m['su:'+id]={n:r.n,phone:r.p,k:r.k,d:r.d,s:r.s,x:r.x,a:r.a,t:r.t}; if(r.lk===true||r.lk===false) m['su:'+id].lk=r.lk; if(r.la) m['su:'+id].la=r.la; if(r.e) m['su:'+id].email=r.e; }
+  for(var d in o.kw){ var def=SUG_KW0[d]||[]; var a=o.kw[d]; var same=a.length===def.length && a.every(function(x,i){return x===def[i];}); if(!same) m['suk:'+d]=a; }
+  for(var n in o.win){ var w=o.win[n]; m['suw:'+n]={n:w.n,phone:w.p,k:w.k,d:w.d,s:w.s,id:w.id,c:w.c,a:w.a,t:w.t,locked:!!w.locked}; if(w.e) m['suw:'+n].email=w.e; } }
+function sugSyncApply(kind,rest,val,del){ var o=sugLoad();
+  if(kind==='su'){ if(del||!val||typeof val!=='object'){ delete o.q[rest]; } else o.q[rest]=sugRec(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,x:val.x,a:val.a,t:val.t,lk:val.lk,la:val.la,e:val.email}); }
+  else if(kind==='suk'){ if(del||!Array.isArray(val)) delete o.kw[rest]; else o.kw[rest]=val.map(function(x){return String(x||'');}).slice(0,3); }
+  else if(kind==='suw'){ if(del||!val||typeof val!=='object') delete o.win[rest]; else o.win[rest]=sugWin(rest,{n:val.n,p:val.phone,k:val.k,d:val.d,s:val.s,id:val.id,c:val.c,a:val.a,t:val.t,locked:val.locked,e:val.email}); }
+  sugSaveQuiet(o); if(sugOpenFlag && typeof renderSugar==='function') renderSugar(); }
+function sugRandPick(n){ try{ var a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }catch(e){ return Math.floor(Math.random()*n); } }
+var SUG_WIN_MAX=2;   /* AJ 12/15: Mon 12/21 draw picks 2 winners, same as the Sugar Ray flow */
+var SUG_NW='No Winner';
+var sugNewOpen={}, sugPend={};
+function sugNormName(n){ var s=String(n||'').trim().replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+/g,' ').toLowerCase(); return s; }
+function sugIsNW(n){ return typeof jqIsNoWinner==='function' ? jqIsNoWinner(n) : /^\s*no\s*winner\s*$/i.test(String(n||'').trim()); }
+function sugEntryLocked(r){ return r.lk!==false; }   /* entries saved before +gavinsignups count as locked (they were saved) */
+function sugTown(n){ if(typeof jqSplitTown==='function') return jqSplitTown(n).town||''; var m=String(n||'').trim().match(/^(.*?)\s*\(([^)]+)\)\s*$/); return m&&m[1].trim()?m[2].trim():''; }
+function sugBareName(n){ if(typeof jqSplitTown==='function') return jqSplitTown(n).name||''; var m=String(n||'').trim().match(/^(.*?)\s*\(([^)]+)\)\s*$/); return m&&m[1].trim()?m[1].trim():String(n||'').trim(); }
+function sugSlotKey(d,s){ return d+'|'+s; }
+function sugRowsFor(o,d,s){ return Object.keys(o.q).map(function(i){return o.q[i];}).filter(function(r){return r.d===d&&r.s===s;}).sort(function(a,b){return (a.t||0)-(b.t||0);}); }
+function sugNormEmail(e){ return String(e||'').trim().toLowerCase(); }
+function sugEmailLooksOk(e){ e=String(e||'').trim(); return !e || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }   /* +gavinemail: light check only; saving is never blocked */
+function sugDupeOf(o,name,phone,exceptId,email){
+  var p=sugDigits(phone), n=sugNormName(name), em=sugNormEmail(email); if(sugIsNW(name)) return [];
+  var out=[]; Object.keys(o.q).map(function(i){return o.q[i];}).sort(function(a,b){return (a.t||0)-(b.t||0);}).forEach(function(r){
+    if(exceptId && r.id===exceptId) return; if(sugIsNW(r.n)) return;
+    var rp=sugDigits(r.p), rn=sugNormName(r.n), re=sugNormEmail(r.e);
+    var why=(p&&rp&&p===rp)?'phone':((em&&re&&em===re)?'email':((n&&rn&&n===rn)?'name':'')); if(why) out.push({r:r, why:why}); });
+  return out; }
+function sugDupeText(d){ return d.map(function(x){ return (x.r.n||'(no name)')+' at '+sugHitLabel(x.r.d,x.r.s); }).filter(function(v,i,a){return a.indexOf(v)===i;}).join('; '); }
+function sugConfirmDupe(o,name,phone,exceptId,email){ var d=sugDupeOf(o,name,phone,exceptId,email); if(!d.length) return true;
+  return confirm('⚠ Possible duplicate: same '+(d.some(function(x){return x.why==='phone';})&&d.some(function(x){return x.why==='name';})?'name and phone':d[0].why)+' as '+sugDupeText(d)+'.\n\nSave anyway? Each person only counts once in the Monday draw.'); }
+function sugEligible(o, excludeWinners){
+  var won=[]; if(excludeWinners) for(var n in o.win){ var w=o.win[n]; if(w) won.push({n:w.n,p:w.p,id:w.id}); }
+  var recs=Object.keys(o.q).map(function(i){return o.q[i];}).sort(function(a,b){return (a.t||0)-(b.t||0);}).filter(function(r){ return !sugIsNW(r.n) && (String(r.p||'').trim()||String(r.n||'').trim()||String(r.e||'').trim()); });
+  var seen={}, first=[];
+  recs.forEach(function(r){ var key=sugNormName(r.n)+'|'+sugDigits(r.p); if(seen[key]) return; seen[key]=1; first.push(r); });
+  first=first.filter(function(r){ if(sugDigits(r.p)) return true; var n=sugNormName(r.n); return !(n && first.some(function(x){ return x!==r && sugNormName(x.n)===n && sugDigits(x.p); })); });
+  /* same phone = same person even if the name is spelled differently */
+  var seenP={}; first=first.filter(function(r){ var p=sugDigits(r.p); if(!p) return true; if(seenP[p]) return false; seenP[p]=1; return true; });
+  /* +gavinemail: same email = same person */
+  var seenE={}; first=first.filter(function(r){ var em=sugNormEmail(r.e); if(!em) return true; if(seenE[em]) return false; seenE[em]=1; return true; });
+  if(!excludeWinners) return first;
+  return first.filter(function(r){ var rp=sugDigits(r.p), rn=sugNormName(r.n);
+    return !won.some(function(w){ var wp=sugDigits(w.p), wn=sugNormName(w.n); if(rp&&wp) return rp===wp; if(w.id && w.id===r.id) return true; return !!(rn&&wn&&rn===wn); }); }); }
+function sugWinKeys(o){ return Object.keys(o.win||{}).filter(function(k){ var w=o.win[k]; return w && (String(w.n||'').trim()||String(w.p||'').trim()); }).sort(function(a,b){return (+a)-(+b);}); }
+function sugNextSlot(o){ if(sugWinKeys(o).length>=SUG_WIN_MAX) return null; for(var i=0;i<SUG_WIN_MAX;i++){ if(!o.win[String(i)]) return String(i); } return null; }
+function sugLockedCount(o){ var n=0; for(var k in o.win){ if(o.win[k]&&o.win[k].locked) n++; } return n; }
+function sugToPick(r){ var bare=sugBareName(r.n); return {name:bare||'(no name)', display:r.n||'(no name)', town:sugTown(r.n), phone:r.p||'', email:r.e||'', qid:r.id, k:r.k, d:r.d, s:r.s, id:r.id}; }
+function sugOrdinal(o, slot, redraw){ if(slot!=null && slot!=='' && !isNaN(+slot)) return (+slot)+1; return sugWinKeys(o).length+1; }
+const SUG_PAIR_TOTAL=2;
+function sugOpenPicker(slot, redraw){ var o=sugLoad();
+  if(!redraw){ var next=sugNextSlot(o); if(!next){ if(typeof toast==='function') toast('All '+SUG_WIN_MAX+' winners are picked. Unlock one to pick again'); return; } slot=slot||next; }
+  if(slot!=null && o.win[slot] && o.win[slot].locked){ if(typeof toast==='function') toast('Unlock this winner first to pick again'); return; }
+  var pool=sugEligible(o,true).map(sugToPick); if(!pool.length){ if(typeof toast==='function') toast('No signups to pick from yet'); return; }
+  if(typeof hsOpenPicker!=='function'){ if(typeof toast==='function') toast('Picker is not ready yet'); return; }
+  hsOpenPicker({pool:pool, title:'Sugar Ray winner', meta:'Winner '+sugOrdinal(o,slot,redraw)+' of '+SUG_PAIR_TOTAL+' · '+(SUG_PAIR_TOTAL-sugOrdinal(o,slot,redraw)+1)+' to go (incl. this one) · picking from '+pool.length+' signup'+(pool.length===1?'':'s'),
+    onLand:function(){},
+    acts:function(winner){ return [
+      h('button',{type:'button', id:'sugLockBtn', style:'background:var(--accent);color:#111;border-color:var(--accent)', on:{click:function(){ tapHaptic(); sugLockWinner(slot, winner); closeJonasPicker(); if(sugOpenFlag) renderSugar(); }}}, 'Lock in winner'),
+      h('button',{type:'button', on:{click:function(){ tapHaptic(); sugOpenPicker(slot, true); }}}, 'Redraw'),
+      h('button',{type:'button', on:{click:function(){ closeJonasPicker(); }}}, 'Close')
+    ]; },
+    onClose:function(){ var b=document.getElementById('sugPickBtn'); if(b&&b.focus) b.focus({preventScroll:true}); }
+  }); }
+function sugLockWinner(slot, winner){ var o=sugLoad();
+  o.win[String(slot)]={n:winner.display||winner.name||'', p:winner.phone||'', k:winner.k||'', d:winner.d||'', s:winner.s||'', id:winner.id||winner.qid||'', c:false, a:new Date().toISOString(), t:Date.now(), locked:true, e:String(winner.email||'').trim()};
+  sugSave(o); if(typeof toast==='function') toast('Winner locked'); }
+function sugLockExisting(slot){ var o=sugLoad(); if(!o.win[slot]) return; o.win[slot].locked=true; o.win[slot].t=Date.now(); sugSave(o); if(typeof toast==='function') toast('Winner locked'); renderSugar(); }
+function sugUnlockWinner(slot){ var o=sugLoad(); var w=o.win[slot]; if(!w) return; if(!confirm('Unlock '+(w.n||'this winner')+'? You can pick again after that.')) return; delete o.win[slot]; sugSave(o); renderSugar(); }
+function sugDraw(){ sugOpenPicker(); }
+function sugRedraw(slot){ var o=sugLoad(); if(o.win[slot]&&o.win[slot].locked){ if(typeof toast==='function') toast('Unlock this winner first to pick again'); return; } sugOpenPicker(slot, true); }
+function sugClearDraw(){ if(!confirm('Clear the winners list?')) return; var o=sugLoad(); o.win={}; sugSave(o); renderSugar(); }
+function sugNewId(){ return Date.now().toString(36)+uid(); }
+function sugDropNW(o,d,s){ for(var id in o.q){ var r=o.q[id]; if(r.d===d&&r.s===s&&sugIsNW(r.n)) delete o.q[id]; } }
+/* per-slot signup: lock a new row (Jonas-style Lock) */
+function sugLockNew(d,s,name,phone,email){ var o=sugLoad(); name=String(name||'').trim(); phone=String(phone||'').trim(); email=String(email||'').trim();
+  if(!name && !phone && !email){ toast('Add a name, phone or email first'); return false; }
+  if(sugIsNW(name)) return sugMarkNoWinner(d,s);
+  if(!sugConfirmDupe(o,name,phone,null,email)) return false;
+  sugDropNW(o,d,s);
+  var si=SUG_SLOTS.indexOf(s), nid=sugNewId(), now=new Date().toISOString();
+  o.q[nid]={id:nid,n:name,p:phone,k:sugKwOf(o,d,si),d:d,s:s,x:'',a:now,t:Date.now(),lk:true,la:now}; if(email) o.q[nid].e=email;
+  delete sugNewOpen[sugSlotKey(d,s)]; delete sugPend['new:'+sugSlotKey(d,s)];
+  sugSave(o); toast('Locked ✓'); return true; }
+function sugMarkNoWinner(d,s){ var o=sugLoad(); var rows=sugRowsFor(o,d,s).filter(function(r){return !sugIsNW(r.n);});
+  if(rows.length){ if(!confirm('This slot already has '+rows.length+' signup'+(rows.length===1?'':'s')+'. Mark it No Winner anyway?')) return false; }
+  var nid=sugNewId(), now=new Date().toISOString();
+  o.q[nid]={id:nid,n:SUG_NW,p:'',k:'',d:d,s:s,x:'',a:now,t:Date.now(),lk:true,la:now};
+  delete sugNewOpen[sugSlotKey(d,s)]; delete sugPend['new:'+sugSlotKey(d,s)];
+  sugSave(o); toast('Marked No Winner'); return true; }
+/* lock edits on an existing (unlocked) row */
+function sugLockEdit(id,name,phone,email){ var o=sugLoad(); var r=o.q[id]; if(!r) return false; name=String(name||'').trim(); phone=String(phone||'').trim();
+  if(email===undefined) email=r.e||''; email=String(email||'').trim();
+  if(!name && !phone && !email){ toast('Add a name, phone or email first'); return false; }
+  if(!sugIsNW(name) && !sugConfirmDupe(o,name,phone,id,email)) return false;
+  r.n=name; r.p=phone; if(email) r.e=email; else delete r.e; r.lk=true; r.la=r.la||new Date().toISOString(); r.t=Date.now();
+  if(!sugIsNW(name)) sugDropNW(o,r.d,r.s);
+  sugEditId=null; sugSave(o); toast('Locked ✓'); return true; }
+function sugUnlockEntry(id){ var o=sugLoad(); var r=o.q[id]; if(!r) return; r.lk=false; sugEditId=id; sugSave(o); renderSugar();
+  setTimeout(function(){ var n=document.querySelector('.gdentry[data-gid="'+id+'"] input.gdn'); if(n&&n.focus) n.focus({preventScroll:true}); },40); }
+function sugDelete(id){ var o=sugLoad(); var r=o.q[id]; if(!r) return; if(!confirm('Delete '+(r.n||'this signup')+'?')) return; delete o.q[id]; if(sugEditId===id) sugEditId=null; sugSave(o); renderSugar(); }
+function sugCsvEscape(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function sugCsvText(){ var o=sugLoad(); var lines=[['Day','Time','Keyword','Name','Phone','Email','Note','Status','Locked at'].map(sugCsvEscape).join(',')];
+  sugAllHits().forEach(function(x){ var rows=sugRowsFor(o,x.d,x.s); var kw=sugKwOf(o,x.d,x.i); var day=SUG_DAYN[x.d]||x.d, tm=(typeof fmt12==='function')?fmt12(x.s):x.s;
+    if(!rows.length){ lines.push([day,tm,kw,'','','','','',''].map(sugCsvEscape).join(',')); return; }
+    rows.forEach(function(r){ lines.push([day,tm,kw,r.n,r.p,r.e||'',r.x,sugEntryLocked(r)?'Locked':'Not locked',(sugEntryLocked(r)&&(r.la||r.a))?((typeof jqFmtTs==='function')?jqFmtTs(r.la||r.a):(r.la||r.a)):''].map(sugCsvEscape).join(',')); }); });
+  var wk=sugWinKeys(o); lines.push(''); lines.push(['Winners (2 pairs)'].map(sugCsvEscape).join(','));
+  lines.push(['Winner','Name','Phone','Email','Status','Locked at'].map(sugCsvEscape).join(','));
+  if(wk.length){
+    wk.forEach(function(k){ var w=o.win[k]; var c=sugWinnerContact(o,w); lines.push(['Winner '+(+k+1), w.n, c.p, c.e, w.locked?'Locked':'Not locked', w.a?((typeof jqFmtTs==='function')?jqFmtTs(w.a):w.a):''].map(sugCsvEscape).join(',')); }); }
+  return lines.join('\n')+'\n'; }
+function sugDownloadCsv(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([sugCsvText()],{type:'text/csv'})); a.download='sugar-ray-signups.csv'; document.body.append(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000); }
+function sugOnAirText(){ var o=sugLoad(); var lines=['Sugar Ray winners — Monday 12/21'];
+  for(var i=0;i<SUG_WIN_MAX;i++){ var w=o.win[String(i)]; lines.push((i+1)+'. '+((w&&(w.n||w.p))?(w.n||'(no name)'):'__________')); }
+  return lines.join('\n'); }
+function sugSnapTyping(){ var snap={focus:null,start:null,end:null};
+  document.querySelectorAll('#sugBody .gdentry').forEach(function(row){ var key=row.getAttribute('data-gid')||('new:'+row.getAttribute('data-new')); if(!key) return;
+    var n=row.querySelector('input.gdn'), p=row.querySelector('input.gdph'), em=row.querySelector('input.gdem'); if(!n&&!p&&!em) return;
+    if(row.classList.contains('locked')) return;
+    sugPend[key]={n:n?n.value:'', p:p?p.value:'', e:em?em.value:''};
+    var a=document.activeElement; if(a===n||a===p||a===em){ snap.focus=key+(a===n?'|n':(a===p?'|p':'|e')); try{ snap.start=a.selectionStart; snap.end=a.selectionEnd; }catch(e){} } });
+  return snap; }
+function sugRestoreTyping(snap){ if(!snap||!snap.focus) return; var parts=snap.focus.split('|'), key=parts[0], which=parts[1];
+  var row=key.indexOf('new:')===0?document.querySelector('#sugBody .gdentry[data-new="'+key.slice(4)+'"]'):document.querySelector('#sugBody .gdentry[data-gid="'+key+'"]');
+  var el=row&&row.querySelector(which==='n'?'input.gdn':(which==='p'?'input.gdph':'input.gdem')); if(el&&!el.disabled){ try{ el.focus({preventScroll:true}); if(snap.start!=null) el.setSelectionRange(snap.start,snap.end); }catch(e){} } }
+function sugEntryRow(o,r,x){
+  var locked=sugEntryLocked(r) && sugEditId!==r.id; var nw=sugIsNW(r.n); var pend=sugPend[r.id]||{};
+  var name=h('input',{type:'text',className:'gdn',value:(!locked&&pend.n!=null)?pend.n:(r.n||''),placeholder:'Name',autocomplete:'off',autocorrect:'off',spellcheck:false,'aria-label':'Signup name '+sugHitLabel(x.d,x.s),disabled:locked});
+  var phone=h('input',{type:'tel',className:'gdph',value:(!locked&&pend.p!=null)?pend.p:(r.p||''),placeholder:'Phone',autocomplete:'off',inputmode:'tel',spellcheck:false,'aria-label':'Signup phone '+sugHitLabel(x.d,x.s),disabled:locked||nw});
+  var email=h('input',{type:'email',className:'gdem',value:(!locked&&pend.e!=null)?pend.e:(r.e||''),placeholder:'Email',autocomplete:'off',autocapitalize:'off',inputmode:'email',spellcheck:false,'aria-label':'Signup email '+sugHitLabel(x.d,x.s),disabled:locked||nw});
+  var dup=h('div',{className:'gddup',hidden:true});
+  var emw=h('div',{className:'gdemwarn',hidden:true});
+  var upd=function(){ var ev=locked?(r.e||''):email.value;
+    emw.hidden=sugEmailLooksOk(ev) || nw; if(!emw.hidden) emw.textContent="⚠ This doesn't look like an email — you can still save it";
+    if(locked){ var dd=sugDupeOf(o,r.n,r.p,r.id,r.e); if(dd.length && !nw){ dup.hidden=false; dup.textContent='⚠ Same '+(dd[0].why)+' as '+sugDupeText(dd)+' — counts once in the draw'; row.classList.add('dup'); } return; }
+    var dd2=sugDupeOf(o,name.value,phone.value,r.id,email.value); dup.hidden=!dd2.length; if(dd2.length) dup.textContent='⚠ Same '+(dd2[0].why)+' as '+sugDupeText(dd2)+' — counts once in the draw'; row.classList.toggle('dup',!!dd2.length); };
+  name.addEventListener('input',upd); phone.addEventListener('input',upd); email.addEventListener('input',upd);
+  var lock=function(){ tapHaptic(); if(sugLockEdit(r.id,name.value,phone.value,nw?undefined:email.value)){ delete sugPend[r.id]; renderSugar(); } };
+  name.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!phone.value.trim()) phone.focus(); else lock(); } });
+  phone.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!email.value.trim()) email.focus(); else lock(); } });
+  email.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); lock(); } });
+  var acts=[];
+  if(locked) acts.push(h('button',{type:'button',className:'gdunlock',on:{click:function(){ tapHaptic(); sugUnlockEntry(r.id); }}},'Unlock & edit'));
+  else acts.push(h('button',{type:'button',className:'gdlock',style:'background:var(--accent);color:#111;border-color:var(--accent)',on:{click:lock}},'Lock'));
+  acts.push(h('button',{type:'button',className:'danger','aria-label':'Delete signup',on:{click:function(){ sugDelete(r.id); }}},'🗑'));
+  var meta=[]; var when=r.la||r.a; if(locked&&when) meta.push((nw?'Marked ':'Locked ')+((typeof jqFmtTs==='function')?jqFmtTs(when):when)); if(!locked) meta.push('Not locked yet');
+  if(r.x) meta.push(r.x); if(r.k && r.k!==sugKwOf(o,x.d,x.i)) meta.push('Keyword: '+r.k);
+  var row=h('div',{className:'gdentry'+(locked?' locked':'')+(nw?' nw':''),'data-gid':r.id}, name, nw?null:phone, nw?null:email, dup, emw, h('div',{className:'gdacts'},acts), meta.length?h('div',{className:'gdmeta'},meta.join(' · ')):null);
+  upd(); return row; }
+function sugNewRow(o,x){ var key=sugSlotKey(x.d,x.s), pend=sugPend['new:'+key]||{};
+  var name=h('input',{type:'text',className:'gdn',value:pend.n||'',placeholder:'Name',autocomplete:'off',autocorrect:'off',spellcheck:false,'aria-label':'New signup name '+sugHitLabel(x.d,x.s)});
+  var phone=h('input',{type:'tel',className:'gdph',value:pend.p||'',placeholder:'Phone',autocomplete:'off',inputmode:'tel',spellcheck:false,'aria-label':'New signup phone '+sugHitLabel(x.d,x.s)});
+  var email=h('input',{type:'email',className:'gdem',value:pend.e||'',placeholder:'Email',autocomplete:'off',autocapitalize:'off',inputmode:'email',spellcheck:false,'aria-label':'New signup email '+sugHitLabel(x.d,x.s)});
+  var dup=h('div',{className:'gddup',hidden:true});
+  var emw=h('div',{className:'gdemwarn',hidden:true});
+  var upd=function(){ var dd=sugDupeOf(o,name.value,phone.value,null,email.value); dup.hidden=!dd.length; if(dd.length) dup.textContent='⚠ Same '+(dd[0].why)+' as '+sugDupeText(dd)+' — counts once in the draw'; row.classList.toggle('dup',!!dd.length);
+    emw.hidden=sugEmailLooksOk(email.value); if(!emw.hidden) emw.textContent="⚠ This doesn't look like an email — you can still save it"; };
+  name.addEventListener('input',upd); phone.addEventListener('input',upd); email.addEventListener('input',upd);
+  var lock=function(){ tapHaptic(); if(sugLockNew(x.d,x.s,name.value,phone.value,email.value)){ name.value=''; phone.value=''; email.value=''; renderSugar(); } };
+  name.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!phone.value.trim()) phone.focus(); else lock(); } });
+  phone.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!email.value.trim()) email.focus(); else lock(); } });
+  email.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); lock(); } });
+  var acts=[h('button',{type:'button',className:'gdlock',style:'background:var(--accent);color:#111;border-color:var(--accent)',on:{click:lock}},'Lock'),
+    h('button',{type:'button',className:'gdnw',on:{click:function(){ tapHaptic(); if(sugMarkNoWinner(x.d,x.s)){ name.value=''; phone.value=''; email.value=''; renderSugar(); } }}},'No Winner')];
+  if(sugRowsFor(o,x.d,x.s).length) acts.push(h('button',{type:'button',on:{click:function(){ delete sugNewOpen[key]; delete sugPend['new:'+key]; renderSugar(); }}},'Cancel'));
+  var row=h('div',{className:'gdentry gdnew','data-new':key}, name, phone, email, dup, emw, h('div',{className:'gdacts'},acts));
+  upd(); return row; }
+/* Sugar Ray is a Gavin-style contest: strip button, drawer button and panel mirror the Gavin ones. Show facts from the 2027 NCF media advisory (see morning-rush/standing/2026-12-sugar-ray-pair2.md). */
+function sugStripShow(){ return !hsHides('giveaways'); }
+function sugOpenBtn(){ return h('button',{type:'button', className:'gdopen z93only', id:'sugOpenStrip', 'aria-label':'Open Sugar Ray contest', on:{click:function(){ tapHaptic(); openSugar(); }}}, '🎸 Sugar Ray contest'); }
+function sugShowInfo(){
+  var box=h('section',{className:'gdshow',id:'sugShowInfo','aria-label':'Sugar Ray show info'});
+  box.append(h('h3',{},'🎸 Sugar Ray · National Cherry Festival'));
+  box.append(h('div',{className:'gdsl'},'Monday, July 5, 2027 · Traverse City, MI'));
+  box.append(h('div',{className:'gdsl'},'Stage: Pepsi Bayside Music Stage'));
+  box.append(h('div',{className:'gdsl'},'Tickets on sale: 9 AM Fri 12/18 at ', h('a',{href:'https://www.cherryfestival.org',target:'_blank',rel:'noopener'},'cherryfestival.org'), ' only'));
+  box.append(h('div',{className:'gdsl'},'Festival runs July 3–10, 2027'));
+  box.append(h('div',{className:'gdtp'},'🎙 Talking points'));
+  box.append(h('ul',{},
+    h('li',{},'Qualify all week Tue–Fri: text the keyword to the studio line at 8 AM, 11 AM and 4 PM.'),
+    h('li',{},'Two winners drawn Monday 12/21, a pair of reserved tickets each.'),
+    h('li',{},'Hits named in the festival announcement: “Fly,” “Every Morning,” “Someday,” “When It’s Over.”'),
+    h('li',{},'Eligibility, age, limits and pickup rules are not in the announcement. Do not ad-lib them.')));
+  return box; }
+/* +gavinmain: winner contact (email + phone) from the winner record, else looked up on the signup record */
+function sugWinnerContact(o,w){ var q=(w&&w.id&&o.q&&o.q[w.id])||null;
+  return {e:String((w&&w.e)||(q&&q.e)||'').trim(), p:String((w&&w.p)||(q&&q.p)||'').trim()}; }
+function sugMaskEmail(e){ e=String(e||''); var i=e.indexOf('@'); if(i<1) return '••••••'; return e[0]+'••••'+e.slice(i); }
+function sugMaskPhone(p){ return String(p||'').trim()?'(•••) •••-••••':''; }
+var sugReveal={};
+function sugContactRow(o,n,w){
+  var c=sugWinnerContact(o,w); var open=!!sugReveal[n];
+  var row=h('div',{className:'gdwcontact','data-slot':n});
+  row.append(h('span',{className:'gdpii'},'✉ '+(c.e?(open?c.e:sugMaskEmail(c.e)):'no email on file')));
+  row.append(h('span',{className:'gdpii'},'📞 '+(c.p?(open?c.p:sugMaskPhone(c.p)):'no phone on file')));
+  if(c.e||c.p) row.append(h('button',{type:'button',className:'gdwreveal','aria-pressed':open?'true':'false',on:{click:function(){ tapHaptic(); sugReveal[n]=!sugReveal[n]; renderSugar(); }}}, open?'🙈 Hide':'👁 Reveal'));
+  return row; }
+function renderSugar(){ var body=document.getElementById('sugBody'); if(!body) return;
+  var snap=sugSnapTyping();
+  var o=sugLoad(); body.innerHTML='';
+  body.append(sugShowInfo());
+  var total=Object.keys(o.q).filter(function(i){return !sugIsNW(o.q[i].n);}).length;
+  var poolAll=sugEligible(o,false).length, poolLeft=sugEligible(o,true).length;
+  var wk=sugWinKeys(o), nWon=wk.length, canPick=nWon<SUG_WIN_MAX;
+  /* top bar: CSV + picker, pool count (Jonas-style jqbar) */
+  body.append(h('div',{className:'jqbar'},
+    h('button',{type:'button', id:'sugCsvBtn', on:{click:function(){ tapHaptic(); sugDownloadCsv(); if(typeof toast==='function') toast('CSV saved on this device'); }}}, '⬇ Export CSV'),
+    canPick?h('button',{type:'button', id:'sugPickBtn', on:{click:function(){ tapHaptic(); sugOpenPicker(); }}}, nWon?('🎰 Pick next winner ('+nWon+'/'+SUG_WIN_MAX+')'):('🎰 Pick a winner'+(poolLeft?(' ('+poolLeft+')'):''))):null));
+  body.append(h('div',{className:'hint',id:'sugCount'}, total+' signup'+(total===1?'':'s')+' · '+poolAll+' in the pool (each person once)'+(nWon&&poolLeft!==poolAll?(' · '+poolLeft+' still eligible'):'')+' · stays in this app and your synced devices only'));
+  /* Monday draw winners, Jonas-style locked-winner cards + on-air list */
+  var drawBox=h('div',{className:'jqgrand',id:'sugDraw'}, h('h3',{style:'margin:0 0 4px'},'🎰 Monday draw (12/21) · 2 winners'));
+  drawBox.append(h('div',{className:'hint'}, nWon>=SUG_WIN_MAX?('Both winners are picked (a pair of tickets each).'):('Pick '+SUG_WIN_MAX+' winners, one at a time. '+nWon+' of '+SUG_WIN_MAX+' picked · '+(SUG_WIN_MAX-nWon)+' to go.')));
+  wk.forEach(function(n,i){ var w=o.win[n]; var rowActs=[];
+    rowActs.push(h('label',{className:'chk'}, h('input',{type:'checkbox',checked:!!w.c,on:{change:function(e){ var d2=sugLoad(); if(d2.win[n]){ d2.win[n].c=e.target.checked; d2.win[n].t=Date.now(); sugSave(d2); renderSugar(); } }}}), 'Contacted'));
+    if(w.locked) rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); sugUnlockWinner(n); }}}, 'Unlock'));
+    else { rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); sugLockExisting(n); }}}, 'Lock in')); rowActs.push(h('button',{type:'button',on:{click:function(){ tapHaptic(); sugRedraw(n); }}}, '↻ Redraw')); }
+    var town=sugTown(w.n);
+    drawBox.append(h('div',{className:'gdwin','data-slot':n,'data-ord':(+n)+1,style:'border-top:1px solid var(--line);padding:8px 0;margin-top:6px'},
+      h('b',{}, (w.locked?'🔒 ':'')+'Winner '+((+n)+1)+' of '+SUG_PAIR_TOTAL+': '+(w.n||'(no name)')),
+      h('div',{className:'jqgmeta'}, (w.a?((w.locked?'Locked ':'Picked ')+((typeof jqFmtTs==='function')?jqFmtTs(w.a):w.a)):'')+(w.locked?'':' · not locked yet')+(w.d?' · qualified '+sugHitLabel(w.d,w.s):'')),
+      w.locked?sugContactRow(o,n,w):null,
+      h('div',{className:'rowb'}, rowActs))); });
+  if(wk.length>SUG_WIN_MAX) drawBox.append(h('div',{className:'hint'},'More than '+SUG_WIN_MAX+' winners are saved from before. Unlock extras if needed.'));
+  if(nWon){ drawBox.append(h('div',{style:'font-weight:900;margin-top:8px'},'📻 On-air read for Monday 12/21'));
+    drawBox.append(h('div',{id:'sugOnAir'}, sugOnAirText()));
+    drawBox.append(h('div',{className:'rowb'},
+      h('button',{type:'button',id:'sugCopyAir',on:{click:function(){ tapHaptic(); if(typeof b59Copy==='function') b59Copy(sugOnAirText(),'On-air list copied'); else try{ navigator.clipboard.writeText(sugOnAirText()); toast('On-air list copied'); }catch(e){} }}},'⧉ Copy on-air list'),
+      h('button',{type:'button',className:'danger',on:{click:sugClearDraw}},'Clear winners'))); }
+  body.append(drawBox);
+  /* signups by day and slot, Jonas-style rows */
+  body.append(h('h3',{style:'margin:6px 0'},'Signups by day'));
+  SUG_DAYS.forEach(function(d){
+    var dayBox=h('div',{className:'jqday','data-day':d});
+    var dayCount=0; SUG_SLOTS.forEach(function(s){ dayCount+=sugRowsFor(o,d,s).filter(function(r){return !sugIsNW(r.n);}).length; });
+    dayBox.append(h('div',{style:'font-weight:900;font-size:1.02em;margin:0 0 4px'}, (SUG_DAYN[d]||d)+' — '+dayCount+' signup'+(dayCount===1?'':'s')));
+    SUG_SLOTS.forEach(function(s,i){ var x={d:d,s:s,i:i}, key=sugSlotKey(d,s);
+      var rows=sugRowsFor(o,d,s); var real=rows.filter(function(r){return !sugIsNW(r.n);});
+      var slot=h('div',{className:'gdslot','data-hit':key});
+      slot.append(h('div',{className:'gdsloth'}, h('span',{}, ((typeof fmt12==='function')?fmt12(s):s)+' · '), h('span',{className:'gdkwn'}, sugKwOf(o,d,i)), h('span',{className:'hint',style:'margin-left:auto'}, real.length?String(real.length):'')));
+      rows.forEach(function(r){ slot.append(sugEntryRow(o,r,x)); });
+      var showNew=(!rows.length) || sugNewOpen[key] || (sugPend['new:'+key] && (sugPend['new:'+key].n || sugPend['new:'+key].p || sugPend['new:'+key].e));
+      if(showNew) slot.append(sugNewRow(o,x));
+      else slot.append(h('div',{className:'gdadd'}, h('button',{type:'button',on:{click:function(){ sugNewOpen[key]=true; renderSugar(); var n=document.querySelector('#sugBody .gdentry[data-new="'+key+'"] input.gdn'); if(n) n.focus({preventScroll:true}); }}},'+ Add another signup')));
+      dayBox.append(slot); });
+    body.append(dayBox); });
+  /* keywords */
+  var kd=h('details',{id:'sugKwBox',className:'ed'}, h('summary',{style:'font-weight:900;min-height:44px'},'✎ Keywords (editable)'));
+  SUG_DAYS.forEach(function(d){ SUG_SLOTS.forEach(function(s,i){ var inp=h('input',{type:'text',value:sugKwOf(o,d,i),'data-d':d,'data-i':i,autocomplete:'off',spellcheck:false,'aria-label':'Keyword '+sugHitLabel(d,s),on:{change:function(e){ var d2=sugLoad(); var arr=(d2.kw[d]||(SUG_KW0[d]||[]).slice()); arr=arr.slice(); while(arr.length<3) arr.push(''); arr[i]=e.target.value.trim(); d2.kw[d]=arr; sugSave(d2); }}}); kd.append(h('label',{},sugHitLabel(d,s)), inp); }); });
+  kd.append(h('div',{className:'hint'},'Changes apply to the slot headers after you reopen this screen.'));
+  body.append(kd);
+  sugRestoreTyping(snap);
+}
+function openSugar(){ var m=document.getElementById('sugModal'), scrim=document.getElementById('sugScrim'); if(!m) return;
+  if(typeof jqOpen!=='undefined'&&jqOpen&&typeof closeJonasQual==='function') closeJonasQual();
+  if(typeof gdOpenFlag!=='undefined'&&gdOpenFlag&&typeof closeGavin==='function') closeGavin();
+  sugOpenFlag=true; sugEditId=null; renderSugar();
+  if(scrim){ scrim.hidden=false; }
+  m.inert=false; m.setAttribute('aria-hidden','false');
+  void m.offsetWidth; document.body.classList.add('sug-open'); if(scrim) scrim.classList.add('on'); m.classList.add('on');
+  var fd=(typeof jqMotionOff==='function'&&jqMotionOff())?0:60; setTimeout(function(){ var c=document.getElementById('sugClose'); if(sugOpenFlag&&c) c.focus({preventScroll:true}); },fd); }
+function closeSugar(){ if(typeof hsPickOpen!=='undefined'&&hsPickOpen&&typeof closeJonasPicker==='function') closeJonasPicker();
+  var m=document.getElementById('sugModal'), scrim=document.getElementById('sugScrim'); if(!m) return; if(!sugOpenFlag && !m.classList.contains('on')) return;
+  sugOpenFlag=false; document.body.classList.remove('sug-open'); m.classList.remove('on','dragging'); m.style.transform=''; if(scrim) scrim.style.opacity='';
+  m.inert=true; m.setAttribute('aria-hidden','true'); if(scrim) scrim.classList.remove('on');
+  var wait=(typeof jqMotionOff==='function'&&jqMotionOff())?0:230; setTimeout(function(){ if(!sugOpenFlag&&scrim) scrim.hidden=true; },wait);
+  var b=document.getElementById('sugOpenBtn'); if(b&&b.focus&&document.activeElement&&m.contains(document.activeElement)) b.focus({preventScroll:true}); }
+(function bindJonasPast(){ var b=document.getElementById('jqPastBtn'); if(b) b.addEventListener('click',function(){ closeDrawer(false,true); if(typeof closeSugar==='function') closeSugar(); openJonasQual(); }); })();
+(function bindSugar(){ var b=document.getElementById('sugOpenBtn'); if(b) b.addEventListener('click',function(){ closeDrawer(false,true); openSugar(); });
+  var c=document.getElementById('sugClose'); if(c) c.addEventListener('click',closeSugar);
+  var panel=document.getElementById('sugModal'), scrim=document.getElementById('sugScrim');
+  if(scrim) scrim.addEventListener('click',closeSugar);
+  addEventListener('keydown',function(e){ if(!sugOpenFlag) return; if((typeof jqPickOpen!=='undefined'&&jqPickOpen)||(typeof hsPickOpen!=='undefined'&&hsPickOpen)) return;
+    if(e.key==='Escape'){ e.preventDefault(); closeSugar(); return; }
+    if(e.key==='Tab' && panel){ var f=[].slice.call(panel.querySelectorAll('button,input,select,summary,[tabindex]:not([tabindex="-1"])')).filter(function(x){ return !x.disabled && x.offsetParent!==null; });
+      if(!f.length) return; var first=f[0], last=f[f.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); } } });
+  if(panel){ var x0=null,y0=0,dx=0,horiz=null,t0=0;
+    panel.addEventListener('touchstart',function(e){ if(e.touches.length!==1) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; horiz=null; t0=Date.now(); },{passive:true});
+    panel.addEventListener('touchmove',function(e){ if(x0===null) return; var mx=e.touches[0].clientX-x0, my=e.touches[0].clientY-y0;
+      if(horiz===null && (Math.abs(mx)>8||Math.abs(my)>8)) horiz=Math.abs(mx)>Math.abs(my);
+      if(!horiz) return; dx=Math.max(0,mx); panel.classList.add('dragging'); panel.style.transform='translateX('+dx+'px)';
+      if(scrim) scrim.style.opacity=String(Math.max(0,1-dx/panel.offsetWidth)); },{passive:true});
+    panel.addEventListener('touchend',function(){ if(x0===null) return; var fast=dx>40 && (Date.now()-t0)<250;
+      panel.classList.remove('dragging'); panel.style.transform=''; if(scrim) scrim.style.opacity='';
+      if(horiz && (dx>panel.offsetWidth*0.3 || fast)) closeSugar(); x0=null; }); }
 })();
 
 /* ================= Jonas Brothers qualifier form (v59p-jonassync: hs:jonasQual local store; names+phones+locks+labels sync as jn:/jnd:/jns:; winners as jnw:1..3, up to 3 pairs, lock-in; still reads jnw:grand into slot 1) ================= */
@@ -9797,5 +10118,5 @@ function xmasApply(){ const on=xmasPref(); document.body.classList.toggle('xmas'
   xmasApply();
 })();
 
-if(window.__hsTest) Object.assign(window.__hsTest, {openEasyGives, closeEasyGives, egLoad, egSave, egPool, egLockWinner, egUnlockWinner, egUpsert, egMine, egIsArchived, hsOpenPicker, jqWins, jqLockWinner, jqUnlockWinner, jqOpenPicker, jqWinnerPool, jqNextWinSlot, gdOpenPicker, gdLockWinner, gdUnlockWinner, gdEligible, gdLoad, openGavin, renderGavin, renderEasyGives, renderJonasQual, allGiveaways, gvLive, gvDailyDue, openGvEditor, xmasPref, xmasApply, xmasSeason, xmasSetPref, xmasMotionOff});
+if(window.__hsTest) Object.assign(window.__hsTest, {openEasyGives, closeEasyGives, egLoad, egSave, egPool, egLockWinner, egUnlockWinner, egUpsert, egMine, egIsArchived, hsOpenPicker, jqWins, jqLockWinner, jqUnlockWinner, jqOpenPicker, jqWinnerPool, jqNextWinSlot, gdOpenPicker, gdLockWinner, gdUnlockWinner, gdEligible, gdLoad, openGavin, renderGavin, sugLoad, sugEligible, sugLockWinner, sugOpenPicker, openSugar, renderSugar, renderEasyGives, renderJonasQual, allGiveaways, gvLive, gvDailyDue, openGvEditor, xmasPref, xmasApply, xmasSeason, xmasSetPref, xmasMotionOff});
 })();
