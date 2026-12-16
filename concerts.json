@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 2,
+  "newSinceYesterday": 1,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-16T09:05:10-05:00",
+ "updated": "2026-12-16T13:04:36-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 582,
+ "artistsWatched": 583,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -63,7 +63,7 @@
    },
    "Great Lakes Center for the Arts": {
     "status": "ok",
-    "count": 5
+    "count": 6
    },
    "Northern Express live music": {
     "status": "ok",
@@ -91,13 +91,8 @@
    }
   },
   "googleNews": {
-   "status": "partial",
-   "count": 138,
-   "errors": [
-    "HTTPError",
-    "HTTPError",
-    "HTTPError"
-   ]
+   "status": "ok",
+   "count": 247
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -106,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 138
+   "count": 242
   }
  },
  "shows": [
@@ -256,56 +251,34 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-mayday-parade-2027-05-15-the-fillmore-d",
-   "artist": "Mayday Parade",
-   "title": "Mayday Parade",
+   "id": "cw-michael-cavanaugh-a-merry-rockin-christ-2026-12-22-great-lakes-ce",
+   "artist": "Michael Cavanaugh A Merry Rockin' Christmas",
+   "title": "Michael Cavanaugh A Merry Rockin' Christmas",
    "matched": [],
    "inRotation": false,
-   "venue": "The Fillmore Detroit",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2027-05-15",
-   "time": "18:00",
-   "daysOut": 150,
-   "window": "plan",
+   "venue": "Great Lakes Center for the Arts",
+   "city": "Bay Harbor",
+   "region": "Northern Michigan",
+   "date": "2026-12-22",
+   "time": "19:00",
+   "daysOut": 6,
+   "window": "soon",
    "onSale": "",
    "presale": [],
-   "url": "https://www.livenation.com/event/vv17OZ_bGkl-3hBo/mayday-parade",
-   "source": "venue-jsonld",
-   "priority": 20.0,
+   "url": "https://www.greatlakescfa.org/events/detail/michael-cavanaugh-christmas",
+   "source": "glcfa",
+   "priority": 28.0,
    "why": "local concert room",
    "sources": [
-    "venue-page"
+    "glcfa"
    ],
    "kind": "ticketed",
-   "firstSeen": "2026-12-15T13:01:21-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-reel-big-fish-turn-the-radio-off-30th-2027-07-11-the-fillmore-d",
-   "artist": "Reel Big Fish - Turn The Radio Off 30th Anniversary Celebration",
-   "title": "Reel Big Fish - Turn The Radio Off 30th Anniversary Celebration",
-   "matched": [],
-   "inRotation": false,
-   "venue": "The Fillmore Detroit",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2027-07-11",
-   "time": "18:30",
-   "daysOut": 207,
-   "window": "far",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.livenation.com/event/vv17OZ_bGkIY_-3-/reel-big-fish-turn-the-radio-off-30th-anniversary-celebration",
-   "source": "venue-jsonld",
-   "priority": 20.0,
-   "why": "local concert room",
-   "sources": [
-    "venue-page"
+   "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/instances/a0FQi000009qJREMA2",
+   "onSaleStatus": "on sale now",
+   "categories": [
+    "holiday"
    ],
-   "kind": "ticketed",
-   "firstSeen": "2026-12-15T13:01:21-05:00",
+   "firstSeen": "2026-12-16T13:04:36-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -559,38 +532,6 @@
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-michael-cavanaugh-s-a-merry-rockin-chri-2026-12-22-great-lakes-ce",
-   "artist": "Michael Cavanaugh's A Merry Rockin' Christmas",
-   "title": "Michael Cavanaugh's A Merry Rockin' Christmas",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Great Lakes Center for the Arts",
-   "city": "Bay Harbor",
-   "region": "Northern Michigan",
-   "date": "2026-12-22",
-   "time": "19:00",
-   "daysOut": 6,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.greatlakescfa.org/events/detail/michael-cavanaugh-christmas",
-   "source": "glcfa",
-   "priority": 13.0,
-   "why": "local concert room",
-   "sources": [
-    "glcfa"
-   ],
-   "kind": "ticketed",
-   "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/instances/a0FQi000009qJREMA2",
-   "onSaleStatus": "on sale now",
-   "categories": [
-    "holiday"
-   ],
-   "firstSeen": "2026-12-07T04:19:22-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -1015,36 +956,6 @@
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=668775~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=2/21/2027&",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-a-tribute-to-bob-seger-2027-02-27-great-lakes-ce",
-   "artist": "A Tribute to Bob Seger",
-   "title": "A Tribute to Bob Seger",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Great Lakes Center for the Arts",
-   "city": "Bay Harbor",
-   "region": "Northern Michigan",
-   "date": "2027-02-27",
-   "time": "19:30",
-   "daysOut": 73,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.greatlakescfa.org/events/detail/a-tribute-to-bob-seger",
-   "source": "glcfa",
-   "priority": 13.0,
-   "why": "local concert room",
-   "sources": [
-    "glcfa"
-   ],
-   "kind": "ticketed",
-   "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/events/a0SQi000005xY1KMAU",
-   "onSaleStatus": "on sale now",
-   "presentedBy": "Rental Event",
-   "firstSeen": "2026-12-13T04:58:59-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -2436,6 +2347,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-mayday-parade-2027-05-15-the-fillmore-d",
+   "artist": "Mayday Parade",
+   "title": "Mayday Parade",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-05-15",
+   "time": "18:00",
+   "daysOut": 150,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv17OZ_bGkl-3hBo/mayday-parade",
+   "source": "venue-jsonld",
+   "priority": 5.0,
+   "why": "local concert room",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-15T13:01:21-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-haute-freddy-bigger-disgrace-tour-2027-06-08-the-fillmore-d",
    "artist": "Haute & Freddy - Bigger Disgrace Tour",
    "title": "Haute & Freddy - Bigger Disgrace Tour",
@@ -2461,8 +2399,50 @@
    "firstSeen": "2026-12-01T12:59:39-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-reel-big-fish-turn-the-radio-off-30th-2027-07-11-the-fillmore-d",
+   "artist": "Reel Big Fish - Turn The Radio Off 30th Anniversary Celebration",
+   "title": "Reel Big Fish - Turn The Radio Off 30th Anniversary Celebration",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-07-11",
+   "time": "18:30",
+   "daysOut": 207,
+   "window": "far",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv17OZ_bGkIY_-3-/reel-big-fish-turn-the-radio-off-30th-anniversary-celebration",
+   "source": "venue-jsonld",
+   "priority": 5.0,
+   "why": "local concert room",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-12-15T13:01:21-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
   }
  ],
- "announcements": [],
- "tookSec": 57.6
+ "announcements": [
+  {
+   "title": "Ella Langley adds Detroit and 33 other new arena dates to \"The Dandelion Tour\" - CBS News",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNXRLR183M29wLUJ1aDdibU1HSTZFM2liRGFOOEFNdXJnZ2dnb3VJS2JjcTRDcC1XbFkyRlVpVVJWaHNqWVQtZUFSVjZGckswM0hWNUp4THZyWDNoZVlGVTZZNmhrMDZKSzJleEZfLUxzWVM4NXpJVmo1b1dTN0tCX2NMa2xMcnBlU3ZR?oc=5",
+   "at": "2026-12-04T08:00:00+00:00",
+   "src": "CBS News",
+   "artists": [
+    "Ella Langley"
+   ],
+   "priority": 60,
+   "ageDays": 12.4,
+   "pub": "2026-12-04",
+   "old": true,
+   "alsoCovered": 3
+  }
+ ],
+ "tookSec": 40.6
 }

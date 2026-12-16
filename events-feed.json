@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-16T09:05:11-05:00",
+ "updated": "2026-12-16T13:04:37-05:00",
  "today": "2026-12-16",
  "horizonDays": 60,
  "horizonEnd": "2027-02-13",
@@ -34,7 +34,7 @@
   },
   "news": 20,
   "flagged": 42,
-  "newSinceYesterday": 14
+  "newSinceYesterday": 10
  },
  "sources": {
   "ticketmaster": {
@@ -45,7 +45,7 @@
    "status": "ok",
    "count": 46,
    "file": "concerts.json",
-   "updated": "2026-12-16T09:05:10-05:00"
+   "updated": "2026-12-16T13:04:36-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -2645,14 +2645,14 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-michael-cavanaugh-s-a-merry-rockin-chri-2026-12-22-great-lakes-ce",
+   "id": "cw-michael-cavanaugh-a-merry-rockin-christ-2026-12-22-great-lakes-ce",
    "type": "Concert",
    "group": "concerts",
-   "title": "Michael Cavanaugh's A Merry Rockin' Christmas",
+   "title": "Michael Cavanaugh A Merry Rockin' Christmas",
    "date": "2026-12-22",
    "time": "19:00",
    "where": "Great Lakes Center for the Arts, Bay Harbor",
-   "who": "Michael Cavanaugh's A Merry Rockin' Christmas",
+   "who": "Michael Cavanaugh A Merry Rockin' Christmas",
    "why": "Local concert room.",
    "desc": "",
    "url": "https://www.greatlakescfa.org/events/detail/michael-cavanaugh-christmas",
@@ -2672,8 +2672,8 @@
    "flags": [
     "no-description"
    ],
-   "firstSeen": "2026-12-07T04:21:53-05:00",
-   "newSinceYesterday": false
+   "firstSeen": "2026-12-16T13:04:37-05:00",
+   "newSinceYesterday": true
   },
   {
    "id": "cw-alluvion-presents-breathe-owl-breathe-w-2026-12-22-the-alluvion",
@@ -2982,7 +2982,7 @@
     "all"
    ],
    "firstSeen": "2026-12-15T13:01:30-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-15T13:01:30-05:00",
    "onSaleSoon": false
   },
@@ -3341,7 +3341,7 @@
     "all"
    ],
    "firstSeen": "2026-12-15T13:01:30-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-15T13:01:30-05:00",
    "onSaleSoon": false
   },
@@ -3628,7 +3628,7 @@
     "all"
    ],
    "firstSeen": "2026-12-15T13:01:30-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-15T13:01:30-05:00",
    "onSaleSoon": false
   },
@@ -3714,7 +3714,7 @@
     "all"
    ],
    "firstSeen": "2026-12-15T13:01:30-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-15T13:01:30-05:00",
    "onSaleSoon": false
   },
@@ -4084,7 +4084,7 @@
     "all"
    ],
    "firstSeen": "2026-12-15T13:01:30-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-15T13:01:30-05:00",
    "onSaleSoon": false
   },
@@ -4786,8 +4786,8 @@
    "url": "https://www.livenation.com/event/vv17OZ_3Gkmw8gMK/rene-vaca-that-mexican-ot-ages-18"
   },
   {
-   "id": "cw-michael-cavanaugh-s-a-merry-rockin-chri-2026-12-22-great-lakes-ce",
-   "title": "Michael Cavanaugh's A Merry Rockin' Christmas",
+   "id": "cw-michael-cavanaugh-a-merry-rockin-christ-2026-12-22-great-lakes-ce",
+   "title": "Michael Cavanaugh A Merry Rockin' Christmas",
    "date": "2026-12-22",
    "flags": [
     "no-description"
@@ -5003,5 +5003,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.3
+ "tookSec": 0.9
 }
