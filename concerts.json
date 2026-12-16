@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-16T08:38:39-05:00",
+ "updated": "2026-12-16T09:05:10-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 580,
+ "artistsWatched": 582,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -92,8 +92,10 @@
   },
   "googleNews": {
    "status": "partial",
-   "count": 224,
+   "count": 138,
    "errors": [
+    "HTTPError",
+    "HTTPError",
     "HTTPError"
    ]
   },
@@ -104,7 +106,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 212
+   "count": 138
   }
  },
  "shows": [
@@ -2461,21 +2463,6 @@
    "onSaleSoon": false
   }
  ],
- "announcements": [
-  {
-   "title": "Ella Langley adds Detroit and 33 other new arena dates to \"The Dandelion Tour\" - CBS News",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNXRLR183M29wLUJ1aDdibU1HSTZFM2liRGFOOEFNdXJnZ2dnb3VJS2JjcTRDcC1XbFkyRlVpVVJWaHNqWVQtZUFSVjZGckswM0hWNUp4THZyWDNoZVlGVTZZNmhrMDZKSzJleEZfLUxzWVM4NXpJVmo1b1dTN0tCX2NMa2xMcnBlU3ZR?oc=5",
-   "at": "2026-12-04T08:00:00+00:00",
-   "src": "CBS News",
-   "artists": [
-    "Ella Langley"
-   ],
-   "priority": 60,
-   "ageDays": 12.2,
-   "pub": "2026-12-04",
-   "old": true,
-   "alsoCovered": 4
-  }
- ],
- "tookSec": 44.2
+ "announcements": [],
+ "tookSec": 57.6
 }
