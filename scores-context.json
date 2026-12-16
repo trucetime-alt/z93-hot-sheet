@@ -1,71 +1,39 @@
 {
  "version": 1,
- "updated": "2026-12-15T12:59:04-05:00",
- "updatedMs": 1797357544365,
+ "updated": "2026-12-16T05:00:28-05:00",
+ "updatedMs": 1797415228067,
  "games": [
   {
-   "id": "401910105",
-   "league": "nba",
-   "sport": "basketball",
-   "atMs": 1797292800000,
+   "id": "401892933",
+   "league": "nhl",
+   "sport": "hockey",
+   "atMs": 1797381000000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "8",
+    "id": "5",
     "abbr": "DET",
-    "name": "Pistons",
-    "score": "106",
-    "winner": false,
-    "rank": null,
-    "record": "15-10"
-   },
-   "away": {
-    "id": "17",
-    "abbr": "BKN",
-    "name": "Nets",
-    "score": "108",
+    "name": "Red Wings",
+    "score": "3",
     "winner": true,
     "rank": null,
-    "record": "9-16"
+    "record": ""
+   },
+   "away": {
+    "id": "8",
+    "abbr": "LA",
+    "name": "Kings",
+    "score": "0",
+    "winner": false,
+    "rank": null,
+    "record": ""
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nba/game/_/gameId/401910105/nets-pistons",
+   "link": "https://www.espn.com/nhl/game/_/gameId/401892933/kings-red-wings",
    "weight": 40,
-   "line": "Julius Randle's turnaround jumper at the buzzer gives Nets a 108-106 win over Pistons"
-  },
-  {
-   "id": "401873123",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1797297300000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "30",
-    "abbr": "JAX",
-    "name": "Jaguars",
-    "score": "27",
-    "winner": true,
-    "rank": null,
-    "record": "9-4"
-   },
-   "away": {
-    "id": "23",
-    "abbr": "PIT",
-    "name": "Steelers",
-    "score": "9",
-    "winner": false,
-    "rank": null,
-    "record": "8-5"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873123/steelers-jaguars",
-   "weight": 15,
-   "line": "Jaguars lean on ground game and defense to beat Steelers 27-9 in a steady rain"
+   "line": "Postava notches shutout in 2nd career start, Red Wings end 7-game slide with 3-0 win over Kings"
   }
  ],
  "local": [
