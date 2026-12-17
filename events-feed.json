@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-17T09:01:13-05:00",
+ "updated": "2026-12-17T13:01:43-05:00",
  "today": "2026-12-17",
  "horizonDays": 60,
  "horizonEnd": "2027-02-14",
@@ -14,9 +14,9 @@
   "Community"
  ],
  "counts": {
-  "items": 143,
+  "items": 145,
   "bySource": {
-   "northern-express": 116,
+   "northern-express": 118,
    "z93-events": 2,
    "odawa": 2,
    "glca": 3,
@@ -29,12 +29,12 @@
   },
   "byType": {
    "Community": 78,
-   "Concert": 64,
+   "Concert": 66,
    "Giveaway": 1
   },
   "news": 20,
-  "flagged": 41,
-  "newSinceYesterday": 1
+  "flagged": 43,
+  "newSinceYesterday": 3
  },
  "sources": {
   "ticketmaster": {
@@ -43,9 +43,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 45,
+   "count": 47,
    "file": "concerts.json",
-   "updated": "2026-12-17T09:01:12-05:00"
+   "updated": "2026-12-17T13:01:42-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -1772,6 +1772,37 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-lab-ratz-3-6-luke-woltanski-6-30-9-30-2026-12-19-lake-ann-brewi",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Lab Ratz, 3-6; Luke Woltanski, 6:30-9:30",
+   "date": "2026-12-19",
+   "time": "15:00",
+   "where": "Lake Ann Brewing Co., Lake Ann Brewing Co.",
+   "who": "Lab Ratz, 3-6; Luke Woltanski, 6:30-9:30",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/lab-ratz-3-6-luke-woltanski-630-930/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-17T13:01:43-05:00",
+   "newSinceYesterday": true
+  },
+  {
    "id": "cw-elizabeth-landry-2026-12-19-chateau-grand",
    "type": "Concert",
    "group": "concerts",
@@ -1828,6 +1859,37 @@
    "newSinceYesterday": false,
    "announcedAt": "",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-randy-reszka-2026-12-19-pond-hill-farm",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Randy Reszka",
+   "date": "2026-12-19",
+   "time": "17:00",
+   "where": "Pond Hill Farm, Harbor Springs",
+   "who": "Randy Reszka",
+   "why": "Local live music.",
+   "desc": "",
+   "url": "https://www.northernexpress.com/calendar/randy-reszka-153/",
+   "ticketUrl": "",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Northern Michigan",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "community",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-17T13:01:43-05:00",
+   "newSinceYesterday": true
   },
   {
    "id": "cw-delilah-dewylde-6-8-stalingrad-x-wael-2026-12-19-the-workshop-b",
@@ -4556,6 +4618,15 @@
    "url": "https://www.northernexpress.com/calendar/2026/12/19/run-local-shop-local-5k-1/"
   },
   {
+   "id": "cw-lab-ratz-3-6-luke-woltanski-6-30-9-30-2026-12-19-lake-ann-brewi",
+   "title": "Lab Ratz, 3-6; Luke Woltanski, 6:30-9:30",
+   "date": "2026-12-19",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/lab-ratz-3-6-luke-woltanski-630-930/"
+  },
+  {
    "id": "cw-elizabeth-landry-2026-12-19-chateau-grand",
    "title": "Elizabeth Landry",
    "date": "2026-12-19",
@@ -4563,6 +4634,15 @@
     "no-description"
    ],
    "url": "https://www.northernexpress.com/calendar/sound-bites-live-music-with-elizabeth-landry-3/"
+  },
+  {
+   "id": "cw-randy-reszka-2026-12-19-pond-hill-farm",
+   "title": "Randy Reszka",
+   "date": "2026-12-19",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.northernexpress.com/calendar/randy-reszka-153/"
   },
   {
    "id": "cw-delilah-dewylde-6-8-stalingrad-x-wael-2026-12-19-the-workshop-b",
@@ -4845,5 +4925,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.4
+ "tookSec": 0.8
 }

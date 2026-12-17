@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 1,
+  "newSinceYesterday": 3,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-17T09:01:12-05:00",
+ "updated": "2026-12-17T13:01:42-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 592,
+ "artistsWatched": 595,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -67,7 +67,7 @@
    },
    "Northern Express live music": {
     "status": "ok",
-    "count": 23
+    "count": 28
    },
    "Soaring Eagle": {
     "status": "no-events-in-static-page",
@@ -91,8 +91,13 @@
    }
   },
   "googleNews": {
-   "status": "ok",
-   "count": 217
+   "status": "partial",
+   "count": 81,
+   "errors": [
+    "HTTPError",
+    "HTTPError",
+    "HTTPError"
+   ]
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +106,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 209
+   "count": 76
   }
  },
  "shows": [
@@ -155,6 +160,35 @@
    "source": "venue-jsonld",
    "priority": 92.2,
    "why": "in rotation: Daughtry",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-ashe-the-girl-of-your-dreams-tour-2027-03-09-the-fillmore-d",
+   "artist": "Ashe",
+   "title": "Ashe: The Girl of Your Dreams Tour",
+   "matched": [
+    "Ashe"
+   ],
+   "inRotation": true,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-03-09",
+   "time": "19:00",
+   "daysOut": 82,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv17OZ_fGkzW7Q_S/ashe-the-girl-of-your-dreams-tour",
+   "source": "venue-jsonld",
+   "priority": 79.0,
+   "why": "in rotation: Ashe",
    "sources": [
     "venue-page"
    ],
@@ -222,35 +256,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-ashe-the-girl-of-your-dreams-tour-2027-03-09-the-fillmore-d",
-   "artist": "Ashe",
-   "title": "Ashe: The Girl of Your Dreams Tour",
-   "matched": [
-    "Ashe"
-   ],
-   "inRotation": true,
-   "venue": "The Fillmore Detroit",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2027-03-09",
-   "time": "19:00",
-   "daysOut": 82,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.livenation.com/event/vv17OZ_fGkzW7Q_S/ashe-the-girl-of-your-dreams-tour",
-   "source": "venue-jsonld",
-   "priority": 67.0,
-   "why": "in rotation: Ashe",
-   "sources": [
-    "venue-page"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
    "id": "cw-michael-cavanaugh-a-merry-rockin-christ-2026-12-22-great-lakes-ce",
    "artist": "Michael Cavanaugh A Merry Rockin' Christmas",
    "title": "Michael Cavanaugh A Merry Rockin' Christmas",
@@ -279,6 +284,60 @@
     "holiday"
    ],
    "firstSeen": "2026-12-16T13:04:36-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-lab-ratz-3-6-luke-woltanski-6-30-9-30-2026-12-19-lake-ann-brewi",
+   "artist": "Lab Ratz, 3-6; Luke Woltanski, 6:30-9:30",
+   "title": "Lab Ratz, 3-6; Luke Woltanski, 6:30-9:30",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Lake Ann Brewing Co.",
+   "city": "Lake Ann Brewing Co.",
+   "region": "Northern Michigan",
+   "date": "2026-12-19",
+   "time": "15:00",
+   "daysOut": 2,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/lab-ratz-3-6-luke-woltanski-630-930/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-17T13:01:42-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-randy-reszka-2026-12-19-pond-hill-farm",
+   "artist": "Randy Reszka",
+   "title": "Randy Reszka",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Pond Hill Farm",
+   "city": "Harbor Springs",
+   "region": "Northern Michigan",
+   "date": "2026-12-19",
+   "time": "17:00",
+   "daysOut": 2,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/randy-reszka-153/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-17T13:01:42-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -2401,21 +2460,6 @@
    "onSaleSoon": false
   }
  ],
- "announcements": [
-  {
-   "title": "Ella Langley adds Detroit and 33 other new arena dates to \"The Dandelion Tour\" - CBS News",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNXRLR183M29wLUJ1aDdibU1HSTZFM2liRGFOOEFNdXJnZ2dnb3VJS2JjcTRDcC1XbFkyRlVpVVJWaHNqWVQtZUFSVjZGckswM0hWNUp4THZyWDNoZVlGVTZZNmhrMDZKSzJleEZfLUxzWVM4NXpJVmo1b1dTN0tCX2NMa2xMcnBlU3ZR?oc=5",
-   "at": "2026-12-04T08:00:00+00:00",
-   "src": "CBS News",
-   "artists": [
-    "Ella Langley"
-   ],
-   "priority": 60,
-   "ageDays": 13.3,
-   "pub": "2026-12-04",
-   "old": true,
-   "alsoCovered": 2
-  }
- ],
- "tookSec": 41.1
+ "announcements": [],
+ "tookSec": 36.4
 }
