@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-18T04:35:20-05:00",
+ "updated": "2026-12-18T04:56:28-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 597,
+ "artistsWatched": 598,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 183
+   "count": 182
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 182
+   "count": 181
   }
  },
  "shows": [
@@ -182,7 +182,7 @@
    "presale": [],
    "url": "https://www.livenation.com/event/vv17OZ_fGkzW7Q_S/ashe-the-girl-of-your-dreams-tour",
    "source": "venue-jsonld",
-   "priority": 79.0,
+   "priority": 91.0,
    "why": "in rotation: Ashe",
    "sources": [
     "venue-page"
@@ -2564,5 +2564,5 @@
   }
  ],
  "announcements": [],
- "tookSec": 42.1
+ "tookSec": 37.8
 }
