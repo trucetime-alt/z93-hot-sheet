@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 8,
+  "newSinceYesterday": 9,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-18T09:04:44-05:00",
+ "updated": "2026-12-18T12:59:56-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 602,
+ "artistsWatched": 603,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -47,7 +47,7 @@
    },
    "City Opera House": {
     "status": "ok",
-    "count": 21
+    "count": 24
    },
    "The Alluvion": {
     "status": "ok",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 190
+   "count": 141
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 187
+   "count": 129
   }
  },
  "shows": [
@@ -248,6 +248,35 @@
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-hook-eye-theater-summer-intensive-2027-07-19-city-opera-hou",
+   "artist": "Hook & Eye Theater Summer Intensive",
+   "title": "Hook & Eye Theater Summer Intensive",
+   "matched": [],
+   "inRotation": false,
+   "venue": "City Opera House",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2027-07-19",
+   "time": "",
+   "daysOut": 213,
+   "window": "far",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.cityoperahouse.org/events/hook-and-eye",
+   "source": "city-opera-house",
+   "priority": 28.0,
+   "why": "local concert room",
+   "sources": [
+    "city-opera-house"
+   ],
+   "kind": "ticketed",
+   "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=583272~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=7/19/2027&showing=676625&",
+   "onSaleStatus": "on sale now",
+   "firstSeen": "2026-12-18T12:59:56-05:00",
+   "newSinceYesterday": true,
    "onSaleSoon": false
   },
   {
@@ -2564,5 +2593,5 @@
   }
  ],
  "announcements": [],
- "tookSec": 38.5
+ "tookSec": 38.0
 }
