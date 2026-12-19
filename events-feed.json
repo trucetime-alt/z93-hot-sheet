@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-19T08:54:51-05:00",
+ "updated": "2026-12-19T12:56:52-05:00",
  "today": "2026-12-19",
  "horizonDays": 60,
  "horizonEnd": "2027-02-16",
@@ -14,7 +14,7 @@
   "Community"
  ],
  "counts": {
-  "items": 120,
+  "items": 123,
   "bySource": {
    "northern-express": 95,
    "glca": 3,
@@ -23,17 +23,18 @@
    "fillmore": 9,
    "z93-events": 1,
    "z93-giveaways": 1,
+   "venue-page": 3,
    "little-river": 1,
    "odawa": 1,
    "interlochen": 3
   },
   "byType": {
    "Community": 58,
-   "Concert": 61,
+   "Concert": 64,
    "Giveaway": 1
   },
   "news": 20,
-  "flagged": 43,
+  "flagged": 46,
   "newSinceYesterday": 2
  },
  "sources": {
@@ -43,9 +44,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 46,
+   "count": 49,
    "file": "concerts.json",
-   "updated": "2026-12-19T08:54:51-05:00"
+   "updated": "2026-12-19T12:56:51-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -1855,6 +1856,37 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-trans-siberian-orchestra-2026-12-23-little-caesars",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "Trans-Siberian Orchestra",
+   "date": "2026-12-23",
+   "time": "15:00",
+   "where": "Little Caesars Arena, Detroit",
+   "who": "Trans-Siberian Orchestra",
+   "why": "In rotation: trans-siberian orchestra.",
+   "desc": "",
+   "url": "https://www.313presents.com/events/detail/trans-siberian-orchestra",
+   "ticketUrl": "",
+   "sources": [
+    "venue-page"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Detroit",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": true,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-10T04:56:56-05:00",
+   "newSinceYesterday": false
+  },
+  {
    "id": "cw-jazz-jam-w-ron-getz-2026-12-23-the-workshop-b",
    "type": "Concert",
    "group": "concerts",
@@ -2091,6 +2123,37 @@
     "no-description"
    ],
    "firstSeen": "2026-11-30T14:58:58-05:00",
+   "newSinceYesterday": false
+  },
+  {
+   "id": "cw-wwe-holiday-live-tour-2026-12-29-little-caesars",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "WWE® Holiday Live Tour",
+   "date": "2026-12-29",
+   "time": "19:30",
+   "where": "Little Caesars Arena, Detroit",
+   "who": "WWE Holiday Live Tour",
+   "why": "Big local venue.",
+   "desc": "",
+   "url": "https://www.313presents.com/events/detail/wwe-live",
+   "ticketUrl": "",
+   "sources": [
+    "venue-page"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Detroit",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": false,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-12T05:02:04-05:00",
    "newSinceYesterday": false
   },
   {
@@ -2591,6 +2654,37 @@
    "newSinceYesterday": false,
    "announcedAt": "2026-12-10T13:03:06-05:00",
    "onSaleSoon": false
+  },
+  {
+   "id": "cw-katseye-2027-01-08-little-caesars",
+   "type": "Concert",
+   "group": "concerts",
+   "title": "KATSEYE",
+   "date": "2027-01-08",
+   "time": "20:00",
+   "where": "Little Caesars Arena, Detroit",
+   "who": "KATSEYE",
+   "why": "In rotation: katseye.",
+   "desc": "",
+   "url": "https://www.313presents.com/events/detail/katseye",
+   "ticketUrl": "",
+   "sources": [
+    "venue-page"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "region": "Detroit",
+   "onSale": "",
+   "onSaleSoon": false,
+   "announcedAt": "",
+   "inRotation": true,
+   "kind": "ticketed",
+   "flags": [
+    "no-description"
+   ],
+   "firstSeen": "2026-12-14T04:39:26-05:00",
+   "newSinceYesterday": false
   },
   {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
@@ -3642,6 +3736,176 @@
  ],
  "news": [
   {
+   "id": "nxn-new-years-eve-2026",
+   "title": "New Year’s Eve 2026",
+   "url": "https://www.northernexpress.com/news/feature/new-years-eve-2026/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>“Ah, but in case I stand one little chance / Here comes the jackpot question in advance / What are you doing New Year’s, New Year’s Eve?”</p> <p>So goes the Ella Fitzgerald hit, questioning whether she will be the lucky one to spend New Year’s Eve with her…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-the-making-of-a-terrain-park",
+   "title": "The Making of a Terrain Park",
+   "url": "https://www.northernexpress.com/news/feature/the-making-of-a-terrain-park/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>Snowboarding was invented in Michigan, and it’s been around since 1965, when Muskegon-ite Sherman Poppen, an engineer by trade, bolted two skis together and added a rope for steering. A Christmas present for his daughters, this forerunner of the modern…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-rinks-on-thin-ice",
+   "title": "On Thin Ice",
+   "url": "https://www.northernexpress.com/news/feature/rinks-on-thin-ice/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>Thanks to the unseasonably warm weather, a couple of northern Michigan communities have already decided to forgo having an outdoor ice rink this winter. Charlevoix City Manager Beau Boss says weather and rising costs were factors in their decision not to…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-what-to-read-this-winter",
+   "title": "What to Read This Winter: Top Picks from Local Booksellers",
+   "url": "https://www.northernexpress.com/news/feature/what-to-read-this-winter/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>Whether you’re doing some last-minute holiday shopping or you have a gift card burning a hole in your pocket, there’s one place you can’t go wrong: the bookstore. We chatted with seven local bookstores to get their favorite tales from 2026. Read on!</p>…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-when-will-snowmobiling-season-start",
+   "title": "When Will Snowmobiling Season Start?",
+   "url": "https://www.northernexpress.com/news/feature/when-will-snowmobiling-season-start/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>Northern Michigan has experienced an unusually warm fall and there are predictions of a mild winter to follow. For communities like Cadillac which have traditionally served as a gateway to expansive trail riding, the shifting weather has altered the sport…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-your-2027-winter-race-calendar",
+   "title": "Your 2027 Winter Race Calendar",
+   "url": "https://www.northernexpress.com/news/feature/your-2027-winter-race-calendar/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>Whether El Niño brings dry pavement or snowy trails, there are plenty of winter races for runners, skiers, fat tire bikers, snowshoers, and snowmobilers around northern Michigan. Pick a few from the list to give you an excuse to get outside this winter, no…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-a-lens-of-humanity-rudy-valdez",
+   "title": "A Lens of Humanity",
+   "url": "https://www.northernexpress.com/news/feature/a-lens-of-humanity-rudy-valdez/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>More than a dozen films. Three Emmys on the shelf. A roaring Sundance premier. Yes, it’s been a fun ride for Rudy Valdez, a filmmaker whose star has shone brightly in recent years. But for Valdez, who was born in Lansing and now lives on Old Mission…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-film-review-behemoth",
+   "title": "Film Review: Behemoth!",
+   "url": "https://www.northernexpress.com/news/feature/film-review-behemoth/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>Arriving with more fanfare than a fourth-movement finale, the new drama <em>Behemoth!</em> is a puzzle you might enjoy putting together, even if a few pieces go missing in the end. Credit the subdued performance of star Pedro Pascal, who gives the film at…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-a-winter-that-demands-creativity",
+   "title": "A Winter that Demands Creativity",
+   "url": "https://www.northernexpress.com/news/opinion/a-winter-that-demands-creativity/",
+   "pub": "2026-12-19",
+   "section": "opinion",
+   "summary": "<p>This winter season will be different. It already is. The winter enthusiasts are impatiently waiting for snowflakes to appear in the weekly forecast. I find myself hoping for slightly below-freezing temperatures in hopes of a few flurries. And even our…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-predictions-for-2027",
+   "title": "Predictions for 2027",
+   "url": "https://www.northernexpress.com/news/opinion/predictions-for-2027/",
+   "pub": "2026-12-19",
+   "section": "opinion",
+   "summary": "<p>Successful predicting is based on making the prediction so far in advance no one will remember, or making it so vague it could be right no matter what happens. The alleged psychics of history were especially good at vagueness; both Nostradamus and Edgar…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-edson-farms-west-coast-burrito",
+   "title": "Edson Farms’ West Coast Burrito",
+   "url": "https://www.northernexpress.com/news/food/edson-farms-west-coast-burrito/",
+   "pub": "2026-12-19",
+   "section": "food",
+   "summary": "<p>Forget the milk and cookies—we’re fueling our holiday errands with a hearty breakfast, and our go-to is the West Coast Burrito at Edson Farms in Traverse City. Built around the classic AM duo of avocado and bacon, this hefty handheld (seriously, get…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-higher-grounds-harbor-winter-blend",
+   "title": "Higher Grounds’ Harbor Winter Blend",
+   "url": "https://www.northernexpress.com/news/food/higher-grounds-harbor-winter-blend/",
+   "pub": "2026-12-19",
+   "section": "food",
+   "summary": "<p>We love when a local business gives back to the community, and that generosity is built right into the ethos at Higher Grounds Trading Co. The Traverse City coffee shop (with their main hub in the Village at Grand Traverse Commons, but soon adding a…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-are-you-ready-for-summer-camp",
+   "title": "Are You Ready for Summer (Camp)?",
+   "url": "https://www.northernexpress.com/news/feature/are-you-ready-for-summer-camp/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>That’s right, we’re already busting out the sunscreen and bug spray and thinking about summer 2027! But only because the cutthroat summer camp sign-up season starts in January, which means that we’ll be bringing you our annual round-up of camps at the end…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-75-years-of-hickory",
+   "title": "75 Years of Hickory",
+   "url": "https://www.northernexpress.com/news/feature/75-years-of-hickory/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>Celebrate 75 years of Hickory Hills at “Light the Night” on Sunday, Jan. 3! From 1-4pm, take part in friendly-family activities, games, and competitions. A Light the Night Ceremony at 3:30pm will recreate the historic moment when the lights first…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-holiday-help-for-four-legged-friends",
+   "title": "Holiday Help for Four-Legged Friends",
+   "url": "https://www.northernexpress.com/news/feature/holiday-help-for-four-legged-friends/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>As inflation and prices continue to rise, Hoop’s Pet Food Pantry of Traverse City expects to meet an important but sobering milestone by the end of 2026: feeding 10,000 pets. Hoop’s offers free pet food and supplies for neighbors in need, serving roughly…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-new-years-in-elk-rapids",
+   "title": "New Year’s in Elk Rapids",
+   "url": "https://www.northernexpress.com/news/feature/new-years-in-elk-rapids/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>Ethanology Distillation is planning to end 2026 and welcome 2027 with plenty of good spirits. On New Year’s Eve, the Elk Rapids tasting room (127 Ames St.) will offer craft cocktails and small plates from 1-8pm—no reservations, no cover charge, and best of…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
+   "id": "nxn-calendine-christmas",
+   "title": "Calendine Christmas",
+   "url": "https://www.northernexpress.com/news/feature/calendine-christmas/",
+   "pub": "2026-12-19",
+   "section": "feature",
+   "summary": "<p>What do the Detroit Red Wings, BOS Wine, and the Music House Museum have in common? They’ll all be together on Dec. 29 from 7-8:30pm! Head to the Music House in Williamsburg to hear Dave Calendine, the organist for the Red Wings, tap out an evening of…",
+   "source": "Northern Express",
+   "sourceId": "northern-express-news"
+  },
+  {
    "id": "nxn-toy-store-traditions",
    "title": "Toy Store Traditions: Old and New Toys Kiddos Are Sure to Love",
    "url": "https://www.northernexpress.com/news/feature/toy-store-traditions/",
@@ -3668,176 +3932,6 @@
    "pub": "2026-12-12",
    "section": "feature",
    "summary": "<p>Holiday traditions abound: gifting, caroling, Nativity scenes, Santa parades, and yes, ugly sweaters. But The Red Dresser of Traverse City has a tradition that has been sustained for almost two decades, and it involves people—initially strangers—who become…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-gobblers-of-waters-begins-a-new-era",
-   "title": "Gobblers of Waters Begins a New Era",
-   "url": "https://www.northernexpress.com/news/food/gobblers-of-waters-begins-a-new-era/",
-   "pub": "2026-12-12",
-   "section": "food",
-   "summary": "<p>Sometimes traditions fade. Other times they are reborn. The latter is the case at Gobblers of Waters, where owner Erica Behrenwald has taken the torch passed down by her parents.</p> <p>The longtime family-owned and largely family-staffed restaurant closed…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-cranberry-jubilee-recipes",
-   "title": "Cranberry Jubilee Recipes",
-   "url": "https://www.northernexpress.com/news/food/cranberry-jubilee-recipes/",
-   "pub": "2026-12-12",
-   "section": "food",
-   "summary": "<p>The holidays are now upon us, which means we finally get to pull out the wintery recipes we have been waiting for all year. These treats are perfect for sharing with good company, and they check all the boxes of sweet, savory, and satisfying.</p> <p>For…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-searching-for-the-sublime",
-   "title": "Searching for the Sublime",
-   "url": "https://www.northernexpress.com/news/opinion/searching-for-the-sublime/",
-   "pub": "2026-12-12",
-   "section": "opinion",
-   "summary": "<p>It might not look like it to you, dear readers, and you may doubt my veracity and sincerity, but I try as hard as Sisyphus to avoid writing essays about the current cesspool of politics and politicians infesting our nation’s capitol (which has been…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-a-season-of-holidays",
-   "title": "A Season of Holidays",
-   "url": "https://www.northernexpress.com/news/opinion/a-season-of-holidays/",
-   "pub": "2026-12-12",
-   "section": "opinion",
-   "summary": "<p>You won’t often find this column defending JD Vance, but recent criticism of his Christmas decorations require it.</p> <p>JD’s offense that so enraged some in MAGA was that his festive decorations included a menorah but not a nativity scene, and, horrors…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-triple-m-farms-maple-sugar",
-   "title": "Triple M Farm’s Maple Sugar",
-   "url": "https://www.northernexpress.com/news/food/triple-m-farms-maple-sugar/",
-   "pub": "2026-12-12",
-   "section": "food",
-   "summary": "<p>Instead of visions of sugarplums this holiday, how about…maple sugarplums? We’ve recently gotten hooked on the maple sugar from Triple M Farm of Marion (that’s maple, meat, and miracles, for those who are counting). Farm owners David and Kathryn Beachy…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-muskrat-distillings-secret-family-recipe",
-   "title": "Muskrat Distilling’s Secret Family Recipe",
-   "url": "https://www.northernexpress.com/news/food/muskrat-distillings-secret-family-recipe/",
-   "pub": "2026-12-12",
-   "section": "food",
-   "summary": "<p>If pumpkin pie is a seasonal must, then the Secret Family Recipe at Muskrat Distilling in Boyne City is the cocktail equivalent. Just like baking in your grandmother’s kitchen, every component (seriously, everything) is made from scratch, from the…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-winter-traditions-from-readers",
-   "title": "Winter Traditions from Readers",
-   "url": "https://www.northernexpress.com/news/feature/winter-traditions-from-readers/",
-   "pub": "2026-12-12",
-   "section": "feature",
-   "summary": "<p>We asked readers to share their favorite winter traditions, and here are a few of our favorites! Lorraine loves to gather around the fire, saying that “We use the fire table, on our deck, all year round, for happy hours. We tell our company to dress like…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-jammin-for-the-kids-at-wassail",
-   "title": "Jammin’ for the Kids at Wassail",
-   "url": "https://www.northernexpress.com/news/feature/jammin-for-the-kids-at-wassail/",
-   "pub": "2026-12-12",
-   "section": "feature",
-   "summary": "<p>Cadillac nonprofit Jam & Bread works year-round to get students engaged in music and arts programming and to support local concerts and music festivals. On Dec. 19, they’ll be partnering with The Greenhouse (sister company of Primos BBQ) for the 5th annual…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-call-for-muralists-of-nomi",
-   "title": "Call for Muralists of NoMi!",
-   "url": "https://www.northernexpress.com/news/feature/call-for-muralists-of-nomi/",
-   "pub": "2026-12-12",
-   "section": "feature",
-   "summary": "<p>If you’re the type of artist who can paint on a massive scale, then A) color us impressed and B) take a look at the application for the 2027 Traverse City Mural Festival. Returning for its second year, the fest will be held Sept. 10-15, 2027, along the…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-good-spirits-for-wine-and-beer-makers",
-   "title": "Good Spirits for Wine and Beer Makers",
-   "url": "https://www.northernexpress.com/news/feature/good-spirits-for-wine-and-beer-makers/",
-   "pub": "2026-12-12",
-   "section": "feature",
-   "summary": "<p>Local craft beverage makers are getting in the swing of the holidays. On Dec. 19, Bonobo Winery on Old Mission Peninsula hosts its Festivus for the Midwestivus, where a DJ will be spinning seasonal tunes, servers will be pouring winter-themed drinks, and a…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-all-yule-need-is-light",
-   "title": "All Yule Need Is Light",
-   "url": "https://www.northernexpress.com/news/feature/all-yule-need-is-light/",
-   "pub": "2026-12-12",
-   "section": "feature",
-   "summary": "<p>How about some fun and improv games, songs and scenes, jokes and more on one of the darkest nights of the year? Full Tilt Comedy, Mashup Rock & Roll Musical, and Solstice Theatre Company present “Winter Solstice: All Yule Need Is Light” on Saturday, Dec.…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-the-impact-of-100000",
-   "title": "The Impact of $100,000",
-   "url": "https://www.northernexpress.com/news/feature/the-impact-of-100000/",
-   "pub": "2026-12-05",
-   "section": "feature",
-   "summary": "<p>Impact100 Traverse City is an organization dedicated to supporting and uplifting local nonprofits. The concept behind the support is simple: at least 100 women donate $1,000, and then grants of $100,000 (or more) are given to nonprofits in the area to help…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-community-foundations-at-work",
-   "title": "Community Foundations at Work",
-   "url": "https://www.northernexpress.com/news/feature/community-foundations-at-work/",
-   "pub": "2026-12-05",
-   "section": "feature",
-   "summary": "<p>Gas, grocery prices, and rent keep jumping, but, as it turns out, so is charitable giving. 2026’s numbers are still filing in, but data from the Indiana University Lilly Family School of Philanthropy (they’ve been tracking philanthropy for nearly 40 years)…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-meet-the-new-director-at-child-family-services",
-   "title": "Meet the New Director at Child & Family Services",
-   "url": "https://www.northernexpress.com/news/feature/meet-the-new-director-at-child-family-services/",
-   "pub": "2026-12-05",
-   "section": "feature",
-   "summary": "<p>After more than 25 years with Child & Family Services (CFS), former executive director Gina Aranki stepped down and her title has been passed to Lisa Drake, whose professional background is in child advocacy. For the past 18 years, Drake has worked as a…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-conservancies-look-to-2027",
-   "title": "Conservancies Look to 2027: Big projects on the docket to protect our lands and waters",
-   "url": "https://www.northernexpress.com/news/feature/conservancies-look-to-2027/",
-   "pub": "2026-12-05",
-   "section": "feature",
-   "summary": "<p>It’s no secret that development in northern Michigan is on a steep incline—and with it, ecological pressures on the resources that make our region so special. Counterbalancing those pressures is where local conservancies come in.</p> <p>“The underpinnings…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-film-review-i-play-rocky",
-   "title": "Film Review: I Play Rocky",
-   "url": "https://www.northernexpress.com/news/feature/film-review-i-play-rocky/",
-   "pub": "2026-12-05",
-   "section": "feature",
-   "summary": "<p><em>I Play Rocky</em>, in select theaters and streaming soon from distributor Amazon MGM Studios, continues a new hybrid movement in contemporary cinematic storytelling—a genre that is both narrative and fictional, but also acts as a quasi-documentary at…",
-   "source": "Northern Express",
-   "sourceId": "northern-express-news"
-  },
-  {
-   "id": "nxn-take-a-shot-2026",
-   "title": "Take a Shot",
-   "url": "https://www.northernexpress.com/news/opinion/take-a-shot-2026/",
-   "pub": "2026-12-05",
-   "section": "opinion",
-   "summary": "<p>It’s time for our annual rant about vaccines as fewer people choose to vaccinate their children or themselves. The inevitable result is the return of diseases once thought to be eradicated, and a return of our deadly friend COVID-19.</p> <p>There has…",
    "source": "Northern Express",
    "sourceId": "northern-express-news"
   }
@@ -4006,6 +4100,15 @@
    "url": "https://www.thealluvion.org/tickets/alluvion-presents-breathe-owl-breathe"
   },
   {
+   "id": "cw-trans-siberian-orchestra-2026-12-23-little-caesars",
+   "title": "Trans-Siberian Orchestra",
+   "date": "2026-12-23",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.313presents.com/events/detail/trans-siberian-orchestra"
+  },
+  {
    "id": "cw-jazz-jam-w-ron-getz-2026-12-23-the-workshop-b",
    "title": "Jazz Jam w/ Ron Getz",
    "date": "2026-12-23",
@@ -4060,6 +4163,15 @@
    "url": "https://www.livenation.com/event/vvG1OZ_2XUVF-j/pop-superstars-live"
   },
   {
+   "id": "cw-wwe-holiday-live-tour-2026-12-29-little-caesars",
+   "title": "WWE® Holiday Live Tour",
+   "date": "2026-12-29",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.313presents.com/events/detail/wwe-live"
+  },
+  {
    "id": "cw-family-tradition-2026-12-31-little-river-c",
    "title": "Family Tradition",
    "date": "2026-12-31",
@@ -4076,6 +4188,15 @@
     "no-description"
    ],
    "url": "https://www.odawacasino.com/entertainment/mega-80s-victories-january-2/"
+  },
+  {
+   "id": "cw-katseye-2027-01-08-little-caesars",
+   "title": "KATSEYE",
+   "date": "2027-01-08",
+   "flags": [
+    "no-description"
+   ],
+   "url": "https://www.313presents.com/events/detail/katseye"
   },
   {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
@@ -4232,5 +4353,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 0.7
+ "tookSec": 1.0
 }
