@@ -2,14 +2,14 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 2,
+  "newSinceYesterday": 1,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-20T05:00:38-05:00",
+ "updated": "2026-12-20T08:59:40-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 610,
+ "artistsWatched": 614,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 200
+   "count": 199
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 197
+   "count": 196
   }
  },
  "shows": [
@@ -280,33 +280,6 @@
    ],
    "presentedBy": "Presented by Crooked Tree Arts Center School of Ballet",
    "firstSeen": "2026-12-20T05:00:38-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-dominic-fortuna-2026-12-24-the-wigwam",
-   "artist": "Dominic Fortuna",
-   "title": "Dominic Fortuna",
-   "matched": [],
-   "inRotation": false,
-   "venue": "The Wigwam",
-   "city": "Indian River",
-   "region": "Northern Michigan",
-   "date": "2026-12-24",
-   "time": "19:30",
-   "daysOut": 4,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/dominic-fortuna-168/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-19T05:04:38-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -1241,6 +1214,33 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-dominic-fortuna-2026-12-24-the-wigwam",
+   "artist": "Dominic Fortuna",
+   "title": "Dominic Fortuna",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Wigwam",
+   "city": "Indian River",
+   "region": "Northern Michigan",
+   "date": "2026-12-24",
+   "time": "19:30",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/dominic-fortuna-168/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-19T05:04:38-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-pop-superstars-live-2026-12-27-the-fillmore-d",
    "artist": "Pop-Superstars Live!",
    "title": "Pop-Superstars Live!",
@@ -2160,5 +2160,5 @@
   }
  ],
  "announcements": [],
- "tookSec": 40.7
+ "tookSec": 38.2
 }
