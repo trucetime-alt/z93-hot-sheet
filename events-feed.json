@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-21T09:04:05-05:00",
+ "updated": "2026-12-21T12:54:58-05:00",
  "today": "2026-12-21",
  "horizonDays": 60,
  "horizonEnd": "2027-02-18",
@@ -14,9 +14,9 @@
   "Community"
  ],
  "counts": {
-  "items": 95,
+  "items": 96,
   "bySource": {
-   "northern-express": 72,
+   "northern-express": 73,
    "z93-events": 1,
    "z93-giveaways": 1,
    "glca": 2,
@@ -28,13 +28,13 @@
    "city-opera-house": 4
   },
   "byType": {
-   "Community": 44,
+   "Community": 45,
    "Giveaway": 1,
    "Concert": 50
   },
   "news": 20,
   "flagged": 37,
-  "newSinceYesterday": 9
+  "newSinceYesterday": 10
  },
  "sources": {
   "ticketmaster": {
@@ -45,7 +45,7 @@
    "status": "ok",
    "count": 40,
    "file": "concerts.json",
-   "updated": "2026-12-21T09:04:04-05:00"
+   "updated": "2026-12-21T12:54:55-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -82,7 +82,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 416,
+    "count": 422,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-21/2027-02-18/"
    },
    "news": {
@@ -91,11 +91,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 227,
+    "fetchedThisRun": 1,
+    "cached": 228,
     "max": 40
    },
-   "calendarSeries": 59
+   "calendarSeries": 60
   }
  },
  "items": [
@@ -747,11 +747,11 @@
    "id": "cw-alluvion-presents-breathe-owl-breathe-w-2026-12-22-the-alluvion",
    "type": "Concert",
    "group": "concerts",
-   "title": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
+   "title": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS - Sold Out",
    "date": "2026-12-22",
    "time": "19:30",
    "where": "The Alluvion, Traverse City",
-   "who": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
+   "who": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS - Sold Out",
    "why": "Local concert room.",
    "desc": "",
    "url": "https://www.thealluvion.org/tickets/alluvion-presents-breathe-owl-breathe",
@@ -2019,6 +2019,38 @@
    "onSaleSoon": false
   },
   {
+   "id": "nx-macbeth",
+   "type": "Community",
+   "tag": "local",
+   "group": "community",
+   "title": "Macbeth",
+   "date": "2027-01-15",
+   "time": "19:30",
+   "where": "Old Town Playhouse, TC",
+   "who": "Listed by Northern Express",
+   "why": "Community happening up north.",
+   "desc": "A post-apocalyptic version of Shakespeare's classic. Spurred by witches' prophecies of power & his wife's zeal, Macbeth's ambition drives him to murder his king & seize the throne.",
+   "category": "Film/Theater/Art",
+   "price": "$25-$35",
+   "url": "https://www.northernexpress.com/calendar/2027/01/15/macbeth/",
+   "moreUrl": "https://www.oldtownplayhouse.com/performances/mainstage/macbeth.html",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 6,
+    "through": "2027-01-23"
+   },
+   "endDate": "2027-01-23",
+   "firstSeen": "2026-12-21T12:54:58-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-21T12:54:58-05:00",
+   "onSaleSoon": false
+  },
+  {
    "id": "nx-winter-trails-day",
    "type": "Community",
    "tag": "holiday",
@@ -3151,7 +3183,7 @@
   },
   {
    "id": "cw-alluvion-presents-breathe-owl-breathe-w-2026-12-22-the-alluvion",
-   "title": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
+   "title": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS - Sold Out",
    "date": "2026-12-22",
    "flags": [
     "no-description"
@@ -3466,5 +3498,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 0.8
+ "tookSec": 2.5
 }

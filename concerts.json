@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-21T09:04:04-05:00",
+ "updated": "2026-12-21T12:54:55-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 614,
+ "artistsWatched": 617,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 227
+   "count": 246
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +101,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 225
+   "count": 245
   }
  },
  "shows": [
@@ -135,6 +135,35 @@
    "onSaleSoon": false
   },
   {
+   "id": "cw-ashe-the-girl-of-your-dreams-tour-2027-03-09-the-fillmore-d",
+   "artist": "Ashe",
+   "title": "Ashe: The Girl of Your Dreams Tour",
+   "matched": [
+    "Ashe"
+   ],
+   "inRotation": true,
+   "venue": "The Fillmore Detroit",
+   "city": "Detroit",
+   "region": "Detroit",
+   "date": "2027-03-09",
+   "time": "19:00",
+   "daysOut": 78,
+   "window": "plan",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.livenation.com/event/vv17OZ_fGkzW7Q_S/ashe-the-girl-of-your-dreams-tour",
+   "source": "venue-jsonld",
+   "priority": 95,
+   "why": "in rotation: Ashe",
+   "sources": [
+    "venue-page"
+   ],
+   "kind": "ticketed",
+   "firstSeen": "2026-11-30T12:40:31-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
    "id": "cw-wrif-presents-daughtry-20-years-unplu-2027-02-23-the-fillmore-d",
    "artist": "Daughtry",
    "title": "WRIF PRESENTS: Daughtry - 20 Years Unplugged Tour",
@@ -155,35 +184,6 @@
    "source": "venue-jsonld",
    "priority": 92.2,
    "why": "in rotation: Daughtry",
-   "sources": [
-    "venue-page"
-   ],
-   "kind": "ticketed",
-   "firstSeen": "2026-11-30T12:40:31-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-ashe-the-girl-of-your-dreams-tour-2027-03-09-the-fillmore-d",
-   "artist": "Ashe",
-   "title": "Ashe: The Girl of Your Dreams Tour",
-   "matched": [
-    "Ashe"
-   ],
-   "inRotation": true,
-   "venue": "The Fillmore Detroit",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2027-03-09",
-   "time": "19:00",
-   "daysOut": 78,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.livenation.com/event/vv17OZ_fGkzW7Q_S/ashe-the-girl-of-your-dreams-tour",
-   "source": "venue-jsonld",
-   "priority": 91.0,
-   "why": "in rotation: Ashe",
    "sources": [
     "venue-page"
    ],
@@ -603,8 +603,8 @@
   },
   {
    "id": "cw-alluvion-presents-breathe-owl-breathe-w-2026-12-22-the-alluvion",
-   "artist": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
-   "title": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS",
+   "artist": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS - Sold Out",
+   "title": "Alluvion Presents: BREATHE OWL BREATHE with Traveling Art Show OVAL REALMS - Sold Out",
    "matched": [],
    "inRotation": false,
    "venue": "The Alluvion",
@@ -2287,5 +2287,5 @@
   }
  ],
  "announcements": [],
- "tookSec": 41.0
+ "tookSec": 44.2
 }
