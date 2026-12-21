@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T13:00-05:00",
+ "generated": "2026-12-21T04:31-05:00",
  "rule": "Notable only: US federal holidays, major UN international days, and widely recognized US/cultural observances (curated allowlist in tools/national_days.py). No novelty days.",
  "sources": {
   "un": "https://www.un.org/en/observances/list-days-weeks",
@@ -8,29 +8,6 @@
   "cross_check": "Wikipedia date pages, Holidays and observances"
  },
  "dates": {
-  "2026-11-20": [
-   {
-    "key": "children",
-    "name": "World Children's Day",
-    "icon": "🧒",
-    "kind": "UN international day",
-    "checks": {
-     "un": true,
-     "wikipedia_date_page": false
-    },
-    "angle": "What did you want to be when you grew up?",
-    "un_list": "https://www.un.org/en/observances/list-days-weeks"
-   },
-   {
-    "key": "tdor",
-    "name": "Transgender Day of Remembrance",
-    "icon": "🕯️",
-    "kind": "US observance",
-    "checks": {
-     "wikipedia_date_page": true
-    }
-   }
-  ],
   "2026-11-21": [
    {
     "key": "tv",
@@ -255,7 +232,8 @@
   "2027-01-07": [],
   "2027-01-08": [],
   "2027-01-09": [],
-  "2027-01-10": []
+  "2027-01-10": [],
+  "2027-01-11": []
  },
  "info": {
   "thanksgiving": {
@@ -276,23 +254,11 @@
    "source": "https://en.wikipedia.org/wiki/World_AIDS_Day",
    "fetched": "2026-12-08"
   },
-  "tdor": {
-   "what": "The Transgender Day of Remembrance (TDoR), also known as the International Transgender Day of Remembrance, has been observed annually from its inception on November 20, 1999, to memorialize those who have been murdered as a result of transphobia.",
-   "why": "The day was founded to draw attention to the continued violence directed toward transgender people. According to the Trans Murder Monitoring by Transgender Europe, 273 trans people were murdered worldwide from October 1, 2025 to September 30, 2026, with 95% of the victims being trans women.",
-   "source": "https://en.wikipedia.org/wiki/Transgender_Day_of_Remembrance",
-   "fetched": "2026-11-27"
-  },
   "disabilities": {
    "what": "International Day of Persons with Disabilities (3 December) is an international observance promoted by the United Nations since 1992.",
    "why": "It has been observed with varying degrees of success around the planet. The observance of the Day aims to promote an understanding of disability issues and mobilize support for the dignity, rights and well-being of persons with disabilities.",
    "source": "https://en.wikipedia.org/wiki/United_Nations'_International_Day_of_Persons_with_Disabilities",
    "fetched": "2026-12-10"
-  },
-  "children": {
-   "what": "Children's Day is a commemorative date celebrated annually in honour of children, whose date of observance varies by country.",
-   "why": "In 1925, International Children's Day was first proclaimed in Geneva during the World Conference on Child Welfare. Since 1950, it is celebrated on 1 June in many countries that were part of the Eastern Bloc and Non-Aligned Movement, which follow the suggestion from Women's International Democratic Federation.",
-   "source": "https://en.wikipedia.org/wiki/Children's_Day",
-   "fetched": "2026-11-27"
   },
   "evaw": {
    "what": "The United Nations General Assembly has designated November 25 as the International Day for the Elimination of Violence Against Women.",
@@ -334,31 +300,31 @@
    "what": "Christmas Eve is the day or evening before Christmas, the festival commemorating the birth of Jesus Christ.",
    "why": "Christmas Eve is widely recognized as a full or partial holiday in anticipation of Christmas Day, which is observed around the world. Together, both days are considered one of the most culturally significant celebrations in Christendom and Western society.",
    "source": "https://en.wikipedia.org/wiki/Christmas_Eve",
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-21"
   },
   "christmas": {
    "what": "Christmas is a religious and cultural celebration commemorating the birth of Jesus Christ, observed primarily on December 25 among billions of people around the world.",
    "why": "A liturgical feast central to Christianity, Christmas preparation begins on the First Sunday of Advent. Advent is followed by Christmastide, which historically in the West lasts twelve days and culminates on Twelfth Night.",
    "source": "https://en.wikipedia.org/wiki/Christmas",
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-21"
   },
   "kwanzaa": {
    "what": "Kwanzaa is an annual celebration of African-American culture from December 26 to January 1, culminating in a communal feast called Karamu, usually on the sixth day.",
    "why": "It was created by activist Maulana Karenga based on Karenga's research of African harvest festival traditions from various parts of West, East, and Southeast Africa. A 2009 estimate placed the number of Americans who celebrate Kwanzaa between 500,000 and 2,000,000.",
    "source": "https://en.wikipedia.org/wiki/Kwanzaa",
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-21"
   },
   "nye": {
    "what": "New Year's Eve in the Gregorian calendar refers to the evening—or commonly the entire day—of the last day of the year: 31 December.",
    "why": "In many countries, New Year's Eve is celebrated with dancing, eating, drinking, and watching or lighting fireworks. Many Christians attend a watchnight service to mark the occasion.",
    "source": "https://en.wikipedia.org/wiki/New_Year's_Eve",
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-21"
   },
   "newyear": {
    "what": "In the Gregorian calendar, New Year's Day is the first day of the calendar year, 1 January.",
    "why": "Most solar calendars, such as the Gregorian and Julian calendars, begin the year regularly at or near the northern winter solstice. In contrast, cultures and religions that observe a lunisolar or lunar calendar celebrate their Lunar New Year at varying points relative to the solar year.",
    "source": "https://en.wikipedia.org/wiki/New_Year's_Day",
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-21"
   }
  }
 }
