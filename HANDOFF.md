@@ -42,6 +42,7 @@ This repository (`trucetime-alt/z93-hot-sheet`) is the **single master** for the
 ### Exact Order Inside `tools/publish_pages.sh`
 1. **Pull first (when `--push` / `--setup`):** Fetches `origin/main` via a one-shot `GITHUB_TOKEN_HOTSHEET` credential helper and fast-forwards/merges cleanly. Aborts on conflict — never force-pushes or overwrites repo-owned app code.
 2. **Verify split app:** Confirms `index.html`, `css/app.css`, and `js/app.js` exist in `_site` and mirrors them read-only to `/workspace/hot-sheet/`.
+   - **Safety stop:** exits with code 3, changing nothing, if more than 10% (and more than 2) of the published sheets, clips or FB graphics are missing from the source folders. Set `ALLOW_SHRINK=1` only to shrink the site on purpose.
 3. **Run data builders (all fail-soft):**
    1. `tools/national_days.py` -> `days.json`
    2. `tools/normalize_sheet.py` -> normalizes today's sheet & `latest-hot-sheet.json`

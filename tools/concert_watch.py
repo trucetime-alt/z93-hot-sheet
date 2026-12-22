@@ -654,6 +654,56 @@ def track(shows: list, ann: list, report: dict) -> dict:
             "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"}
 
 
+# ---------------------------------------------------------------- outage fallback
+def page_of(row: dict) -> str:
+    """Which source page a published row came from. Rows written before the "page" field existed are matched by source, then venue."""
+    if row.get("page"):
+        return row["page"]
+    src, venue = row.get("source") or "", norm(row.get("venue") or "")
+    if src == "ticketmaster":
+        return "ticketmaster"
+    kinds = {"city-opera-house": "cop", "alluvion": "alluvion", "little-river": "lrcr", "odawa": "odawa", "glcfa": "glcfa",
+             "northern-express": "nexpress", "venue-page": "interlochen", "venue-ical": "ics", "venue-jsonld": "jsonld"}
+    for name, _url, kind, vdef, _region in VENUE_PAGES:
+        if kind == kinds.get(src) and (kind not in ("ics", "jsonld") or (vdef and norm(vdef) == venue)):
+            return name
+    return ""
+
+
+def carry_over(shows: list, report: dict, hidden: list, today) -> int:
+    """A source that could not be read this run keeps its upcoming shows from the previous concerts.json.
+    Sources that were read are never topped up, so a show their page dropped still goes away."""
+    venues = report.get("venues") or {}
+    down = {n for n, r in venues.items() if r.get("status") in ("failed", "skipped")}
+    if (report.get("ticketmaster") or {}).get("status") == "failed":
+        down.add("ticketmaster")
+    if not down:
+        return 0
+    try:
+        prev = json.loads(OUT.read_text()).get("shows") or []
+    except Exception:
+        return 0
+    n = 0
+    for p in prev:
+        dt = to_dt(p.get("date") or "", p.get("time") or "")
+        page = page_of(p)
+        if not dt or dt.date() < today or not (page in down or ("_all" in down and page != "ticketmaster")):
+            continue
+        if is_hidden(hidden, p.get("id") or "", p.get("title") or "", p["date"], p.get("venue") or ""):
+            continue
+        if any(s["date"] == p["date"] and same_show(s, p.get("title") or "", p.get("venue") or "") for s in shows):
+            continue
+        row = dict(p, page=page, carriedOver=True)
+        # track() adds these bonuses again below; take the old ones off so priority does not climb every run
+        row["priority"] = round(row.get("priority", 0) - (15 if row.pop("newSinceYesterday", False) else 0) - (12 if row.pop("onSaleSoon", False) else 0), 1)
+        row.pop("onSaleSoonAt", None)
+        row["daysOut"] = (dt.date() - today).days
+        row["window"] = "soon" if row["daysOut"] < 30 else "plan" if row["daysOut"] <= 180 else "far"
+        shows.append(row)
+        n += 1
+    return n
+
+
 # ---------------------------------------------------------------- assemble
 def build(strict=False) -> dict:
     t0 = time.time()
@@ -760,7 +810,7 @@ def build(strict=False) -> dict:
             "onSale": r.get("onSale") or "", "presale": [{"name": p["name"], "start": p["start"]} for p in pres][:3],
             "url": r.get("url") or "", "source": r.get("source") or "", "priority": round(pri, 1),
             "why": ("in rotation: " + ", ".join(d_["name"] for _, d_ in hits[:2])) if hits else ("local live music" if r.get("community") else "local concert room" if room else "big local venue"),
-            "sources": [src_id], "kind": "community" if r.get("community") else "ticketed",
+            "sources": [src_id], "page": r.get("venuePage") or src_id, "kind": "community" if r.get("community") else "ticketed",
         }
         for k_ in ("ticketUrl", "onSaleStatus", "categories", "presentedBy"):
             if r.get(k_):
@@ -768,6 +818,7 @@ def build(strict=False) -> dict:
         shows.append(row)
         by_key.setdefault(d, []).append(row)
     report["hidden"] = {"file": HIDDEN.name, "entries": len(hidden), "removed": hidden_count}
+    report["carriedOver"] = {"status": "ok", "count": carry_over(shows, report, hidden, today)}
     shows.sort(key=lambda s: (-s["priority"], s["date"]))
     # keep every matched show and every ticketed local-room show; cap community gigs and other unmatched filler
     matched = [s for s in shows if s["matched"]]
