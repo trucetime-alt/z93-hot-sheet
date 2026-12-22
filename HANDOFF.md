@@ -172,7 +172,18 @@ When something is hot, the app adds a button for it at the top of the extras row
 - **Clip fields it reads** (all optional, in the sheet's `clips` array): `topic`, `people`, `speaker`, `kind: "interview"`, `recorded`.
 - **`tools/hot_topics.mjs`** prints the same list for show prep, plus whose voice is missing. It needs `node`. `tools/test_hot_topics.mjs` checks the rules.
 - Good Vibes leaves out music topics about artists it doesn't play.
-- **To switch on the prep side:** copy `prep/routine-addenda.md` and `prep/routine-prompt.md` to where the prep host reads them (`/workspace/morning-rush/`), keeping any lines added there since. The app can only group audio that prep has cut; it can't fetch new audio itself.
+- **How a clip finds its button:** by the full names in its title, `describer`, `leadIn`, `speaker` and `people`. Nothing has to say where it goes. A hand-set `topic` only names a button, and joins the automatic one about the same people.
+- The app can only group audio that prep has cut; it can't fetch new audio itself. Prep's rules are the "HOT TOPICS AND INTERVIEW AUDIO" entry in `prep/routine-addenda.md`.
+
+### Maintainer Steps After a Merge
+
+The publisher pulls `main` itself, so the app and the builders it runs from `_site/tools` update on their own. The files the prep host and ticker routine read from other folders do not. Status as of Dec 22 2026: none of these is confirmed done.
+
+| From | Copy to | Why |
+|---|---|---|
+| PR 6 | `tools/publish_pages.sh` -> `/workspace/hot-sheet/tools/` | The safety stop. An older copy can delete published sheets and clips when a source folder is empty. |
+| PR 12 | `tools/curate_ticker.py`, `tools/station_artists.py` -> `/workspace/hot-sheet/tools/`; `stations/gv1075-artists.json` -> `/workspace/hot-sheet/stations/` | Good Vibes' own music headlines. Done when `ticker.json` has a `stations` section. |
+| PR 13 | The "HOT TOPICS AND INTERVIEW AUDIO" entry -> the end of `/workspace/morning-rush/routine-addenda.md`; the two "HOT TOPICS" lines in `prep/routine-prompt.md` -> the live prep prompt | Interview audio and clip labels. Add these lines; don't overwrite the live files. |
 
 ---
 

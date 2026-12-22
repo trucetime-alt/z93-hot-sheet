@@ -79,7 +79,7 @@
         const file=fileOf(c); if(!file || (s.files && !s.files.includes(file))) continue;
         const key=s.date+'/'+file; if(seen.has(key)) continue; seen.add(key);
         const text=[c.title,c.describer,c.setup||c.set_up,c.leadIn,c.recap,c.speaker,c.performer,[].concat(c.people||[]).join(', '),c.topic].map(fold).join(' \n ');
-        out.push({key, date:s.date, file, raw:c, text:text.toLowerCase(), opener:isOpener(c), comedy:isComedy(c), interview:isInterview(c), topic:fold(c.topic), speaker:speakerOf(c),
+        out.push({key, date:s.date, file, raw:c, text:text.toLowerCase(), opener:isOpener(c), comedy:isComedy(c), interview:isInterview(c), topic:fold(c.topic), speaker:speakerOf(c), tagged:[].concat(c.people||[],c.speaker||[]).map(fold).filter(Boolean),
           names:new Set([].concat(c.people||[],c.speaker||[]).map(fold).filter(Boolean).concat(...[c.describer,c.setup||c.set_up,c.leadIn,c.title].map(x=>[...namesIn(x)])))}); }
     return out;
   }
@@ -109,7 +109,7 @@
     const having=n=>{ const rx=nameRx(n); return usable.filter(c=>rx.test(c.text)); };
     const cand=[];
     // 1) named by hand in prep
-    for(const c of usable) if(c.topic && c.date>=keepFrom && !cand.some(t=>low(t.label)===low(c.topic))) cand.push({label:c.topic, names:[], hand:true, heat:1000, day:today});
+    for(const c of usable) if(c.topic && c.date>=keepFrom && !skip(c.topic) && !(c.tagged.length && c.tagged.every(n=>skip(n))) && !cand.some(t=>low(t.label)===low(c.topic))) cand.push({label:c.topic, names:[], hand:true, heat:1000, day:today});
     // 2) in the headlines, with audio to play
     for(const x of heads.filter(x=>x.hot).sort((a,b)=>b.votes-a.votes)){
       const found=new Set(x.artists.filter(a=>!skip(a)));
@@ -131,8 +131,11 @@
       const list=usable.filter(x=>mine.has(x) && (!c.from || x.date>=c.from)); if(!list.length) continue;
       if(!c.hand && list.length<2 && list[0].date<keepFrom) continue;   // one old clip is not worth a button
       // the same story under another name: join it instead of adding a second button
+      // A hand-set topic takes in the automatic one about the same people, so a tagged clip never splits the story in two.
+      const own=!c.hand && c.names.length && topics.find(t=>t.hand && !t.names.length && ([c.names,[...c.names].reverse()].some(n=>low(t.label)===low(labelFor(n))) || c.names.some(n=>nameRx(n).test(low(t.label))) || t.clips.some(x=>c.names.every(n=>x.tagged.some(p=>low(p)===low(n))))));
+      if(own) own.names=c.names;
       const same=topics.find(t=>c.names.some(n=>t.names.includes(n)) || (c.label && t.label===c.label) || list.filter(x=>t.clips.includes(x)).length*2>=Math.min(list.length,t.clips.length));
-      if(same){ if(!same.hand || c.head) list.forEach(x=>{ if(!same.clips.includes(x) && c.names.some(n=>same.names.includes(n))) same.clips.push(x); }); if(c.head && !same.head) same.head=c.head; continue; }
+      if(same){ if(!same.hand || c.head || own) list.forEach(x=>{ if(!same.clips.includes(x) && c.names.some(n=>same.names.includes(n))) same.clips.push(x); }); if(c.head && !same.head) same.head=c.head; continue; }
       topics.push({id:c.id||low(c.label||c.names.join(' ')).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''), label:c.label||labelFor(c.names), names:c.names, hand:!!c.hand, heat:c.heat, day:c.day, cooling:!!c.cooling, head:c.head||null, clips:list});
     }
     for(const t of topics){

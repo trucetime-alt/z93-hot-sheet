@@ -38,6 +38,17 @@ const tests = {
     const r = run([day('2026-12-22', clip('m', 'County update', { topic: 'Measles Up North' })), day('2026-12-17', clip('n', 'Health department', { topic: 'Measles Up North' }))]);
     assert.deepEqual(labels(r), ['Measles Up North']); assert.equal(r.topics[0].clips.length, 2);
   },
+  'a tagged clip joins the automatic button instead of making a second one'() {
+    const old = [day('2026-12-16', jt), day('2026-12-14', clip('a', 'Justin Timberlake on Fallon'))];
+    for (const o of [{ topic: 'Justin & Britney' }, { topic: 'Timberlake documentary', people: ['Justin Timberlake', 'Britney Spears'] }]) {
+      const r = run([day('2026-12-22', clip('b', 'She answers', { speaker: 'Britney Spears', ...o })), ...old], brit);
+      assert.deepEqual(labels(r), [o.topic]); assert.equal(r.topics[0].clips.length, 3); assert.deepEqual(r.topics[0].missing, []);
+    }
+    const two = run([day('2026-12-22', clip('m', 'County update', { topic: 'Measles Up North' })), ...old], brit);
+    assert.deepEqual(labels(two), ['Measles Up North', 'Justin & Britney']);
+    const gv = run([day('2026-12-22', clip('b', 'She answers', { speaker: 'Britney Spears', topic: 'Justin & Britney' }))], [], { skipName: n => /Spears/.test(n) });
+    assert.deepEqual(labels(gv), []);
+  },
   'the button stays two more show days after the story cools, skipping the weekend'() {
     const sheets = [day('2026-12-16', jt), day('2026-12-14', clip('a', 'Justin Timberlake on Fallon'))];
     const at = (today, memory, music) => HT.find({ today, now: Date.parse(today + 'T14:00:00Z'), sheets, memory, ticker: { music: { picks: music || [] } } });
