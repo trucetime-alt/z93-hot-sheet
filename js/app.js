@@ -4322,7 +4322,7 @@ function hourlyLive(){   // live NWS hourly periods, this hour on
   if(!liveWx.hourly || !liveWx.hourlyAt || Date.now()-liveWx.hourlyAt > 3*3600e3) return null;
   const cut=Date.now()-3600e3; return liveWx.hourly.filter(x=>new Date(x.time).getTime()>cut);
 }
-const wxEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function wxEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'); }   // a hoisted function, not a const: renderWeek() runs earlier than this line when a device has a saved forecast
 const wxHr=ms=>new Date(ms).toLocaleTimeString([], {hour:'numeric',timeZone:TZ});
 const wxDow=ms=>DAYS[etParts(new Date(ms)).dow];
 const wxHourKey=ms=>Math.floor(ms/3600e3);
