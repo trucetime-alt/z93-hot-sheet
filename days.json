@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T20:23-05:00",
+ "generated": "2026-12-22T04:46-05:00",
  "rule": "Notable only: US federal holidays, major UN international days, and widely recognized US/cultural observances (curated allowlist in tools/national_days.py). No novelty days.",
  "sources": {
   "un": "https://www.un.org/en/observances/list-days-weeks",
@@ -8,20 +8,6 @@
   "cross_check": "Wikipedia date pages, Holidays and observances"
  },
  "dates": {
-  "2026-11-21": [
-   {
-    "key": "tv",
-    "name": "World Television Day",
-    "icon": "📺",
-    "kind": "UN international day",
-    "checks": {
-     "un": true,
-     "wikipedia_date_page": true
-    },
-    "angle": "What's the show you'd binge again right now?",
-    "un_list": "https://www.un.org/en/observances/list-days-weeks"
-   }
-  ],
   "2026-11-22": [],
   "2026-11-23": [],
   "2026-11-24": [],
@@ -233,7 +219,8 @@
   "2027-01-08": [],
   "2027-01-09": [],
   "2027-01-10": [],
-  "2027-01-11": []
+  "2027-01-11": [],
+  "2027-01-12": []
  },
  "info": {
   "thanksgiving": {
@@ -278,12 +265,6 @@
    "source": "https://en.wikipedia.org/wiki/Native_American_Heritage_Day",
    "fetched": "2026-12-04"
   },
-  "tv": {
-   "what": "In December 1996 the United Nations proclaimed 21 November as World Television Day commemorating the date on which the first World Television Forum was held in 1996.",
-   "why": "This day was observed annually to recognize the increasing impact of television on decision making by bringing global attention to conflicts, threats to peace and security, and its potential role in focusing on other major issues, including economic and social matters.",
-   "source": "https://en.wikipedia.org/wiki/World_Television_Day",
-   "fetched": "2026-11-28"
-  },
   "pearlharbor": {
    "what": "National Pearl Harbor Remembrance Day, also referred to as Pearl Harbor Remembrance Day or Pearl Harbor Day, is observed annually in the United States on December 7, to remember and honor the 2,403 Americans who were killed in the Japanese surprise attack on Pearl Harbor in Hawaii on December 7, 1941, which led to the United States declaring war on Japan the next day and thus entering World War II.",
    "why": "",
@@ -300,31 +281,31 @@
    "what": "Christmas Eve is the day or evening before Christmas, the festival commemorating the birth of Jesus Christ.",
    "why": "Christmas Eve is widely recognized as a full or partial holiday in anticipation of Christmas Day, which is observed around the world. Together, both days are considered one of the most culturally significant celebrations in Christendom and Western society.",
    "source": "https://en.wikipedia.org/wiki/Christmas_Eve",
-   "fetched": "2026-12-21"
+   "fetched": "2026-12-22"
   },
   "christmas": {
    "what": "Christmas is a religious and cultural celebration commemorating the birth of Jesus Christ, observed primarily on December 25 among billions of people around the world.",
    "why": "A liturgical feast central to Christianity, Christmas preparation begins on the First Sunday of Advent. Advent is followed by Christmastide, which historically in the West lasts twelve days and culminates on Twelfth Night.",
    "source": "https://en.wikipedia.org/wiki/Christmas",
-   "fetched": "2026-12-21"
+   "fetched": "2026-12-22"
   },
   "kwanzaa": {
    "what": "Kwanzaa is an annual celebration of African-American culture from December 26 to January 1, culminating in a communal feast called Karamu, usually on the sixth day.",
    "why": "It was created by activist Maulana Karenga based on Karenga's research of African harvest festival traditions from various parts of West, East, and Southeast Africa. A 2009 estimate placed the number of Americans who celebrate Kwanzaa between 500,000 and 2,000,000.",
    "source": "https://en.wikipedia.org/wiki/Kwanzaa",
-   "fetched": "2026-12-21"
+   "fetched": "2026-12-22"
   },
   "nye": {
    "what": "New Year's Eve in the Gregorian calendar refers to the evening—or commonly the entire day—of the last day of the year: 31 December.",
    "why": "In many countries, New Year's Eve is celebrated with dancing, eating, drinking, and watching or lighting fireworks. Many Christians attend a watchnight service to mark the occasion.",
    "source": "https://en.wikipedia.org/wiki/New_Year's_Eve",
-   "fetched": "2026-12-21"
+   "fetched": "2026-12-22"
   },
   "newyear": {
    "what": "In the Gregorian calendar, New Year's Day is the first day of the calendar year, 1 January.",
    "why": "Most solar calendars, such as the Gregorian and Julian calendars, begin the year regularly at or near the northern winter solstice. In contrast, cultures and religions that observe a lunisolar or lunar calendar celebrate their Lunar New Year at varying points relative to the solar year.",
    "source": "https://en.wikipedia.org/wiki/New_Year's_Day",
-   "fetched": "2026-12-21"
+   "fetched": "2026-12-22"
   }
  }
 }

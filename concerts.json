@@ -2,12 +2,12 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 16,
+  "newSinceYesterday": 7,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-21T20:24:28-05:00",
+ "updated": "2026-12-22T04:47:40-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 617,
  "sources": {
@@ -107,6 +107,10 @@
    "entries": 1,
    "removed": 0
   },
+  "carriedOver": {
+   "status": "ok",
+   "count": 0
+  },
   "announcementsDropped": {
    "olderThanDays": 14,
    "count": 0
@@ -126,7 +130,7 @@
    "region": "Detroit",
    "date": "2027-01-09",
    "time": "19:00",
-   "daysOut": 19,
+   "daysOut": 18,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -137,6 +141,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -155,7 +160,7 @@
    "region": "Detroit",
    "date": "2027-03-09",
    "time": "19:00",
-   "daysOut": 78,
+   "daysOut": 77,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -166,6 +171,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -184,7 +190,7 @@
    "region": "Detroit",
    "date": "2027-02-23",
    "time": "19:00",
-   "daysOut": 64,
+   "daysOut": 63,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -195,6 +201,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -213,7 +220,7 @@
    "region": "Detroit",
    "date": "2027-05-27",
    "time": "19:00",
-   "daysOut": 157,
+   "daysOut": 156,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -224,6 +231,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-12-07T13:00:23-05:00",
    "newSinceYesterday": false,
@@ -242,7 +250,7 @@
    "region": "Detroit",
    "date": "2027-04-23",
    "time": "19:00",
-   "daysOut": 123,
+   "daysOut": 122,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -253,252 +261,10 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-drew-hale-2-5-acoustic-blaze-8-11-2026-12-26-vista-lounge",
-   "artist": "Drew Hale, 2-5; Acoustic Blaze, 8-11",
-   "title": "Drew Hale, 2-5; Acoustic Blaze, 8-11",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Vista Lounge, Crystal Mountain",
-   "city": "Thompsonville",
-   "region": "Northern Michigan",
-   "date": "2026-12-26",
-   "time": "14:00",
-   "daysOut": 5,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/drew-hale-2-5-acoustic-blaze-8-11/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-21T04:31:56-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-jesse-jefferson-2026-12-26-boathouse-vine",
-   "artist": "Jesse Jefferson",
-   "title": "Jesse Jefferson",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Boathouse Vineyards, Tasting Room",
-   "city": "Lake Leelanau",
-   "region": "Northern Michigan",
-   "date": "2026-12-26",
-   "time": "14:00",
-   "daysOut": 5,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/jesse-jefferson-308/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-21T04:31:56-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-derek-boik-2026-12-26-boyne-valley-v",
-   "artist": "Derek Boik",
-   "title": "Derek Boik",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Boyne Valley Vineyards",
-   "city": "Petoskey",
-   "region": "Northern Michigan",
-   "date": "2026-12-26",
-   "time": "14:30",
-   "daysOut": 5,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/derek-boik-48/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-21T04:31:56-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-the-blitz-2026-12-26-pond-hill-farm",
-   "artist": "The Blitz",
-   "title": "The Blitz",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Pond Hill Farm",
-   "city": "Harbor Springs",
-   "region": "Northern Michigan",
-   "date": "2026-12-26",
-   "time": "17:00",
-   "daysOut": 5,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/the-blitz-9/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-21T04:31:56-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-flexible-flyers-2026-12-26-lake-ann-brewi",
-   "artist": "Flexible Flyers",
-   "title": "Flexible Flyers",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Lake Ann Brewing Co.",
-   "city": "Lake Ann Brewing Co.",
-   "region": "Northern Michigan",
-   "date": "2026-12-26",
-   "time": "18:30",
-   "daysOut": 5,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/flexible-flyers/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-21T04:31:56-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-miriam-pico-ryan-younce-2026-12-26-the-workshop-b",
-   "artist": "Miriam Pico & Ryan Younce",
-   "title": "Miriam Pico & Ryan Younce",
-   "matched": [],
-   "inRotation": false,
-   "venue": "The Workshop Brewing Co.",
-   "city": "Traverse City",
-   "region": "Northern Michigan",
-   "date": "2026-12-26",
-   "time": "19:00",
-   "daysOut": 5,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/miriam-pico-ryan-younce-10/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-21T04:31:56-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-rhett-john-2026-12-26-ethanology-dis",
-   "artist": "Rhett & John",
-   "title": "Rhett & John",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Ethanology Distillation",
-   "city": "Elk Rapids",
-   "region": "Northern Michigan",
-   "date": "2026-12-26",
-   "time": "19:00",
-   "daysOut": 5,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/rhett-john-186/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-21T04:31:56-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-sandy-the-bandits-2026-12-26-the-hayloft-in",
-   "artist": "Sandy & The Bandits",
-   "title": "Sandy & The Bandits",
-   "matched": [],
-   "inRotation": false,
-   "venue": "The Hayloft Inn",
-   "city": "Traverse City",
-   "region": "Northern Michigan",
-   "date": "2026-12-26",
-   "time": "19:30",
-   "daysOut": 5,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/sandy-the-bandits-26/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-21T04:31:56-05:00",
-   "newSinceYesterday": true,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-cheryl-wolfram-2026-12-26-blue-slipper-t",
-   "artist": "Cheryl Wolfram",
-   "title": "Cheryl Wolfram",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Blue Slipper Tavern",
-   "city": "Onekama",
-   "region": "Northern Michigan",
-   "date": "2026-12-26",
-   "time": "20:00",
-   "daysOut": 5,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.northernexpress.com/calendar/cheryl-wolfram-live-music-dates/",
-   "source": "northern-express",
-   "priority": 20.0,
-   "why": "local live music",
-   "sources": [
-    "northern-express"
-   ],
-   "kind": "community",
-   "firstSeen": "2026-12-21T04:31:56-05:00",
-   "newSinceYesterday": true,
    "onSaleSoon": false
   },
   {
@@ -512,7 +278,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-27",
    "time": "14:00",
-   "daysOut": 6,
+   "daysOut": 5,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -523,6 +289,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-21T20:24:28-05:00",
    "newSinceYesterday": true,
@@ -539,7 +306,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-27",
    "time": "14:30",
-   "daysOut": 6,
+   "daysOut": 5,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -550,6 +317,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-21T20:24:28-05:00",
    "newSinceYesterday": true,
@@ -566,7 +334,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-27",
    "time": "15:00",
-   "daysOut": 6,
+   "daysOut": 5,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -577,6 +345,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-21T20:24:28-05:00",
    "newSinceYesterday": true,
@@ -593,7 +362,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-27",
    "time": "15:00",
-   "daysOut": 6,
+   "daysOut": 5,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -604,6 +373,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-21T20:24:28-05:00",
    "newSinceYesterday": true,
@@ -620,7 +390,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-27",
    "time": "17:00",
-   "daysOut": 6,
+   "daysOut": 5,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -631,6 +401,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-21T20:24:28-05:00",
    "newSinceYesterday": true,
@@ -647,7 +418,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-27",
    "time": "18:00",
-   "daysOut": 6,
+   "daysOut": 5,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -658,6 +429,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-21T20:24:28-05:00",
    "newSinceYesterday": true,
@@ -674,7 +446,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-27",
    "time": "18:00",
-   "daysOut": 6,
+   "daysOut": 5,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -685,6 +457,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-21T20:24:28-05:00",
    "newSinceYesterday": true,
@@ -701,7 +474,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-31",
    "time": "22:00",
-   "daysOut": 10,
+   "daysOut": 9,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -712,6 +485,7 @@
    "sources": [
     "little-river"
    ],
+   "page": "Little River Casino",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -728,7 +502,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-18",
    "time": "19:30",
-   "daysOut": 28,
+   "daysOut": 27,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -739,6 +513,7 @@
    "sources": [
     "interlochen"
    ],
+   "page": "Interlochen",
    "kind": "ticketed",
    "firstSeen": "2026-12-14T12:58:28-05:00",
    "newSinceYesterday": false,
@@ -755,7 +530,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-22",
    "time": "19:30",
-   "daysOut": 32,
+   "daysOut": 31,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -766,6 +541,7 @@
    "sources": [
     "interlochen"
    ],
+   "page": "Interlochen",
    "kind": "ticketed",
    "firstSeen": "2026-12-14T12:58:28-05:00",
    "newSinceYesterday": false,
@@ -782,7 +558,7 @@
    "region": "Northern Michigan",
    "date": "2027-02-12",
    "time": "19:30",
-   "daysOut": 53,
+   "daysOut": 52,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -793,6 +569,7 @@
    "sources": [
     "interlochen"
    ],
+   "page": "Interlochen",
    "kind": "ticketed",
    "firstSeen": "2026-12-14T12:58:28-05:00",
    "newSinceYesterday": false,
@@ -809,7 +586,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-22",
    "time": "19:30",
-   "daysOut": 1,
+   "daysOut": 0,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -820,6 +597,7 @@
    "sources": [
     "alluvion"
    ],
+   "page": "The Alluvion",
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
@@ -837,7 +615,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-22",
    "time": "19:00",
-   "daysOut": 1,
+   "daysOut": 0,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -848,6 +626,7 @@
    "sources": [
     "glcfa"
    ],
+   "page": "Great Lakes Center for the Arts",
    "kind": "ticketed",
    "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/instances/a0FQi000009qJREMA2",
    "onSaleStatus": "on sale now",
@@ -869,7 +648,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-02",
    "time": "21:00",
-   "daysOut": 12,
+   "daysOut": 11,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -880,6 +659,7 @@
    "sources": [
     "odawa"
    ],
+   "page": "Odawa Casino",
    "kind": "ticketed",
    "firstSeen": "2026-12-07T04:19:22-05:00",
    "newSinceYesterday": false,
@@ -896,7 +676,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-09",
    "time": "19:30",
-   "daysOut": 19,
+   "daysOut": 18,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -907,6 +687,7 @@
    "sources": [
     "alluvion"
    ],
+   "page": "The Alluvion",
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
@@ -924,7 +705,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-16",
    "time": "19:30",
-   "daysOut": 26,
+   "daysOut": 25,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -935,6 +716,7 @@
    "sources": [
     "alluvion"
    ],
+   "page": "The Alluvion",
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
@@ -952,7 +734,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-22",
    "time": "",
-   "daysOut": 32,
+   "daysOut": 31,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -963,6 +745,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=673675~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=1/22/2027&",
    "onSaleStatus": "on sale now",
@@ -981,7 +764,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-22",
    "time": "19:30",
-   "daysOut": 32,
+   "daysOut": 31,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -992,6 +775,7 @@
    "sources": [
     "alluvion"
    ],
+   "page": "The Alluvion",
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
@@ -1009,7 +793,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-23",
    "time": "",
-   "daysOut": 33,
+   "daysOut": 32,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1020,6 +804,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=669240~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=1/23/2027&",
    "onSaleStatus": "on sale now",
@@ -1038,7 +823,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-23",
    "time": "19:30",
-   "daysOut": 33,
+   "daysOut": 32,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1049,6 +834,7 @@
    "sources": [
     "alluvion"
    ],
+   "page": "The Alluvion",
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-12-04T13:03:44-05:00",
@@ -1066,7 +852,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-23",
    "time": "19:30",
-   "daysOut": 33,
+   "daysOut": 32,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1077,6 +863,7 @@
    "sources": [
     "glcfa"
    ],
+   "page": "Great Lakes Center for the Arts",
    "kind": "ticketed",
    "ticketUrl": "https://greatlakescfa.my.salesforce-sites.com/ticket/#/events/a0SQi000005xYafMAE",
    "onSaleStatus": "on sale now",
@@ -1096,7 +883,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-26",
    "time": "",
-   "daysOut": 36,
+   "daysOut": 35,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1107,6 +894,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "firstSeen": "2026-12-11T10:26:23-05:00",
    "newSinceYesterday": false,
@@ -1123,7 +911,7 @@
    "region": "Northern Michigan",
    "date": "2027-01-27",
    "time": "19:30",
-   "daysOut": 37,
+   "daysOut": 36,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1134,6 +922,7 @@
    "sources": [
     "alluvion"
    ],
+   "page": "The Alluvion",
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
@@ -1151,7 +940,7 @@
    "region": "Northern Michigan",
    "date": "2027-02-07",
    "time": "",
-   "daysOut": 48,
+   "daysOut": 47,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1162,6 +951,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=621516~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&",
    "onSaleStatus": "on sale now",
@@ -1180,7 +970,7 @@
    "region": "Northern Michigan",
    "date": "2027-02-08",
    "time": "",
-   "daysOut": 49,
+   "daysOut": 48,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1191,6 +981,7 @@
    "sources": [
     "alluvion"
    ],
+   "page": "The Alluvion",
    "kind": "ticketed",
    "firstSeen": "2026-12-04T13:03:44-05:00",
    "newSinceYesterday": false,
@@ -1207,7 +998,7 @@
    "region": "Northern Michigan",
    "date": "2027-02-13",
    "time": "19:30",
-   "daysOut": 54,
+   "daysOut": 53,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1218,6 +1009,7 @@
    "sources": [
     "alluvion"
    ],
+   "page": "The Alluvion",
    "kind": "ticketed",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-11-30T12:40:31-05:00",
@@ -1235,7 +1027,7 @@
    "region": "Northern Michigan",
    "date": "2027-02-20",
    "time": "",
-   "daysOut": 61,
+   "daysOut": 60,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1246,6 +1038,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=668783~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=2/20/2027&",
    "onSaleStatus": "on sale now",
@@ -1264,7 +1057,7 @@
    "region": "Northern Michigan",
    "date": "2027-02-21",
    "time": "",
-   "daysOut": 62,
+   "daysOut": 61,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1275,6 +1068,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=668775~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=2/21/2027&",
    "onSaleStatus": "on sale now",
@@ -1293,7 +1087,7 @@
    "region": "Northern Michigan",
    "date": "2027-04-22",
    "time": "",
-   "daysOut": 122,
+   "daysOut": 121,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1304,6 +1098,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=621231~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&",
    "onSaleStatus": "on sale now",
@@ -1322,7 +1117,7 @@
    "region": "Northern Michigan",
    "date": "2027-05-16",
    "time": "",
-   "daysOut": 146,
+   "daysOut": 145,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1333,6 +1128,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=670233~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=5/16/2027&",
    "onSaleStatus": "on sale now",
@@ -1351,7 +1147,7 @@
    "region": "Northern Michigan",
    "date": "2027-05-22",
    "time": "",
-   "daysOut": 152,
+   "daysOut": 151,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1362,6 +1158,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=583685~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=5/22/2027&",
    "onSaleStatus": "on sale now",
@@ -1380,7 +1177,7 @@
    "region": "Northern Michigan",
    "date": "2027-06-25",
    "time": "",
-   "daysOut": 186,
+   "daysOut": 185,
    "window": "far",
    "onSale": "",
    "presale": [],
@@ -1391,6 +1188,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=666619~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=6/25/2027&",
    "onSaleStatus": "on sale now",
@@ -1409,7 +1207,7 @@
    "region": "Northern Michigan",
    "date": "2027-07-19",
    "time": "",
-   "daysOut": 210,
+   "daysOut": 209,
    "window": "far",
    "onSale": "",
    "presale": [],
@@ -1420,6 +1218,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=583272~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=7/19/2027&showing=676625&",
    "onSaleStatus": "on sale now",
@@ -1438,7 +1237,7 @@
    "region": "Northern Michigan",
    "date": "2027-09-19",
    "time": "",
-   "daysOut": 272,
+   "daysOut": 271,
    "window": "far",
    "onSale": "",
    "presale": [],
@@ -1449,6 +1248,7 @@
    "sources": [
     "city-opera-house"
    ],
+   "page": "City Opera House",
    "kind": "ticketed",
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=581546~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=9/19/2027&",
    "onSaleStatus": "on sale now",
@@ -1467,7 +1267,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-23",
    "time": "18:00",
-   "daysOut": 2,
+   "daysOut": 1,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -1478,6 +1278,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-18T04:35:20-05:00",
    "newSinceYesterday": false,
@@ -1494,7 +1295,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-23",
    "time": "18:00",
-   "daysOut": 2,
+   "daysOut": 1,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -1505,6 +1306,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-18T04:35:20-05:00",
    "newSinceYesterday": false,
@@ -1521,7 +1323,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-23",
    "time": "18:30",
-   "daysOut": 2,
+   "daysOut": 1,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -1532,6 +1334,7 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-18T04:35:20-05:00",
    "newSinceYesterday": false,
@@ -1548,7 +1351,7 @@
    "region": "Northern Michigan",
    "date": "2026-12-24",
    "time": "19:30",
-   "daysOut": 3,
+   "daysOut": 2,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -1559,8 +1362,261 @@
    "sources": [
     "northern-express"
    ],
+   "page": "Northern Express live music",
    "kind": "community",
    "firstSeen": "2026-12-19T05:04:38-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-drew-hale-2-5-acoustic-blaze-8-11-2026-12-26-vista-lounge",
+   "artist": "Drew Hale, 2-5; Acoustic Blaze, 8-11",
+   "title": "Drew Hale, 2-5; Acoustic Blaze, 8-11",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Vista Lounge, Crystal Mountain",
+   "city": "Thompsonville",
+   "region": "Northern Michigan",
+   "date": "2026-12-26",
+   "time": "14:00",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/drew-hale-2-5-acoustic-blaze-8-11/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "page": "Northern Express live music",
+   "kind": "community",
+   "firstSeen": "2026-12-21T04:31:56-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-jesse-jefferson-2026-12-26-boathouse-vine",
+   "artist": "Jesse Jefferson",
+   "title": "Jesse Jefferson",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Boathouse Vineyards, Tasting Room",
+   "city": "Lake Leelanau",
+   "region": "Northern Michigan",
+   "date": "2026-12-26",
+   "time": "14:00",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/jesse-jefferson-308/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "page": "Northern Express live music",
+   "kind": "community",
+   "firstSeen": "2026-12-21T04:31:56-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-derek-boik-2026-12-26-boyne-valley-v",
+   "artist": "Derek Boik",
+   "title": "Derek Boik",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Boyne Valley Vineyards",
+   "city": "Petoskey",
+   "region": "Northern Michigan",
+   "date": "2026-12-26",
+   "time": "14:30",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/derek-boik-48/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "page": "Northern Express live music",
+   "kind": "community",
+   "firstSeen": "2026-12-21T04:31:56-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-the-blitz-2026-12-26-pond-hill-farm",
+   "artist": "The Blitz",
+   "title": "The Blitz",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Pond Hill Farm",
+   "city": "Harbor Springs",
+   "region": "Northern Michigan",
+   "date": "2026-12-26",
+   "time": "17:00",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/the-blitz-9/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "page": "Northern Express live music",
+   "kind": "community",
+   "firstSeen": "2026-12-21T04:31:56-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-flexible-flyers-2026-12-26-lake-ann-brewi",
+   "artist": "Flexible Flyers",
+   "title": "Flexible Flyers",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Lake Ann Brewing Co.",
+   "city": "Lake Ann Brewing Co.",
+   "region": "Northern Michigan",
+   "date": "2026-12-26",
+   "time": "18:30",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/flexible-flyers/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "page": "Northern Express live music",
+   "kind": "community",
+   "firstSeen": "2026-12-21T04:31:56-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-miriam-pico-ryan-younce-2026-12-26-the-workshop-b",
+   "artist": "Miriam Pico & Ryan Younce",
+   "title": "Miriam Pico & Ryan Younce",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Workshop Brewing Co.",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-26",
+   "time": "19:00",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/miriam-pico-ryan-younce-10/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "page": "Northern Express live music",
+   "kind": "community",
+   "firstSeen": "2026-12-21T04:31:56-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-rhett-john-2026-12-26-ethanology-dis",
+   "artist": "Rhett & John",
+   "title": "Rhett & John",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Ethanology Distillation",
+   "city": "Elk Rapids",
+   "region": "Northern Michigan",
+   "date": "2026-12-26",
+   "time": "19:00",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/rhett-john-186/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "page": "Northern Express live music",
+   "kind": "community",
+   "firstSeen": "2026-12-21T04:31:56-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-sandy-the-bandits-2026-12-26-the-hayloft-in",
+   "artist": "Sandy & The Bandits",
+   "title": "Sandy & The Bandits",
+   "matched": [],
+   "inRotation": false,
+   "venue": "The Hayloft Inn",
+   "city": "Traverse City",
+   "region": "Northern Michigan",
+   "date": "2026-12-26",
+   "time": "19:30",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/sandy-the-bandits-26/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "page": "Northern Express live music",
+   "kind": "community",
+   "firstSeen": "2026-12-21T04:31:56-05:00",
+   "newSinceYesterday": false,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-cheryl-wolfram-2026-12-26-blue-slipper-t",
+   "artist": "Cheryl Wolfram",
+   "title": "Cheryl Wolfram",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Blue Slipper Tavern",
+   "city": "Onekama",
+   "region": "Northern Michigan",
+   "date": "2026-12-26",
+   "time": "20:00",
+   "daysOut": 4,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/cheryl-wolfram-live-music-dates/",
+   "source": "northern-express",
+   "priority": 5.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "page": "Northern Express live music",
+   "kind": "community",
+   "firstSeen": "2026-12-21T04:31:56-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -1575,7 +1631,7 @@
    "region": "Detroit",
    "date": "2026-12-27",
    "time": "16:00",
-   "daysOut": 6,
+   "daysOut": 5,
    "window": "soon",
    "onSale": "",
    "presale": [],
@@ -1586,6 +1642,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1602,7 +1659,7 @@
    "region": "Detroit",
    "date": "2027-01-21",
    "time": "19:00",
-   "daysOut": 31,
+   "daysOut": 30,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1613,6 +1670,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1629,7 +1687,7 @@
    "region": "Detroit",
    "date": "2027-01-23",
    "time": "19:00",
-   "daysOut": 33,
+   "daysOut": 32,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1640,6 +1698,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1656,7 +1715,7 @@
    "region": "Detroit",
    "date": "2027-02-05",
    "time": "18:30",
-   "daysOut": 46,
+   "daysOut": 45,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1667,6 +1726,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1683,7 +1743,7 @@
    "region": "Detroit",
    "date": "2027-02-06",
    "time": "20:00",
-   "daysOut": 47,
+   "daysOut": 46,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1694,6 +1754,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1710,7 +1771,7 @@
    "region": "Detroit",
    "date": "2027-02-11",
    "time": "18:30",
-   "daysOut": 52,
+   "daysOut": 51,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1721,6 +1782,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-12-01T08:58:09-05:00",
    "newSinceYesterday": false,
@@ -1737,7 +1799,7 @@
    "region": "Detroit",
    "date": "2027-02-12",
    "time": "19:00",
-   "daysOut": 53,
+   "daysOut": 52,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1748,6 +1810,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-12-02T12:59:40-05:00",
    "newSinceYesterday": false,
@@ -1764,7 +1827,7 @@
    "region": "Detroit",
    "date": "2027-02-19",
    "time": "19:00",
-   "daysOut": 60,
+   "daysOut": 59,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1775,6 +1838,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1791,7 +1855,7 @@
    "region": "Detroit",
    "date": "2027-02-24",
    "time": "18:00",
-   "daysOut": 65,
+   "daysOut": 64,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1802,6 +1866,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1818,7 +1883,7 @@
    "region": "Detroit",
    "date": "2027-02-26",
    "time": "18:00",
-   "daysOut": 67,
+   "daysOut": 66,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1829,6 +1894,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1845,7 +1911,7 @@
    "region": "Detroit",
    "date": "2027-02-27",
    "time": "18:30",
-   "daysOut": 68,
+   "daysOut": 67,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1856,6 +1922,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1872,7 +1939,7 @@
    "region": "Detroit",
    "date": "2027-03-05",
    "time": "18:00",
-   "daysOut": 74,
+   "daysOut": 73,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1883,6 +1950,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1899,7 +1967,7 @@
    "region": "Detroit",
    "date": "2027-03-06",
    "time": "18:00",
-   "daysOut": 75,
+   "daysOut": 74,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1910,6 +1978,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1926,7 +1995,7 @@
    "region": "Detroit",
    "date": "2027-03-25",
    "time": "19:00",
-   "daysOut": 94,
+   "daysOut": 93,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1937,6 +2006,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1953,7 +2023,7 @@
    "region": "Detroit",
    "date": "2027-03-26",
    "time": "19:00",
-   "daysOut": 95,
+   "daysOut": 94,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1964,6 +2034,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -1980,7 +2051,7 @@
    "region": "Detroit",
    "date": "2027-04-06",
    "time": "19:00",
-   "daysOut": 106,
+   "daysOut": 105,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -1991,6 +2062,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2007,7 +2079,7 @@
    "region": "Detroit",
    "date": "2027-04-07",
    "time": "19:00",
-   "daysOut": 107,
+   "daysOut": 106,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2018,6 +2090,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2034,7 +2107,7 @@
    "region": "Detroit",
    "date": "2027-04-08",
    "time": "18:00",
-   "daysOut": 108,
+   "daysOut": 107,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2045,6 +2118,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2061,7 +2135,7 @@
    "region": "Detroit",
    "date": "2027-04-09",
    "time": "19:00",
-   "daysOut": 109,
+   "daysOut": 108,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2072,6 +2146,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2088,7 +2163,7 @@
    "region": "Detroit",
    "date": "2027-04-10",
    "time": "19:00",
-   "daysOut": 110,
+   "daysOut": 109,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2099,6 +2174,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2115,7 +2191,7 @@
    "region": "Detroit",
    "date": "2027-04-11",
    "time": "18:00",
-   "daysOut": 111,
+   "daysOut": 110,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2126,6 +2202,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2142,7 +2219,7 @@
    "region": "Detroit",
    "date": "2027-04-13",
    "time": "19:00",
-   "daysOut": 113,
+   "daysOut": 112,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2153,6 +2230,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2169,7 +2247,7 @@
    "region": "Detroit",
    "date": "2027-04-16",
    "time": "18:00",
-   "daysOut": 116,
+   "daysOut": 115,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2180,6 +2258,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2196,7 +2275,7 @@
    "region": "Detroit",
    "date": "2027-04-18",
    "time": "19:00",
-   "daysOut": 118,
+   "daysOut": 117,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2207,6 +2286,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2223,7 +2303,7 @@
    "region": "Detroit",
    "date": "2027-04-24",
    "time": "17:15",
-   "daysOut": 124,
+   "daysOut": 123,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2234,6 +2314,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-12-09T13:01:59-05:00",
    "newSinceYesterday": false,
@@ -2250,7 +2331,7 @@
    "region": "Detroit",
    "date": "2027-04-25",
    "time": "19:00",
-   "daysOut": 125,
+   "daysOut": 124,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2261,6 +2342,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2277,7 +2359,7 @@
    "region": "Detroit",
    "date": "2027-04-27",
    "time": "19:00",
-   "daysOut": 127,
+   "daysOut": 126,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2288,6 +2370,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-12-08T13:19:13-05:00",
    "newSinceYesterday": false,
@@ -2304,7 +2387,7 @@
    "region": "Detroit",
    "date": "2027-05-01",
    "time": "19:00",
-   "daysOut": 131,
+   "daysOut": 130,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2315,6 +2398,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2331,7 +2415,7 @@
    "region": "Detroit",
    "date": "2027-05-04",
    "time": "19:00",
-   "daysOut": 134,
+   "daysOut": 133,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2342,6 +2426,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2358,7 +2443,7 @@
    "region": "Detroit",
    "date": "2027-05-06",
    "time": "19:00",
-   "daysOut": 136,
+   "daysOut": 135,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2369,6 +2454,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-11-30T12:40:31-05:00",
    "newSinceYesterday": false,
@@ -2385,7 +2471,7 @@
    "region": "Detroit",
    "date": "2027-05-14",
    "time": "17:30",
-   "daysOut": 144,
+   "daysOut": 143,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2396,6 +2482,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-12-01T12:59:39-05:00",
    "newSinceYesterday": false,
@@ -2412,7 +2499,7 @@
    "region": "Detroit",
    "date": "2027-05-15",
    "time": "18:00",
-   "daysOut": 145,
+   "daysOut": 144,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2423,6 +2510,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-12-15T13:01:21-05:00",
    "newSinceYesterday": false,
@@ -2439,7 +2527,7 @@
    "region": "Detroit",
    "date": "2027-06-08",
    "time": "19:00",
-   "daysOut": 169,
+   "daysOut": 168,
    "window": "plan",
    "onSale": "",
    "presale": [],
@@ -2450,6 +2538,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-12-01T12:59:39-05:00",
    "newSinceYesterday": false,
@@ -2466,7 +2555,7 @@
    "region": "Detroit",
    "date": "2027-07-11",
    "time": "18:30",
-   "daysOut": 202,
+   "daysOut": 201,
    "window": "far",
    "onSale": "",
    "presale": [],
@@ -2477,6 +2566,7 @@
    "sources": [
     "venue-page"
    ],
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
    "firstSeen": "2026-12-15T13:01:21-05:00",
    "newSinceYesterday": false,
@@ -2484,5 +2574,5 @@
   }
  ],
  "announcements": [],
- "tookSec": 75.3
+ "tookSec": 73.4
 }
