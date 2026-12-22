@@ -283,7 +283,7 @@ function collectJokes(it, card, index, text){
   else if(index===0 && card && card.jokes!=null && !(it===null && Array.isArray(card.items) && card.items.length>1) && !(Array.isArray(card.items) && card.items.some(x=>x && x!==it && JSON.stringify(x.jokes)===JSON.stringify(card.jokes)))) from(card.jokes);
   String(text||'').split(/\n/).forEach(ln=>{
     const s=ln.trim();
-    if(/^😂/.test(s) || /^JOKES?\b/i.test(s)) add(s);
+    if(/^😂/.test(s) || /^JOKES?\b/i.test(s)) s.split(/\s+\/\s+/).forEach(add);   // the sheet text joins jokes with " / "; split so they match it.jokes
   });
   return out;
 }
@@ -1540,6 +1540,20 @@ function renderWorkOnAll(){
     ol.append(h('li',{'data-flag-id':rec.id, 'data-flag-by':rec.by||rec._bucket}, jump, un)); });
   box.append(ol); return box; }
 
+/* Same story from two places: identical headline, or nearly all of the shorter one's words (scores count) inside the longer one. */
+var STORY_STOP=new Set('a an the and or of to in on at for with from by as is are was be after over its his her their this that new'.split(' '));
+function storyWords(t){ return new Set(normT(String(t||'').replace(/['’]s\b/g,'')).split(' ').filter(w=>w && !(STORY_STOP && STORY_STOP.has(w)))); }
+function sameStory(a, b){ if(normT(a)===normT(b)) return !!normT(a); const A=storyWords(a), B=storyWords(b); const [S,G]=A.size<=B.size?[A,B]:[B,A];
+  if(S.size<4) return false; let n=0; S.forEach(w=>{ if(G.has(w)) n++; }); return n/S.size>=0.8 || (n>=5 && n/S.size>=0.55); }
+/* Two cards for one story: matching headlines, or the same blurb under two headlines */
+function sameItem(a, b){ if(sameStory(a.title,b.title)) return true; const x=normT(b59CleanDesc(a.desc)).slice(0,120); return x.length>60 && x===normT(b59CleanDesc(b.desc)).slice(0,120); }
+/* Keep each story once. The sheet's version wins because it has the on-air copy; otherwise the first (highest ranked) stays. */
+function storyDedupe(list, kept){ const out=[];
+  for(const it of list){ if((kept||[]).some(k=>sameItem(k,it))) continue;
+    const i=out.findIndex(o=>sameItem(o,it)); if(i<0){ out.push(it); continue; }
+    const a=out[i], win=!(a.lines&&a.lines.length) && it.lines&&it.lines.length ? it : a, lose=win===a?it:a;
+    out[i]=Object.assign({}, win, {hot:a.hot||it.hot, pinned:a.pinned||it.pinned, savedFrom:a.savedFrom||it.savedFrom, collapsed:(a.collapsed||0)+(lose.collapsed||0)+1}); }
+  return out; }
 function newsItemsWithKeep(colId, groups){
   try{ storyPruneStalePins(); }catch(e){}
   const p=storyKeepProf(); const today=(typeof etParts==='function'?etParts().date:''); const date=b59Date('news');
@@ -1564,7 +1578,8 @@ function newsItemsWithKeep(colId, groups){
     flow.push(...b59Learn(items, colId));
   }
   const markClip=it=>{ try{ if(it && it._clip===undefined && typeof storyClipFor==='function') it._clip=storyClipFor(it)||null; }catch(e){ it._clip=null; } return it && it._clip; };
-  const hotF=flow.filter(x=>x.hot), topicF=flow.filter(x=>!x.hot && b59PinTopic(x)), rest=flow.filter(x=>!x.hot && !b59PinTopic(x));
+  const once=storyDedupe(flow, pins.concat(saves));
+  const hotF=once.filter(x=>x.hot), topicF=once.filter(x=>!x.hot && b59PinTopic(x)), rest=once.filter(x=>!x.hot && !b59PinTopic(x));
   const raw=[].concat(hotF, pins, topicF, rest, saves);
   const clip=[], mid=[], got=[];
   const seen=new Set();
@@ -2340,7 +2355,8 @@ function sponsorCardsFor(view, key, text){
 }
 function openRead(id){ const sp=spById(id); if(!sp) return;
   $('#readTitle').textContent=(sp.icon||'⭐')+' '+sp.name;
-  const copy=$('#readCopy'); copy.textContent=''; if(typeof richText==='function') richText(copy, sp.read||''); else copy.textContent=sp.read||'';
+  const copy=$('#readCopy'); copy.textContent=''; if(sp.id==='gv-sugar-ray-announce') copy.append(sugWinList(), h('button',{type:'button', className:'suglink', on:{click:()=>{ $('#readModal').classList.remove('on'); openSugar(); }}}, sugWinNames().length<SUG_WIN_MAX?'Pick winners':'Change winners'));
+  else if(typeof richText==='function') richText(copy, sp.read||''); else copy.textContent=sp.read||'';
   const t=$('#readTick'); t.innerHTML=''; t.append(tickButton(sp, ()=>{ if(isRead(sp.id)) setTimeout(()=>$('#readModal').classList.remove('on'),500); else openRead(id); }));
   const re=typeof studioRe==='function'?studioRe():null; if(re) re.lastIndex=0;
   if(re && re.test(sp.read||'')){
@@ -2380,6 +2396,7 @@ function sheetPromoReads(){
   const live=(typeof liveStationReads==='function') ? liveStationReads() : [];
   return sheetPromoAll().filter(p=>{ const slug=p.key.replace(/^promo[-_]/i,'').toLowerCase();
     if(slug && live.some(r=>String(r.id||'').toLowerCase().includes(slug))) return false;
+    if(/^sugar[-_]?ray$/.test(slug) && gvAnnounceToday('gv-sugar-ray')) return false;   // winner day: the winners item below is the whole read
     return !isRead(p.id); }); }
 function openSheetPromo(id){ const p=sheetPromoAll().find(x=>x.id===id); if(!p) return;
   $('#readTitle').textContent='\ud83d\udce3 '+p.title;
@@ -2439,7 +2456,7 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
   const prl=(typeof sheetPromoReads==='function') ? sheetPromoReads() : [];   /* +sugarray */
   if(prl.some(gavinSlimIs)){ for(let i=gvl.length-1;i>=0;i--){ if(gvl[i] && gvl[i].announce && gvl[i].giveawayId==='gv-gavin-degraw') gvl.splice(i,1); } }   /* +gavinslim: merged into the promo-gavin card */
   const list=[...prl.map(p=>({id:p.id, name:p.title, short:p.title, icon:'📣', read:p.text, promoCard:true})), ...gvl, ...sps, ...stl];
-  const was=box.hidden;   const sig=(state.date||'')+'|'+(state.sheet?'s':'')+'|'+ph+'|'+(sh?sh.id+(sh.ended?':ended':''):'none')+'|'+(hot?'hot':'')+'|'+((typeof gdStripShow==='function'&&gdStripShow())?'gd':'')+'|'+list.map(x=>x.id+(x.giveaway&&typeof gvWinTag==='function'?':'+gvWinTag(x):'')).join(',');
+  const was=box.hidden;   const sig=(state.date||'')+'|'+(state.sheet?'s':'')+'|'+ph+'|'+(sh?sh.id+(sh.ended?':ended':''):'none')+'|'+(hot?'hot':'')+'|'+((typeof gdStripShow==='function'&&gdStripShow())?'gd':'')+'|'+(list.some(x=>x.id==='gv-sugar-ray-announce')?sugWinNames().join(';'):'')+'|'+list.map(x=>x.id+(x.giveaway&&typeof gvWinTag==='function'?':'+gvWinTag(x):'')).join(',');
   if(box.dataset.sig===sig && !box.hidden===!!(list.length||(typeof gdStripShow==='function'&&gdStripShow()))) return;
   box.dataset.sig=sig; box.innerHTML=''; box.className=(ph==='over'?'early':ph)+(hot?' gvhot':'');
   if(!list.length && !(typeof gdStripShow==='function'&&gdStripShow())){ box.hidden=true; if(!was) setHdr(); return; }
@@ -2455,16 +2472,17 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
       folded.length ? h('span',{className:'rsnext'}, 'Next: '+(folded[0].short||folded[0].name)) : null, h('span',{className:'rsarr','aria-hidden':'true'}, '▾')), body);
   fold.addEventListener('toggle',()=>{ readsOpen=fold.open; });
   for(const sp of list){
+    const sug=sp.id==='gv-sugar-ray-announce';   // names only
     const showCopy=ph==='warn' || ph==='due' || !!sp.giveaway;
     const per=readFreq(sp.id)==='shift';
-    const rsb=h('div',{className:'rsb'+(sp.station?' st':'')+(sp.giveaway?' gv':'')+(sp.announce?' gvwin':'')+(sp.promoCard?' pr':'')+(sp.promoCard && gavinSlimIs(sheetPromoAll().find(x=>x.id===sp.id))?' gslim':''), 'data-read-id':sp.id});
+    const rsb=h('div',{className:'rsb'+(sp.station?' st':'')+(sp.giveaway?' gv':'')+(sp.announce?' gvwin':'')+(sug?' sug':'')+(sp.promoCard?' pr':'')+(sp.promoCard && gavinSlimIs(sheetPromoAll().find(x=>x.id===sp.id))?' gslim':''), 'data-read-id':sp.id});
     rsb.append(
       h('button',{className:'rsn', type:'button', on:{click:()=>sp.promoCard?openSheetPromo(sp.id):openRead(sp.id)}},
         h('span',{className:'ri','aria-hidden':'true'}, sp.icon||'⭐'), h('span',{className:'rn'}, sp.short||sp.name),
-        sp.giveaway ? h('span',{className:'rtag'}, typeof gvWinTag==='function'?gvWinTag(sp):(sp.announce?'winners':'1/day')) : (sp.station || per ? h('span',{className:'rtag'}, per?'once/shift':'1/day') : null),
-        (sp.promoCard && gavinSlimIs(sheetPromoAll().find(x=>x.id===sp.id))) ? h('span',{className:'rc long gslimrc'}, gavinSlimStripLines()) : showCopy ? h('span',{className:'rc'+((sp.station||sp.giveaway)?' long':'')}, sp.giveaway ? (sp.shortLine||sp.read) : (sp.station ? readable(sp.read) : sp.read)) : null),   /* +gavinslim */
+        sug ? null : sp.giveaway ? h('span',{className:'rtag'}, typeof gvWinTag==='function'?gvWinTag(sp):(sp.announce?'winners':'1/day')) : (sp.station || per ? h('span',{className:'rtag'}, per?'once/shift':'1/day') : null),
+        (sp.promoCard && gavinSlimIs(sheetPromoAll().find(x=>x.id===sp.id))) ? h('span',{className:'rc long gslimrc'}, gavinSlimStripLines()) : showCopy ? h('span',{className:'rc'+((sp.station||sp.giveaway)?' long':'')}, sug ? (sugWinNames().join(' · ')||'Names not on this device') : sp.giveaway ? (sp.shortLine||sp.read) : (sp.station ? readable(sp.read) : sp.read)) : null),   /* +gavinslim */
       h('button',{className:'rsk', type:'button', 'aria-label':'Mark '+(sp.short||sp.name)+' read', title:per?'Done: hide until the next shift':'Done: hide until next show day', on:{click:()=>{ tapHaptic(); setRead(sp.id,true); }}}, '✓'));
-    try{ if(sp.giveaway && typeof flagBtn==='function'){ const fid='fl:gv:'+String(sp.id||''); rsb.setAttribute('data-flag-id', fid); rsb.append(flagBtn({id:fid, kind:'giveaway', title:sp.short||sp.name||'Giveaway', tab:sp.tagSection||'', jump:{sel:'[data-flag-id="'+fid+'"]', tab:sp.tagSection||''}})); } }catch(e){}
+    try{ if(sp.giveaway && !sug && typeof flagBtn==='function'){ const fid='fl:gv:'+String(sp.id||''); rsb.setAttribute('data-flag-id', fid); rsb.append(flagBtn({id:fid, kind:'giveaway', title:sp.short||sp.name||'Giveaway', tab:sp.tagSection||'', jump:{sel:'[data-flag-id="'+fid+'"]', tab:sp.tagSection||''}})); } }catch(e){}
     (isNow(sp)?box:body).append(rsb);
   }
   if(typeof sugStripShow==='function' && sugStripShow()) body.append(sugOpenBtn());   /* +sugarcontest */
@@ -3575,9 +3593,10 @@ function weekCalCollect(p=etParts()){ if(hsHides('weekCal')) return [];
       const times=(Array.isArray(g.activationTimes)?g.activationTimes:[]).map(t=>String(t||'').slice(0,5)).filter(t=>/^\d{2}:\d{2}$/.test(t));
       const type=(g.type==='contest' || /contest/i.test(g.name||'') || /contest/i.test(g.short||''))?'contest':'giveaway';
       for(const d of dates){
-        const use=times.length?times:[''];
+        const win=d===an && !(end && d<=end);   // winner day has no keyword times
+        const use=times.length&&!win?times:[''];
         for(const tm of use){
-          push({id:'gv:'+g.id+':'+d+(tm?':'+tm:''), src:'giveaway', type, title:g.short||g.name||'Giveaway', date:d, time:tm, onlyShift:g.onlyShift||'', icon:g.icon||'🎟', note:g.mention||g.prize||g.announceText||g.notes||'', url:g.url||'', raw:g});
+          push({id:'gv:'+g.id+':'+d+(tm?':'+tm:''), src:'giveaway', type, title:(g.short||g.name||'Giveaway')+(win?' winners':''), date:d, time:tm, onlyShift:g.onlyShift||'', icon:g.icon||'🎟', note:g.mention||g.prize||g.announceText||g.notes||'', url:g.url||'', raw:g});
         }
       }
     }
@@ -3597,7 +3616,7 @@ function weekCalCollect(p=etParts()){ if(hsHides('weekCal')) return [];
       push({id:'cd:'+(c.id||d), src:'countdown', type:'event', title:c.name||c.id||'Countdown', date:d, time:/^\d{2}:\d{2}$/.test(tm)?tm:'', onlyShift:'', icon:c.emoji||'📅', note:c.note||'', url:c.source||c.url||'', raw:c});
     }
   }
-  for(const e of (weekEvents||[])){ if(!e||!e.id) continue; const d=ymdOrEmpty(e.date); if(!d) continue;
+  for(const e of (weekEvents||[])){ if(!e||!e.id) continue; const d=ymdOrEmpty(e.date); if(!d || gvWinnerDup(e.title,d)) continue;
     push({id:'ev:'+e.id, src:'events', type:e.type||'event', title:e.title||'Event', date:d, time:(e.time||'').slice(0,5), endTime:(e.endTime||'').slice(0,5), onlyShift:e.onlyShift||'', icon:e.icon||'📅', note:e.note||'', url:e.url||'', raw:e}); }
   for(const it of Object.values(weekCal.items||{})){
     if(!it||it.deleted) continue;
@@ -5103,6 +5122,8 @@ function newsData(){
   return {local, national, gossip:gos, music};
 }
 const ncount=g=>g.reduce((n,x)=>n+x.items.length,0);
+/* The feed's blurb, minus station boilerplate, or '' when it only repeats the headline and source */
+function newsDesc(it){ const d=b59CleanDesc(it.desc).trim(), nd=normT(d), nt=normT(it.title); return nt && nd.startsWith(nt) && nd.slice(nt.length).split(' ').filter(Boolean).length<=6 ? '' : d; }
 function newsCard(it, col){
   const card=h('article',{className:'ncard b59has'+(it.pick?' pick':'')+(it.pinned?' pinned':'')+(it.savedFrom?' fromsave':'')+(it._brick?' b59brick':'')+(it.hot?' b59hot':'')}); if(it.tid) card.dataset.tid=it.tid;
   if(typeof storyKeepId==='function') card.setAttribute('data-keep-id', storyKeepId(it));
@@ -5114,7 +5135,7 @@ function newsCard(it, col){
     h('span',{className:'sr'}, h('b',{}, srcLine), pw?h('span',{}, ' · ', h('span',{className:'ndate '+pw.cls, title:pw.full}, pw.t)):(it.sub?h('span',{}, '· '+it.sub):null), it.collapsed?h('span',{className:'ncoll'}, '· +'+it.collapsed+' similar'):null, it.live? h('span',{className:'live'}, '● live') : null, b59Chips(it)));
   btn.onclick=()=>{ tapHaptic(); const o=body.hidden; if(o){ try{ b59LogAct(it,'news',col||'','tap',true); }catch(e){} } body.hidden=!o; card.classList.toggle('open',o); btn.setAttribute('aria-expanded',String(o)); };
   btn.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); btn.click(); } });
-  let sum=null; if(it.desc){ sum=b59Summary(it.desc); }
+  const desc=newsDesc(it); let sum=null; if(desc){ sum=b59Summary(desc); }
   if(it.lines && it.lines.length){ const c=h('div',{className:'content'}); richLines(c, typeof stripJokeLines==='function'?stripJokeLines(it.lines.join('\n')):it.lines.join('\n')); body.append(c); }
   else if(!it.desc && !it.link) body.append(h('div',{className:'nempty'}, 'Bit from today\'s sheet.'));
   const nrow=h('div',{className:'nclip sclipslot'}); nrow.append((()=>{ const si=storyItemAny(it.title); return airBtn(si?'it:'+si.id:'n:'+fnv(it.title), it.title, si?si.sec:'news', true, (it.lines||[]).join('\n')||it.desc||''); })());   // v59p-audiobadge
@@ -5139,7 +5160,9 @@ function renderNewsView(view){
   view.append(h('h2',{className:'nvh'}, '📰 News', lgb, ref), h('div',{className:'nvmeta', id:'nvMeta'}, meta));
   if(LS.getItem('hs:legend')==='1') view.append(b59Legend());
   if(typeof renderNewsSuggest==='function') renderNewsSuggest(view);
-  const colsA=NCOLS.filter(c=>c.id!=='music' || ncount(data.music||[])>0 || b59ConcertCount()>0); const nItems={}; colsA.forEach(c=>{ nItems[c.id]=newsItemsWithKeep(c.id, data[c.id]||[]); });
+  const colsA=NCOLS.filter(c=>c.id!=='music' || ncount(data.music||[])>0 || b59ConcertCount()>0); const nItems={}; colsA.forEach(c=>{ nItems[c.id]=newsItemsWithKeep(c.id, data[c.id]||[]); 
+    const shown=Object.keys(nItems).filter(k=>k!==c.id).flatMap(k=>nItems[k]);   // a story sits in one column only: the first that has it, unless AJ pinned or saved it here
+    nItems[c.id]=nItems[c.id].filter(it=>it.pinned || it.savedFrom || !shown.some(o=>sameItem(o,it))); });
   const topMusic=((data.music||[]).reduce((a,g)=>a.concat(g.items),[])).filter(x=>x.top||x.hot).length;
   if(topMusic && LS.getItem('hs:newsColPick')!==etParts().date+'|'+b59Prof()) newsCol='music';
   if(!colsA.some(c=>c.id===newsCol)) newsCol='local';
@@ -5215,7 +5238,7 @@ function renderViewCore(){
   if(typeof calTabAlias==='function' && state && state.tab) state.tab=calTabAlias(state.tab);   /* v59p-calidedupe */
   const view=$('#view'); view.innerHTML=''; view.classList.toggle('newsmode', state.tab==='news');
   if(state.tab==='gvclock'){ renderGvClockView(view); return; }   /* +gvclock */
-  if(state.tab==='news'){ const fbb=fbBanner(); if(fbb) view.append(fbb); try{ const ms=r1MissingStrip(); if(ms) view.append(ms); }catch(e){} renderNewsView(view); return; }
+  if(state.tab==='news'){ const fbb=fbBanner(); if(fbb) view.append(fbb); renderNewsView(view); return; }   // "What's missing" lives on the Buzz card
   if(!state.sheet){
     const p=document.createElement('p'); p.className='hint';
     p.textContent='No sheet loaded. Use Latest, pick a date, or open a JSON file with 📂.'; view.append(p); return;
@@ -6940,6 +6963,11 @@ function gvMention(g, date){ const d=date||etParts().date; const kw=gvKeywordLab
   let t=(g.icon?g.icon+' ':'')+(g.short||g.name||'Giveaway')+': listening appointment. Keyword: '+kw+'.';
   t+=' Text it in'; if(times) t+='; names activated at '+times; if(g.studioLine!==false) t+=' on the studio line '+line; t+='.';
   return t; }
+function gvAnnounceToday(id){ return allGiveaways().some(g=>g.id===id && gvAnnounceDue(g)); }
+/* A contest's strip button is for taking signups. From winner day on, the panel is in the Menu only. */
+function gvStripOpen(id){ const g=allGiveaways().find(x=>x.id===id); const ann=g?ymdOrEmpty(g.announce):''; return !!g && g.active!==false && g.archived!==true && !(ann && etParts().date>=ann); }
+/* A calendar row that repeats a giveaway's own winner day */
+function gvWinnerDup(title, date){ const t=normT(title); return /winner/.test(t) && allGiveaways().some(g=>g.active!==false && g.short && ymdOrEmpty(g.announce)===date && t.includes(normT(g.short))); }
 function gvAnnounceLine(g){ return String(g.announceText||'').trim() || ('Pick and announce the '+(g.pairs||'')+' '+(g.short||g.name||'')+' winners.').replace(/\s+/g,' ').trim(); }
 function gvAsSp(id){ const all=allGiveaways(); let kind='mention', g=all.find(x=>x.id===id);
   if(!g && /(?:-announce|-win)$/.test(id)){ const base=id.replace(/-announce$|-win$/,''); g=all.find(x=>x.id===base); kind='announce'; }
@@ -7263,7 +7291,7 @@ function gdNewRow(o,x){ var key=gdSlotKey(x.d,x.s), pend=gdPend['new:'+key]||{};
   var row=h('div',{className:'gdentry gdnew','data-new':key}, name, phone, email, dup, emw, h('div',{className:'gdacts'},acts));
   upd(); return row; }
 /* +gavinmain: Gavin is the main contest. Show info (facts checked 12/8/2026 against 9and10 News 12/7/2026, Billboard artist chart history, Wikipedia "I Don't Want to Be"). */
-function gdStripShow(){ return !hsHides('giveaways'); }
+function gdStripShow(){ return !hsHides('giveaways') && gvStripOpen('gv-gavin-degraw'); }
 function gdOpenBtn(){ return h('button',{type:'button', className:'gdopen z93only', id:'gdOpenStrip', 'aria-label':'Open Gavin DeGraw contest', on:{click:function(){ tapHaptic(); openGavin(); }}}, '🎤 Gavin DeGraw contest'); }
 function gdShowInfo(){
   var box=h('section',{className:'gdshow',id:'gdShowInfo','aria-label':'Gavin DeGraw show info'});
@@ -7409,7 +7437,7 @@ function sugLoad(){ var o=null; try{ o=JSON.parse(LS.getItem(SUG_KEY)); }catch(e
 function sugRec(id,r){ var o={id:id, n:String(r.n||''), p:String(r.p||''), k:String(r.k||''), d:String(r.d||''), s:String(r.s||''), x:String(r.x||''), a:r.a||null, t:+r.t||0}; if(r.lk===true||r.lk===false) o.lk=r.lk; if(r.la) o.la=r.la; if(String(r.e||'').trim()) o.e=String(r.e).trim(); return o; }   /* +gavinemail: e = email, only carried when set */   /* +gavinsignups: lk/la = per-signup lock, only carried when set */
 function sugWin(n,w){ return {n:String(w.n||''), p:String(w.p||''), k:String(w.k||''), d:String(w.d||''), s:String(w.s||''), id:String(w.id||''), c:!!w.c, a:w.a||null, t:+w.t||0, locked:!!w.locked, e:String(w.e||'').trim()}; }
 function sugSaveQuiet(o){ try{ LS.setItem(SUG_KEY, JSON.stringify(o)); }catch(e){} }
-function sugSave(o){ sugSaveQuiet(o); if(window.__hsSyncSoon) window.__hsSyncSoon(); }
+function sugSave(o){ sugSaveQuiet(o); if(window.__hsSyncSoon) window.__hsSyncSoon(); if(typeof renderReadStrip==='function') renderReadStrip(); }
 function sugKwOf(data,d,si){ var a=data.kw[d]; var v=a&&a[si]!=null&&String(a[si]).trim()?a[si]:(SUG_KW0[d]||[])[si]; return String(v||''); }
 function sugDigits(p){ return String(p||'').replace(/\D/g,''); }
 function sugHitLabel(d,s){ return (SUG_DAYN[d]||d)+' · '+fmt12(s); }
@@ -7587,8 +7615,10 @@ function sugNewRow(o,x){ var key=sugSlotKey(x.d,x.s), pend=sugPend['new:'+key]||
   var row=h('div',{className:'gdentry gdnew','data-new':key}, name, phone, email, dup, emw, h('div',{className:'gdacts'},acts));
   upd(); return row; }
 /* Sugar Ray is a Gavin-style contest: strip button, drawer button and panel mirror the Gavin ones. Show facts from the 2027 NCF media advisory (see morning-rush/standing/2026-12-sugar-ray-pair2.md). */
-function sugStripShow(){ return !hsHides('giveaways'); }
+function sugStripShow(){ return !hsHides('giveaways') && gvStripOpen('gv-sugar-ray'); }
 function sugOpenBtn(){ return h('button',{type:'button', className:'gdopen z93only', id:'sugOpenStrip', 'aria-label':'Open Sugar Ray contest', on:{click:function(){ tapHaptic(); openSugar(); }}}, '🎸 Sugar Ray contest'); }
+function sugWinNames(){ var o=sugLoad(); return sugWinKeys(o).slice(0,SUG_WIN_MAX).map(function(k){ return o.win[k].n||'(no name)'; }); }
+function sugWinList(){ var names=sugWinNames(); return h('div',{className:'sugnames'}, names.length?names.map(function(n,i){ return h('div',{},(i+1)+'. '+n); }):h('div',{className:'hint'},'No winners saved on this device yet.')); }
 function sugShowInfo(){
   var box=h('section',{className:'gdshow',id:'sugShowInfo','aria-label':'Sugar Ray show info'});
   box.append(h('h3',{},'🎸 Sugar Ray · National Cherry Festival'));
@@ -7608,7 +7638,7 @@ function sugWinnerContact(o,w){ var q=(w&&w.id&&o.q&&o.q[w.id])||null;
   return {e:String((w&&w.e)||(q&&q.e)||'').trim(), p:String((w&&w.p)||(q&&q.p)||'').trim()}; }
 function sugMaskEmail(e){ e=String(e||''); var i=e.indexOf('@'); if(i<1) return '••••••'; return e[0]+'••••'+e.slice(i); }
 function sugMaskPhone(p){ return String(p||'').trim()?'(•••) •••-••••':''; }
-var sugReveal={};
+var sugReveal={}, sugMoreOpen=false;
 function sugContactRow(o,n,w){
   var c=sugWinnerContact(o,w); var open=!!sugReveal[n];
   var row=h('div',{className:'gdwcontact','data-slot':n});
@@ -7619,6 +7649,13 @@ function sugContactRow(o,n,w){
 function renderSugar(){ var body=document.getElementById('sugBody'); if(!body) return;
   var snap=sugSnapTyping();
   var o=sugLoad(); body.innerHTML='';
+  /* From winner day on, lead with just the names. Signups, contacts, sounder and show info fold away underneath. */
+  if(!sugStripShow()){ var full=sugWinKeys(o).length>=SUG_WIN_MAX;
+    body.append(sugWinList(), h('div',{className:'rowb'},
+      sugWinKeys(o).length?h('button',{type:'button',id:'sugCopyAir',on:{click:function(){ tapHaptic(); b59Copy(sugOnAirText(),'Winners copied'); }}},'⧉ Copy'):null,
+      full?null:h('button',{type:'button',on:{click:function(){ tapHaptic(); sugOpenPicker(); }}},'🎰 Pick a winner')));
+    var fold=h('details',{className:'ed',id:'sugMore',open:sugMoreOpen}, h('summary',{style:'font-weight:900;min-height:44px'},'Signups and contest details'));
+    fold.addEventListener('toggle',function(){ sugMoreOpen=fold.open; }); body.append(fold); body=fold; }
   body.append(sugShowInfo());
   /* +sugarsounder: Sugar Ray contest sounder (12/14 c18 hype sounder, 0:39) in the Sugar Ray panel, Z93 only. */
   if(!(typeof HS_ST!=='undefined' && HS_ST && HS_ST.id && HS_ST.id!=='z93')){
@@ -7650,11 +7687,7 @@ function renderSugar(){ var body=document.getElementById('sugBody'); if(!body) r
       w.locked?sugContactRow(o,n,w):null,
       h('div',{className:'rowb'}, rowActs))); });
   if(wk.length>SUG_WIN_MAX) drawBox.append(h('div',{className:'hint'},'More than '+SUG_WIN_MAX+' winners are saved from before. Unlock extras if needed.'));
-  if(nWon){ drawBox.append(h('div',{style:'font-weight:900;margin-top:8px'},'📻 On-air read for Monday 12/21'));
-    drawBox.append(h('div',{id:'sugOnAir'}, sugOnAirText()));
-    drawBox.append(h('div',{className:'rowb'},
-      h('button',{type:'button',id:'sugCopyAir',on:{click:function(){ tapHaptic(); if(typeof b59Copy==='function') b59Copy(sugOnAirText(),'On-air list copied'); else try{ navigator.clipboard.writeText(sugOnAirText()); toast('On-air list copied'); }catch(e){} }}},'⧉ Copy on-air list'),
-      h('button',{type:'button',className:'danger',on:{click:sugClearDraw}},'Clear winners'))); }
+  if(nWon) drawBox.append(h('div',{className:'rowb'}, h('button',{type:'button',className:'danger',on:{click:sugClearDraw}},'Clear winners')));
   body.append(drawBox);
   /* signups by day and slot, Jonas-style rows */
   body.append(h('h3',{style:'margin:6px 0'},'Signups by day'));
@@ -8386,7 +8419,7 @@ function remixBar(key, rx){ const pool=poolFor(key); const st=(remixSt[typeof pr
 loadPools();
 
 /* --- Show Wrap recaps: Hot Sheet "items"/"recap" fields first, else the first 1–2 sentences (≤180 chars) --- */
-const normT=t=>String(t||'').toLowerCase().replace(/^\s*\d+\)\s*/,'').replace(/&amp;/g,'&').replace(/[^a-z0-9]+/g,' ').trim();
+function normT(t){ return String(t||'').toLowerCase().replace(/^\s*\d+\)\s*/,'').replace(/&amp;/g,'&').replace(/[^a-z0-9]+/g,' ').trim(); }   // hoisted, not a const: the calendar paints from saved data before this line runs
 /* ================= song picks: vibe / mood / flash (write-your-own + remix + facts) ================= */
 const SONG_SECS=['vibe','mood','flash'];
 function isSongSec(k){ return SONG_SECS.includes(k); }
@@ -9677,14 +9710,15 @@ function b59RT(it){ const w=String(it.desc||'').split(/\s+/).filter(Boolean).len
 var b59Air=lsGet('hs:onair',null); (async()=>{ if(!isHttp) return; try{ const j=await fetchJson('onair.json'); if(j && j.items){ b59Air=j; lsSet('hs:onair', j); if(typeof rerender==='function' && state.tab==='buzz') rerender(); } }catch(e){} })();
 function b59AirFor(it){ return (b59Air && b59Air.items && it && it.tid && b59Air.items[it.tid])||null; }
 function b59CleanDesc(s){ return String(s||'').replace(/^WPBN offers news.*?Manton, Michigan\.\s*/,'').replace(/^[A-Z][A-Z .,]+(, Mich\.)?,?\s*\(WPBN\/WGTU\)\s*--\s*/,'').replace(/^[A-Z][A-Z ]+\s*[—-]\s*/,''); }
-function b59BuzzCands(){ const c=curNews('local'); if(!c) return []; const pool=b59MapPool((tickerCur.local||{}).pool,'pool'); const all=c.picks.concat(c.more, pool).filter(i=>i.title && !(i.soft)); return all.filter(i=>b59AirFor(i)).concat(all.filter(i=>!b59AirFor(i))); }
+function b59BuzzCands(){ const c=curNews('local'); if(!c) return []; const pool=b59MapPool((tickerCur.local||{}).pool,'pool'); const v=(state.sheet&&state.sheet.buzz)||{}; const onSheet=(Array.isArray(v.items)?v.items:[]);   // stories already written up below on this card
+  const all=storyDedupe(c.picks.concat(c.more, pool).filter(i=>i.title && !(i.soft)), onSheet); return all.filter(i=>b59AirFor(i)).concat(all.filter(i=>!b59AirFor(i))); }
 function b59AutoBuzz(){ const date=etParts().date; const C=b59BuzzCands(); if(!C.length) return null; const st=b59AB[date]=b59AB[date]||{ids:[]};
   const byId=id=>C.find(i=>(i.tid||normT(i.title))===id);
   const slots=[]; for(let k=0;k<3;k++){ let it=st.ids[k]?byId(st.ids[k]):null; if(!it){ it=C.find(i=>!slots.includes(i) && !st.ids.includes(i.tid||normT(i.title))) || C.find(i=>!slots.includes(i)); } if(it){ slots.push(it); st.ids[k]=it.tid||normT(it.title); } }
   const card=h('section',{className:'b59ab'}, h('div',{className:'b59abh'}, '⚡ Auto Daily Buzz', h('small',{}, ' top 3 local · by curation score')));
   slots.forEach((it,k)=>{ const row=h('div',{className:'b59abrow'}, h('span',{className:'n'}, String(k+1)),
     h('div',{className:'tx'}, h('a',{href:it.link||'#', target:'_blank', rel:'noopener'}, it.title), h('small',{}, (it.src||'')+(it.at?' · '+b59Ago(it.at):'')+' · read '+b59RT(it)), (()=>{ const A=b59AirFor(it); if(A){ const box=h('div',{className:'b59air'}); box.append(h('p',{className:'b59airread'}, '🎙️ '+A.read)); const ws=[['WHO',A.who],['WHAT',A.what],['WHEN',A.when],['WHERE',A.where],['WHY',A.why]].filter(x=>x[1]); if(ws.length) box.append(h('ul',{className:'b59airw'}, ...ws.map(x=>h('li',{}, h('b',{}, x[0]+': '), x[1])))); box.append(h('div',{className:'b59airsrc'}, 'Source: '+(A.src||it.src||'')+(it.link?' · ':''), it.link?h('a',{href:it.link,target:'_blank',rel:'noopener'}, 'article ↗'):'')); return box; }
-  const d=b59CleanDesc(it.desc); if(!d) return null; const w=d.split(/\s+/); const p=h('p',{className:'b59abd'}, '(No on-air copy yet · article notes) '+(w.length<=45?d:w.slice(0,45).join(' ')+'… ')); if(w.length>45){ const m=h('button',{type:'button',className:'b59abmore'}, 'Read full ▾'); m.onclick=()=>{ tapHaptic(); p.textContent='(Article notes) '+d+' '; }; p.append(m); } p.append(h('div',{className:'b59airsrc'}, 'Source: '+(it.src||''))); return p; })()),
+  const d=newsDesc(it); if(!d) return null; const w=d.split(/\s+/); const p=h('p',{className:'b59abd'}, '(No on-air copy yet · article notes) '+(w.length<=45?d:w.slice(0,45).join(' ')+'… ')); if(w.length>45){ const m=h('button',{type:'button',className:'b59abmore'}, 'Read full ▾'); m.onclick=()=>{ tapHaptic(); p.textContent='(Article notes) '+d+' '; }; p.append(m); } p.append(h('div',{className:'b59airsrc'}, 'Source: '+(it.src||''))); return p; })()),
     h('button',{type:'button', className:'b59swap', 'aria-label':'Swap story '+(k+1), on:{click:()=>{ tapHaptic(); const cur=st.ids[k]; const i0=Math.max(0,C.findIndex(i=>(i.tid||normT(i.title))===cur)); let nx=null; for(let s=1;s<=C.length;s++){ const c=C[(i0+s)%C.length]; const id=c.tid||normT(c.title); if(!st.ids.includes(id)){ nx=id; break; } } if(nx){ st.ids[k]=nx; try{ LS.setItem('hs:autoBuzz', JSON.stringify(b59AB)); }catch(e){} try{ b59LogAct(it,'news','local','crap',false); }catch(e){} rerender(); } }}}, '⟳ Swap'));
     card.append(row); });
   try{ LS.setItem('hs:autoBuzz', JSON.stringify(b59AB)); }catch(e){}
@@ -10156,7 +10190,7 @@ function evCountdown(it, today){ if(it.endDate && it.date<=today && it.endDate>=
   const n=evDays(today, it._d||it.date); return n<=0?'Today':n===1?'Tomorrow':'In '+n+' days'; }
 function evVisibleShift(it, prof){ const s=Array.isArray(it.shifts)&&it.shifts.length?it.shifts:['all']; return s.indexOf('all')>=0 || s.indexOf(prof)>=0; }
 function evItems(){ const f=evFeed; if(!f||!Array.isArray(f.items)) return []; const today=evToday(); const end=(f.horizonEnd||'9999');
-  return f.items.filter(it=>it && it.id && it.date && ((it.endDate||it.date)>=today) && it.date<=end && !(hsHides('z93Events') && (it.group==='z93' || (it.sources||[]).some(x=>/^z93/.test(String(x)))))).map(it=>Object.assign({}, it, {_d:(it.date<today?today:it.date)})); }
+  return f.items.filter(it=>it && it.id && it.date && !((it.sources||[]).includes('z93-events') && gvWinnerDup(it.title,it.date)) && ((it.endDate||it.date)>=today) && it.date<=end && !(hsHides('z93Events') && (it.group==='z93' || (it.sources||[]).some(x=>/^z93/.test(String(x)))))).map(it=>Object.assign({}, it, {_d:(it.date<today?today:it.date)})); }
 function evProf(){ try{ return profileId()||'truce'; }catch(e){ return 'truce'; } }
 function evFiltered(){ const prof=evProf(); const allHosts=evUi.all || prof==='callie' || hsHides('hosts');
   return evItems().filter(it=> (allHosts || evVisibleShift(it, prof)) && (evUi.filter==='all' || (evUi.filter==='z93'?it.group==='z93':evUi.filter==='concerts'?it.type==='Concert':evUi.filter==='community'?it.type==='Community':true))); }
@@ -10174,11 +10208,11 @@ function evCardOne(it, today){
   c.append(top, h('div',{className:'evt'}, it.title||'Event'));
   const when=evNice(it._d||it.date)+(it.time?' · '+evT(it.time):'');
   const what=(it.category&&it.category!=='Other')?it.category:(it.tag==='comedy'?'Comedy':it.type==='Appearance-Remote'?'Appearance / Remote':it.type);
-  const rows=[['What', what], ['When', when], ['Where', ajVisible(it.where||'See listing')], ['Who', evAjOwner(it.who, it)||'See listing'], ['Why', ajVisible(it.why||'See listing')]].filter(r=>!(hsHides('hosts') && r[0]==='Who'));
+  const rows=[['What', what], ['When', when], ['Where', ajVisible(it.where||'See listing')], ['Who', evAjOwner(it.who, it)||'See listing'], ['Why', ajVisible(it.why||'See listing')]].filter(r=>!(r[0]==='Who' && (hsHides('hosts') || normT(r[1])===normT(it.title))));
   const f=h('div',{className:'evf'}); rows.forEach(([k,v])=>f.append(h('b',{},k), h('span',{}, String(v==null||v===''?'See listing':v)))); c.append(f);
   if(it.activations && it.activations.length){ const a=h('div',{className:'evacts'}, h('span',{className:'evby'}, 'Activations:')); it.activations.forEach(t=>a.append(h('span',{className:'evact'}, evT(t)))); if(it.how) a.append(h('span',{className:'evby'}, '· '+it.how)); c.append(a); }
   else if(it.how){ c.append(h('div',{className:'evacts'}, h('span',{className:'evby'}, it.how))); }
-  if(it.desc){ const d=h('div',{className:'evd'}, ajVisible(it.desc)); d.addEventListener('click',()=>d.classList.toggle('open')); c.append(d); }
+  if(it.desc && normT(it.desc)!==normT(it.why)){ const d=h('div',{className:'evd'}, ajVisible(it.desc)); d.addEventListener('click',()=>d.classList.toggle('open')); c.append(d); }
   const foot=h('div',{className:'evfoot'});
   foot.append(h('button',{type:'button', className:pin?'on evpin':'evpin', title:'Pin to the top for you', on:{click:()=>evTogglePin(it.id)}}, pin?'📌 Pinned':'📌 Pin'));
   foot.append(h('button',{type:'button', className:hid?'on evhide':'evhide', title:hid?'Show it again':'Hide this for you', on:{click:()=>evToggleHide(it.id)}}, hid?'↩ Unhide':'👎'));
