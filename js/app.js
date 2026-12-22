@@ -616,6 +616,7 @@ function clipsFromSheet(sheet){
     if(!isSection(v)) continue;
     let src=v.audio;
     if(!src && typeof v.content==='string'){ const m=v.content.match(/<audio[^>]*\ssrc=["']([^"']+)["']/i); if(m) src=m[1]; }
+    if(!src && typeof v.data==='string' && v.data) src='data:'+(v.mime||'audio/mpeg')+';base64,'+v.data;   // newer -audio.json files keep bare base64 in "data"
     if(src) out.push({key:k, title:v.title||k, notes:v.notes||'', src});
   }
   return out;
@@ -639,6 +640,12 @@ async function storeClips(date, sheet){
 function keepDatesFor(date){ // keep the newest few dates of audio only
   const ks=JSON.parse(LS.getItem('hs:audioDates')||'[]').filter(d=>d!==date); ks.unshift(date);
   const keep=ks.slice(0,3); LS.setItem('hs:audioDates',JSON.stringify(keep)); return keep;
+}
+/* True when every clip on the sheet is published as an MP3. The cards play those, so the 30-80 MB -audio.json would be a wasted download. */
+function clipsPublished(date, sheet){
+  const ie=indexEntry(date), files=(ie && ie.files)||[];
+  const list=['clips','newsclips'].flatMap(k=>{ const c=sheet && sheet[k] && sheet[k].clips; return Array.isArray(c)?c:[]; });
+  return list.length>0 && list.every(c=>c && files.includes(String(c.audio||c.file||'').split('/').pop()));
 }
 async function cachedClips(date){
   if(!date) return null;
@@ -717,7 +724,10 @@ async function showSheet(sheet, date){
   renderTabs(); renderView();
   if(typeof hsPreloadToday==='function') hsPreloadToday();
   // auto-load the day's clips (no button tap needed) when the audio file is online
-  if(sheet && date && isHttp && !state.clipsLoaded){ const ie=indexEntry(date); if(!ie || ie.audio) loadAudioVariant(); }
+  if(sheet && date && isHttp && !state.clipsLoaded){
+    if(clipsPublished(date, sheet)) idb.prune(keepDatesFor(date));   // still age out clips saved by older builds
+    else { const ie=indexEntry(date); if(!ie || ie.audio) loadAudioVariant(); }
+  }
 }
 
 async function loadAudioVariant(){
@@ -2411,6 +2421,7 @@ function gavinSlimFill(copy, p){
   box.append(h('button',{type:'button', className:'gslink', on:{click:()=>{ $('#readModal').classList.remove('on'); if(typeof openGavin==='function') openGavin(); }}}, '\ud83c\udfa4 Open Gavin contest panel (winners, signups)'));
   copy.textContent=''; copy.append(box);
 }
+let readsOpen=false;   // the reads bar starts slim; stays open once tapped, until the app reloads
 function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementById('readStrip'); if(rs){ rs.hidden=true; rs.innerHTML=''; } return; } const box=$('#readStrip'); if(!box) return; const rp=readPhase(); const sh=currentShift();
   const live=(rp!=='off' && rp!=='over');
   const stl=(live && typeof liveStationReads==='function') ? liveStationReads().filter(r=>!isRead(r.id)).map(r=>stAsSp(r.id)) : [];
@@ -2433,7 +2444,15 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
   if(!list.length && !(typeof gdStripShow==='function'&&gdStripShow())){ box.hidden=true; if(!was) setHdr(); return; }
   const onlyGv=gvl.length && !stl.length && !list.some(x=>!x.giveaway && !x.station);
   const shiftLine=sh && !sh.ended ? shiftLabel(sh) : '';
-  box.append(h('span',{className:'rsl', id:'rsShift'}, hot && gvl.some(x=>!x.announce) ? '🎟 Listening appointment' : onlyGv && !stl.length ? '🎟 Giveaways today' : shiftLine || (ph==='warn' ? '⏰ Ad reads due by '+fmt12((spSettings().deadline||'09:00')) : 'Ad reads today')));
+  const label=h('span',{className:'rsl', id:'rsShift'}, hot && gvl.some(x=>!x.announce) ? '🎟 Listening appointment' : onlyGv && !stl.length ? '🎟 Giveaways today' : shiftLine || (ph==='warn' ? '⏰ Ad reads due by '+fmt12((spSettings().deadline||'09:00')) : 'Ad reads today'));
+  /* Slim bar: count + what's next, tap for the full cards. A live listening appointment is timed, so it stays outside the fold. */
+  const isNow=sp=>hot && sp.giveaway && !sp.announce;
+  const folded=list.filter(sp=>!isNow(sp));
+  const body=h('div',{className:'rsbody'});
+  const fold=h('details',{className:'rsfold', open:readsOpen},
+    h('summary',{}, h('span',{className:'rscount'}, folded.length ? '📣 '+folded.length+(folded.length===1?' read left':' reads left') : '🎟 Contests'), label,
+      folded.length ? h('span',{className:'rsnext'}, 'Next: '+(folded[0].short||folded[0].name)) : null, h('span',{className:'rsarr','aria-hidden':'true'}, '▾')), body);
+  fold.addEventListener('toggle',()=>{ readsOpen=fold.open; });
   for(const sp of list){
     const showCopy=ph==='warn' || ph==='due' || !!sp.giveaway;
     const per=readFreq(sp.id)==='shift';
@@ -2445,10 +2464,11 @@ function renderReadStrip(){ if(hsHides('promos')){ const rs=document.getElementB
         (sp.promoCard && gavinSlimIs(sheetPromoAll().find(x=>x.id===sp.id))) ? h('span',{className:'rc long gslimrc'}, gavinSlimStripLines()) : showCopy ? h('span',{className:'rc'+((sp.station||sp.giveaway)?' long':'')}, sp.giveaway ? (sp.shortLine||sp.read) : (sp.station ? readable(sp.read) : sp.read)) : null),   /* +gavinslim */
       h('button',{className:'rsk', type:'button', 'aria-label':'Mark '+(sp.short||sp.name)+' read', title:per?'Done: hide until the next shift':'Done: hide until next show day', on:{click:()=>{ tapHaptic(); setRead(sp.id,true); }}}, '✓'));
     try{ if(sp.giveaway && typeof flagBtn==='function'){ const fid='fl:gv:'+String(sp.id||''); rsb.setAttribute('data-flag-id', fid); rsb.append(flagBtn({id:fid, kind:'giveaway', title:sp.short||sp.name||'Giveaway', tab:sp.tagSection||'', jump:{sel:'[data-flag-id="'+fid+'"]', tab:sp.tagSection||''}})); } }catch(e){}
-    box.append(rsb);
+    (isNow(sp)?box:body).append(rsb);
   }
-  if(typeof sugStripShow==='function' && sugStripShow()) box.append(sugOpenBtn());   /* +sugarcontest */
-  if(typeof gdStripShow==='function' && gdStripShow()) box.append(gdOpenBtn());   /* +gavinmain: Gavin took Jonas's top-strip spot; Jonas is in ☰ Menu → Past contests */
+  if(typeof sugStripShow==='function' && sugStripShow()) body.append(sugOpenBtn());   /* +sugarcontest */
+  if(typeof gdStripShow==='function' && gdStripShow()) body.append(gdOpenBtn());   /* +gavinmain: Gavin took Jonas's top-strip spot; Jonas is in ☰ Menu → Past contests */
+  if(body.childNodes.length) box.append(fold);
   box.hidden=false; setHdr(); }
 function fmt12(hm){ const [H,M]=String(hm).split(':').map(Number); return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?' AM':' PM'); }
 function renderBanner(){ renderReadStrip(); const due=overdueList(); const b=$('#spBanner');
@@ -9025,7 +9045,8 @@ function r1Aired(x){ const day=airDay(); if(day[r1SlotKey(x)]) return day[r1Slot
 function r1Trigger(id){ return (r1Station().triggerReads||[]).find(t=>t.id===id)||null; }
 function r1Fmt(hm){ return fmt12(hm); }
 function r1GoSec(sec){ if(!sec) return; if(!sectionList().find(x=>x.key===sec)){ toast('That card isn\'t on this tab today'); return; }
-  state.tab=sec; tabPrefSave(sec); renderTabs(); renderView(); window.scrollTo({top:0}); }
+  state.tab=sec; tabPrefSave(sec); renderTabs(); renderView();
+  const v=$('#view'); window.scrollTo({top:Math.max(0, v.getBoundingClientRect().top+scrollY-stickyH()-8)}); }
 function r1OpenTrigger(id){ const tr=r1Trigger(id); if(!tr) return; const sp=spById(tr.sponsor)||{id:tr.sponsor, name:tr.title, icon:'🥪'};
   $('#readTitle').textContent=(sp.icon||'⭐')+' '+(tr.title||sp.name);
   const copy=$('#readCopy'); copy.textContent=''; richText(copy, tr.read||sp.read||'');
