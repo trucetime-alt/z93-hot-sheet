@@ -82,6 +82,40 @@ if [ ! -s "$SITE/index.html" ] || ! grep -q '<script src="js/app.js"></script>' 
   exit 1
 fi
 
+# --- Safety stop: never publish from a machine whose source folders are empty or incomplete ---
+# Step 3 deletes the published sheets, clips and FB graphics and copies them back from $SRC, $CLIPS and /workspace/z93/fb.
+# If those folders can't supply what is already published, stop here, before anything is changed.
+# To shrink the site on purpose: ALLOW_SHRINK=1 tools/publish_pages.sh ...
+if [ "${ALLOW_SHRINK:-0}" != 1 ]; then
+  python3 - "$SRC" "$SITE" "$CLIPS" "$AUDIO_DAYS" "/workspace/z93/fb" <<'GUARD' || { echo "ERROR: safety stop; nothing changed, nothing published." >&2; exit 3; }
+import os, re, sys
+src, site, clips, keep, fb2 = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5]
+def files(root):
+    return [os.path.relpath(os.path.join(r, f), root) for r, _d, fs in os.walk(root) for f in fs]
+pat = re.compile(r'^(\d{4}-\d{2}-\d{2})-hot-sheet(-br|-audio)?\.json$')
+pub = [(m.group(1), m.group(2) or '', f) for f in os.listdir(site) for m in [pat.match(f)] if m]
+kept = set(sorted({d for d, k, _ in pub if k == '-audio'}, reverse=True)[:keep])   # audio older than AUDIO_DAYS is meant to drop off
+have_clips = {os.path.basename(f) for f in files(clips)}
+have_fb = set(files(os.path.join(src, 'fb'))) | set(files(fb2))
+groups = {
+    'daily sheets': [(f, os.path.isfile(os.path.join(src, f))) for _d, k, f in pub if k != '-audio'],
+    'audio sheets': [(f, os.path.isfile(os.path.join(src, f))) for d, k, f in pub if k == '-audio' and d in kept],
+    'audio clips': [(f, os.path.basename(f) in have_clips) for f in files(os.path.join(site, 'clips')) if f.split(os.sep)[0] in kept],
+    'FB graphics': [(f, f in have_fb) for f in files(os.path.join(site, 'fb')) if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp'))],
+}
+stop = False
+for name, rows in groups.items():
+    missing = sorted(f for f, ok in rows if not ok)
+    if missing:
+        print(f'WARNING: {len(missing)} of {len(rows)} published {name} are not in the source folders, e.g. {missing[0]}', file=sys.stderr)
+    if len(missing) > 2 and len(missing) > len(rows) * 0.1:
+        stop = True
+if stop:
+    print('Publishing now would delete them from the live site. Fill the source folders first.', file=sys.stderr)
+sys.exit(1 if stop else 0)
+GUARD
+fi
+
 # Keep /workspace/hot-sheet/ as a read-only mirror of GitHub's app code (never the other way around)
 cp "$SITE/index.html" "$SRC/index.html"
 mkdir -p "$SRC/css" "$SRC/js"

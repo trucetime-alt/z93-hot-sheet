@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse, glob, html, json, os, re
 
 def clean(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(s or "")))).strip()
+def dicts(v): return [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []   # some sheets carry plain-text notes in these lists
 SKIP = {"weather", "fb", "clips", "newsclips", "courtney", "_normalized"}
 LINE = re.compile(r'^\s*(?:🎵\s*)?(?:SLOW JAM:\s*)?(.+?),\s*[“"](.+?)[”"]')
 
@@ -41,11 +42,11 @@ def main():
         if fl.get("song"): add(d, "song", "flash", f"{fl['song']} — {fl.get('artist', '')}")
         for c in ((sh.get("clips") or {}).get("clips") or []) + ((sh.get("newsclips") or {}).get("clips") or []):
             if isinstance(c, dict): add(d, "clip", "clips", c.get("title") or c.get("file") or "", os.path.basename(str(c.get("file") or c.get("audio") or "")))
-        cj = sh.get("courtney") or {}
-        for hw in cj.get("hollywood") or []: add(d, "story", "kuwc", hw.get("headline"), hw.get("article_url") or "")
-        for sb in cj.get("songBattle") or []:
+        cj = sh.get("courtney") if isinstance(sh.get("courtney"), dict) else {}
+        for hw in dicts(cj.get("hollywood")): add(d, "story", "kuwc", hw.get("headline"), hw.get("article_url") or "")
+        for sb in dicts(cj.get("songBattle")):
             for side in ("a", "b"):
-                s = sb.get(side) or {}
+                s = sb.get(side) if isinstance(sb.get(side), dict) else {}
                 if s.get("title"): add(d, "song", "battle", f"{s['title']} — {s.get('artist', '')}")
     for day in sorted(glob.glob(os.path.join(a.clips_root, "20??-??-??")))[-a.days:]:
         d = os.path.basename(day)

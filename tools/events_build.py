@@ -10,7 +10,8 @@ Rules: never invent an event (every item carries the link it came from), 60-day 
 date or no description flagged, cross-source dedupe, station-wide hide list (concerts-hidden.json, shared with concert_watch),
 firstSeen/newSinceYesterday tracking in concerts-state.json (key "events"). Polite: one calendar range request, one RSS request,
 and at most --max-detail uncached event detail pages per run (1.2 s apart; cached in events-nx-cache.json, private).
-Fail-soft: on any failure the previous events-feed.json is kept.
+Fail-soft: on any failure the previous events-feed.json is kept. When only Northern Express is unreachable, its events and news
+come from the last good run (events-nx-cache.json, else the previous events-feed.json).
 
   events_build.py [--src DIR] [--out FILE] [--max-detail N] [--offline] [--today YYYY-MM-DD]
 """
@@ -470,7 +471,8 @@ def track(src, items, today):
 
 
 # ---------------------------------------------------------------- build
-def build(src, today, max_detail, offline=False):
+def build(src, today, max_detail, offline=False, prev=None):
+    prev = prev or {}
     t0 = time.time()
     report = {"ticketmaster": {"status": "skipped" if not os.environ.get("TICKETMASTER_API_KEY") else "via-concerts", "count": 0}}
     cache_p = os.path.join(src, "events-nx-cache.json")
@@ -492,6 +494,11 @@ def build(src, today, max_detail, offline=False):
             rows = cache.get("lastRows") or []
             if rows:
                 nxr.setdefault("calendar", {})["fallback"] = "cached rows from last good run"
+        if not news:
+            oldest = (today - timedelta(days=NEWS_DAYS)).isoformat()
+            news = [n for n in cache.get("lastNews") or prev.get("news") or [] if (n.get("pub") or oldest) >= oldest]
+            if news:
+                nxr.setdefault("news", {})["fallback"] = "news from last good run"
     series = collapse_nx(rows)
     conc = load(os.path.join(src, "concerts.json"), {})
     live_urls = {s.get("url") for s in conc.get("shows") or [] if "northern-express" in (s.get("sources") or [])}
@@ -528,6 +535,10 @@ def build(src, today, max_detail, offline=False):
         if not it["who"]:
             it["who"] = "Listed by Northern Express"
         items.append(it)
+    if not rows and not offline:      # no calendar and no cache (e.g. a new machine): keep the previous feed's Northern Express events
+        items = [{k: v for k, v in i.items() if k != "flags"} for i in prev.get("items") or [] if str(i.get("id") or "").startswith("nx-")]
+        if items:
+            nxr.setdefault("calendar", {})["fallback"] = "events from the previous events-feed.json"
     nxr["calendarSeries"] = len(items)
     items += concert_items(src, today, report)
     items += station_items(src, today, report)
@@ -589,7 +600,7 @@ def main():
     out = a.out or os.path.join(a.src, "events-feed.json")
     today = date.fromisoformat(a.today) if a.today else datetime.now(ET).date()
     try:
-        doc = build(a.src, today, a.max_detail, a.offline)
+        doc = build(a.src, today, a.max_detail, a.offline, prev=load(out, {}))
     except Exception as e:
         print(f"events_build: failed ({type(e).__name__}: {e}); keeping the previous {os.path.basename(out)}", file=sys.stderr)
         return 1 if a.strict else 0
