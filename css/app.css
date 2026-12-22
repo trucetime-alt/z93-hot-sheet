@@ -638,6 +638,17 @@ button:active{transform:scale(.96)}
 /* ================= batch: read strip, sun, scores, clips, top close, sync, big tabs ================= */
 #readStrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px;padding:6px 8px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
 #readStrip[hidden]{display:none}
+#readStrip .rsfold{flex:1 1 100%;min-width:0}
+#readStrip .rsfold>summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}
+#readStrip .rsfold>summary::-webkit-details-marker{display:none}
+#readStrip .rscount{flex:none;font-weight:900;font-size:.85em}
+#readStrip .rsfold .rsl{flex:none}
+#readStrip .rsnext{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.75em;font-weight:700;color:var(--dim)}
+#readStrip .rsarr{flex:none;margin-left:auto;transition:transform .2s}
+#readStrip .rsfold[open] .rsarr{transform:rotate(180deg)}
+#readStrip .rsfold[open] .rsnext{visibility:hidden}
+#readStrip .rsbody{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:4px}
+@media (max-width:600px){ #readStrip .rsfold .rsl{display:none} }
 #readStrip .rsl{font-size:.62em;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-right:2px}
 .rsb{display:inline-flex;align-items:stretch;border-radius:var(--r-sm);border:1px solid #2ecc71;background:#0e2a1e;overflow:hidden;min-width:0;max-width:100%}
 .rsb .rsn{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:2px 8px;border:0;border-radius:0;background:transparent;font-size:.74em;font-weight:900;color:#d8ffe9;text-align:left;min-width:0}
@@ -1261,6 +1272,10 @@ body.jq-pick-open{overflow:hidden}
 /* ===== v58 round 1 ===== */
 #r1Bar{margin:6px 10px 4px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:.72em;display:flex;flex-direction:column;gap:6px}
 #r1Bar[hidden]{display:none}
+/* Now / On deck is the first thing on the page: clear the phone notch, line up with the header column */
+#r1Bar{margin-top:max(10px,env(safe-area-inset-top))}
+#r1Bar:not([hidden])~#top:not(.pinned){padding-top:4px}
+@media (min-width:601px){ body #r1Bar,body #b59Tease{margin-left:max(10px,calc((100% - var(--maxw)) / 2));margin-right:max(10px,calc((100% - var(--maxw)) / 2))} }
 .r1row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.r1now{color:var(--dim);font-weight:800}.r1now b{color:var(--text)}
 .r1deck{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:stretch}.r1deck::-webkit-scrollbar{display:none}
 .r1lab{font-weight:900;letter-spacing:.06em;color:var(--accent);align-self:center;white-space:nowrap}
@@ -1487,7 +1502,7 @@ main{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 /* +xmas: seasonal decorations. No external assets. Snow canvas is pointer-events:none and below modals (z-index 40; modals 70, drawer 65, picker 120). */
 #xmasSnow{position:fixed;inset:0;z-index:40;width:100%;height:100%;pointer-events:none;display:none}
 body.xmas-snow #xmasSnow{display:block}
-#xmasLights{display:none;position:absolute;left:0;right:0;top:max(0px,env(safe-area-inset-top,0px));height:8px;pointer-events:none;z-index:3;overflow:hidden;background:linear-gradient(to bottom, transparent 3px, rgba(200,180,80,.28) 3.5px, transparent 4.5px)}
+#xmasLights{display:none;position:absolute;left:0;right:0;top:max(0px,env(safe-area-inset-top,0px));height:8px;pointer-events:none;z-index:11;overflow:hidden;background:linear-gradient(to bottom, transparent 3px, rgba(200,180,80,.28) 3.5px, transparent 4.5px)}
 body.xmas #xmasLights{display:block}
 #xmasLights::before,#xmasLights::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background-image:radial-gradient(circle closest-side,#e74c3c 2px,transparent 2.3px),radial-gradient(circle closest-side,#2ecc71 2px,transparent 2.3px),radial-gradient(circle closest-side,#ffd24d 2px,transparent 2.3px);background-size:36px 8px;background-repeat:repeat-x;background-position:3px 3px,15px 3px,27px 3px;opacity:.7;animation:xmasTwinkle 2.6s ease-in-out infinite}
 #xmasLights::after{background-position:9px 3px,21px 3px,33px 3px;animation-delay:-1.3s;opacity:.45}

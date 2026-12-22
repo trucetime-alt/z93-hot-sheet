@@ -31,8 +31,9 @@
 <div class="rowb"><button type="button" id="ajUpReload" hidden>Reload</button><button type="button" id="ajUpOk">OK</button></div>
 </div></div>
 <div id="spBanner" role="alert"><span class="t" id="spBannerText"></span><button id="spBannerBtn">Read it</button><button id="spBannerX" class="alertx" type="button" aria-label="Clear alert" title="Clear" onclick="this.parentNode.classList.remove('on')">✕</button></div>
+<div id="xmasLights" hidden aria-hidden="true"></div>
+<div id="r1Bar" hidden aria-label="Now and on deck"></div>
 <header id="top">
-  <div id="xmasLights" hidden aria-hidden="true"></div>
   <div id="readStrip" hidden></div>
   <div id="topFold"><div id="topFoldIn">
   <div class="row">
@@ -74,7 +75,6 @@
 </header>
 <input type="file" id="fileIn" accept=".json,application/json" multiple hidden>
 <div id="tabsBar"><button id="menuBtn" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mlab">Menu</span></button><nav id="tabs" role="tablist"></nav><button id="syncDot" type="button" hidden aria-label="Sync status"><i aria-hidden="true"></i><span></span></button></div>
-<div id="r1Bar" hidden aria-label="Now and on deck"></div>
 <details id="morningFold" hidden><summary>Morning show cards (ended 10 AM)</summary><div id="morningFoldBtns"></div></details>
 <div id="scrim" hidden></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
