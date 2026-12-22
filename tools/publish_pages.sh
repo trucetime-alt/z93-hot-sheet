@@ -11,6 +11,7 @@
 #
 # The token is only read from the environment at git fetch/push time; it is never printed or written to disk.
 set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
 
 SRC=/workspace/hot-sheet
 CLIPS=/workspace/morning-rush/clips
