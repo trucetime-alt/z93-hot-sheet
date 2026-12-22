@@ -1,0 +1,30 @@
+{
+ "_note": "Hand overrides for tools/hs_bball_refresh.py. skip = game ids to leave out (with reason in why). prefer = ids to keep when the same matchup shows on two nearby dates. notes = sourced on-air extras per game id (line/stakes/tickets/link/alsoConfirmed). Never put a guessed score or time here.",
+ "skip": ["hsbb-boys-grand-ledge-at-traverse-city-west-2026-12-05"],
+ "why": {"hsbb-boys-grand-ledge-at-traverse-city-west-2026-12-05": "MaxPreps lists Sat 12/5 1:45 PM, NFHS Network lists Sat 12/5 7:00 PM. Confirm with TC West before adding."},
+ "prefer": ["hsbb-boys-traverse-city-west-at-dow-2026-12-07"],
+ "notes": {
+  "hsbb-boys-traverse-city-central-at-rockford-2026-12-01": {
+   "stakes": "Trojans' season opener (MaxPreps).",
+   "line": "Tough opener: The D Zone lists Rockford at No. 1. Rockford hosts both TC schools this week: Central Tuesday, West Thursday.",
+   "tickets": "$5 on GoFan",
+   "alsoConfirmed": ["https://www.rockfordathletics.org/Event/b9f20933-7522-4e46-8f78-5fc445b96774", "https://basketball.thedzone.com/events/traverse-city-central-at-rockford-rockford-high-school", "https://gofan.co/event/7077549"]
+  },
+  "hsbb-boys-traverse-city-west-at-rockford-2026-12-03": {
+   "line": "Rockford hosts both TC schools this week: Central Tuesday, West Thursday.",
+   "alsoConfirmed": ["https://rockfordathletics.org/Team/09892f4e-e999-4556-9cb0-faf6c5d5e5ca/Basketball%20(Boys%20V)"]
+  },
+  "hsbb-boys-traverse-city-west-at-cedar-springs-2026-12-01": {
+   "stakes": "Titans' season opener (MaxPreps).",
+   "alsoConfirmed": ["https://www.nfhsnetwork.com/events/traverse-city-west-high-school-traverse-city-mi/gamb8b12b335f?maxpreps=maxpreps"]
+  },
+  "hsbb-boys-traverse-city-west-at-dow-2026-12-07": {
+   "alsoConfirmed": ["https://www.nfhsnetwork.com/events/traverse-city-west-high-school-traverse-city-mi/gamb8b12b335f?maxpreps=maxpreps"]
+  },
+  "hsbb-boys-st-mary-at-traverse-city-christian-2026-12-01": {"alsoConfirmed": ["https://sabreathletics.org/Events"]},
+  "hsbb-boys-traverse-city-christian-at-harbor-light-christian-2026-12-04": {"alsoConfirmed": ["https://sabreathletics.org/Events"]},
+  "hsbb-boys-rudyard-at-traverse-city-christian-2026-12-05": {"alsoConfirmed": ["https://sabreathletics.org/Events"]},
+  "hsbb-boys-manton-at-traverse-city-christian-2026-12-08": {"alsoConfirmed": ["https://sabreathletics.org/Events"]},
+  "hsbb-girls-atlanta-at-traverse-city-christian-2026-12-07": {"alsoConfirmed": ["https://sabreathletics.org/Events"]}
+ }
+}

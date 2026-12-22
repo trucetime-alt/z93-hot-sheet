@@ -44,3 +44,9 @@ curl https://hot-sheet-api.<account>.workers.dev/health
 - National headlines name the outlets that did not load; the News tab says when no source answered.
 - Countdown news says it could not load instead of showing an empty list.
 - When every news source fails, the app waits 2 minutes before trying again. Before, the News tab retried in a tight loop and sat on "Updating…".
+
+## Off the Charts picks (v59y-otc)
+
+`GET /otc` returns AJ's KEEP / REMIX / TRASH choices as JSON (`{picks:[{id,artist,title,choice,updatedAt}],counts}`, open read, song choices only).
+`POST /otc/<pick-id>` (body `{choice,at,artist,title}`) only from the live app's origin. Stored in KV as `otc:<id>`; KV listing can lag up to about a minute.
+The code that is actually deployed is `worker_live.js` (deploy with `deploy_live.sh`). `worker.js` still holds the not-yet-deployed promo inbox.

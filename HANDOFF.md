@@ -1,0 +1,204 @@
+# Z93 Hot Sheet — Engineering & Operations Handoff
+
+This repository (`trucetime-alt/z93-hot-sheet`) is the **single master** for the Z93 Morning Rush & Good Vibes 107.5 Hot Sheet web app, its daily publishing scripts, its Cloudflare Worker backend, and its Morning Rush prep templates.
+
+- **Live Z93 app:** https://trucetime-alt.github.io/z93-hot-sheet/
+- **Live Good Vibes 107.5 app:** https://trucetime-alt.github.io/z93-hot-sheet/?station=gv1075
+- **Live Worker API:** https://hot-sheet-api.aaronjguertin.workers.dev
+
+> **Cutover Status (Important):** The existing automated publisher continues running on schedule until Claude completes a successful test run and AJ picks a cutover date. Do **not** enable a second scheduled publisher before turning the existing one off, so two publishers never race on `main`.
+
+---
+
+## Repository Layout
+
+| Path | Role | Master? |
+|---|---|---|
+| `index.html`, `css/`, `js/app.js`, `sw.js`, `manifest.webmanifest`, `icon.svg` | Split web app source | **GitHub `main`** |
+| `z93-hot-sheet.html` | ~1 KB legacy redirect to `./` (keeps `?station=` and `#`). **Never edit directly.** | **GitHub `main`** |
+| `tools/` | Publisher (`publish_pages.sh`), ticker routine (`hs-ticker-routine.sh`), and all data-builder Python/shell scripts | **GitHub `main`** |
+| `worker/` | Cloudflare Worker backend (`worker_live.js` + `deploy_live.sh` are live; `worker.js` holds the undeployed promo inbox) | **GitHub `main`** |
+| `prep/` | Morning Rush daily prep prompt, addenda, brief template, buzz rubric, radio-clean rules, source list, Off the Charts backlog | **GitHub `main`** |
+| `.github/` | `Hot Sheet check` CI workflow (`check-site.yml` + `scripts/check-site.mjs`) | **GitHub `main`** |
+| `docs/` | Architecture notes (`split-plan.md`) | **GitHub `main`** |
+| `stations/` | Good Vibes 107.5 logo and icon assets | **GitHub `main`** |
+| `*.json`, `clips/`, `fb/` | Generated daily sheets, ticker, feeds, audio clips, and FB graphics | Refreshed by publisher |
+
+---
+
+## 1. What Runs Each Day (All Times America/New_York / ET)
+
+| Time (ET) | Days | Step | Runner / Service | What It Does |
+|---|---|---|---|---|
+| **Before ~4:45 AM** | Mon–Fri | Morning Rush daily prep | Prep host (`/workspace/morning-rush/` -> `/workspace/hot-sheet/`) | Builds `YYYY-MM-DD-hot-sheet.json`, `latest-hot-sheet.json`, `YYYY-MM-DD-hot-sheet-audio.json`, and radio-clean MP3s in `/workspace/morning-rush/clips/YYYY-MM-DD/` (`c00`–`c10`) following `prep/` rules & templates. |
+| **4:40 AM** | Mon–Fri | Primary morning publish | Publisher box (`tools/publish_pages.sh --push`) | Pulls latest GitHub `main`, runs all data builders (fail-soft), copies daily JSONs + sanitized MP3s + FB graphics into `_site`, commits normally, pushes to `main`. |
+| **5:00 AM** | Daily | Morning ticker refresh | Publisher box (`tools/hs-ticker-routine.sh`) | Runs `curate_ticker.py`, `z93_played.py`, calls `publish_pages.sh --push`, and polls live `ticker.json` until the new timestamp appears. |
+| **6:40 AM** | Mon–Fri | Early-show refresh publish | Publisher box (`tools/publish_pages.sh --push`) | Picks up any early-show updates, late clips, or refreshed feeds. |
+| **9:00 AM** | Daily | Mid-morning ticker refresh | Publisher box (`tools/hs-ticker-routine.sh`) | Same as 5:00 AM ticker routine. |
+| **1:00 PM** | Daily | Afternoon ticker refresh | Publisher box (`tools/hs-ticker-routine.sh`) | Same as 5:00 AM ticker routine. |
+| **On every push / PR** | Continuous | Site verification & deploy | GitHub Actions + GitHub Pages | GitHub Actions runs `.github/workflows/check-site.yml` (JSON parse, `sheets.json` check, JS syntax, `sw.js` precache check, headless Chromium load). GitHub Pages builds and deploys `main` (`/`) in ~3–10 minutes. |
+| **Always on** | 24/7 | Live API backend | Cloudflare Worker (`hot-sheet-api`) | Serves `/bin` (device sync KV), `/feed` (RSS/news proxy), and `/otc` (Off the Charts KEEP/REMIX/TRASH votes). |
+
+### Exact Order Inside `tools/publish_pages.sh`
+1. **Pull first (when `--push` / `--setup`):** Fetches `origin/main` via a one-shot `GITHUB_TOKEN_HOTSHEET` credential helper and fast-forwards/merges cleanly. Aborts on conflict — never force-pushes or overwrites repo-owned app code.
+2. **Verify split app:** Confirms `index.html`, `css/app.css`, and `js/app.js` exist in `_site` and mirrors them read-only to `/workspace/hot-sheet/`.
+3. **Run data builders (all fail-soft):**
+   1. `tools/national_days.py` -> `days.json`
+   2. `tools/normalize_sheet.py` -> normalizes today's sheet & `latest-hot-sheet.json`
+   3. `tools/build_index.py` -> `archive-index.json`
+   4. `tools/build_song_db.py` -> `song-db.json`
+   5. `tools/build_preview.py` -> `tomorrow-preview.json`
+   6. `tools/fetch_movies.py` -> `movies.json`
+   7. `tools/prune_past.py` -> drops past dates from `events.json` and `guests.json`
+   8. `tools/concert_watch.py` -> `concerts.json`
+   9. `tools/tour_tracker.py` -> `tours.json`
+   10. `tools/events_build.py` -> `events-feed.json`
+4. **Refresh generated data only in `_site`:** Replaces `clips/`, `fb/`, dated `YYYY-MM-DD-hot-sheet*.json`, `sheets.json`, and data JSONs. Preserves all repo-owned files (`index.html`, `css/`, `js/`, `sw.js`, `HANDOFF.md`, `.github/`, `worker/`, `docs/`, `tools/`, `prep/`, `stations/`, static icons/sounders).
+5. **Sanitize clips & build `sheets.json`:** Resolves current + carryover MP3s (including held clips from `holds-YYYY-MM-DD.json`), strips metadata via `tools/sanitize_clips.py`, warns on repeat clips (ignoring `opener-supercut`), and writes `sheets.json`.
+6. **Commit & push:** Normal `git commit` + `sync_with_remote` + `git push` to `main`. Never uses `--force` or `--force-with-lease`.
+
+---
+
+## 2. Content Sources
+
+| Content | Output File(s) | Source / Generator |
+|---|---|---|
+| **Daily show stories & news** | `YYYY-MM-DD-hot-sheet.json`, `latest-hot-sheet.json` | Morning Rush prep (sources in `prep/source-list.md` & `prep/tc-city-pulse-pages.md`); live national/local RSS feeds also proxied at runtime via Worker `/feed`. |
+| **Daily audio clips** | `clips/YYYY-MM-DD/*.mp3`, `YYYY-MM-DD-hot-sheet-audio.json` | Radio-clean MP3s cut during Morning Rush prep (rules in `prep/radio-clean-rules.md`), sanitized by `tools/sanitize_clips.py`. Daily opener is a multi-cut supercut with per-cut notes. Retention controlled by `AUDIO_DAYS` (default `30`). |
+| **Facebook / post graphics** | `fb/YYYY-MM-DD/*.{png,jpg,webp}` | Copied from `/workspace/hot-sheet/fb/<date>/` and `/workspace/z93/fb/<date>/` (newer file wins). |
+| **Headline ticker & recently played** | `ticker.json`, `played-summary.json` | `tools/curate_ticker.py` + `tools/z93_played.py` (run by `tools/hs-ticker-routine.sh`). |
+| **Billboard charts** | `billboard.json` | Populated with verified **Hot 100** and **Pop Airplay** data (rank, movement, peak, weeks, source link, per-chart week date). |
+| **Birthdays & national days** | `days.json`, `history-days-01.json`–`12.json` | `tools/national_days.py` (daily) and `tools/build_thisday.py` (monthly static history files). |
+| **Weather & radar** | `latest-hot-sheet.json` (`weather`), `radar-base.svg`, `radar-overlay.svg` | `tools/add_weather.py`, `tools/make_radar_base.py`, plus live client-side weather fetches. |
+| **Sports & local games** | `scores-context.json`, `local-games.json` | `tools/hs_bball_refresh.py` + `tools/hs_bball_overrides.json` + live client score feeds. |
+| **Movies (box office)** | `movies.json` | `tools/fetch_movies.py` (The Numbers newest completed weekend chart; re-reads through Monday for actuals, then no-ops). |
+| **Concerts & tours** | `concerts.json`, `tours.json` | `tools/concert_watch.py` (optional `TICKETMASTER_API_KEY`) and `tools/tour_tracker.py` (Ticketmaster artist pages, 20-hour cache). |
+| **60-day Events timeline** | `events-feed.json` | `tools/events_build.py` (Northern Express calendar + RSS, `concerts.json`, Z93 giveaways/Secret Santa/guests). |
+| **Off the Charts backlog** | `otc-backlog.json` + Worker `/otc` | `prep/off-the-charts-backlog.md` parsed by `tools/otc_backlog.py`; AJ's KEEP/REMIX/TRASH choices persist in Cloudflare KV via `GET/POST /otc`. |
+| **Contests & sounders** | `giveaways.json`, `gavin-sounder.json`, `gavin-contest-sounder-v3.2.mp3`, `sugar-ray-contest-sounder.mp3` | Maintained in repo/data JSONs. Sugar Ray runs in the Gavin format; Jonas Brothers is archived; Gavin winners chip stays hidden with its data preserved. |
+| **Archive, Song DB, Preview** | `archive-index.json`, `song-db.json`, `tomorrow-preview.json` | `tools/build_index.py`, `tools/build_song_db.py`, `tools/build_preview.py`. |
+
+---
+
+## 3. Manual Publish & Safe Rollback
+
+### Run a Full Publish by Hand
+1. **Check no publish is already running** (never double-publish):
+   ```bash
+   pgrep -af 'publish_pages.sh|git push' || echo "clear"
+   ```
+2. **Optional local dry-run** (rebuilds data and commits locally, no network push):
+   ```bash
+   TMPDIR=/workspace/hs-tmp bash /workspace/hot-sheet/tools/publish_pages.sh
+   ```
+3. **Full publish to GitHub `main`** (requires `GITHUB_TOKEN_HOTSHEET` in env):
+   ```bash
+   TMPDIR=/workspace/hs-tmp bash /workspace/hot-sheet/tools/publish_pages.sh --push
+   ```
+   *(Note: `TMPDIR` must be on `/workspace` — not `/tmp` — so `sanitize_clips.py` avoids cross-device link errors.)*
+4. **Verify live after GitHub Pages finishes building (usually 3–10 min):**
+   - Check `Hot Sheet check` status in GitHub Actions.
+   - Smoke-test both stations with cache-busters:
+     ```bash
+     curl -sI "https://trucetime-alt.github.io/z93-hot-sheet/?x=$RANDOM" | head -n 5
+     curl -sI "https://trucetime-alt.github.io/z93-hot-sheet/?station=gv1075&x=$RANDOM" | head -n 5
+     ```
+   - Or poll a specific JSON file until live MD5 matches local:
+     ```bash
+     /workspace/hot-sheet/tools/verify_live_data.sh ticker.json latest-hot-sheet.json
+     ```
+
+### Undo a Bad Publish (Safe Rollback)
+Never use `git reset --hard` + `git push --force`. Always revert cleanly on `main`:
+```bash
+cd /workspace/hot-sheet/_site
+git log -n 5 --oneline               # identify the bad commit SHA
+git revert --no-edit <bad-sha>       # creates a clean inverse commit
+git push origin main                 # wait 3-10 min for GitHub Pages to rebuild
+```
+For a bad app-code PR merged on GitHub, use GitHub's **Revert** button on the PR (or `git revert -m 1 <merge-sha>`).
+
+### Deploy Cloudflare Worker Updates
+Only deploy `worker/worker_live.js` via `worker/deploy_live.sh` (needs `CLOUDFLARE_API_TOKEN` in env). It preserves the existing `INBOX_ADMIN_KEY` secret via `keep_bindings`. **Never** deploy `worker/worker.js` (the held promo inbox) or run any legacy `deploy.sh`.
+
+---
+
+## 4. Accounts, Services & Keys Needed
+
+> **No passwords, tokens, keys, or phone numbers belong in this repo or in `HANDOFF.md`.** All secrets are supplied via environment variables at runtime.
+
+| Name | Type | What It's For | Owner |
+|---|---|---|---|
+| `trucetime-alt/z93-hot-sheet` | GitHub repo & Pages | Hosts app code, CI check, and live GitHub Pages site | Truce / AJ |
+| `GITHUB_TOKEN_HOTSHEET` | Env secret (GitHub PAT) | Authenticates `publish_pages.sh --push` fetch/push to `main` | Truce / AJ |
+| `hot-sheet-api.aaronjguertin.workers.dev` | Cloudflare Worker + KV (`BINS`) | Live backend for `/bin` sync, `/feed` RSS proxy, and `/otc` picks | Truce / AJ |
+| `CLOUDFLARE_API_TOKEN` | Env secret (Cloudflare API) | Used by `worker/deploy_live.sh` to deploy `worker_live.js` | Truce / AJ |
+| `HOTSHEET_STATION_PW` | Station password (env/host) | Unlocks station device pairing; encryption key is derived client-side (PBKDF2), nothing secret in repo | Truce / AJ |
+| `HOTSHEET_SYNC_CODE` / `HOTSHEET_LIVE_SYNC_CODE` | Sync bin IDs (env/host) | Identifies the shared station sync bin | Truce / AJ |
+| `INBOX_ADMIN_KEY` | Cloudflare Worker secret | Admin key for the held promo inbox (`tools/inbox.sh`); kept untouched by `deploy_live.sh` | Truce / AJ |
+| `TICKETMASTER_API_KEY` | Env secret (optional) | Optional Ticketmaster Discovery API key read by `tools/concert_watch.py` | Truce / AJ |
+| Google Drive (Morning Rush folder) | Cloud storage | Stable sheet file backup used by Morning Rush prep | Truce / AJ |
+
+---
+
+## 5. How Z93 and Good Vibes 107.5 Differ
+
+Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle. Station selection is controlled by `HS_STATIONS` at the top of `js/app.js`:
+
+- **Z93 (default):** `https://trucetime-alt.github.io/z93-hot-sheet/` (`?station=z93`)
+- **Good Vibes 107.5:** `https://trucetime-alt.github.io/z93-hot-sheet/?station=gv1075` (aliases: `gv`, `goodvibes`, `good-vibes`, `gv107.5`). Persisted in `localStorage` under `hs:stationId` so home-screen icons remember the station.
+
+| Dimension | Z93 (`z93`) | Good Vibes 107.5 (`gv1075`) |
+|---|---|---|
+| **Branding & Theme** | Z93 logo (`z93-logo.png`), default theme | Good Vibes logo (`stations/gv1075-logo.png`), `stations/gv1075-icon-*`, cyan/gold accents (`#22bfd0` / `#ffc233`), title `Good Vibes 107.5 Hot Sheet` |
+| **Local Storage** | Root `localStorage` (`ns: false`) | Namespaced under `gv1075|` (`ns: true`) so check-offs, pins, and notes stay isolated from Z93 |
+| **Hidden Sections** | None | `fb` (Z93 Facebook drafts), `mental` (Mental Health Minute) |
+| **Relabeled Sections** | Morning Rush hour-based labels | `buzz` -> `🔥 Local Buzz` ("Top local stories"), `vibe` -> `🧭 Show Opener` ("Show starters"); Z93 hour tags (`6 AM`, etc.) stripped |
+| **Hidden Z93-Only Features** | All enabled | Hidden via `hide` flags + CSS: Off the Charts (`otc`), promos, station reads, sponsors, studio line, giveaways & contest sounders (Gavin/Sugar Ray), guests, week calendar, Z93 events, host switcher, show clock, countdowns, save-for-show, flags, Show Wrap, device role modal (`who`), device sync (`sync`), station editors |
+| **Shared Across Both** | News/local buzz, audio clips, weather, movies, concerts/tours, events timeline, national days/birthdays, ticker, **Billboard chart modal** | Same |
+
+---
+
+## 6. Known Issues, Unfinished Work & Cloudflare Audio Status
+
+1. **Cloudflare R2 Audio Migration — NOT STARTED (Audio Still on GitHub Pages):**
+   - Right now, Cloudflare only runs the lightweight `hot-sheet-api` Worker (`/bin`, `/feed`, `/otc` in KV).
+   - All daily audio (`clips/YYYY-MM-DD/*.mp3` ≈ 352 MB + `YYYY-MM-DD-hot-sheet-audio.json` base64 blobs ≈ 1.4 GB) is still committed directly into this GitHub repo.
+   - Because of that, the working tree is **~1.78 GB** and `.git` history is **~2.75 GB** (~4.5 GB total on disk). Moving MP3/audio hosting to Cloudflare R2 (and stopping base64 audio commits to git) is the highest-impact future upgrade.
+   - Do **not** shrink `AUDIO_DAYS` unilaterally unless deploys fail and AJ approves.
+2. **GitHub Pages Build Lag (3–10 Minutes):**
+   - Right after a push, GitHub Pages serves the previous build for several minutes. Automated checks that poll too early can report false "ticker failed" or clip 404 alerts that self-resolve once the build finishes.
+3. **Mobile UI Overlap (Pending Fix):**
+   - The "Last half hour: Show Wrap is up" banner currently overlaps the Billboard chart modal title on phones. Planned fix for the next UI update.
+4. **Minor Benign Console 404s:**
+   - Z93 occasionally logs a stray 404 for `.../z93-hot-sheet/x=<number>`.
+   - Good Vibes may request an optional dated `YYYY-MM-DD-studioline.json` that does not exist (ignored by CI `OPTIONAL_404`).
+5. **Held Builds — DO NOT SHIP:**
+   - `v59s`, `hsbball`, `daysbirth`, `callie-bits`, `wxtemp`, `sectionjump`.
+6. **Stale Remote Branches — DO NOT MERGE:**
+   - Do not merge old `claude/project-thread-*` branches (including `claude/project-thread-6af6uo`).
+7. **Promo Inbox (`worker/worker.js`) — HELD:**
+   - Not deployed. Keep shipping `worker/worker_live.js` via `worker/deploy_live.sh`.
+
+---
+
+## 7. Host Rules & Preferences (Non-Negotiable)
+
+- **Host Name:** The app always calls him **AJ** — never display "Truce" anywhere in the UI.
+- **On-Air Hours:** Mon–Fri **6:00–10:00 AM ET**. Avoid risky code pushes mid-show unless AJ explicitly asks for an on-air fix.
+- **Zero Listener PII & Zero Secrets:** Never commit listener phone numbers, emails, or names, and never commit tokens, passwords, or keys to the repo, screenshots, or logs.
+- **Hidden IDs:** Do **not** rename the internal hidden IDs `callie` and `truce`.
+- **AJ Update Popup:** Keep the exact wording: `"AJ's doing an update."` / `"Your shit's getting better."`
+- **Audio Cards:** Every clip card must display a describer ("What it is") and a lead-in, every day.
+- **Audio Pad Colors:** Map clip kinds to known colors — opener/supercut = **yellow**, comedy = **pink**, news = **green**, trending = **cyan**, late-night = **purple**, guest/interview/station/sounder = **orange** ("GUEST"). Unknown kinds default to **cyan**, **never black**.
+- **Daily Opener:** Multi-cut supercut with a note explaining each cut.
+- **Off the Charts Placement:** Backlog lives in the **☰ Sections** menu — never as a separate top-bar button (AJ explicitly rejected a top-bar button).
+- **Billboard Chart Placement:** Lives in the **☰ Sections** menu (no top-bar button), tabbed for **Hot 100** and **Pop Airplay**, visible on both Z93 and Good Vibes.
+- **Contests:**
+  - Sugar Ray runs in the Gavin format (names, keyword qualifying, Monday draw).
+  - Contest sounders live inside the contest panel and stay hidden on Good Vibes.
+  - Gavin winners chip stays hidden with its underlying data preserved.
+  - Jonas Brothers contest stays archived (less prominent).
+  - Promo cards with station-read chips are skipped in the promo render.
+- **Legacy Redirect:** Never edit `z93-hot-sheet.html` directly; edit `index.html`, `css/`, and `js/app.js`.
+- **Git Hygiene:** Always pull/rebase from `main` before pushing; never force-push `main`.
