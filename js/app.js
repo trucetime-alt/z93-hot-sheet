@@ -1543,7 +1543,7 @@ function flagJump(rec){
   if(tab==='_weather' || rec.kind==='interview' || rec.kind==='countdown'){ flagRevealTop(); setTimeout(go, 80); return; }
   if(tab==='_weekcal' || rec.kind==='event' && jump.tab==='_weekcal'){ flagRevealTop(); if(jump.wcid && typeof openWeekCalDetail==='function'){ const it=(typeof weekCalCollect==='function'?weekCalCollect():[]).find(x=>x.id===jump.wcid); if(it){ openWeekCalDetail(it); return; } } setTimeout(go, 80); return; }
   if(tab && typeof window.__hsTest==='object' && __hsTest.openTab){ __hsTest.openTab(tab); }
-  else if(tab && typeof renderTabs==='function'){ state.tab=tab; if(typeof tabPrefSave==='function') tabPrefSave(tab); renderTabs(); if(typeof renderView==='function') renderView(); }
+  else if(tab && typeof renderTabs==='function'){ state.tab=tab; if(typeof tabPrefSave==='function') tabPrefSave(tab); renderTabs(); if(typeof renderView==='function') renderView(); if(window.__nl) __nl.asked(tab); }
   if((rec.kind==='news' || tab==='news') && jump.col && typeof showNewsCol==='function') try{ showNewsCol(jump.col, false); }catch(e){}
   setTimeout(go, 220);
 }
@@ -2540,7 +2540,7 @@ function renderBanner(){ renderReadStrip(); const due=overdueList(); const b=$('
   $('#spBannerBtn').onclick=()=>openRead(due[0].id);
   if(!b.classList.contains('on')){ b.classList.add('on'); setHdr(); } }
 let lastEtDate=etParts().date, lastShiftSig=(currentShift()||{}).id||'';
-function refreshSponsorUI(withView){ if(typeof expireViewOv==='function') expireViewOv(); if(typeof renderShowTabs==='function') renderShowTabs(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof renderGuests==='function') renderGuests(); if(typeof renderWeekCal==='function') renderWeekCal(); renderWxSponsor(); renderStudio(); renderBanner(); renderCountdowns();
+function refreshSponsorUI(withView){ if(window.__nl) __nl.changed(); if(typeof expireViewOv==='function') expireViewOv(); if(typeof renderShowTabs==='function') renderShowTabs(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof renderGuests==='function') renderGuests(); if(typeof renderWeekCal==='function') renderWeekCal(); renderWxSponsor(); renderStudio(); renderBanner(); renderCountdowns();
   if(withView){ renderTicker(); if(typeof renderTabs==='function') renderTabs(); if(state.sheet){ const y=scrollY; renderView(); window.scrollTo(0,y); } } }
 /* v59q-audiodate: an app left open (or a phone PWA resumed from the background) since yesterday kept yesterday's sheet and clips; onNewDay only re-rendered. On a new ET day, on resume, and every 2 min, re-read sheets.json and load the newest sheet when it's newer than the one shown. Never swaps mid-clip. Only in Latest mode (a picked date stays put). */
 let hsFreshAt=0;
@@ -4358,7 +4358,7 @@ function jumpTo(section, story, extra){
       window.scrollTo({top:Math.max(0, el.getBoundingClientRect().top+scrollY-(typeof stickyH==='function'?stickyH():0)-10), behavior: reduceMotion.matches?'auto':'smooth'});
       el.classList.remove('flashhit'); void el.offsetWidth; el.classList.add('flashhit'); }, 80);
     return; }
-  if(section && sectionList().some(x=>x.key===section)){ state.tab=section; LS.setItem('hs:tab',section); renderTabs(); renderView(); }
+  if(section && sectionList().some(x=>x.key===section)){ state.tab=section; LS.setItem('hs:tab',section); renderTabs(); renderView(); if(window.__nl) __nl.asked(section); }
   const el = story ? document.querySelector('#view .headline[data-story="'+story+'"]') : null;
   if(el){ const fold=el.closest('details'); if(fold) fold.open=true; }
   if(el){ window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - stickyH() - 10), behavior: reduceMotion.matches?'auto':'smooth'}); el.classList.remove('flashhit'); void el.offsetWidth; el.classList.add('flashhit'); }
@@ -4613,6 +4613,7 @@ function toggleWxAlert(e){
 
 function renderWeather(){
   const w=effectiveWeather();
+  if(window.__nl) __nl.changed();
   $('#wxTemp').textContent=w.temp||'--';
   const night=wxIsNight(Date.now()), icon=(w.temp||w.cond) ? (w.live.obs&&w.icon)||iconFor(w.cond, !night) : '';
   $('#wxIcon').innerHTML = icon ? svgIcon(icon, w.cond) : '';
@@ -4735,6 +4736,7 @@ function renderTabs(){
   }
   if(typeof renderMorningFold==='function') renderMorningFold();
   try{ if(typeof r1Paint==='function') r1Paint(); }catch(e){}
+  if(window.__nl) __nl.changed();
 }
 /* ---------- National headlines (client-side RSS; these send Access-Control-Allow-Origin: *) ---------- */
 const NEWS_FEEDS=[
@@ -4753,7 +4755,7 @@ async function loadTicker(force){
   if(!force && tickerCur && tickerFresh() && Date.now()-(tickerCur.loadedAt||0)<60*1000) return;
   tickerBusy=true; if(state.tab==='news') refreshNewsView();
   try{ await hsArtistsReady; const j=hsStationTicker(await fetchJson('ticker.json')); if(j && (j.local||j.national)){ j.loadedAt=Date.now(); tickerCur=j; try{ LS.setItem('hs:tickerCur', JSON.stringify(j)); }catch(e){} } }
-  catch(e){} tickerBusy=false; renderTicker(); if(state.tab==='news') refreshNewsView(); if(topicNow) topicSoon(); }
+  catch(e){} tickerBusy=false; renderTicker(); if(window.__nl) __nl.changed(); if(state.tab==='news') refreshNewsView(); if(topicNow) topicSoon(); }
 async function fetchFeed(f){
   const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),12000);
   try{ let r=null; if(HS_API){ try{ r=await fetch(HS_API+'/feed?url='+encodeURIComponent(f.url),{signal:ctl.signal, cache:'no-cache'}); }catch(e){} if(r && !r.ok) r=null; }   /* v59u-ownbackend: station backend first, the outlet directly if that fails */
@@ -5275,15 +5277,16 @@ function showNewsCol(id, smooth){
   }
 }
 function refreshNewsView(){
+  if(window.__nl) __nl.changed();
   if(state.tab!=='news') return; const m=$('#nvMeta');
   if(tickerBusy||newsBusy||gossipBusy){ if(m) m.textContent='Updating…'; }
   const open=document.querySelector('.ncard.open'); if(open){ if(m && !tickerBusy) m.textContent=(tickerFresh()?'Curated · updated '+hm(new Date(tickerCur.updatedMs))+' ET · last 24 hours':'Live · updated '+hm(new Date())+' ET'); return; }
   if(tickerBusy && !tickerFresh()) return; // first paint waits for ticker.json so Local isn't stuck on the sheet
   const y=scrollY; renderView(); window.scrollTo({top:y});
 }
-function goNews(col){ state.tab='news'; LS.setItem('hs:tab','news'); newsCol=col; LS.setItem('hs:newsCol',col); renderTabs(); renderView();
+function goNews(col){ state.tab='news'; LS.setItem('hs:tab','news'); newsCol=col; LS.setItem('hs:newsCol',col); renderTabs(); renderView(); if(window.__nl) __nl.asked('news');
   const v=$('#view'); if(v) window.scrollTo({top:Math.max(0, v.getBoundingClientRect().top+scrollY-(typeof stickyH==='function'?stickyH():0)-8), behavior:'smooth'}); }
-function renderView(){ renderViewCore(); try{ hsOneOnAir(document.getElementById('view')||document); }catch(e){}   /* v59p-oneonair */ try{ b59Post($('#view')); document.querySelectorAll('.ncol').forEach(c=>c.classList.toggle('active', c.id==='ncol-'+newsCol)); }catch(e){ console.warn('b59 post', e); } try{ if(typeof renderAjNotes==='function') renderAjNotes(); if(typeof ajNotePaint==='function') ajNotePaint($('#view')); }catch(e){} try{ if(typeof renderWeekCal==='function') renderWeekCal(); }catch(e){} try{ if(typeof renderGvClock==='function') renderGvClock(); }catch(e){} }
+function renderView(){ if(window.__nl) __nl.before(); renderViewCore(); try{ hsOneOnAir(document.getElementById('view')||document); }catch(e){}   /* v59p-oneonair */ try{ b59Post($('#view')); document.querySelectorAll('.ncol').forEach(c=>c.classList.toggle('active', c.id==='ncol-'+newsCol)); }catch(e){ console.warn('b59 post', e); } try{ if(typeof renderAjNotes==='function') renderAjNotes(); if(typeof ajNotePaint==='function') ajNotePaint($('#view')); }catch(e){} try{ if(typeof renderWeekCal==='function') renderWeekCal(); }catch(e){} try{ if(typeof renderGvClock==='function') renderGvClock(); }catch(e){} if(window.__nl) __nl.after(); }
 function renderViewCore(){
   if(typeof calTabAlias==='function' && state && state.tab) state.tab=calTabAlias(state.tab);   /* v59p-calidedupe */
   const view=$('#view'); view.innerHTML=''; view.classList.toggle('newsmode', state.tab==='news');
@@ -5462,7 +5465,7 @@ async function hsEnsure(url){
   catch(e){ if(hsAudioMap[abs] && !hsAudioMap[abs].ready) delete hsAudioMap[abs]; hsPaintAudio(); throw e; }
 }
 function hsPlay(url, meta){
-  const abs=hsAbs(url); const a=hsPlayer();
+  const abs=hsAbs(url); const a=hsPlayer(); if(window.__nl) __nl.unfade();
   const gen=++hsPlayGen; /* v59p-soundbar: cancel stale start() on stop or switch */
   if(a && hsAudioCur && hsAudioCur.url!==abs && !a.paused){ a.pause(); try{ a.currentTime=0; }catch(e){} }
   hsAudioCur={url:abs, raw:url, id:meta&&meta.id, title:meta&&(meta.title||''), pending:true};
@@ -5471,13 +5474,13 @@ function hsPlay(url, meta){
     if(!rec || !rec.objectUrl) return;
     if(a.src!==rec.objectUrl){ a.src=rec.objectUrl; }
     const p=a.play();
-    if(p && p.catch) p.catch(err=>{ if(gen!==hsPlayGen) return; if(hsAudioCur && hsAudioCur.url===abs) hsAudioCur.pending=false; hsPaintAudio(); console.warn('clip play', err); });
+    if(p && p.catch) p.catch(err=>{ if(gen!==hsPlayGen) return; if(hsAudioCur && hsAudioCur.url===abs) hsAudioCur.pending=false; hsPaintAudio(); console.warn('clip play', err); if(window.__nl && err && err.name!=='AbortError') __nl.clipFailed(meta&&meta.title); });
     hsPaintAudio();
   };
   const have=hsAudioMap[abs];
   if(have && have.ready && have.objectUrl){ start(have); return; }
   hsPaintAudio();
-  hsEnsure(url).then(rec=>{ if(gen!==hsPlayGen) return; start(rec); }).catch(err=>{ if(gen!==hsPlayGen) return; if(hsAudioCur && hsAudioCur.url===abs) hsAudioCur.pending=false; hsPaintAudio(); console.warn('clip load', err); });
+  hsEnsure(url).then(rec=>{ if(gen!==hsPlayGen) return; start(rec); }).catch(err=>{ if(gen!==hsPlayGen) return; if(hsAudioCur && hsAudioCur.url===abs) hsAudioCur.pending=false; hsPaintAudio(); console.warn('clip load', err); if(window.__nl) __nl.clipFailed(meta&&meta.title); });
 }
 function hsToggle(url, meta){
   const abs=hsAbs(url); const a=hsPlayer();
@@ -5497,6 +5500,7 @@ function hsSeek(url, frac){
   a.currentTime=Math.max(0, Math.min(1, Number(frac)||0))*a.duration;
 }
 function hsPaintAudio(timesOnly){
+  if(window.__nl) __nl.tick();
   const a=hsAudio;
   const cur=hsAudioCur && a ? hsAudioCur.url : '';
   const playing=!!(a && cur && !a.paused && !a.ended);
@@ -5872,7 +5876,7 @@ function clipStateBucket(){ const d=clipDate(); const id=(typeof profileId==='fu
 function cst(id){ const d=clipStateBucket(); const fallback=((typeof profileId==='function'?profileId():'truce')==='truce')?(clipState[clipDate()]||{})[id]:null; return (clipState[d]||{})[id]||fallback||{}; }
 function setClip(id, patch){ const d=clipStateBucket(); clipState[d]=clipState[d]||{}; const o=Object.assign({}, clipState[d][id]||{}, patch);
   Object.keys(o).forEach(k=>{ if(o[k]==null) delete o[k]; }); if(Object.keys(o).length) clipState[d][id]=o; else delete clipState[d][id];
-  const keep=Object.keys(clipState).sort().slice(-5); clipState=Object.fromEntries(keep.map(k=>[k,clipState[k]])); lsSet('hs:clipState', clipState); }
+  const keep=Object.keys(clipState).sort().slice(-5); clipState=Object.fromEntries(keep.map(k=>[k,clipState[k]])); lsSet('hs:clipState', clipState); if(window.__nl) __nl.changed(); }
 /* ================= linked audio: one normalized audio file name = one clip, wherever it shows ================= */
 function audioKeyOf(x){ let n=String(x||'').split('#')[0].split('?')[0]; try{ n=decodeURIComponent(n); }catch(e){}
   n=n.split('/').pop().trim().toLowerCase().replace(/^\d{4}-\d{2}-\d{2}[-_]/,'');
@@ -8236,7 +8240,7 @@ function egRenderDetail(body, id){
 /* ================= Show Wrap: "✓ Read on air" ticks per show date (synced) ================= */
 var air=lsGet('hs:air', {});
 function airDay(){ return (air||{})[currentShiftBucket()]||{}; }
-function airSave(){ air=pruneByDate(air, 14); lsSet('hs:air', air); }
+function airSave(){ air=pruneByDate(air, 14); lsSet('hs:air', air); if(window.__nl) __nl.changed(); }
 function airFindBucket(key, p=etParts()){
   const prefer=currentShiftBucket(p);
   if(air[prefer] && air[prefer][key]) return prefer;
@@ -8375,7 +8379,7 @@ function renderWrap(view){
   view.append(ol); }
 function airGo(e){ const k=e.key;
   if(k.indexOf('gi:')===0){ if(e.link) window.open(e.link,'_blank','noopener'); else toast('Got it · cleared from the screen. Tap ↩ to put it back.'); return; }
-  if(k==='opener'){ const t=openerTab(); if(t){ state.tab=t; renderTabs(); renderView(); scrollTo({top:0,behavior:'smooth'}); } return; }
+  if(k==='opener'){ const t=openerTab(); if(t){ state.tab=t; renderTabs(); renderView(); if(window.__nl) __nl.asked(t); scrollTo({top:0,behavior:'smooth'}); } return; }
   if(k.startsWith('rd:')){ openRead(k.slice(3)); return; }
   if(/^c[fh]:/.test(k)){ const cid=k.split(':')[1]; const c=allCountdowns().find(x=>x.id===cid); if(!c) return; openCdNews(c);
     setTimeout(()=>{ const el=document.querySelector('#cdNewsModal [data-air="'+CSS.escape(k)+'"]'); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); const t=el.closest('li')||el; t.classList.add('airflash'); setTimeout(()=>t.classList.remove('airflash'),1800); } }, 400); return; }
@@ -8383,7 +8387,7 @@ function airGo(e){ const k=e.key;
   if(k.startsWith('it:')){ const f=findItemById(k.slice(3)); if(f){ e={...e, sec:f.sec}; } }
   const tab=k.startsWith('n:')?'news':k.startsWith('clip:')?'clips':k.startsWith('ln:')?'liners':(e.sec||'');
   if(!sectionList().some(x=>x.key===tab)) return;
-  state.tab=tab; LS.setItem('hs:tab',tab); renderTabs(); renderView();
+  state.tab=tab; LS.setItem('hs:tab',tab); renderTabs(); renderView(); if(window.__nl) __nl.asked(tab);
   setTimeout(()=>{ let el=document.querySelector('#view [data-air="'+CSS.escape(k)+'"]');
     if(!el && k.startsWith('ln:')) el=document.querySelector('#view .lnc');
     if(!el) return; const card=el.closest('.ncard'); if(card && !card.classList.contains('open')){ const hd=card.querySelector('.nhd'); if(hd) hd.click(); }
@@ -8395,6 +8399,7 @@ function wrapAutoCheck(){ const p=etParts(); if(!isShowDay(p) || p.hm<'09:30' ||
   if(document.querySelector('.modal.on')) return;   // try again next tick
   if(typeof hsIsPlaying==='function' && hsIsPlaying()) return;  // don't yank the tab mid-clip; retry next tick
   LS.setItem('hs:wrapAuto', p.date);
+  if(window.__nl){ toast('Last half hour. The show wrap is under More.'); return; }   // the new layout never changes the page while someone may be reading from it
   state.tab='wrap'; renderTabs(); renderView(); toast('🎬 Last half hour: Show Wrap is up'); }
 setInterval(wrapAutoCheck, 30000); setTimeout(wrapAutoCheck, 6000);
 
@@ -9035,7 +9040,7 @@ function fbBanner(){ const f=fbData(); if(!f) return null; const p=etParts(); if
   if(LS.getItem('hs:fbDismiss')===p.date) return null;
   const card=mk('div',{className:'fbban'}, mk('div',{className:'fbk'},'⏪ 9 AM FLASHBACK'+(f.requester?' · for '+f.requester:'')), mk('div',{className:'fbh'}, f.head||'Today’s Flashback'));
   const row=mk('div',{className:'fbrow'}, (typeof songAirBtn==='function' && typeof songPick==='function' && songPick('flash')) ? songAirBtn('flash', songPick('flash')) : airBtn(f.key, 'Flashback: '+(f.head||'9AM Flashback'), 'flash', true, f.body));
-  const go=mk('button',{className:'fbgo',type:'button'},'Open ›'); go.onclick=()=>{ tapHaptic(); state.tab='flash'; LS.setItem('hs:tab','flash'); renderTabs(); renderView(); scrollTo({top:0,behavior:'smooth'}); };
+  const go=mk('button',{className:'fbgo',type:'button'},'Open ›'); go.onclick=()=>{ tapHaptic(); state.tab='flash'; LS.setItem('hs:tab','flash'); renderTabs(); renderView(); if(window.__nl) __nl.asked('flash'); scrollTo({top:0,behavior:'smooth'}); };
   const x=mk('button',{className:'alertx',type:'button','aria-label':'Clear alert',title:'Clear'},'✕'); x.onclick=(e)=>{ e.stopPropagation(); LS.setItem('hs:fbDismiss', etParts().date); card.remove(); };
   row.append(go); card.append(x); card.append(row); return card; }
 function fbCard(f){
@@ -9214,7 +9219,7 @@ function r1Aired(x){ const day=airDay(); if(day[r1SlotKey(x)]) return day[r1Slot
 function r1Trigger(id){ return (r1Station().triggerReads||[]).find(t=>t.id===id)||null; }
 function r1Fmt(hm){ return fmt12(hm); }
 function r1GoSec(sec){ if(!sec) return; if(!sectionList().find(x=>x.key===sec)){ toast('That card isn\'t on this tab today'); return; }
-  state.tab=sec; tabPrefSave(sec); renderTabs(); renderView();
+  state.tab=sec; tabPrefSave(sec); renderTabs(); renderView(); if(window.__nl){ __nl.asked(sec); return; }
   const v=$('#view'); window.scrollTo({top:Math.max(0, v.getBoundingClientRect().top+scrollY-stickyH()-8)}); }
 function r1OpenTrigger(id){ const tr=r1Trigger(id); if(!tr) return; const sp=spById(tr.sponsor)||{id:tr.sponsor, name:tr.title, icon:'🥪'};
   $('#readTitle').textContent=(sp.icon||'⭐')+' '+(tr.title||sp.name);
@@ -10445,7 +10450,7 @@ async function topicRefresh(){
   }catch(e){ console.warn('hot topics', e); }
   topicBusy=false; }
 function topicSoon(ms){ clearTimeout(topicTimer); topicTimer=setTimeout(topicRefresh, ms==null?400:ms); }
-function topicPaint(){ const host=$('#extras'); if(!host) return; let box=$('#topicChips');
+function topicPaint(){ if(window.__nl) __nl.changed(); const host=$('#extras'); if(!host) return; let box=$('#topicChips');
   if(!box){ box=h('div',{id:'topicChips', role:'group', 'aria-label':'Hot topics'}); host.insertBefore(box, host.firstChild); }
   box.innerHTML=''; if(!topicNow) return;
   const add=(icon,label,n,title,fn)=>{ const b=h('button',{type:'button', className:'cdchip topicchip'+(icon==='🎙'?' talk':''), title, 'aria-haspopup':'dialog'}, h('span',{'aria-hidden':'true'}, icon), label, h('span',{className:'nt'}, '· '+n+' clip'+(n===1?'':'s'))); b.onclick=()=>{ tapHaptic(); fn(); }; box.append(b); };
@@ -10487,4 +10492,14 @@ addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#r1Modal').classList.c
 if(window.__hsTest) Object.assign(window.__hsTest, {topicRefresh, topicState:()=>topicNow});
 
 if(window.__hsTest) Object.assign(window.__hsTest, {openEasyGives, closeEasyGives, egLoad, egSave, egPool, egLockWinner, egUnlockWinner, egUpsert, egMine, egIsArchived, hsOpenPicker, jqWins, jqLockWinner, jqUnlockWinner, jqOpenPicker, jqWinnerPool, jqNextWinSlot, gdOpenPicker, gdLockWinner, gdUnlockWinner, gdEligible, gdLoad, openGavin, renderGavin, sugLoad, sugEligible, sugLockWinner, sugOpenPicker, openSugar, renderSugar, renderEasyGives, renderJonasQual, allGiveaways, gvLive, gvDailyDue, openGvEditor, xmasPref, xmasApply, xmasSeason, xmasSetPref, xmasMotionOff});
+/* ================= new layout (js/newlayout.js): opt-in per device, ?layout=new turns it on and ?layout=classic turns it off =================
+   It draws its own screens but calls the functions below for everything it reads or changes, so both layouts share one set of marks. */
+if(document.documentElement.classList.contains('nl') && window.HSNewLayout){ try{ HSNewLayout.start({h,$,state,LS,HT:window.HotTopics,HS_ST,hsHides,SHOW_TABS,showTabLabel,viewProfile,setViewProfile,viewedShift,etParts,hmMin,fmt12,fmtTime,isShowDay,nice,fnv,normT,cleanText,richText,toast,tapHaptic,load,
+  sectionList,sheetItems,isBitSec,parseBits,buzzParse,buzzOrigLocals,buzzResolve,buzzAirKey,buzzAirBody,isSongSec,songPick,songAirId,remixView,remixSig:()=>[bzDay(),(remixSt||{})[profileBucket()],SONG_SECS.map(songPick).map(p=>p&&[p.title,p.from])],stripJokeLines,collectJokes,jokeSecsSkip,storyArticle,WEATHER_RE,sponsorsFor,activeSponsors,isRead,setRead,openRead,spById,
+  r1Clock,r1SlotKey,r1Aired,r1IsToday,r1Issues,r1Trigger,r1OpenTrigger,r1IsSkipped,r1SetSkip,r1Modal,r1OpenArchive,r1ClipKind,gvFeatState,airEntryFor,airSet,
+  clipPicks,hsAllTrendingClips,heldIncoming,heldAudioUrl,clipAudioUrl,clipFirstDate,clipIsCarryover,clipDate,clipLinesOf,clipSetupOf,clipPerformerOf,clipSecsOf,clipOlder,clipRecorded,clipTm,storyClipFor,audioKey,audioFamily,audioDone,audioUse,audioReset,audioPinned,audioPinSet,setClip,hsMediaBase,sheetIndex:()=>sheetIndex,topicNow:()=>topicNow,
+  hsAbs,hsPlay,hsStopIf,hsEnsure,hsIsPlaying,audioCur:()=>hsAudioCur,audioEl:()=>hsAudio,playGen:()=>hsPlayGen,
+  newsData,newsItemsWithKeep,newsCard,sameItem,hsPubWhen,b59IsGot,setNewsCol,fetchNews,fetchGossip,loadTicker,newsBusy:()=>newsBusy||gossipBusy||tickerBusy,
+  effectiveWeather,openScores,openDays,openBdays,openDrawer,renderTabs,renderView,tabPrefSave}); }catch(e){ console.error('new layout', e); try{ localStorage.setItem('hs:layout','classic'); }catch(_){} location.replace(location.pathname+location.search); } }
+else document.documentElement.classList.remove('nl');   // its file is missing: the classic layout is always there
 })();

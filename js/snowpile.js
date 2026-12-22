@@ -189,6 +189,7 @@
     // where a falling flake should land
     floor(x){ const D=drifts[0]; if(!D) return H||innerHeight; const i=clamp(Math.round(x/STEP),0,D.n-1); return H-heightAt(D,i,depth()); },
     stop(){ bits=[]; last=0; if(cv) reset(); },
+    scrolled(dy){ if(!cv || Math.abs(dy)<6 && performance.now()>=holdUntil) return; holdUntil=performance.now()+600; shatter(dy); },   // the new layout scrolls columns, not the page
     skip(s){ still+=s; full=false; lastScan=-1e9; },   // for tests: pretend the page has sat this much longer
     state:()=>({still, depth:depth(), bits:bits.length, full})
   };

@@ -1,0 +1,379 @@
+/* New layout for the Hot Sheet. It is a second way to look at the same app: every mark, read, pin, saved item and clip
+   goes through the same functions and the same storage as the classic layout, so a device can switch either way at any time.
+   js/app.js calls HSNewLayout.start(api) at the end of its boot, and only when <html> has the class "nl"
+   (set in index.html from ?layout=new or the saved choice). Nothing here runs in the classic layout.
+
+   Shape: a phone has four places in one bottom bar (Show, Audio, News, More). A studio PC (1080px and up) shows the
+   rundown, the story and the audio side by side. Colour means audio kind; red means "on now" or Stop;
+   a green play button is today's clip, a yellow one is older. */
+(function(root){
+'use strict';
+const LSKEY='hs:layout';
+function start(A){
+  const {h,$,state}=A, W=root, D=document;
+  const wide=W.matchMedia('(min-width:1080px)');
+  const svg=(d,s)=>{ const x=D.createElementNS('http://www.w3.org/2000/svg','svg'); x.setAttribute('viewBox','0 0 24 24'); x.setAttribute('width',s||22); x.setAttribute('height',s||22); x.setAttribute('aria-hidden','true'); x.classList.add('nlic');
+    const p=D.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); x.append(p); return x; };
+  const IC={show:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', audio:'M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4', news:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5', more:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    back:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7', check:'M5 12l5 5 9-11', search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', flame:'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z', mic:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4', x:'M6 6l12 12M18 6L6 18'};
+  const E=(tag,cls,...kids)=>h(tag, typeof cls==='string'?{className:cls}:(cls||{}), ...kids);
+  const btn=(cls,fn,...kids)=>h('button',{type:'button', className:cls, on:{click:e=>{ A.tapHaptic(); fn(e); }}}, ...kids);
+  const label=(b,t)=>{ b.setAttribute('aria-label',t); return b; };
+  const put=(el,...kids)=>{ if(el===main) [view,moreMounts].forEach(m=>{ if(!kids.flat(3).some(k=>k&&k.contains&&k.contains(m))) shelf.append(m); }); el.replaceChildren(...kids.flat().filter(x=>x!=null&&x!==false)); return el; };
+  const cap=s=>{ s=String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); };
+  const plain=s=>String(s||'').replace(/^[^\p{L}\p{N}“"'(]+/u,'').trim();   // drop a leading emoji from an old section title
+  const isGv=A.HS_ST.id==='gv1075';
+
+  /* ---------- the frame ---------- */
+  const run=E('section',{id:'nlRun', 'aria-label':"Today's show"}), main=E('main',{id:'nlMain'}), aud=E('section',{id:'nlAud','aria-label':'Audio'});
+  const clock=E('span',{id:'nlClock'}), wx=btn('nlchip',()=>{ if(W.__hsChunk1) W.__hsChunk1.openWx(); }), host=btn('nlhost',openHosts), find=label(btn('nlchip nlfind',()=>go({t:'search'}), svg(IC.search,20), E('span','nlfindt','Search stories, clips, tools')),'Search');
+  wx.id='nlWx'; host.id='nlHost'; host.hidden=A.hsHides('hosts');
+  const logo=h('img',{id:'nlLogo', src:A.HS_ST.logo||'z93-logo.png', alt:A.HS_ST.name});
+  const PLACES=[['show','Show'],['audio','Audio'],['news','News'],['more','More']];
+  const nav=id=>E('nav',{id,'aria-label':'Main'}, PLACES.map(([k,t])=>{ const b=btn('nlnav',()=>place(k), svg(IC[k]), E('span','',t)); b.dataset.place=k; return b; }));
+  const bar=E('div',{id:'nlPlay', role:'region','aria-label':'Now playing', hidden:true}), alerts=E('div',{id:'nlAlerts'});
+  const frame=E('div',{id:'nl'}, E('header',{id:'nlTop'}, logo, clock, nav('nlNavTop'), E('span','nlgap'), find, wx, host), alerts,
+    E('div',{id:'nlBody'}, run, main, aud), E('div',{id:'nlFoot'}, bar, nav('nlNav')));
+  D.body.append(frame);
+  // Pieces of the classic page that carry their own behaviour move in whole, so there is one copy of each.
+  [['spBanner',alerts],['status',alerts],['xmasLights',frame]].forEach(([id,to])=>{ const e=D.getElementById(id); if(e) to.append(e); });
+  { const info=$('#topInfo'), grid=$('#wxGrid'); if(info&&grid) grid.before(info); }
+  const reads=$('#readStrip'), guests=$('#guestChips'), counts=$('#countdowns'), week=$('#weekCal'), view=$('#view');
+
+  // The classic code writes into these at any time, so they must stay in the document: when a page that shows them closes, they wait on this hidden shelf.
+  const shelf=E('div',{id:'nlShelf', hidden:true}), moreMounts=E('div',{id:'nlToday'}); if(counts) moreMounts.append(counts); if(week) moreMounts.append(week); shelf.append(view, moreMounts); frame.append(shelf);
+
+  /* ---------- where we are ---------- */
+  let at='show', pages=[], lastStory=null;
+  const top=()=>pages[pages.length-1]||null;
+  const isWide=()=>wide.matches;
+  function place(k){ const same=at===k && !pages.length; at=k; pages=[]; if(histDepth()) try{ history.replaceState({nlDepth:0},''); }catch(e){}
+    if(k==='news'){ A.fetchNews(false); A.fetchGossip(false); A.loadTicker(false); }
+    paint(); const p=k==='show'?run:k==='audio'?aud:main; if(same) p.scrollTo({top:0,behavior:'smooth'}); else if(k!=='show'&&k!=='audio') main.scrollTop=0; }
+  function histDepth(){ return (history.state&&history.state.nlDepth)||0; }
+  function go(pg, swap){ // open a page on top of the current place; on a phone the Back button closes it
+    if(swap || (isWide() && pages.length)) pages[Math.max(0,pages.length-1)]=pg; else { pages.push(pg); try{ history.pushState({nlDepth:pages.length},''); }catch(e){} }
+    paint(); main.scrollTop=0; if(pg.t==='search') setTimeout(()=>{ const i=$('#nlFind'); if(i) i.focus(); },30); else { const t=main.querySelector('h1'); if(t && !isWide()) t.focus({preventScroll:true}); } }
+  function back(){ if(!pages.length) return; if(histDepth()===pages.length) history.back(); else { pages.pop(); paint(); } }
+  W.addEventListener('popstate',()=>{ const d=histDepth(); if(pages.length>d){ pages.length=d; paint(); } });
+
+  /* ---------- today's show as data ---------- */
+  const LABELS={BAIT:'Ask listeners', TAKE:'Take', WHY:'Why it matters', 'LOCAL ANGLE':'Local angle'};
+  // Headlines arrive in capitals. The copy under them shows how each word is really written (TVC, Chick-fil-A, DII).
+  function say(t,near){ near=String(near||'').replace(/\s*\n\s*(?:•\s*)?|^\s*•\s*/g,'. '); const was=String(t||''), out=A.HT.plainTitle({title:was, describer:near}); if(out===was) return out;
+    if(/^national days?\b/i.test(was)||/ — .+\(\d{4}\)$/.test(was)) return out.replace(/(^|[\s"“(])([a-z])(?!\w*\d)/g,(m,a,b,i)=>/^\s?(and|of|the|a|an|in|on|to|for)\b/.test(out.slice(i))&&!/^\s?(national)/i.test(out.slice(i))?m:a+b.toUpperCase()).replace(/\bu\.s\./gi,'U.S.');
+    const seen=new Map(); for(const m of near.matchAll(/[A-Za-z][\w&'’-]*[\w]/g)) if(/[a-z]?.*[A-Z]/.test(m[0].slice(1))) seen.set(m[0].toLowerCase(),m[0]);
+    return out.replace(/\bu\.s\./gi,'U.S.').replace(/[A-Za-z][\w&'’-]*[\w]/g,w=>seen.get(w.toLowerCase())||w).replace(/\(([a-z]{2,5})\)/g,(m,w)=>was.includes('('+w.toUpperCase()+')')?'('+w.toUpperCase()+')':m).replace(/-([A-Z])([a-z]+)/g,(m,a,b)=>near.includes(m)?m:'-'+a.toLowerCase()+b)
+      .replace(/\b(jan|feb|aug|sept?|oct|nov|dec|january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g,cap); }
+  function storyOf(sec, title, lines, item, i, n, key){
+    const text=lines.join('\n'), near=[item&&item.recap, A.stripJokeLines(text)].filter(Boolean).join('. ');
+    return {sec, i, n, key, item, raw:title, title:say(title,near)||cap(title), lines, text, body:A.stripJokeLines(text), clip:A.storyClipFor([title, ...lines, (item&&item.article_url)||''], item)||null}; }
+  let memoSig='', memo={};
+  function stories(sec){ // [] when the section needs its own screen
+    const sig=[state.date, A.viewProfile(), JSON.stringify(A.remixSig()), Object.keys(state.sheet||{}).length].join('|')+(state.sheet&&state.sheet.__nl||0);
+    if(memo.sheet!==state.sheet || memo.idx!==A.sheetIndex() || memoSig!==sig){ memo={sheet:state.sheet, idx:A.sheetIndex()}; memoSig=sig; }
+    if(memo[sec]) return memo[sec];
+    let out=[]; try{ out=readStories(sec); }catch(e){ console.warn('nl stories', sec, e); }
+    return memo[sec]=out; }
+  function readStories(sec){
+    const v=(state.sheet||{})[sec]; if(!v || !A.isBitSec(sec) && sec!=='ajs-bits' && sec!=='flash') return [];
+    if(sec==='offcharts') return [];
+    const text=A.cleanText(v.content||'').trim(); if(!text) return [];
+    if(sec==='buzz'){
+      const locals=new Map(A.buzzOrigLocals().map(s=>[A.normT(s.title),s])), all=[];
+      A.buzzParse(text).forEach(p=>p.stories.forEach(s=>all.push(s)));
+      return all.map((s,i)=>{ const o=locals.get(A.normT(s.title));
+        if(o){ const shown=A.buzzResolve(o.slot,o), swapped=shown.kind!=='sheet'; const key=A.buzzAirKey(swapped?shown:{id:o.item&&o.item.id, title:o.title});
+          return storyOf(sec, swapped?shown.title:s.title, swapped?String(A.buzzAirBody(shown)).split('\n').filter(l=>l.trim()!==String(shown.title).trim()&&!/^https?:\S+$/.test(l.trim())):s.lines, swapped?shown:o.item, i, all.length, key); }
+        const it=A.sheetItems(sec).find(x=>A.normT(x.title)===A.normT(s.title))||null;
+        return storyOf(sec, s.title, s.lines, it, i, all.length, it?'it:'+it.id:'h:buzz:'+A.fnv(A.normT(s.title))); }); }
+    if(A.isSongSec(sec)){ const pk=A.songPick(sec); if(pk && pk.from && pk.from!=='sheet') return []; }   // the host swapped the song: its own screen has the right one
+    else if(A.remixView(sec,v)) return [];
+    const bits=A.parseBits(sec,text).filter(b=>b.title||b.lines.join('').trim());
+    return bits.map((b,i)=>{ const body=A.stripJokeLines(b.lines.join('\n')); let key=b.item&&b.item.id?'it:'+b.item.id:'h:'+sec+':'+A.fnv(b.title||body||String(i));
+      if(A.isSongSec(sec) && i===0){ const pk=A.songPick(sec); if(pk) key=A.songAirId(sec,pk); }
+      return storyOf(sec, b.title||plain(v.title), b.lines, b.item, i, bits.length, key); }); }
+  const sections=()=>A.sectionList();
+  function secTitle(k){ const s=sections().find(x=>x.key===k); return plain((s&&s.v&&s.v.title)||((state.sheet||{})[k]||{}).title||k); }
+  const hasBody=k=>{ const s=sections().find(x=>x.key===k); return !!(s && (s.v.virtual || A.cleanText(s.v.content||'').trim() || (s.v.clips||[]).length)); };
+  function show(){ // the clock for this host, with where we are in it
+    const p=A.etParts(), now=A.hmMin(p.hm), live=A.isShowDay(p) && A.r1IsToday() && !A.hsHides('showClock');
+    if(isGv) return {live:false, segs:[], feats:A.gvFeatState(p)};
+    const sh=A.viewedShift(p), over=!sh || sh.ended;
+    const segs=A.r1Clock(A.viewProfile()).map(x=>({key:A.r1SlotKey(x), at:x.at, m:A.hmMin(x.at), title:x.title, sec:x.sec||'', trigger:x.trigger||'', note:x.note||'', x, aired:A.r1Aired(x), ok:!x.sec||hasBody(x.sec)}));
+    const past=segs.filter(s=>s.m<=now); let cur=null;
+    if(live && !over && past.length){ const m=past[past.length-1].m, same=past.filter(s=>s.m===m); cur=same.find(s=>s.sec&&s.ok)||past.slice().reverse().find(s=>s.sec&&s.ok)||null; }
+    return {live, over, segs, cur, now}; }
+  const aired=s=>!!A.airEntryFor(s.key), skipped=s=>!!(s.item&&A.r1IsSkipped(s.item.id));
+  const todo=l=>l.filter(s=>!aired(s)&&!skipped(s));
+
+  /* ---------- Show: the rundown ---------- */
+  let openSec=null, runSig='';
+  const hmShort=m=>{ const t=A.fmt12(m).replace(/ (AM|PM)$/,''); return /:/.test(t)?t:t+':00'; };
+  function openSeg(sec, seg){ if(seg&&seg.trigger&&A.r1Trigger(seg.trigger)&&!sec){ A.r1OpenTrigger(seg.trigger); return; }
+    const l=stories(sec);
+    if(!l.length){ go({t:'view',tab:sec,seg:seg&&seg.key}); return; }
+    if(l.length>1 && openSec!==sec){ openSec=sec; paint(); if(isWide()) openStory(todo(l)[0]||l[0]); else { const el=run.querySelector('[data-sec="'+CSS.escape(sec)+'"]'); if(el) el.scrollIntoView({block:'nearest'}); } return; }
+    if(l.length>1 && openSec===sec && !isWide()){ openSec=null; paint(); return; }
+    openStory(todo(l)[0]||l[0]); }
+  function openStory(s){ lastStory={sec:s.sec, key:s.key}; if(isWide() && at==='show' && !pages.length){ paint(); main.scrollTop=0; return; } if(isWide() && at==='show'){ pages=[]; paint(); main.scrollTop=0; return; } go({t:'story'}, top()&&top().t==='story'); }
+  function curStory(){ if(!lastStory) return null; return stories(lastStory.sec).find(s=>s.key===lastStory.key)||null; }
+  const storyRows=(l,cls)=>E('div','nlrows '+(cls||''), l.map(s=>{ const on=aired(s), sk=skipped(s), sel=isWide()&&at==='show'&&!pages.length&&lastStory&&lastStory.key===s.key;
+    const b=btn('nlrow'+(on?' done':sk?' skip':'')+(sel?' sel':''),()=>openStory(s), E('span','nlno', on?svg(IC.check,18):String(s.i+1)), E('span','nlrt', s.title), sk?E('span','nltag','Skipped'):null, s.clip?label(E('span',{className:'nlclipic',role:'img'}, svg(IC.audio,18)),'Has a clip'):null);
+    if(sel) b.setAttribute('aria-current','true'); return b; }));
+  function segRow(s,open){ const l=s.sec&&s.ok?stories(s.sec):[], left=todo(l).length;
+    const sub=!s.ok?'Nothing on the sheet today':l.length>1?(left===l.length?l.length+' stories':left?left+' of '+l.length+' left':'All done'):l.length?l[0].title:s.note||'';
+    const inner=[E('span','nlwhen',hmShort(s.at)), E('span','nlwhat', E('b','',s.title), sub?E('small','',sub):null)];
+    const can=(s.sec&&s.ok)||s.trigger;
+    const row=E('div','nlseg'+(s.aired?' done':'')); row.dataset.sec=s.sec;
+    row.append(can?btn('nlsegb',()=>openSeg(s.sec,s),...inner):E('div','nlsegb',...inner));
+    const ck=btn('nltick'+(s.aired?' on':''),()=>{ const on=!s.aired; if(s.trigger&&A.r1Trigger(s.trigger)&&A.spById(A.r1Trigger(s.trigger).sponsor)) A.setRead(A.r1Trigger(s.trigger).sponsor,on); else A.airSet(s.key,on,s.title,s.sec||'clock',true); changed(); }, s.aired?svg(IC.check,18):null);
+    label(ck,(s.aired?'Done, tap to undo: ':'Mark done: ')+s.title); ck.setAttribute('aria-pressed',String(!!s.aired)); row.append(ck);
+    if(open&&l.length>1) return [row, storyRows(l,'in')]; return [row]; }
+  const box=(title,...kids)=>E('section','nlsec', title?E('h2','nlh',title):null, ...kids);
+  const readsBox=E('div',{id:'nlReads'}), guestBox=E('div',{id:'nlGuests'}); if(reads) readsBox.append(reads); if(guests) guestBox.append(guests);
+  const NOT_ANY=new Set(['news','clips','saved','wrap','fb','liners','gvclock','events']);
+  function paintRun(){
+    const S=show(), lead=S.cur?S.cur.sec:(hasBody('buzz')?'buzz':''), l=lead?stories(lead):[], left=todo(l).length;
+    const inClock=new Set(S.segs.map(s=>s.sec)), any=sections().filter(s=>!inClock.has(s.key)&&s.key!==lead&&!NOT_ANY.has(s.key)&&hasBody(s.key));
+    const today=A.etParts().date, old=state.date&&state.date!==today&&state.sheet;
+    const iss=state.sheet&&A.r1IsToday()&&!isGv?A.r1Issues():[], bad=iss.length;
+    const upcoming=S.segs.filter(s=>S.live&&!S.over?s.m>S.now:true), earlier=S.segs.filter(s=>S.live&&!S.over&&s.m<=S.now&&s!==S.cur&&s.sec!==lead);
+    const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,s.m>S.now,s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>s.key),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile()]);
+    if(sig===runSig) return; runSig=sig; const y=run.scrollTop, out=[];
+    if(!state.sheet) out.push(E('p','nlempty','No sheet loaded yet. If this stays here, open More, then Settings and tools, then Refresh.'));
+    else if(old) out.push(E('div','nlnote', E('span','', state.mode==='date'?'You are looking at '+A.nice(state.date)+'.':'This is '+A.nice(state.date)+"'s sheet. Today's is not out yet."), state.mode==='date'?btn('nlbtn',()=>A.load(null),'Go to the latest'):null));
+    if(lead){ const oneScreen=!l.length;
+      out.push(E('section','nllead', E('div','nlleadh', S.cur?E('span','nlnow','On now'):null, E('h1','',secTitle(lead)), l.length?E('span','nlleft', left?left+' left':'All done'):null),
+        oneScreen?btn('nlrow',()=>go({t:'view',tab:lead,seg:S.cur&&S.cur.key}),E('span','nlrt','Open '+secTitle(lead))):storyRows(l))); }
+    out.push(readsBox, guestBox);
+    if(isGv){ const f=S.feats||[]; if(f.length) out.push(box("Today's features", E('div','nlsegs', f.map(x=>E('div','nlseg'+(x.kind==='past'?' done':''), E('div','nlsegb', E('span','nlwhen', x.hm?hmShort(x.hm):''), E('span','nlwhat', E('b','',x.title), E('small','', x.kind==='now'?'On now':[x.who,x.hm?'':x.timeLabel].filter(Boolean).join(', ')))))))), btn('nlbtn wide',()=>go({t:'view',tab:'gvclock'}),'Details for each feature')); }
+    if(upcoming.length) out.push(box(S.live&&!S.over?'Coming up':'The show clock', E('div','nlsegs', upcoming.map(s=>segRow(s, openSec===s.sec&&s.sec!==lead&&upcoming.find(x=>x.sec===s.sec)===s)).flat())));
+    if(any.length) out.push(box('Use any time', E('div','nlchips', any.map(s=>{ const sl=stories(s.key), done=sl.length&&!todo(sl).length; const b=btn('nlbtn'+(done?' done':'')+(openSec===s.key?' on':''),()=>openSeg(s.key,null), plain(s.v.title)); b.dataset.sec=s.key; return b; })), any.filter(s=>openSec===s.key&&stories(s.key).length>1).map(s=>storyRows(stories(s.key),'in'))));
+    if(earlier.length) out.push(box('Earlier', E('div','nlsegs', earlier.map(s=>segRow(s, openSec===s.sec&&!upcoming.some(x=>x.sec===s.sec)&&earlier.filter(x=>x.sec===s.sec).pop()===s)).flat())));
+    if(bad) out.push(btn('nlline',()=>{ A.r1Modal('Check before the show', E('div','nlsegs', iss.slice(0,20).map(i=>btn('nlbtn wide',()=>{ $('#r1Modal').classList.remove('on'); if(i.sec) openAny(i.sec); }, i.text)))); }, E('span','', bad+(bad===1?' thing':' things')+' to check on this sheet'), svg(IC.next,18)));
+    put(run,out); run.scrollTop=y; }
+  function openAny(sec){ if(sec==='clips'||sec==='newsclips'){ if(isWide()) aud.scrollTop=0; else place('audio'); return; } if(sec==='news'){ place('news'); return; }
+    const l=/^(events|fb)$/.test(sec)?[]:stories(sec); if(l.length){ openSec=sec; if(at!=='show') place('show'); openStory(todo(l)[0]||l[0]); } else go({t:'view',tab:sec}); }
+
+  /* ---------- one story, big enough to read on air ---------- */
+  const RATE=2.7;   // words a second, the same rate the classic layout uses
+  const mmss=s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+  function storyParts(s){ const read=[], blocks=[]; let cur=null;
+    for(const raw of s.body.split('\n')){ const ln=raw.trim(); if(!ln){ cur=null; continue; }
+      const m=ln.match(/^(?:➜|→|►)\s*([A-Z][A-Za-z '&/-]{1,24}):\s*(.*)$/)||ln.match(/^\p{Extended_Pictographic}\uFE0F?\s*([A-Z][A-Z '&/-]{2,28}):\s*(.*)$/u);
+      if(m){ const k=m[1].toUpperCase().trim(); cur={k:LABELS[k]||cap(k.toLowerCase()), t:m[2], ask:k==='BAIT'}; blocks.push(cur); continue; }
+      const t=ln.replace(/^[•➜→]\s*/,''); if(cur && !/^•/.test(ln)) cur.t+=' '+t; else { cur=null; read.push(t); } }
+    return {read, blocks}; }
+  const rich=(tag,cls,t)=>{ const e=E(tag,cls); A.richText(e,t); return e; };
+  function sponsorRows(s){ const out=[], low=(s.title+' '+s.body).toLowerCase(); if(A.hsHides('sponsors')) return out;
+    const add=l=>l.forEach(x=>{ if(!A.isRead(x.id)&&!out.some(o=>o.id===x.id)) out.push(x); });
+    if(A.WEATHER_RE.test(s.body)) add(A.sponsorsFor('weather')); add(A.activeSponsors().filter(x=>(x.keywords||[]).some(k=>k&&low.includes(String(k).toLowerCase())))); return out; }
+  function paintStory(s, phone){
+    const seg=stories(s.sec), P=storyParts(s), jokes=A.jokeSecsSkip()[s.sec]?[]:A.collectJokes(s.item, (state.sheet||{})[s.sec], s.i, s.text), on=A.airEntryFor(s.key), sk=skipped(s), sp=sponsorRows(s);
+    const words=P.read.join(' ').split(/\s+/).filter(Boolean).length, link=A.storyArticle({item:s.item, sec:s.sec, title:s.raw, lines:s.lines, text:s.text, index:s.i, total:s.n, card:(state.sheet||{})[s.sec]});
+    const clip=s.clip?clipModel(s.clip):null;
+    const sig=JSON.stringify(['story',phone,s.key,s.title,s.text,!!on,sk,seg.length,sp.map(x=>x.id),clip&&clip.url,link.url]); if(sig===mainSig) return; mainSig=sig;
+    const prev=seg[s.i-1], next=seg[s.i+1];
+    const step=(x,ic,t)=>{ const b=label(btn('nlround',()=>openStory(x),svg(ic,20)),t); b.disabled=!x; return b; };
+    const left=todo(seg).filter(x=>x!==s), nextUp=left.find(x=>x.i>s.i)||left[0];
+    const body=E('article','nlstory',
+      E('div','nlcrumb', phone?label(btn('nlround ghost',back,svg(IC.back,24)),'Back'):null, E('span','nlin', secTitle(s.sec)+(seg.length>1?', '+(s.i+1)+' of '+seg.length:'')), step(prev,IC.back,'Previous story'), step(next,IC.next,'Next story')),
+      h('h1',{tabIndex:-1}, s.title),
+      E('p','nlmeta', 'About '+mmss(Math.max(5,words/RATE))+' to read'+(s.item&&s.item.verify?', '+String(s.item.verify).toLowerCase():'')+(on?', read on air at '+A.fmtTime(on.t):'')),
+      P.read.map(t=>rich('p','nlread',t)), clip?clipCard(clip):null,
+      P.blocks.map(b=>E('section','nlblk', E('h2','nlh',b.k), rich('p',b.ask?'ask':'',b.t))),
+      sp.map(x=>btn('nlline',()=>A.openRead(x.id), E('span','','Sponsor read: '+(x.short||x.name)), svg(IC.next,18))),
+      jokes.length?E('section','nlblk', E('h2','nlh',jokes.length>1?'Jokes':'Joke'), jokes.map(j=>E('p','joke',j.replace(/^\s*\d+[.)]\s*/,'')))):null,
+      E('div','nltools', link.url?h('a',{className:'nlbtn', href:link.url, target:'_blank', rel:'noopener'},'Open the article'):null, btn('nlbtn',()=>go({t:'view',tab:s.sec,find:s}),'Pin, save, swap'), label(btn('nlbtn',()=>size(-1),'A−'),'Smaller text'), label(btn('nlbtn',()=>size(1),'A+'),'Bigger text')));
+    const foot=on?[btn('nlbtn big',()=>{ undoAir(s); }, 'Undo, not read'), btn('nlbtn big main',()=>advance(s), nextUp?'Next story':'Back to the show')]
+      :[btn('nlbtn big',()=>skip(s,!sk), sk?'Un-skip':'Skip'), btn('nlbtn big main',()=>done(s), nextUp?'Done, next story':'Done')];
+    main.classList.add('withacts'); put(main, body, E('div','nlacts',foot)); paintPlay(); }
+  function size(d){ (d>0?$('#fontUp'):$('#fontDown')).click(); }
+  function markClip(s,on){ if(!s.clip) return; const f=A.audioFamily(s.clip.id); if(on){ if(!A.audioDone(s.clip.id)) f.ids.forEach(i=>A.setClip(i,{u:Date.now()})); } else if(A.audioDone(s.clip.id)) A.audioReset(s.clip.id); }
+  function undoAir(s){ A.airSet(s.key,false); markClip(s,false); changed(); }
+  function done(s){ A.airSet(s.key,true,s.title,s.sec,true,s.body,s.item&&s.item.id); markClip(s,true); if(s.item&&A.r1IsSkipped(s.item.id)) A.r1SetSkip(s.item.id,s.raw,s.sec,false);
+    A.toast('Read on air: '+s.title,()=>undoAir(s)); segDone(s.sec); advance(s); }
+  function skip(s,on){ if(!s.item){ advance(s); return; } A.r1SetSkip(s.item.id,s.raw,s.sec,on); segDone(s.sec); if(on) advance(s); else changed(); }
+  function segDone(sec){ const l=stories(sec); if(!l.length||todo(l).length||!l.some(aired)) return; const S=show(), g=S.segs.filter(x=>x.sec===sec&&!x.aired&&(!S.live||x.m<=S.now+30)); g.forEach(x=>A.airSet(x.key,true,x.title,sec,true)); }
+  function advance(s){ const l=todo(stories(s.sec)).filter(x=>x.key!==s.key), n=l.find(x=>x.i>s.i)||l[0];
+    if(n){ openStory(n); return; }
+    if(!isWide()){ if(top()&&top().t==='story') back(); else paint(); return; }
+    const S=show(), nx=S.segs.find(x=>x.sec&&x.sec!==s.sec&&x.ok&&!x.aired&&x.m>=(S.cur?S.cur.m:0)&&todo(stories(x.sec)).length); if(nx) openStory(todo(stories(nx.sec))[0]); else changed(); }
+
+  /* ---------- audio ---------- */
+  const KIND={opener:'Opener',trending:'Trending',comedy:'Comedy','late-night':'Late night',news:'News',guest:'Guest'};
+  let mode=A.LS.getItem('hs:nlAudio')||'', topic=null, pick=null, audSig='';
+  const padMode=()=>mode?mode==='pads':isWide();
+  function lines(raw){ const two=A.clipLinesOf(raw); const setup=A.clipSetupOf(raw); return {lead:(two&&two.l)||(!two?setup:'')||'', what:(two&&two.d)||(two&&!two.l&&setup!==two.d?'':'')||String(raw.recap||'')}; }
+  function clipModel(p, day){ // one shape for sheet clips, story clips and hot topic clips
+    const own=(A.clipPicks('clips').concat(A.clipPicks('newsclips'))).find(x=>String(x.id)===String(p.id)), raw=Object.assign({}, own||{}, Object.fromEntries(Object.entries(p).filter(([,v])=>v!=null&&v!=='')));
+    const url=p.url||(p.heldFrom&&A.heldAudioUrl(p))||A.clipAudioUrl(raw.audio||raw.file), ran=day||A.clipFirstDate(raw)||A.clipDate(), L=lines(raw), kind=A.r1ClipKind(raw), today=(topic&&A.topicNow()||{}).latest||A.clipDate();
+    let title=A.HT.plainTitle(raw).replace(/^(?:show opener )?(?:super-?cut|opener|trending|stand-?\s?up|comedy|late-?\s?night|viral|news audio|sports?|clip)\s*:\s*/i,'').replace(/^./,c=>c.toUpperCase()), who=raw.speaker||A.clipPerformerOf(raw)||'';
+    const from=title.match(/^([^:]{2,34}):\s+(.{6,})$/);   // "The Tonight Show: ..." reads better with the show on its own small line
+    if(from&&(A.normT(from[1])===A.normT(who)||/\b(live|show|tonight|late|comedy|bar|news|update|today|gma|good morning|snl|abc|cnn|nbc|cbs|fox|espn|mlive|local 4|wood|tv\d*|9&10|kimmel|fallon|colbert|meyers|upnorthlive)\b/i.test(from[1]))){ if(!who) who=from[1]; title=cap(from[2]); }
+    return {id:String(raw.id||raw.file||url), url, title, kind, who, secs:A.clipSecsOf(raw), lead:L.lead, what:L.what,
+      older:A.clipOlder(raw, ran, today), day:ran, rec:A.clipRecorded(raw), flag:String(raw.flag||'').replace(/<[^>]+>/g,' ').trim(), skip:!!raw.skip, pick:own||{id:String(raw.id||''), title:raw.title||'Clip', body:raw.recap||raw.describer||'', recap:raw.recap||''}}; }
+  function clips(){
+    if(topic) return topic.clips.map(c=>clipModel(Object.assign({},c.raw,{url:A.hsMediaBase()+'clips/'+c.date+'/'+c.file, speaker:c.raw.speaker||c.speaker}), c.date));
+    const seen=new Set(), out=[], all=A.clipPicks('clips').concat((A.hsAllTrendingClips()||[]).map(c=>Object.assign({},c,{id:String(c.id||c.file||'')})), A.clipPicks('newsclips'));
+    try{ all.push(...A.heldIncoming(A.clipPicks('clips').concat(A.clipPicks('newsclips')))); }catch(e){}
+    for(const p of all){ const k=A.audioKey(p)||'id:'+p.id; if(seen.has(k)||seen.has('id:'+p.id)) continue; seen.add(k); seen.add('id:'+p.id); if(A.clipIsCarryover(p)) continue; const m=clipModel(p); if(p.heldFrom) m.held=p.heldFrom; out.push(m); }
+    return out.map((c,i)=>[c,i,A.audioPinned(c.pick)?0:1]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]); }   // pads never move when a clip has aired: a pad that jumps under your finger is worse than one out of order
+  const isOn=u=>{ const c=A.audioCur(); return !!(c&&u&&c.url===A.hsAbs(u)&&(c.pending||A.hsIsPlaying())); };
+  function hit(c){ if(!c.url){ A.toast('No audio online for this clip yet'); return; } if(isOn(c.url)){ stop(); return; } pick=c.url; unfade(); A.hsPlay(c.url,{title:c.title,id:c.pick.id}); paintPlay(); if(isWide()&&padMode()) paintAud(); }
+  function stop(){ const c=A.audioCur(); unfade(); if(c) A.hsStopIf(c.url); paintPlay(); }
+  let fading=0;
+  function unfade(){ clearInterval(fading); fading=0; const a=A.audioEl(); if(a) try{ a.volume=1; }catch(e){} }
+  function fade(){ const a=A.audioEl(); if(!a||!A.hsIsPlaying()){ stop(); return; } if(fading){ stop(); return; }
+    try{ a.volume=.9; }catch(e){} if(a.volume===1){ stop(); return; }   // iPhones do not let a page change the volume
+    const gen=A.playGen(), t0=performance.now(); bar.classList.add('fading');
+    fading=setInterval(()=>{ if(A.playGen()!==gen){ unfade(); return; } const v=1-(performance.now()-t0)/1600; if(v<=0||!A.hsIsPlaying()) stop(); else a.volume=Math.max(0,v*v); },40); }
+  const tri=()=>{ const s=E('span','nldot'); s.setAttribute('aria-hidden','true'); return s; };
+  function playBtn(c,cls){ const b=btn('nlplay '+(c.older?'older':'new')+(cls?' '+cls:''),e=>{ e.stopPropagation(); hit(c); }, tri()); b.dataset.u=c.url?A.hsAbs(c.url):''; b.dataset.t=c.title; b.disabled=!c.url; label(b,'Play: '+c.title); return b; }
+  const age=c=>c.older?(c.day<A.clipDate()?'From '+A.nice(c.day):'Older'):c.held?'Saved':'New';
+  function clipText(c){ return [E('p','nlleadin', c.lead||'No lead-in on the sheet for this one.'), E('p','nlwhatis', c.what||'')]; }
+  function flagLine(c){ return c.flag&&!/^clean\b[^a-z]*$/i.test(c.flag)?E('p','nlflag',c.flag.replace(/^⚠️\s*/,'')):null; }
+  function clipCard(c){ return E('div','nlclip', playBtn(c), E('div','nlcliptx', E('b','',c.title), clipText(c), flagLine(c)), lenTag(c)); }
+  function lenTag(c,cls){ const t=E('span',cls||'nllen'); t.dataset.len=c.url?A.hsAbs(c.url):''; t.dataset.s=c.secs||0; return t; }
+  function airTool(c){ if(!c.pick.id) return null; const dn=A.audioDone(c.pick); const b=btn('nlbtn'+(dn?' on':''),()=>{ if(dn) A.audioReset(c.pick); else { A.audioUse(c.pick); A.toast('Aired: '+c.title,()=>{ A.audioReset(c.pick); changed(); }); } changed(); }, dn?'Aired '+A.clipTm(dn.at):'Mark aired'); b.setAttribute('aria-pressed',String(!!dn)); return b; }
+  function pinTool(c){ if(topic||!c.pick.id) return null; const on=A.audioPinned(c.pick); const b=btn('nlbtn'+(on?' on':''),()=>{ A.audioPinSet(c.pick,!on); changed(); }, on?'Unpin':'Pin first'); b.setAttribute('aria-pressed',String(!!on)); return b; }
+  function pad(c,i){ const dn=c.pick.id&&A.audioDone(c.pick); const p=E('div','nlpad k-'+c.kind+(dn?' aired':'')+(pick===c.url&&isWide()?' sel':'')); p.dataset.u=c.url?A.hsAbs(c.url):'';
+    p.append(btn('nlpadt',()=>{ if(isWide()){ if(pick===c.url&&!isOn(c.url)) hit(c); else if(isOn(c.url)) stop(); else { pick=c.url; paintAud(); } } else hit(c); }, E('span','nlkind', E('span','',KIND[c.kind]||'Trending'), i<9?E('span','nlkey',String(i+1)):null), E('span','nlpt',c.title), c.who?E('span','nlwho',c.who):null),
+      E('div','nlpadb', playBtn(c), E('span','nlpadm', lenTag(c), E('span','', dn?'Aired':age(c)))));
+    return p; }
+  function card(c){ const dn=c.pick.id&&A.audioDone(c.pick); const e=E('article','nlcard k-'+c.kind+(dn?' aired':'')); e.dataset.u=c.url?A.hsAbs(c.url):'';
+    e.append(E('div','nlcardh', E('span','nlkind',KIND[c.kind]||'Trending'), E('h3','',c.title), c.who?E('span','nlwho',c.who):null), E('div','nlcardb', E('div','nlcardp', playBtn(c), lenTag(c), E('span','',age(c))), E('div','nlcardx', clipText(c), flagLine(c), E('div','nltools', airTool(c), pinTool(c)))));
+    return e; }
+  function openTopic(t){ topic=t; pick=null; audSig=''; if(!isWide()&&at!=='audio') place('audio'); else paint(); aud.scrollTop=0;
+    (async()=>{ for(const c of clips()){ if(topic!==t) break; try{ await A.hsEnsure(c.url); }catch(e){} } })(); }
+  function topicBtns(){ const N=A.topicNow(); if(!N) return []; const one=(ic,t,sub,obj)=>btn('nltopic',()=>openTopic(obj), svg(ic,20), E('span','nlwhat', E('b','',t), E('small','',sub)), svg(IC.next,18));
+    const n=x=>x+(x===1?' clip':' clips');
+    const out=N.topics.map(t=>one(IC.flame,t.label,n(t.clips.length)+(t.keepUntil&&!isWide()?', kept until '+A.nice(t.keepUntil):''),t));
+    if(N.interviews.length) out.push(one(IC.mic,'Interviews',n(N.interviews.length)+(isWide()?'':' from the last few shows'),{label:'Interviews',talk:true,headlines:[],missing:[],clips:N.interviews})); return out; }
+  function paintAud(){
+    if(topic&&A.topicNow()&&!topic.talk){ const t=A.topicNow().topics.find(x=>x.label===topic.label); if(t) topic=t; }
+    const L=clips(), pads=padMode(), N=A.topicNow();
+    const sig=JSON.stringify([isWide(),pads,topic&&topic.label,pick,L.map(c=>[c.id,c.url,c.title,c.lead,c.what,c.older,c.secs,c.held,!!(c.pick.id&&A.audioDone(c.pick)),A.audioPinned(c.pick)]),N&&[N.topics.map(t=>[t.label,t.clips.length,t.keepUntil]),N.interviews.length],A.clipDate()]);
+    if(sig===audSig) return; audSig=sig; const y=aud.scrollTop, out=[];
+    if(topic){ out.push(E('div','nlcrumb', label(btn('nlround ghost',()=>{ topic=null; pick=null; paint(); aud.scrollTop=0; },svg(IC.back,24)),'Back to today'), h('h1',{},topic.label)));
+      topic.headlines.slice(0,2).forEach((x,i)=>out.push(h('a',{className:'nlhead'+(i?' more':''), href:/^https?:/.test(x.link)?x.link:'#', target:'_blank', rel:'noopener'}, x.title, E('small','',x.source||''))));
+      if(topic.missing&&topic.missing.length) out.push(E('p','nlsub','No audio from '+topic.missing.join(' or ')+' yet.')); if(topic.keepUntil) out.push(E('p','nlsub','Kept until '+A.nice(topic.keepUntil)+', longer if it is still in the news.')); }
+    else { const t=topicBtns(); if(t.length) out.push(box('Hot right now', E('div','nltopics',t))); }
+    const seg=E('div',{className:'nlswitch', role:'group','aria-label':'How clips look'}, [['cards','Lead-ins'],['pads','Pads']].map(([k,t])=>{ const on=(k==='pads')===pads; const b=btn(on?'on':'',()=>{ mode=k; A.LS.setItem('hs:nlAudio',k); paintAud(); },t); b.setAttribute('aria-pressed',String(on)); return b; }));
+    out.push(E('div','nlbarrow', E('h2','nlh', L.length+(L.length===1?' clip':' clips')), seg));
+    if(!L.length) out.push(E('p','nlempty', state.sheet?'No clips on this sheet.':'No sheet loaded yet.'));
+    if(pads){ if(isWide()&&L.length){ const c=L.find(x=>x.url===pick)||L[0]; pick=c.url; out.push(panel(c)); } out.push(E('div','nlpads', L.map(pad))); } else out.push(E('div','nlcards', L.map(card)));
+    out.push(E('p','nlkeyline', E('i','new'),"Today's clip", E('i','old'),'Older clip', isWide()&&pads?E('span','','Keys 1 to 9 play, Esc stops'):null));
+    if(!topic) out.push(btn('nlline',()=>go({t:'view',tab:'clips'}), E('span','','Save for tomorrow, sources, older days'), svg(IC.next,18)));
+    put(aud,out); aud.scrollTop=y; paintPlay(); }
+  function panel(c){ const big=btn('nlbig '+(c.older?'older':'new'),()=>hit(c)); big.dataset.big=c.url?A.hsAbs(c.url):''; big.dataset.s=c.secs||0; big.disabled=!c.url;
+    return E('div',{id:'nlPanel'}, E('b','',c.title), clipText(c), flagLine(c), E('div','nlbigrow', big, airTool(c), pinTool(c))); }
+  function paintPlay(){ // runs on every time update, so it only touches text and classes
+    const c=A.audioCur(), a=A.audioEl(), on=!!(c&&(c.pending||A.hsIsPlaying())), u=on?c.url:'', dur=a&&a.duration&&isFinite(a.duration)?a.duration:0, t=on&&!c.pending&&a?a.currentTime:0, leftS=dur?Math.max(0,dur-t):0;
+    frame.querySelectorAll('[data-u]').forEach(e=>{ const me=on&&e.dataset.u===u; if(e.classList.contains('playing')!==me){ e.classList.toggle('playing',me); if(e.dataset.t) e.setAttribute('aria-label',(me?'Stop: ':'Play: ')+e.dataset.t); } if(me&&dur) e.style.setProperty('--p',(t/dur*100).toFixed(1)+'%'); else if(e.style.length) e.style.removeProperty('--p'); });
+    frame.querySelectorAll('[data-len]').forEach(e=>{ const me=on&&e.dataset.len===u&&dur, s=+e.dataset.s||0, x=me?'-'+mmss(Math.ceil(leftS)):s?mmss(s):''; if(e.textContent!==x) e.textContent=x; });
+    frame.querySelectorAll('[data-big]').forEach(e=>{ const me=on&&e.dataset.big===u, s=+e.dataset.s||0, x=me?(c.pending?'Loading':'Stop, '+mmss(Math.ceil(leftS))+' left'):e.disabled?'No audio yet':'Play'+(s?', '+mmss(s):''); if(e.textContent!==x) e.textContent=x; e.classList.toggle('stop',me); });
+    bar.hidden=!on; if(!on){ bar.classList.remove('fading','ending'); return; }
+    if(bar.dataset.u!==u||!bar.firstChild){ bar.dataset.u=u; put(bar, E('div','nlpbx', E('b','',c.title||'Clip'), E('i','nlprog', E('i',''))), E('span','nlrem',''), btn('nlfade',fade,'Fade'), btn('nlstop',stop,'Stop')); }
+    bar.querySelector('.nlrem').textContent=c.pending?'Loading':mmss(Math.ceil(leftS)); bar.querySelector('.nlprog i').style.width=dur?(t/dur*100)+'%':'0'; bar.classList.toggle('ending',!!dur&&!c.pending&&leftS<=10); bar.classList.toggle('fading',!!fading); }
+  D.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat) return; const t=e.target; if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if(D.querySelector('.modal.on,#dayModal.on,#radarModal.on,body.drawer-open #drawer,#ajUpBack.on')) { return; } const wxp=$('#wxPanel'); if(wxp&&!wxp.hidden) return;
+    if(e.key==='Escape'){ if(A.hsIsPlaying()||(A.audioCur()&&A.audioCur().pending)){ e.preventDefault(); stop(); } else if(pages.length) back(); return; }
+    if(isWide()&&padMode()&&/^[1-9]$/.test(e.key)){ const c=clips()[+e.key-1]; if(c){ e.preventDefault(); hit(c); paintAud(); } } });
+
+  /* ---------- News ---------- */
+  let col=A.LS.getItem('hs:newsCol')||'local', mainSig='';
+  const COLS=[['local','Local'],['national','National'],['music','Music'],['gossip','Gossip']];
+  function newsLists(){ const d=A.newsData(), out={}; for(const [k] of COLS){ const l=A.newsItemsWithKeep(k,d[k]||[])||(d[k]||[]).flatMap(g=>g.items); out[k]=l.filter(it=>it.pinned||it.savedFrom||!Object.values(out).some(o=>o.some(x=>A.sameItem(x,it)))); } return out; }
+  const when=it=>{ const w=(it.live||it.at)?A.hsPubWhen(it.at):null; return w?w.t:(it.sub||''); };
+  const newsTitle=it=>{ if(!it.lines) return it.title; const n=A.normT(it.title), s=stories('buzz').find(x=>A.normT(x.raw)===n); return s?s.title:it.title; };
+  function paintNews(){ const L=newsLists(); if(!L[col]) col='local';
+    const items=L[col], busy=A.newsBusy(), sig=JSON.stringify(['news',col,busy,items.map(i=>[i.title,i.pinned,!!A.b59IsGot(i),when(i)]),COLS.map(([k])=>L[k].length)]); if(sig===mainSig) return; const keep=mainSig.startsWith('["news","'+col+'"')?main.scrollTop:0; mainSig=sig;
+    const row=it=>{ const clip=A.storyClipFor(it), got=A.b59IsGot(it); return btn('nlnews'+(got?' done':''),()=>go({t:'item',it,col}), E('span','nlwhat', E('b','',newsTitle(it)), E('small','',[it.src, it.votes>1?it.votes+' sources':'', when(it)].filter(Boolean).join(', '))), it.pinned?E('span','nltag','Pinned'):it.hot||it.top?E('span','nltag hot','Big story'):null, clip?svg(IC.audio,18):null); };
+    const live=items.filter(i=>!A.b59IsGot(i)), got=items.filter(i=>A.b59IsGot(i)), shown=live.slice(0,moreNews?200:25);
+    main.classList.remove('withacts');
+    put(main, E('div','nlpage', E('div','nltabs', COLS.map(([k,t])=>{ const b=btn(k===col?'on':'',()=>{ col=k; moreNews=false; A.LS.setItem('hs:newsCol',k); paint(); main.scrollTop=0; },t); b.setAttribute('aria-pressed',String(k===col)); return b; })),
+      E('div','nllist', shown.map(row), got.map(row)), !items.length?E('p','nlempty', busy?'Loading headlines.':navigator.onLine?'Nothing here right now.':'You are offline and nothing is saved here yet.'):null,
+      live.length>shown.length?btn('nlbtn wide',()=>{ moreNews=true; mainSig=''; paint(); },'Show '+(live.length-shown.length)+' more'):null,
+      E('div','nltools', btn('nlbtn',()=>{ A.loadTicker(true); A.fetchNews(true); A.fetchGossip(true); A.toast('Checking for new headlines'); },'Refresh'), btn('nlbtn',()=>{ A.setNewsCol(col); go({t:'view',tab:'news'}); }, col==='music'?'Tours and concerts':'All news tools')))); main.scrollTop=keep; }
+  let moreNews=false;
+  function paintItem(pg){ const sig='item|'+pg.it.title+'|'+!!A.b59IsGot(pg.it)+'|'+!!pg.it.pinned; if(sig===mainSig) return; mainSig=sig; main.classList.remove('withacts');
+    const c=A.newsCard(pg.it,pg.col), hd=c.querySelector('.nhd'), b=c.querySelector('.nbody'); if(b) b.hidden=false; c.classList.add('open'); if(hd){ hd.onclick=null; hd.removeAttribute('role'); hd.tabIndex=-1; }
+    put(main, E('div','nlpage', crumb((COLS.find(x=>x[0]===pg.col)||[])[1]||'News'), E('div','nlold',c), pg.it.link?h('a',{className:'nlbtn', href:pg.it.link, target:'_blank', rel:'noopener'},'Open the article'):null)); }
+  const crumb=t=>E('div','nlcrumb', !pages.length?null:label(btn('nlround ghost',back,svg(IC.back,24)),'Back'), h('h1',{tabIndex:-1,className:'small'},t));
+
+  /* ---------- a classic section, on its own page ---------- */
+  function paintView(pg){ const ttl=pg.tab==='news'?'News':pg.tab==='clips'?'All audio':secTitle(pg.tab), seg=pg.seg?show().segs.find(s=>s.key===pg.seg):null;
+    const sig=['view',pg.tab,pg.find&&pg.find.key,seg&&!!seg.aired].join('|'); if(sig===mainSig) return; const first=!mainSig.startsWith('view|'+pg.tab+'|'); mainSig=sig;
+    if(first||state.tab!==pg.tab){ state.tab=pg.tab; A.tabPrefSave(pg.tab); W.__hsMorningPeek=true; quiet(()=>{ A.renderTabs(); A.renderView(); }); }
+    main.classList.toggle('withacts',!!seg);
+    put(main, E('div','nlpage', crumb(ttl), E('div','nlold',view)), seg?E('div','nlacts', btn('nlbtn big main',()=>{ const on=!seg.aired; A.airSet(seg.key,on,seg.title,seg.sec,true); if(on) A.toast('Done: '+seg.title,()=>{ A.airSet(seg.key,false); changed(); }); mainSig=''; if(on&&!isWide()) back(); else changed(); }, seg.aired?'Undo done':'Done')):null);
+    if(first&&pg.find) setTimeout(()=>{ const el=view.querySelector('[data-air="'+CSS.escape(pg.find.key)+'"]'); const c=el&&(el.closest('article')||el); if(c) c.scrollIntoView({block:'start'}); },40); }
+
+  /* ---------- More ---------- */
+  function classic(){ setLayout('classic'); }
+  function moreGroups(){ const S=sections(), has=k=>S.some(s=>s.key===k), v=k=>[secTitle(k),()=>openAny(k)], click=(id,t)=>{ const e=$(id); return e?[t,()=>e.click()]:null; };
+    const w=A.effectiveWeather(), sv=S.find(s=>s.key==='saved'), row=(re)=>{ const b=[...D.querySelectorAll('#drawer .drow.act')].find(x=>re.test(x.textContent)&&!x.hidden); return b; };
+    const past=row(/search the archive/i), tom=row(/tomorrow preview/i), zip=row(/today.s audio/i), rd=(b,t,s)=>b?[t,()=>b.click(),s]:null;
+    return [['Today',[['Weather and roads',()=>W.__hsChunk1&&W.__hsChunk1.openWx(),[w.temp,w.cond].filter(Boolean).join(' ')],['Scores',()=>A.openScores()],['Days to celebrate',()=>A.openDays('today')],['Celebrity birthdays',()=>A.openBdays('today')],has('events')?[secTitle('events'),()=>openAny('events')]:null]],
+      ['For the show',[sv?['Saved for the show',()=>go({t:'view',tab:'saved'}),sv.v.category]:null, has('wrap')?['Show wrap',()=>go({t:'view',tab:'wrap'}),'What aired today']:null, has('liners')?['Liners',()=>go({t:'view',tab:'liners'})]:null, has('fb')?v('fb'):null, click('#otcMenuBtn','Off the Charts'), click('#bbMenuBtn','Billboard chart'), rd(past,'Did we already do this?','Search past shows'), rd(tom,"Tomorrow's preview"), rd(zip,"Download today's audio")]],
+      ].map(([t,l])=>[t,l.filter(Boolean)]); }
+  function paintMore(){ const G=moreGroups(), sig=JSON.stringify(['more',G.map(([t,l])=>[t,l.map(x=>[x[0],x[2]])]),A.viewProfile()]); if(sig===mainSig) return; mainSig=sig; main.classList.remove('withacts');
+    put(main, E('div','nlpage', G.map(([t,l],i)=>box(t, E('div','nlgrid', l.map(([n,fn,sub])=>btn('nltile',fn, E('b','',n), sub?E('small','',sub):null))), i===0?moreMounts:null)),
+      box('This app', E('div','nllist', btn('nlline',()=>A.openDrawer(), E('span','','Settings and tools'), svg(IC.next,18)), btn('nlline',classic, E('span','','Go back to the old layout'), svg(IC.next,18)))))); }
+
+  /* ---------- search ---------- */
+  let q='';
+  function paintSearch(){ if(mainSig==='search') { return; } mainSig='search'; main.classList.remove('withacts'); const res=E('div','nlres'); const inp=h('input',{type:'search', id:'nlFind', placeholder:'Search stories, clips, tools', value:q, autocomplete:'off'}); inp.setAttribute('aria-label','Search'); inp.addEventListener('input',()=>{ q=inp.value; draw(); });
+    const idx=[]; const add=(g,t,sub,fn,blob)=>idx.push({g,t,sub,fn,k:A.normT([t,sub,blob].join(' '))});
+    sections().forEach(s=>{ const l=stories(s.key); l.forEach(x=>add('Stories',x.title,secTitle(s.key),()=>{ openSec=s.key; if(isWide()){ at='show'; pages=[]; } openStory(x); },x.text)); if(!l.length&&s.key!=='news'&&s.key!=='clips') add('Sections',secTitle(s.key),'',()=>openAny(s.key),A.cleanText(s.v.content||'').slice(0,3000)); });
+    const keep=topic; topic=null; clips().forEach(c=>add('Clips',c.title,c.lead,()=>{ pick=c.url; hit(c); },c.what+' '+c.who)); topic=keep;
+    const N=A.topicNow(); if(N) N.topics.forEach(t=>add('Hot topics',t.label,t.clips.length+' clips',()=>openTopic(t),t.clips.map(c=>c.raw.title).join(' ')));
+    const L=newsLists(); COLS.forEach(([k,t])=>L[k].slice(0,60).forEach(it=>add('News',it.title,[it.src,when(it)].filter(Boolean).join(', '),()=>go({t:'item',it,col:k}),it.desc)));
+    D.querySelectorAll('#drawer .drow.act').forEach(b=>{ if(b.style.display==='none'||(isGv&&b.classList.contains('z93only'))) return; const x=b.querySelector('.tx'); if(!x) return; const sm=x.querySelector('small'); add('Tools',(x.firstChild&&x.firstChild.textContent||x.textContent).trim(),sm?sm.textContent:'',()=>b.click()); });
+    moreGroups().forEach(([,l])=>l.forEach(([n,fn,sub])=>{ if(!idx.some(i=>i.t===n)) add('Tools',n,sub||'',fn); }));
+    const draw=()=>{ const toks=A.normT(q).split(' ').filter(Boolean); const hits=toks.length?idx.filter(i=>toks.every(t=>i.k.includes(t))).map(i=>[i,toks.every(t=>A.normT(i.t).includes(t))?0:1]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]):[];
+      const by=new Map(); hits.forEach(i=>{ if(!by.has(i.g)) by.set(i.g,[]); by.get(i.g).push(i); });
+      put(res, toks.length&&!hits.length?E('p','nlempty','Nothing on today’s sheet matches that.'):null, [...by].map(([g,l])=>box(g, E('div','nllist', l.slice(0,8).map(i=>btn('nlnews',i.fn, E('span','nlwhat', E('b','',i.t), i.sub?E('small','',i.sub):null)))))), A.hsHides('sync')&&isGv?null:btn('nlline',()=>A.r1OpenArchive(), E('span','','Search past shows instead'), svg(IC.next,18))); };
+    put(main, E('div','nlpage', E('div','nlcrumb', label(btn('nlround ghost',back,svg(IC.back,24)),'Back'), inp), res)); draw(); }
+
+  /* ---------- hosts ---------- */
+  function openHosts(){ const cur=A.viewProfile(), hrs={truce:'6 to 10',courtney:'10 to 2',callie:'2 to 7'}; const x=E('div','nlsegs', A.SHOW_TABS.map(t=>{ const b=btn('nlbtn wide'+(t.id===cur?' on':''),()=>{ $('#r1Modal').classList.remove('on'); openSec=null; lastStory=null; pages=[]; A.setViewProfile(t.id); run.scrollTop=main.scrollTop=0; changed(); }, t.label+', '+(hrs[t.id]||'')); b.setAttribute('aria-pressed',String(t.id===cur)); return b; })); A.r1Modal('Whose show?', x); }
+
+  /* ---------- painting ---------- */
+  let hush=0; const quiet=f=>{ hush++; try{ f(); }finally{ hush--; } };
+  function paint(){ if(topic&&!A.topicNow()) topic=null;
+    const pg=top(), W3=isWide(), plc=W3&&at==='audio'?'show':at;
+    D.documentElement.dataset.nlPlace=plc; D.documentElement.dataset.nlPage=pg?pg.t:'';
+    frame.querySelectorAll('[data-place]').forEach(b=>{ const on=b.dataset.place===plc; if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    try{ paintHead(); }catch(e){ console.warn('nl head',e); }
+    if(W3&&plc==='show'&&!lastStory){ const S=show(), sec=(S.cur&&S.cur.sec)||'buzz', l=stories(sec); if(l.length) lastStory={sec, key:(todo(l)[0]||l[0]).key}; }
+    for(const [n,f] of [['run',paintRun],['audio',paintAud],['main',paintMain]]) try{ f(pg,plc,W3); }catch(e){ console.warn('nl '+n,e); }
+    paintPlay(); wake(); }
+  function paintMain(pg,plc,W3){
+    if(pg){ if(pg.t==='story'){ const s=curStory(); if(s) paintStory(s,true); else { pages.pop(); paint(); } } else if(pg.t==='view') paintView(pg); else if(pg.t==='item') paintItem(pg); else paintSearch(); return; }
+    if(plc==='news') paintNews(); else if(plc==='more') paintMore();
+    else if(W3){ const s=curStory(); const S=s?null:show(), c=S&&S.cur; if(s) paintStory(s,false); else if(c&&!stories(c.sec).length) paintView({t:'view',tab:c.sec,seg:c.key}); else { mainSig='none'; main.classList.remove('withacts'); put(main,E('p','nlempty', state.sheet?'Pick something on the left.':'No sheet loaded yet.')); } } }
+  function paintHead(){ const p=A.etParts(), t=A.fmt12(p.hm).replace(/ (AM|PM)$/,''); const ct=/:/.test(t)?t:t+':00'; if(clock.textContent!==ct) clock.textContent=ct;
+    const w=A.effectiveWeather(), adv=$('#adv'), warn=adv&&adv.className==='on', wt=(warn?'⚠ ':'')+[w.temp||'--', isWide()?String(w.cond||'').toLowerCase():''].filter(Boolean).join(' '); if(wx.textContent!==wt){ wx.textContent=wt; label(wx,'Weather, '+[w.temp,w.cond,warn?adv.textContent:''].filter(Boolean).join(', ')); }
+    wx.classList.toggle('warn',!!warn); const n=A.showTabLabel(A.viewProfile()); if(host.textContent!==n){ host.textContent=n; label(host,'Host: '+n+'. Change'); } }
+  let timer=0; function changed(){ if(hush||timer) return; timer=setTimeout(()=>{ timer=0; paint(); },40); }
+  // keep the screen on while a story is open to read
+  let lock=null, want=false; async function wake(){ want=!D.hidden&&((top()&&top().t==='story')||(isWide()&&at==='show'&&show().live&&!show().over)); try{ if(want&&!lock&&navigator.wakeLock){ lock=await navigator.wakeLock.request('screen'); lock.addEventListener('release',()=>{ lock=null; }); if(!want&&lock) lock.release(); } else if(!want&&lock) lock.release(); }catch(e){ lock=null; } }
+  D.addEventListener('visibilitychange',()=>{ if(!D.hidden) changed(); });
+  wide.addEventListener('change',()=>{ runSig=audSig=mainSig=''; if(wide.matches&&at==='audio') at='show'; if(wide.matches&&top()&&top().t==='story') pages=[]; paint(); });
+  setInterval(changed,10000);
+  // the classic code asked for a section (a tap in the wrap, a flag, an alert): show it here
+  function asked(tab,quietly){ if(quietly) return; if(tab==='news'){ go({t:'view',tab:'news'}); return; } go({t:'view',tab}); }
+  let vy=0; const before=()=>{ vy=main.scrollTop; }, after=()=>{ if(view.isConnected&&main.contains(view)&&vy) main.scrollTop=vy; changed(); };
+  // the snow settles while the page is still, and falls apart when any column scrolls
+  [run,main,aud].forEach(el=>{ let y=0; el.addEventListener('scroll',()=>{ const d=el.scrollTop-y; y=el.scrollTop; if(W.hsSnowPile&&W.hsSnowPile.scrolled) W.hsSnowPile.scrolled(d); },{passive:true}); });
+  root.__nl={changed, before, after, asked, tick:paintPlay, paint, clipFailed:t=>A.toast('That clip would not load: '+(t||'clip')), unfade:()=>{ if(fading) unfade(); }, test:{stories, show, clips, place, state:()=>({at,pages:pages.map(p=>p.t),topic:topic&&topic.label,lastStory})}};
+  D.title=(A.HS_ST.title||D.title); try{ if(histDepth()) history.replaceState({nlDepth:0},''); }catch(e){}
+  paint();
+}
+function setLayout(v){ const u=new URL(location.href); u.searchParams.set('layout',v); u.hash=''; location.replace(u.href); }   // index.html saves the choice and tidies the address
+{ const b=document.getElementById('layoutBtn'), nl=document.documentElement.classList.contains('nl'); if(b){ document.getElementById('layoutBtnT').textContent=nl?'Back to the old layout':'Try the new layout'; b.addEventListener('click',()=>setLayout(nl?'classic':'new')); } }
+root.HSNewLayout={start, setLayout, LSKEY};
+})(window);
