@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-22T09:12:05-05:00",
+ "updated": "2026-12-22T13:04:00-05:00",
  "today": "2026-12-22",
  "horizonDays": 60,
  "horizonEnd": "2027-02-19",
@@ -14,9 +14,9 @@
   "Community"
  ],
  "counts": {
-  "items": 103,
+  "items": 104,
   "bySource": {
-   "northern-express": 81,
+   "northern-express": 82,
    "glca": 2,
    "alluvion": 8,
    "fillmore": 9,
@@ -26,7 +26,7 @@
    "city-opera-house": 4
   },
   "byType": {
-   "Community": 45,
+   "Community": 46,
    "Concert": 58
   },
   "news": 20,
@@ -42,7 +42,7 @@
    "status": "ok",
    "count": 48,
    "file": "concerts.json",
-   "updated": "2026-12-22T09:12:04-05:00"
+   "updated": "2026-12-22T13:03:57-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -79,7 +79,7 @@
   "northernExpress": {
    "calendar": {
     "status": "ok",
-    "count": 446,
+    "count": 474,
     "url": "https://www.northernexpress.com/calendar/ajax/in-range/2026-12-22/2027-02-19/"
    },
    "news": {
@@ -88,11 +88,11 @@
     "url": "https://www.northernexpress.com/news/rss/"
    },
    "detailPages": {
-    "fetchedThisRun": 0,
-    "cached": 229,
+    "fetchedThisRun": 1,
+    "cached": 230,
     "max": 40
    },
-   "calendarSeries": 61
+   "calendarSeries": 62
   }
  },
  "items": [
@@ -2235,8 +2235,40 @@
    },
    "endDate": "2027-01-23",
    "firstSeen": "2026-12-21T12:54:58-05:00",
-   "newSinceYesterday": true,
+   "newSinceYesterday": false,
    "announcedAt": "2026-12-21T12:54:58-05:00",
+   "onSaleSoon": false
+  },
+  {
+   "id": "nx-counterpoint-the-drama-of-light-and-shadow",
+   "type": "Community",
+   "tag": "arts",
+   "group": "community",
+   "title": "Counterpoint, The Drama of Light and Shadow",
+   "date": "2027-01-16",
+   "time": "10:00",
+   "where": "Oliver Art Center, Frankfort",
+   "who": "Listed by Northern Express",
+   "why": "Arts happening worth a quick mention.",
+   "desc": "With the passing of the winter solstice & the return of longer days, the Oliver Art Center showcases art that features the push & pull created by dramatic juxtapositions of light & shadow. Runs Jan. 16 - Feb. 12. Opening reception: Jan. 16, 5-7pm. Open Tues. - Sat., 10am-4pm; Sun., noon-4pm.",
+   "category": "Art",
+   "price": "",
+   "url": "https://www.northernexpress.com/calendar/2027/01/16/counterpoint-the-drama-of-light-and-shadow/",
+   "moreUrl": "http://www.oliverart.org",
+   "sources": [
+    "northern-express"
+   ],
+   "shifts": [
+    "all"
+   ],
+   "series": {
+    "dates": 28,
+    "through": "2027-02-12"
+   },
+   "endDate": "2027-02-12",
+   "firstSeen": "2026-12-22T13:04:00-05:00",
+   "newSinceYesterday": true,
+   "announcedAt": "2026-12-22T13:04:00-05:00",
    "onSaleSoon": false
   },
   {
@@ -3790,5 +3822,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 0.9
+ "tookSec": 2.4
 }
