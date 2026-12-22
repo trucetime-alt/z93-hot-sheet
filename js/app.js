@@ -1495,7 +1495,8 @@ function flagJump(rec){
     if(el){ el.classList.add('flagflash'); el.scrollIntoView({block:'center', behavior:'smooth'}); setTimeout(()=>{ try{ el.classList.remove('flagflash'); }catch(e){} }, 2200); }
     else if(typeof toast==='function') toast('Flagged item is not on this screen right now');
   };
-  if(tab==='_weather' || rec.kind==='weather' || rec.kind==='interview' || rec.kind==='countdown'){ flagRevealTop(); setTimeout(go, 80); return; }
+  if(rec.kind==='weather' && window.__hsChunk1){ __hsChunk1.openWx(); setTimeout(go, 80); return; }
+  if(tab==='_weather' || rec.kind==='interview' || rec.kind==='countdown'){ flagRevealTop(); setTimeout(go, 80); return; }
   if(tab==='_weekcal' || rec.kind==='event' && jump.tab==='_weekcal'){ flagRevealTop(); if(jump.wcid && typeof openWeekCalDetail==='function'){ const it=(typeof weekCalCollect==='function'?weekCalCollect():[]).find(x=>x.id===jump.wcid); if(it){ openWeekCalDetail(it); return; } } setTimeout(go, 80); return; }
   if(tab && typeof window.__hsTest==='object' && __hsTest.openTab){ __hsTest.openTab(tab); }
   else if(tab && typeof renderTabs==='function'){ state.tab=tab; if(typeof tabPrefSave==='function') tabPrefSave(tab); renderTabs(); if(typeof renderView==='function') renderView(); }
@@ -2493,7 +2494,7 @@ async function hsFreshSheet(force){
 setInterval(()=>{ if(!document.hidden) hsFreshSheet(false); }, 120000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) hsFreshSheet(false); });
 addEventListener('pageshow',e=>{ if(e.persisted) hsFreshSheet(true); });
-function onNewDay(){ hsFreshSheet(true); refreshSponsorUI(true); if(typeof renderSun==='function') renderSun(); renderDays(); renderSheetTag(); if(typeof renderWeek==='function') renderWeek(); }
+function onNewDay(){ hsFreshSheet(true); refreshSponsorUI(true); renderDays(); renderSheetTag(); if(typeof renderWeek==='function') renderWeek(); }
 function shiftSig(){ const sh=currentShift(); return etParts().date+'|'+(sh?sh.id+(sh.ended?':ended':''):'off')+'|'+readPhase(); }
 setInterval(()=>{ const d=etParts().date, sig=shiftSig(); if(d!==lastEtDate){ lastEtDate=d; lastShiftSig=sig; onNewDay(); } else if(sig!==lastShiftSig){ lastShiftSig=sig; refreshSponsorUI(true); } else { renderBanner(); renderCountdowns(); } }, 30000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ const d=etParts().date, sig=shiftSig(); if(d!==lastEtDate){ lastEtDate=d; lastShiftSig=sig; onNewDay(); } else if(sig!==lastShiftSig){ lastShiftSig=sig; refreshSponsorUI(true); } } });
@@ -3843,7 +3844,7 @@ function iconFor(text, daytime=true){
   if(/wind|breezy|blustery|gust/.test(t)) return 'wind';
   if(/mostly cloudy|overcast|^cloudy|\bcloudy$/.test(t) && !/partly/.test(t)) return 'cloudy';
   if(/mostly sunny|mostly clear/.test(t)) return daytime?'sunny':'clear-night';
-  if(/partly|few clouds/.test(t)) return 'partly';
+  if(/partly|few clouds/.test(t)) return daytime?'partly':'partly-night';
   if(/sunny|clear|fair/.test(t)) return daytime?'sunny':'clear-night';
   return /cloud/.test(t)?'cloudy':(daytime?'sunny':'clear-night');
 }
@@ -3852,10 +3853,11 @@ const SUN=(cx,cy,r)=>{ let rays=''; for(let i=0;i<8;i++){ const a=i*Math.PI/4, x
   rays+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }
   return `<g stroke="#ffcc33" stroke-width="3.5" stroke-linecap="round">${rays}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffcc33"/>`; };
 const DROPS=(n,col='#4fb3ff')=>[18,30,42].slice(0,n).map(x=>`<line x1="${x}" y1="50" x2="${x-4}" y2="60" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>`).join('');
-const FLAKES=xs=>xs.map(x=>`<g stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line x1="${x}" y1="50" x2="${x}" y2="60"/><line x1="${x-5}" y1="55" x2="${x+5}" y2="55"/></g>`).join('');
+const FLAKES=xs=>xs.map((x,i)=>`<g stroke="#fff" stroke-width="2.2" stroke-linecap="round" transform="translate(${x} ${i%2?59:54})"><path d="M0-4.5V4.5M-3.9-2.2 3.9 2.2M-3.9 2.2 3.9-2.2"/></g>`).join('');
 const ICONS={
   sunny: SUN(32,32,12),
   'clear-night': '<path d="M40 10a22 22 0 1 0 14 34A18 18 0 1 1 40 10z" fill="#f1e7a6"/>',
+  'partly-night': '<path transform="translate(-6 -6) scale(.8)" d="M40 10a22 22 0 1 0 14 34A18 18 0 1 1 40 10z" fill="#f1e7a6"/>'+CLOUD('#b9c5cf',4,6),
   partly: SUN(22,22,9)+CLOUD('#d7dee3',4,6),
   cloudy: CLOUD('#9aa7b1',-6,-6)+CLOUD('#d7dee3',2,2),
   rain: CLOUD('#9aa7b1',0,-8)+DROPS(3),
@@ -3877,9 +3879,9 @@ function weekFromPeriods(periods){
   while(i<periods.length && out.length<7){
     const p=periods[i]; const pop=(p.probabilityOfPrecipitation||{}).value;
     if(p.isDaytime){ const n=periods[i+1] && !periods[i+1].isDaytime ? periods[i+1] : null;
-      out.push({day:dayName(p), date:p.startTime.slice(0,10), high:p.temperature, low:n?n.temperature:null, short:p.shortForecast, nshort:n?n.shortForecast:null, icon:iconFor(p.shortForecast,true), pop});
+      out.push({day:dayName(p), date:p.startTime.slice(0,10), high:p.temperature, low:n?n.temperature:null, short:p.shortForecast, nshort:n?n.shortForecast:null, detail:p.detailedForecast||'', ndetail:n?n.detailedForecast||'':'', icon:iconFor(p.shortForecast,true), pop});
       i+= n?2:1; }
-    else { out.push({day:dayName(p), date:p.startTime.slice(0,10), high:null, low:p.temperature, short:p.shortForecast, icon:iconFor(p.shortForecast,false), pop}); i++; }
+    else { out.push({day:dayName(p), date:p.startTime.slice(0,10), high:null, low:p.temperature, short:p.shortForecast, detail:p.detailedForecast||'', icon:iconFor(p.shortForecast,false), pop}); i++; }
   }
   return out;
 }
@@ -3900,10 +3902,13 @@ const OM_CURRENT='https://api.open-meteo.com/v1/forecast?latitude=44.7417&longit
 const WX_DIRS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 function wmoText(c){ c=+c; return c===0?'Clear':c===1?'Mostly Clear':c===2?'Partly Cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow Showers':'Thunderstorms'; }
 function obsFromNws(p){ const c=p.temperature&&p.temperature.value; if(c==null || !p.timestamp) return null;
+  const toF=v=>v&&v.value!=null?Math.round(v.value*9/5+32):null, milesOf=m=>{ const x=m/1609.344; return x>=3?Math.round(x):Math.round(x*10)/10; };
   const day=!/\/night\//.test(p.icon||''); const kmh=v=>v&&v.value!=null?Math.round(v.value*0.621371):null;
   const deg=p.windDirection&&p.windDirection.value; const ws=kmh(p.windSpeed), wg=kmh(p.windGust); const dir=deg!=null?WX_DIRS[Math.round(deg/22.5)%16]:'';
   const wind = ws==null ? null : (ws===0 ? 'Calm' : (dir?dir+' ':'')+ws+' mph'+(wg&&wg>ws?', gusts '+wg:''));
-  return {tempF:Math.round(c*9/5+32), cond:p.textDescription||'', icon:iconFor(p.textDescription||'', day), time:p.timestamp, wind, src:'KTVC'}; }
+  return {tempF:Math.round(c*9/5+32), cond:p.textDescription||'', icon:iconFor(p.textDescription||'', day), time:p.timestamp, wind, src:'KTVC',
+    dir, ws, wg, feels:toF(p.windChill)!=null?toF(p.windChill):toF(p.heatIndex), rh:p.relativeHumidity&&p.relativeHumidity.value!=null?Math.round(p.relativeHumidity.value):null,
+    dew:toF(p.dewpoint), vis:p.visibility&&p.visibility.value!=null?milesOf(p.visibility.value):null}; }
 async function fetchCurrentWx(){
   const [lst,lat]=await Promise.allSettled([nwsJson(NWS_OBS_LIST), nwsJson(NWS_OBS)]);
   let cands=[]; if(lst.status==='fulfilled') cands=(lst.value.features||[]).map(f=>obsFromNws(f.properties||{})).filter(Boolean);
@@ -3916,15 +3921,19 @@ async function fetchCurrentWx(){
   try{ const r=await fetch(OM_CURRENT,{cache:'no-store'}); if(r.ok){ const j=await r.json(), c=j.current||{};
       if(c.temperature_2m!=null && c.time){ const t=c.time.length===16?c.time+':00Z':c.time; const ws=c.wind_speed_10m!=null?Math.round(c.wind_speed_10m):null, wg=c.wind_gusts_10m!=null?Math.round(c.wind_gusts_10m):null;
         const om={tempF:Math.round(c.temperature_2m), cond:wmoText(c.weather_code), icon:iconFor(wmoText(c.weather_code), c.is_day!==0), time:new Date(t).toISOString(),
-          wind: ws==null?null:(ws===0?'Calm':(c.wind_direction_10m!=null?WX_DIRS[Math.round(c.wind_direction_10m/22.5)%16]+' ':'')+ws+' mph'+(wg&&wg>ws+2?', gusts '+wg:'')), src:'Open-Meteo'};
+          wind: ws==null?null:(ws===0?'Calm':(c.wind_direction_10m!=null?WX_DIRS[Math.round(c.wind_direction_10m/22.5)%16]+' ':'')+ws+' mph'+(wg&&wg>ws+2?', gusts '+wg:'')), src:'Open-Meteo',
+          dir:c.wind_direction_10m!=null?WX_DIRS[Math.round(c.wind_direction_10m/22.5)%16]:'', ws, wg};
         if(best && best.cond && age(best)<=180) { om.cond=best.cond; om.icon=iconFor(best.cond, c.is_day!==0); }   // keep NWS wording for the sky
         if(!best || age(om)<age(best)) return om; } } }catch(_){}
   return best && age(best)<=180 ? best : null; }
 async function fetchLiveWx(){
   if(!navigator.onLine) return;
+  if(wxPanelShown()) fetchWxGrid();
   const [o,a,hr]=await Promise.allSettled([fetchCurrentWx(), nwsJson(NWS_ALERTS), nwsJson(NWS_HOURLY)]);
   if(hr.status==='fulfilled'){ const per=(hr.value.properties||{}).periods||[];
-    if(per.length){ liveWx.hourly=per.slice(0,36).map(x=>({time:x.startTime, temp:x.temperature, wind:(x.windDirection?x.windDirection+' ':'')+(x.windSpeed||'')})); liveWx.hourlyAt=Date.now(); } }
+    if(per.length){ const val=(x,k)=>x[k]&&x[k].value!=null?x[k].value:null;
+      liveWx.hourly=per.slice(0,48).map(x=>({time:x.startTime, temp:x.temperature, wind:(x.windDirection?x.windDirection+' ':'')+(x.windSpeed||''), short:x.shortForecast||'', pop:val(x,'probabilityOfPrecipitation'),
+        rh:val(x,'relativeHumidity'), dew:val(x,'dewpoint')!=null?Math.round(val(x,'dewpoint')*9/5+32):null, dir:x.windDirection||'', ws:/\d/.test(x.windSpeed||'')?Math.max(...x.windSpeed.match(/\d+/g).map(Number)):null})); liveWx.hourlyAt=Date.now(); } }
   if(o.status==='fulfilled' && o.value){ liveWx.obs=o.value; liveWx.at=Date.now(); }
   if(a.status==='fulfilled'){ const now=new Date();
     liveWx.alerts=(a.value.features||[]).map(f=>f.properties||{})
@@ -3933,6 +3942,24 @@ async function fetchLiveWx(){
     liveWx.alertsAt=Date.now(); }
   try{ LS.setItem('hs:liveWx', JSON.stringify(liveWx)); }catch(e){}
   renderWeather(); renderWxSponsor(); renderTicker();
+}
+/* NWS raw grid: feels-like and gusts by hour, rain and snow totals. It is a big file (about 200 KB), so it is
+   only fetched while the weather panel is open, at most every 30 min, and only the parts we draw are kept. */
+const NWS_GRID='https://api.weather.gov/gridpoints/APX/30,46';
+let liveGrid=lsGet('hs:liveWxGrid',null), gridBusy=false;   // {at, hours:{hourKey:{f,g}}, rain:[[startMs,hours,mm]], snow:[...]}
+function gridSpans(layer){ return ((layer&&layer.values)||[]).map(v=>{ const [t,d]=String(v.validTime).split('/'), m=/^P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/.exec(d||'')||[];
+  return [Date.parse(t), (+m[1]||0)*24+(+m[2]||0), v.value]; }).filter(x=>!isNaN(x[0]) && x[1]>0 && x[2]!=null); }
+async function fetchWxGrid(){
+  if(gridBusy || !navigator.onLine || (liveGrid && Date.now()-liveGrid.at<30*60000)) return;
+  gridBusy=true;
+  try{ const p=(await nwsJson(NWS_GRID)).properties||{}, hours={}, k0=wxHourKey(Date.now()), k1=k0+48;
+    const put=(layer,key,fn)=>{ for(const [t,n,v] of gridSpans(layer)) for(let k=Math.max(k0,wxHourKey(t));k<Math.min(k1,wxHourKey(t)+n);k++) (hours[k]=hours[k]||{})[key]=fn(v); };
+    put(p.apparentTemperature,'f',c=>Math.round(c*9/5+32)); put(p.windGust,'g',v=>Math.round(v*0.621371));
+    const near=l=>gridSpans(l).filter(([t,n])=>t+n*3600e3>Date.now() && t<Date.now()+2*864e5);
+    liveGrid={at:Date.now(), hours, rain:near(p.quantitativePrecipitation), snow:near(p.snowfallAmount)};
+    lsSet('hs:liveWxGrid',liveGrid); renderWeather();
+  }catch(e){ /* optional extras: the panel draws without them */ }
+  finally{ gridBusy=false; }
 }
 // weather shown = sheet weather, overlaid with live NWS obs / forecast / alerts when fresh
 function effectiveWeather(){
@@ -3972,44 +3999,35 @@ async function fetchLiveWeek(){
   }catch(e){ /* offline or blocked: fall back to saved/sheet week */ }
   renderWeather();
 }
-let weekOpen = LS.getItem('hs:weekOpen')==='1';
-function applyWeekOpen(){
-  $('#week').hidden=!weekOpen; $('#weekSrc').hidden=!weekOpen; $('#radarWrap').hidden=!weekOpen; $('#wxExtra').hidden=!weekOpen;
-  const b=$('#todayBtn'); b.setAttribute('aria-expanded', String(weekOpen)); b.querySelector('.arr').textContent = weekOpen?'▾':'▸';
-}
-$('#todayBtn').onclick=()=>{ weekOpen=!weekOpen; LS.setItem('hs:weekOpen', weekOpen?'1':'0'); applyWeekOpen(); if(weekOpen){ renderHourly(); if(typeof loadRadar==='function') loadRadar(); } };
-function hiLo(el,d){ el.textContent=''; const hi=d.high!=null?d.high+'°':'', lo=d.low!=null?d.low+'°':'';
-  if(hi) el.append(hi); if(lo){ const s=document.createElement('span'); s.className='lo'; s.textContent=(hi?' / ':'Low ')+lo; el.append(s); } }
+const wxPanelShown=()=>{ const p=$('#wxPanel'); return !!p && !p.hidden; };
+let wxDayOpen=null;   // date of the expanded day
 function renderWeek(){
-  const box=$('#week'), src=$('#weekSrc'), tb=$('#todayBtn'); box.innerHTML='';
+  const box=$('#week'), src=$('#weekSrc');
   const fresh = liveWeek && (Date.now()-liveWeek.at < 6*3600e3);
-  const sheetWeek = state.sheet && state.sheet.weather && Array.isArray(state.sheet.weather.week) ? state.sheet.weather.week : null;
+  const sw=state.sheet && state.sheet.weather, sheetWeek = sw && Array.isArray(sw.week) ? sw.week : null;
   let week=null, label='';
   const t=at=>new Date(at).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit',timeZone:TZ})+' ET';
-  if(fresh){ week=liveWeek.week; label='Forecast: live NWS, Traverse City · fetched '+t(liveWeek.at); }
-  else if(sheetWeek && sheetWeek.length){ week=sheetWeek; label='Forecast: from the sheet (NWS) · '+(state.sheet.weather.updated?t(state.sheet.weather.updated):''); }
-  else if(liveWeek){ week=liveWeek.week; label='Forecast: saved NWS from '+t(liveWeek.at)+' (offline)'; }
-  applyWeekOpen();
-  if(!week || !week.length){ tb.querySelector('.i').innerHTML=''; tb.querySelector('.hl').textContent=''; tb.querySelector('.sf').textContent='forecast unavailable offline'; src.textContent=''; return; }
-  // Today = first entry dated today (ET) or, failing that, the first entry
-  const todayYmd=etParts().date;
-  let ti=week.findIndex(d=>d.date===todayYmd); if(ti<0) ti=0;
-  const td=week[ti];
-  tb.querySelector('.i').innerHTML=svgIcon(td.icon||iconFor(td.short, td.high!=null), td.short);
-  tb.querySelector('b').textContent=td.day==='Tonight'?'Tonight':'Today';
-  hiLo(tb.querySelector('.hl'), td);
-  tb.querySelector('.sf').textContent=(td.short?'· '+td.short:'')+(td.pop?' · 💧'+td.pop+'%':'');
-  tb.title=td.short||'';
-  for(const d of week.slice(ti+1)){
-    const el=document.createElement('div'); el.className='wk'; el.title=d.short||'';
-    el.innerHTML=`<span class="d"></span><span class="i">${svgIcon(d.icon||iconFor(d.short), d.short)}</span><span class="t"></span><span class="p"></span>`;
-    el.querySelector('.d').textContent=d.day;
-    const tt=el.querySelector('.t'); const hi=d.high!=null?d.high+'°':'', lo=d.low!=null?d.low+'°':'';
-    if(hi) tt.append(hi); if(lo){ const s=document.createElement('span'); s.className='lo'; s.textContent=(hi?' ':'')+lo; tt.append(s); }
-    el.querySelector('.p').textContent = d.pop ? '💧'+d.pop+'%' : '';
-    box.append(el);
-  }
+  if(fresh){ week=liveWeek.week; label='Live NWS forecast for Traverse City, checked '+t(liveWeek.at); }
+  else if(sheetWeek && sheetWeek.length){ week=sheetWeek; label='NWS forecast from the sheet'+(sw.updated?', '+t(sw.updated):''); }
+  else if(liveWeek){ week=liveWeek.week; label='Saved NWS forecast from '+t(liveWeek.at)+' (offline)'; }
   src.textContent=label;
+  $('#weekCard').hidden=!(week && week.length); if(!week || !week.length){ box.innerHTML=''; return; }
+  const today=etParts().date, from=week.findIndex(d=>d.date===today); if(from>0) week=week.slice(from);
+  const all=week.flatMap(d=>[d.high,d.low]).filter(v=>v!=null), lo=Math.min(...all), span=Math.max(1,Math.max(...all)-lo);
+  const focus=document.activeElement&&box.contains(document.activeElement)?document.activeElement.dataset.k:null;
+  box.innerHTML=''; 
+  for(const d of week){
+    const a=d.low!=null?d.low:d.high, b=d.high!=null?d.high:d.low, k=d.date+d.day, open=wxDayOpen===k, more=!!d.detail;
+    const x0=(a-lo)/span*100, x1=(b-lo)/span*100;
+    const row=h(more?'button':'div',{className:'wkr'});
+    row.innerHTML=`<span class="d">${wxEsc(d.day)}</span><span class="i">${svgIcon(d.icon||iconFor(d.short,d.high!=null), d.short)}</span><span class="p${d.pop>=25?' on':''}">${d.pop!=null?d.pop+'%':''}</span>`
+      +`<span class="lo">${d.low!=null?d.low+'°':''}</span><span class="rg" aria-hidden="true"><i style="left:${x0.toFixed(1)}%;right:${(100-x1).toFixed(1)}%;background:linear-gradient(90deg,${wxTempColor(a)},${wxTempColor(b)})"></i></span><span class="hi">${d.high!=null?d.high+'°':''}</span>`
+      +`<span class="sf">${wxEsc(d.short)}</span>`+(more?`<span class="ar" aria-hidden="true">${open?'▾':'▸'}</span>`:'');
+    if(more){ row.type='button'; row.dataset.k=k; row.setAttribute('aria-expanded',String(open)); row.onclick=()=>{ wxDayOpen=open?null:k; renderWeek(); }; }
+    box.append(row);
+    if(open) box.append(h('div',{className:'wkd'}, h('p',{}, d.detail), d.ndetail?h('p',{}, h('b',{},'Night: '), d.ndetail):null));
+  }
+  if(focus){ const el=[...box.querySelectorAll('button.wkr')].find(x=>x.dataset.k===focus); if(el) el.focus({preventScroll:true}); }
 }
 
 /* Live radar: IEM NEXRAD composite (NWS Level III base reflectivity mosaic, new frame every 5 min)
@@ -4057,7 +4075,7 @@ function useFallback(on){
 }
 let radarSeq=0;
 async function loadRadar(){
-  if(!radarOpen || !weekOpen) return;   // radar not visible (its bar or the weather expander is closed): no radar traffic
+  if(!radarOpen || !wxPanelShown()) return;   // radar not visible (its bar or the weather panel is closed): no radar traffic
   const th=$('#radarThumb'), seq=++radarSeq;
   try{ const r=await fetch(RADAR_VALID+'?_='+Math.floor(Date.now()/60000),{cache:'no-store'}); const j=await r.json();
     const v=new Date(j.meta.valid); if(!isNaN(v)) radarValid=v; }catch(e){ /* keep last known */ }
@@ -4299,86 +4317,153 @@ if('ResizeObserver' in window){ const ro=new ResizeObserver(()=>setHdr()); ro.ob
 reduceMotion.addEventListener && reduceMotion.addEventListener('change', renderTicker);
 
 /* ---------- render ---------- */
-/* ---------- wind, waves, hourly temp graph ---------- */
-function hourlyLive(){   // live NWS hourly periods still in the future-ish (this hour on)
+/* ---------- weather panel: hero, hour by hour, week, details (weather-redesign) ---------- */
+function hourlyLive(){   // live NWS hourly periods, this hour on
   if(!liveWx.hourly || !liveWx.hourlyAt || Date.now()-liveWx.hourlyAt > 3*3600e3) return null;
   const cut=Date.now()-3600e3; return liveWx.hourly.filter(x=>new Date(x.time).getTime()>cut);
 }
-function renderWindWaves(w){
-  const box=$('#wxWW'); box.innerHTML='';
-  const chip=(k,txt,warn,title)=>{ const c=h('span',{className:'wwchip'+(warn?' warn':''), title:title||''}, h('span',{className:'k'},k), txt); box.append(c); };
-  if(w.wind) chip('💨 WIND', w.wind, false, w.live&&w.live.wind?'Live NWS ('+(w.live.wind==='obs'?'KTVC observation':'hourly forecast')+')':'From the sheet');
-  if(w.waves) chip('🌊 WAVES', w.waves, /advisory|warning|gale|storm/i.test(w.waves), 'From the sheet');
-}
-// series of {h: hour of day (fractional ok, >24 = tomorrow), temp}
+const wxEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const wxHr=ms=>new Date(ms).toLocaleTimeString([], {hour:'numeric',timeZone:TZ});
+const wxDow=ms=>DAYS[etParts(new Date(ms)).dow];
+const wxHourKey=ms=>Math.floor(ms/3600e3);
+const WX_WET={rain:1,snow:1,mix:1,storm:1};
+function wxIsNight(ms){ const t=sunTimes(etParts(new Date(ms)).date); return t ? (ms<+t.rise || ms>=+t.set) : false; }
+function wxGridFresh(){ return liveGrid && Date.now()-liveGrid.at < 6*3600e3 ? liveGrid : null; }
+// hours to draw: [{ms, temp, feels, pop, icon, short, dir, ws, gust, rh}]; the sheet only carries temps
 function hourlySeries(){
-  const today=etParts().date, out=[];
-  const live=hourlyLive();
-  if(live && live.length){
-    for(const x of live){ const d=new Date(x.time), p=etParts(d); let hr=+p.hm.slice(0,2);
-      const dd=daysBetween(today,p.date); hr+=24*dd; out.push({h:hr, temp:x.temp}); }
-    let pts=out.filter(x=>x.h<=22 && x.h>=0);
-    if(pts.length<6) pts=out.slice(0,13);       // evening: show the next 12 hours instead
-    return {pts, src:'live', label: pts.length&&pts[pts.length-1].h>22?'next 12 hours':'through 10 PM'};
+  const live=hourlyLive(), g=wxGridFresh();
+  if(live && live.length>1) return {src:'live', pts:live.slice(0,36).map(x=>{ const ms=new Date(x.time).getTime(), k=wxHourKey(ms), gr=(g&&g.hours[k])||{}, night=wxIsNight(ms+1800e3);
+    return {ms, temp:x.temp, feels:gr.f, gust:gr.g, pop:x.pop, short:x.short||'', icon:x.short?iconFor(x.short,!night):null, dir:x.dir||'', ws:x.ws, rh:x.rh}; })};
+  const sw=state.sheet&&state.sheet.weather, sh=sw&&sw.hourly, t0=Date.parse((sw&&sw.updated)||'');
+  if(Array.isArray(sh) && !isNaN(t0)){
+    const hourOf=s=>{ const m=String(s||'').match(/(\d{1,2})(?::\d\d)?\s*([AP])\.?M/i); return m?(+m[1]%12)+(/p/i.test(m[2])?12:0):null; };
+    let ms=Math.floor(t0/3600e3)*3600e3, prev=+etParts(new Date(ms)).hm.slice(0,2); const pts=[];
+    for(const x of sh){ const hr=hourOf(x.t); if(hr==null || typeof x.temp!=='number') continue;
+      let step=(hr-prev+24)%24; if(!pts.length && step>12) step-=24; ms+=step*3600e3; prev=hr; pts.push({ms, temp:x.temp}); }
+    const cut=Date.now()-3600e3; return {src:'sheet', pts:pts.filter(p=>p.ms>cut)};
   }
-  const sh=state.sheet&&state.sheet.weather&&state.sheet.weather.hourly;
-  if(Array.isArray(sh) && sh.length){
-    let prev=-1, add=0;
-    for(const x of sh){ const m=String(x.t||'').match(/(\d{1,2})(?::(\d\d))?\s*([AP])\.?M/i); if(!m || typeof x.temp!=='number') continue;
-      let hr=(+m[1]%12)+(/p/i.test(m[3])?12:0)+(m[2]?+m[2]/60:0); if(hr+add<prev) add+=24; hr+=add; prev=hr; out.push({h:hr, temp:x.temp}); }
-    return {pts:out, src:'sheet', label:'from the sheet'};
-  }
-  return {pts:[], src:null};
+  return {src:null, pts:[]};
 }
-const hrLabel=hr=>{ const x=((Math.floor(hr)%24)+24)%24; return (x%12||12)+(x<12?'a':'p'); };
 function smoothPath(P){ if(P.length<2) return ''; let d='M'+P[0][0].toFixed(1)+','+P[0][1].toFixed(1);
   for(let i=0;i<P.length-1;i++){ const p0=P[i-1]||P[i], p1=P[i], p2=P[i+1], p3=P[i+2]||p2;
     const c1=[p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6], c2=[p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6];
     d+=' C'+c1[0].toFixed(1)+','+c1[1].toFixed(1)+' '+c2[0].toFixed(1)+','+c2[1].toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1); }
   return d; }
-function renderHourly(){
-  const wrap=$('#hourly'), g=$('#hourlyGraph'), src=$('#hourlySrc');
-  const {pts, src:from, label}=hourlySeries();
-  if(!pts || pts.length<2){ wrap.hidden=true; g.innerHTML=''; return; }
-  wrap.hidden=false;
-  const W=Math.max(240, Math.round(g.clientWidth||wrap.clientWidth||340)), H=Math.round(g.clientHeight||96);
-  const padL=10, padR=10, top=18, bot=18;
-  const h0=pts[0].h, h1=pts[pts.length-1].h, t=pts.map(p=>p.temp), lo=Math.min(...t), hi=Math.max(...t), span=Math.max(4, hi-lo);
-  const X=hh=>padL+(hh-h0)/Math.max(1,h1-h0)*(W-padL-padR);
-  const Y=v=>top+(1-(v-(lo-(span-(hi-lo))/2))/span)*(H-top-bot);
-  const P=pts.map(p=>[X(p.h),Y(p.temp)]);
-  const line=smoothPath(P), area=line+' L'+P[P.length-1][0].toFixed(1)+','+(H-bot)+' L'+P[0][0].toFixed(1)+','+(H-bot)+' Z';
-  // labels: ends, high, low (deduped, kept apart)
-  const iMax=t.indexOf(hi), iMin=t.lastIndexOf(lo); const want=[0,iMax,iMin,pts.length-1]; const lab=[];
-  for(const i of want){ if(lab.some(j=>j===i || Math.abs(P[j][0]-P[i][0])<30)) continue; lab.push(i); }
-  const fs=11;
-  let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcc33" stop-opacity=".35"/><stop offset="1" stop-color="#ffcc33" stop-opacity="0"/></linearGradient></defs>`;
-  // hour ticks every 3 h (every 2 h if short)
-  const step = (h1-h0)<=8 ? 2 : 3;
-  for(let hh=Math.ceil(h0/step)*step; hh<=h1; hh+=step){ const x=X(hh);
-    svg+=`<line x1="${x.toFixed(1)}" y1="${top-4}" x2="${x.toFixed(1)}" y2="${H-bot}" stroke="#2c3640" stroke-width="1"/>`;
-    svg+=`<text x="${x.toFixed(1)}" y="${H-5}" font-size="${fs}" fill="#a9b4bf" text-anchor="middle" font-weight="700">${hrLabel(hh)}</text>`; }
-  svg+=`<path d="${area}" fill="url(#hgf)"/><path d="${line}" fill="none" stroke="#ffcc33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // now marker
-  const n=etParts(); let nh=+n.hm.slice(0,2)+(+n.hm.slice(3))/60; let nowX=null, nowT=null;
-  if(nh>=h0-0.01 && nh<=h1+0.01){ const x=X(nh); let k=0; while(k<pts.length-2 && pts[k+1].h<nh) k++;
-    const f=(nh-pts[k].h)/Math.max(.01,(pts[k+1].h-pts[k].h)); const y=P[k][1]+(P[k+1][1]-P[k][1])*Math.min(1,Math.max(0,f));
-    nowX=x; nowT=pts[k].temp+(pts[k+1].temp-pts[k].temp)*Math.min(1,Math.max(0,f));
-    svg+=`<line x1="${x.toFixed(1)}" y1="${top-6}" x2="${x.toFixed(1)}" y2="${H-bot}" stroke="#33d6ff" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#33d6ff" stroke="#0b0d10" stroke-width="2"/>`;
-    svg+=`<text x="${Math.min(W-14,Math.max(14,x)).toFixed(1)}" y="${top-8}" font-size="10" fill="#33d6ff" text-anchor="middle" font-weight="900">NOW</text>`; }
-  for(const i of lab){ const [x,y]=P[i]; let above = !(i===iMin && i!==iMax && t[i]!==hi); if(nowX!=null && Math.abs(nowX-x)<34) above=false;
-    const ty = above ? y-7 : y+15; const anchor = i===0?'start':(i===pts.length-1?'end':'middle');
-    svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#ffcc33"/>`;
-    svg+=`<text x="${x.toFixed(1)}" y="${Math.max(fs,Math.min(H-bot-2,ty)).toFixed(1)}" font-size="${fs+2}" font-weight="900" fill="#f2f4f6" text-anchor="${anchor}" stroke="#151a20" stroke-width="3" paint-order="stroke">${pts[i].temp}°</text>`; }
-  svg+='</svg>';
-  g.innerHTML=svg;
-  const trend = pts[pts.length-1].temp - (nowT!=null ? nowT : pts[0].temp);   // from now on
-  g.setAttribute('aria-label','Hourly temperatures '+hrLabel(h0)+' to '+hrLabel(h1)+': '+pts[0].temp+'° to '+pts[pts.length-1].temp+'°, high '+hi+'°, low '+lo+'°');
-  $('#hourly .ht').textContent = (label==='next 12 hours'?'Next 12 hours':'Temps today')+(trend>=3?' · rising ↗':trend<=-3?' · falling ↘':' · steady →');
-  src.className='hs'+(from==='live'?' live':''); src.textContent = from==='live' ? 'live NWS hourly' : 'from the sheet';
+function wxTempColor(t){   // same scale for the hourly line and the week bars
+  const S=[[-10,[160,120,255]],[10,[96,140,255]],[32,[84,200,255]],[48,[92,220,170]],[62,[255,214,80]],[78,[255,160,60]],[95,[255,84,60]]];
+  if(t<=S[0][0]) return 'rgb('+S[0][1]+')';
+  for(let i=1;i<S.length;i++) if(t<=S[i][0]){ const f=(t-S[i-1][0])/(S[i][0]-S[i-1][0]); return 'rgb('+S[i][1].map((v,k)=>Math.round(S[i-1][1][k]+(v-S[i-1][1][k])*f))+')'; }
+  return 'rgb('+S[S.length-1][1]+')'; }
+let wxHourSel=null;   // epoch ms of the tapped hour; null = the current hour
+function renderHourPick(pts){
+  const p=pts.find(x=>x.ms===wxHourSel)||pts[0], first=p===pts[0], box=$('#hourPick');
+  const bits=[];
+  if(p.feels!=null) bits.push(['Feels',p.feels+'°']);
+  if(p.pop!=null) bits.push([p.icon==='snow'?'Snow':p.icon==='mix'?'Rain/snow':'Rain',p.pop+'%']);
+  if(p.ws!=null) bits.push(['Wind',(p.ws?((p.dir?p.dir+' ':'')+p.ws):'Calm')]);
+  if(p.gust!=null) bits.push(['Gusts',p.gust]);
+  if(p.rh!=null) bits.push(['Humidity',p.rh+'%']);
+  box.innerHTML=`<div class="hpTop">${p.icon?`<span class="i">${svgIcon(p.icon,p.short)}</span>`:''}<span class="hpT">${p.temp}°</span><span class="hpW"><b>${first&&p.ms<=Date.now()?'This hour':wxDow(p.ms)+' '+wxHr(p.ms)}</b><span>${wxEsc(p.short)}</span></span></div>`
+    +(bits.length?'<div class="hpBits">'+bits.map(b=>`<span><i>${b[0]}</i>${wxEsc(b[1])}</span>`).join('')+'</div>':'');
+  $('#hourlyGraph').querySelectorAll('.hrb').forEach(b=>{ const on=+b.dataset.ms===p.ms; b.setAttribute('aria-pressed',String(on)); b.tabIndex=on?0:-1; });
 }
-if('ResizeObserver' in window){ let lastW=0; new ResizeObserver(en=>{ const w=Math.round(en[0].contentRect.width); if(w && Math.abs(w-lastW)>4){ lastW=w; renderHourly(); } }).observe($('#hourlyGraph')); }
-setInterval(()=>{ if(!document.hidden && !$('#hourly').hidden) renderHourly(); },300000);   // keep the NOW marker moving
+function renderHourly(){
+  const wrap=$('#hourly'), g=$('#hourlyGraph'), src=$('#hourlySrc'), {pts, src:from}=hourlySeries();
+  if(pts.length<2){ wrap.hidden=true; g.innerHTML=''; return; }
+  wrap.hidden=false;
+  const focused=document.activeElement&&document.activeElement.classList.contains('hrb'), CW=58, W=CW*pts.length, X=i=>CW*i+CW/2;
+  const hasSky=pts.some(p=>p.icon), hasPop=pts.some(p=>p.pop!=null), hasWind=pts.some(p=>p.ws!=null);
+  const yIcon=26, yT0=hasSky?84:46, yT1=yT0+54, yPopCap=yT1+30, yP0=yPopCap+24, yP1=yP0+38, yWindCap=(hasPop?yP1:yT1+8)+20, yW=yWindCap+26;
+  const H=hasWind?yW+40:hasPop?yP1+10:yT1+16;
+  const t=pts.map(p=>p.temp), lo=Math.min(...t), hi=Math.max(...t), span=Math.max(8,hi-lo), mid=(hi+lo)/2;
+  const Y=v=>yT0+(1-(v-(mid-span/2))/span)*(yT1-yT0), P=pts.map((p,i)=>[X(i),Y(p.temp)]);
+  const line=smoothPath(P), stops=[0,.25,.5,.75,1].map(f=>`<stop offset="${f}" stop-color="${wxTempColor(mid+span/2-span*f)}"/>`).join('');
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="wxTg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${yT0}" y2="${yT1}">${stops}</linearGradient>`
+    +`<linearGradient id="wxFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="wxMask"><rect width="${W}" height="${H}" fill="url(#wxFade)"/></mask></defs>`;
+  // night shading, split at the real sunrise and sunset
+  const t0=pts[0].ms, xAt=ms=>(ms-t0)/3600e3*CW; const suns=[];
+  for(const d of [...new Set(pts.map(p=>etParts(new Date(p.ms)).date))]){ const u=sunTimes(d); if(u) suns.push([+u.rise,'rise'],[+u.set,'set']); }
+  let a=0, dark=wxIsNight(t0); const nights=[];
+  for(const [ms,k] of suns){ const x=xAt(ms); if(x<=0||x>=W) continue; if(k==='rise'&&dark){ nights.push([a,x]); dark=false; } else if(k==='set'&&!dark){ a=x; dark=true; } }
+  if(dark) nights.push([a,W]);
+  s+=nights.map(([x0,x1])=>`<rect x="${x0.toFixed(1)}" y="0" width="${(x1-x0).toFixed(1)}" height="${H}" fill="#060a1c" opacity=".55"/>`).join('');
+  for(const [ms,k] of suns){ const x=xAt(ms); if(x<=8||x>=W-8) continue; s+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="24" y2="${H}" stroke="${k==='rise'?'#ffcc33':'#ff9a5c'}" stroke-opacity=".45" stroke-dasharray="2 4"/>`; }
+  // freezing line, when the forecast crosses it
+  if(lo<32 && hi>32) s+=`<line x1="0" x2="${W}" y1="${Y(32).toFixed(1)}" y2="${Y(32).toFixed(1)}" stroke="#7fd4ff" stroke-opacity=".5" stroke-dasharray="5 5"/>`;
+  s+=`<g mask="url(#wxMask)"><path d="${line} L${X(pts.length-1)},${yT1+14} L${X(0)},${yT1+14} Z" fill="url(#wxTg)"/></g><path d="${line}" fill="none" stroke="url(#wxTg)" stroke-width="3.5" stroke-linecap="round"/>`;
+  pts.forEach((p,i)=>{ const x=X(i), mid0=etParts(new Date(p.ms)).hm.slice(0,2)==='00';
+    if(mid0) s+=`<line x1="${CW*i}" x2="${CW*i}" y1="0" y2="${H}" stroke="#46566a"/>`;
+    s+=`<text class="hL${mid0?' day':''}" x="${x}" y="16">${i===0&&p.ms<=Date.now()?'Now':mid0?wxDow(p.ms):wxHr(p.ms).replace(/\s/,' ')}</text>`;
+    if(p.icon) s+=`<svg x="${x-17}" y="${yIcon}" width="34" height="34" viewBox="0 0 64 64">${ICONS[p.icon]||ICONS.cloudy}</svg>`;
+    s+=`<circle cx="${x}" cy="${P[i][1].toFixed(1)}" r="3.5" fill="#0f151c" stroke="${wxTempColor(p.temp)}" stroke-width="2.5"/><text class="hT" x="${x}" y="${(P[i][1]-10).toFixed(1)}">${p.temp}°</text>`;
+    if(hasPop){ const v=p.pop||0, bh=Math.max(2,v/100*(yP1-yP0)), c=p.icon==='snow'?'#dfe9ff':p.icon==='mix'?'#b7a8ff':'#4fb3ff';
+      s+=`<rect x="${x-17}" y="${yP0}" width="34" height="${yP1-yP0}" rx="5" fill="#fff" opacity=".05"/><rect x="${x-17}" y="${(yP1-bh).toFixed(1)}" width="34" height="${bh.toFixed(1)}" rx="${Math.min(5,bh/2)}" fill="${c}" opacity="${v>=25?1:.5}"/><text class="hP${v>=25?' on':''}" x="${x}" y="${yP0-5}">${v}%</text>`; }
+    if(p.ws!=null){ const di=WX_DIRS.indexOf(p.dir), big=p.gust>=30;
+      s+= p.ws&&di>=0 ? `<g transform="translate(${x} ${yW-3}) rotate(${di*22.5+180})"><path d="M0-9 6 7 0 3.5-6 7Z" fill="${big?'#ffb020':'#a8c7ee'}"/></g>` : `<circle cx="${x}" cy="${yW-3}" r="3" fill="#6d7f92"/>`;
+      s+=`<text class="hW" x="${x}" y="${yW+21}">${p.ws}</text>`+(p.gust>p.ws+4?`<text class="hG${big?' big':''}" x="${x}" y="${yW+34}">to ${p.gust}</text>`:''); }
+  });
+  s+='</svg>';
+  const sel=pts.some(p=>p.ms===wxHourSel)?wxHourSel:(wxHourSel=null, pts[0].ms);
+  g.innerHTML='<div class="hrIn" style="width:'+W+'px;height:'+H+'px">'+s
+    +pts.map((p,i)=>`<button type="button" class="hrb" data-ms="${p.ms}" tabindex="${p.ms===sel?0:-1}" aria-pressed="${p.ms===sel}" style="left:${CW*i}px;width:${CW}px" aria-label="${wxEsc(wxDow(p.ms)+' '+wxHr(p.ms)+', '+p.temp+' degrees'+(p.short?', '+p.short:'')+(p.pop!=null?', '+p.pop+' percent chance of precipitation':'')+(p.ws!=null?', wind '+p.ws+' miles per hour':''))}"></button>`).join('')+'</div>';
+  const cap=(id,y,on)=>{ const e=$(id); e.hidden=!on; e.style.top=y+'px'; };
+  cap('#hcapPop',yPopCap-13,hasPop); cap('#hcapWind',yWindCap-13,hasWind);
+  renderHourPick(pts);
+  if(focused){ const b=g.querySelector('.hrb[tabindex="0"]'); if(b) b.focus({preventScroll:true}); }
+  src.className='hs'+(from==='live'?' live':''); src.textContent=from==='live'?'live NWS · next '+pts.length+' hrs':'from the sheet';
+}
+$('#hourlyGraph').addEventListener('click',e=>{ const b=e.target.closest('.hrb'); if(!b) return; wxHourSel=+b.dataset.ms; renderHourPick(hourlySeries().pts); });
+$('#hourlyGraph').addEventListener('keydown',e=>{ const b=e.target.closest('.hrb'), n=b&&(e.key==='ArrowRight'?b.nextElementSibling:e.key==='ArrowLeft'?b.previousElementSibling:null);
+  if(!n || !n.classList.contains('hrb')) return; e.preventDefault(); n.click(); n.focus(); });
+document.querySelectorAll('#hourly .hnav').forEach(b=>b.onclick=()=>{ const g=$('#hourlyGraph'); g.scrollBy({left:(b.dataset.dir==='1'?1:-1)*g.clientWidth*.8, behavior:reduceMotion.matches?'auto':'smooth'}); });
+
+// one sentence: what changes next
+function wxHeadline(){
+  const s=hourlySeries(); if(s.src!=='live' || !s.pts.some(p=>p.pop!=null)) return '';
+  const pts=s.pts.slice(0,24), wet=p=>WX_WET[p.icon] && p.pop>=25;
+  const when=ms=>{ const n=daysBetween(etParts().date, etParts(new Date(ms)).date); return wxHr(ms)+(n===1?' tomorrow':n>1?' '+wxDow(ms):''); };
+  const words=t=>{ const x=t.toLowerCase().replace(/^((slight )?chance) /,'$1 of ').replace(/ and patchy.*| then .*/,''); return x.charAt(0).toUpperCase()+x.slice(1); };
+  let out; const i=pts.findIndex(wet);
+  if(i<0) out='No rain or snow expected in the next 24 hours.';
+  else if(i===0){ const d=pts.findIndex(p=>!wet(p) || (pts[0].pop>=50 && p.pop<50)); out=words(pts[0].short)+(d>0?' until about '+when(pts[d].ms)+(wet(pts[d])?', then a lower chance':''):' through the next 24 hours')+'.'; }
+  else out=words(pts[i].short)+' starting around '+when(pts[i].ms)+'.';
+  const g=Math.max(0,...pts.slice(0,18).map(p=>p.gust||0)); if(g>=30) out+=' Wind gusts up to '+g+' mph.';
+  return out;
+}
+function wxScene(icon, night){   // light, decorative layer behind the hero text
+  const r=(i,m)=>((i*7919+31)%m); let s='';
+  const drop=(n,cls,f)=>Array.from({length:n},(_,i)=>`<i class="${cls}" style="left:${r(i,97)}%;animation-delay:-${(r(i,40)/10).toFixed(1)}s;animation-duration:${(f+r(i,9)/10).toFixed(1)}s"></i>`).join('');
+  if(night && /clear|partly/.test(icon)) s+=Array.from({length:22},(_,i)=>`<i class="st" style="left:${r(i,97)}%;top:${r(i+5,71)}%;opacity:${.35+r(i,6)/10}"></i>`).join('');
+  if(!/^(clear-night|sunny)$/.test(icon)) s+='<i class="cl a"></i><i class="cl b"></i>';
+  if(icon==='rain'||icon==='storm') s+=drop(26,'dr',.7); if(icon==='snow') s+=drop(26,'fl',5); if(icon==='mix') s+=drop(13,'dr',.7)+drop(13,'fl',5);
+  return s;
+}
+function wxTile(cls, title, html){ return `<div class="wt ${cls}"><h4>${title}</h4>${html}</div>`; }
+function renderWxTiles(w){
+  const o=w.live.obs?liveWx.obs:null, g=wxGridFresh(), now=Date.now(), out=[], hs=hourlyLive(), hr=hs&&hs[0];
+  // wind
+  const wind=o&&o.ws!=null?o:(hr&&hr.ws!=null?hr:null);
+  if(wind){ const di=WX_DIRS.indexOf(wind.dir), gust=o&&o.wg;
+    const ticks=Array.from({length:24},(_,i)=>`<line x1="50" x2="50" y1="7" y2="${i%6?11:14}" transform="rotate(${i*15} 50 50)"/>`).join('');
+    out.push(wxTile('wind','Wind',`<div class="wrow"><div class="big">${wind.ws||'Calm'}<p>${wind.ws?'mph'+(wind.dir?' from '+wxEsc(wind.dir):''):''}${gust>wind.ws?'<br>Gusts '+gust:''}</p></div>
+      <svg class="cmp" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><g class="tk">${ticks}</g><text x="50" y="28">N</text><text x="76" y="54">E</text><text x="50" y="81">S</text><text x="24" y="54">W</text>${wind.ws&&di>=0?`<path transform="rotate(${di*22.5+180} 50 50)" d="M50 16 60 40H53V82H47V40H40Z"/>`:''}</svg></div>`)); }
+  else if(w.wind) out.push(wxTile('','Wind',`<p class="txt">${wxEsc(w.wind)}</p>`));
+  // rain and snow totals
+  if(g && g.rain.length){ const sum=list=>list.reduce((n,[a,hrs,mm])=>{ const b=a+hrs*3600e3, ov=Math.min(b,now+864e5)-Math.max(a,now); return ov>0?n+mm*ov/(b-a):n; },0)/25.4;
+    const rain=sum(g.rain), snow=sum(g.snow), f=v=>v<.01?'0':v<1?v.toFixed(2):v.toFixed(1), any=rain>=.01||snow>=.1;
+    out.push(wxTile('wet','Next 24 hours', snow>=.1 ? `<div class="big">${f(snow)}<small> in snow</small></div><p>${f(rain)} in of water when melted</p>` : `<div class="big">${any?f(rain):'0'}<small> in rain</small></div><p>${any?'No snow expected':'No measurable rain or snow'}</p>`)); }
+  // humidity, visibility
+  const rh=o&&o.rh!=null?o.rh:(hr?hr.rh:null), dew=o&&o.rh!=null?o.dew:(hr?hr.dew:null);
+  if(rh!=null) out.push(wxTile('hum','Humidity',`<div class="big">${rh}<small>%</small></div><div class="bar"><i style="width:${Math.min(100,rh)}%"></i></div><p>${dew!=null?'Dew point '+dew+'°':''}</p>`));
+  if(o&&o.vis!=null) out.push(wxTile('vis','Visibility',`<div class="big">${o.vis}<small> mi</small></div><p>${o.vis>=7?'Clear view':o.vis>=3?'Some haze or precipitation':o.vis>=1?'Reduced, take it easy':'Very poor, slow down'}</p>`));
+  // sun
+  const sun=sunTimes(etParts().date);
+  if(sun){ const f=(now-sun.rise)/(sun.set-sun.rise), up=f>=0&&f<=1, a=Math.PI*(1-Math.min(1,Math.max(0,f))), len=Math.round((sun.set-sun.rise)/60000);
+    out.push(wxTile('sun wide','Sunrise and sunset',`<div class="sunIn"><svg viewBox="0 0 120 56" aria-hidden="true"><path class="arc" d="M12 50A48 42 0 0 1 108 50"/>${up?`<path class="done" pathLength="100" stroke-dasharray="${(f*100).toFixed(1)} 100" d="M12 50A48 42 0 0 1 108 50"/><circle cx="${(60+48*Math.cos(a)).toFixed(1)}" cy="${(50-42*Math.sin(a)).toFixed(1)}" r="6"/>`:''}<line x1="2" x2="118" y1="50" y2="50"/></svg><div><div class="sr"><span>Sunrise<b>${hm(sun.rise)}</b></span><span>Sunset<b>${hm(sun.set)}</b></span></div><p>${Math.floor(len/60)} hr ${len%60} min of daylight</p></div></div>`)); }
+  if(w.waves){ const sw=state.sheet.weather; out.push(wxTile('waves wide'+(/advisory|warning|gale|storm/i.test(w.waves)?' warn':''),'Bay and Lake Michigan waves',`<p class="txt">${wxEsc(w.waves)}</p><p>From the sheet${sw.updated?', '+new Date(sw.updated).toLocaleString([], {weekday:'long',hour:'numeric',minute:'2-digit',timeZone:TZ}):''}</p>`)); }
+  $('#wxTiles').innerHTML=out.join('');
+}
+setInterval(()=>{ if(!document.hidden && wxPanelShown()) renderWeather(); },300000);   // roll the hours and the sun forward
 const WX_KIND=[
   ['snow squalls','Snow Squalls'],['snow squall','Snow Squalls'],['lake effect snow','Lake Effect Snow'],['lake-effect snow','Lake Effect Snow'],
   ['freezing rain','Freezing Rain'],['freezing drizzle','Freezing Drizzle'],['black ice','Black Ice'],['slick roads','Slick Roads'],['slick roadways','Slick Roads'],
@@ -4466,7 +4551,10 @@ function toggleWxAlert(e){
 function renderWeather(){
   const w=effectiveWeather();
   $('#wxTemp').textContent=w.temp||'--';
-  $('#wxIcon').innerHTML = (w.temp||w.cond) ? svgIcon(w.icon||iconFor(w.cond, true), w.cond) : '';
+  const night=wxIsNight(Date.now()), icon=(w.temp||w.cond) ? (w.live.obs&&w.icon)||iconFor(w.cond, !night) : '';
+  $('#wxIcon').innerHTML = icon ? svgIcon(icon, w.cond) : '';
+  const hero=$('#wx'); hero.dataset.sky=(icon||'cloudy').replace(/-night$/,''); hero.dataset.night=night?'1':'0';
+  const scene=$('#wxScene'), sk=icon+night; if(scene.dataset.k!==sk){ scene.dataset.k=sk; scene.innerHTML=wxScene(icon||'cloudy', night); }
   if(typeof renderWeek==='function') renderWeek();
   $('#wxCond').textContent=w.cond||'No weather yet';
   const more=[]; if(w.high&&w.low) more.push('Hi '+w.high+' / Lo '+w.low); else if(w.high) more.push('Hi '+w.high); else if(w.low) more.push('Lo '+w.low);
@@ -4487,7 +4575,11 @@ function renderWeather(){
     adv.setAttribute('aria-label', adv.textContent+(past?'':' . Tap for the full statement'));
   }
   $('#traffic').textContent = w.traffic ? '🚗 '+w.traffic : '';
-  renderWindWaves(w); renderHourly();
+  const ho=hourlySeries().pts[0]||{}, feels=w.live.obs&&liveWx.obs.feels!=null?liveWx.obs.feels:(w.live.obs?ho.feels:null);
+  $('#wxStats').innerHTML=[feels!=null?['Feels like',feels+'°']:null, w.high?['High',w.high]:null, w.low?[w.high?'Low':'Low tonight',w.low]:null].filter(Boolean).map(x=>`<span><i>${x[0]}</i> <b>${wxEsc(x[1])}</b></span>`).join('');
+  $('#wxNext').textContent=wxHeadline()||(w.tonight?'Tonight: '+w.tonight:'');
+  const pa=$('#wxPanelAlert'); pa.hidden=adv.className!=='on'; pa.textContent=pa.hidden?'':adv.textContent+' ›';
+  renderHourly(); renderWxTiles(w);
   const lv=$('#wxLive'), sw=state.sheet&&state.sheet.weather;
   if(w.live.obs){ const src=(liveWx.obs&&liveWx.obs.src)||'KTVC'; lv.className='wxlive on'; lv.textContent='as of '+hm(new Date(w.live.obs))+(src==='KTVC'?'':' · '+src); lv.title=(src==='KTVC'?'NWS KTVC (Cherry Capital) observation':'Open-Meteo current conditions')+' at '+hm(new Date(w.live.obs))+' ET · checked '+hm(new Date(liveWx.at))+' · refreshes every 10 min'; }
   else if(sw && sw.updated){ lv.className='wxlive'; lv.textContent='from sheet · '+new Date(sw.updated).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit',timeZone:TZ}); lv.title='Live NWS weather unavailable; showing the sheet'; }
@@ -4666,7 +4758,7 @@ function renderBuzzLocal(c, txt){
 
 /* ---------- News view: Local · National · Gossip ---------- */
 function tapHaptic(){ try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){} }
-document.addEventListener('click',e=>{ if(e.target.closest && e.target.closest('#tabs button,#menuBtn,.drow,#drawerClose,#flyBtn,#todayBtn,#radarBar,.tickbtn,#prevDay,#nextDay,.cdchip,.studiochip,.daychip')) tapHaptic(); },true);
+document.addEventListener('click',e=>{ if(e.target.closest && e.target.closest('#tabs button,#menuBtn,.drow,#drawerClose,#flyBtn,.hrb,button.wkr,#radarBar,.tickbtn,#prevDay,#nextDay,.cdchip,.studiochip,.daychip')) tapHaptic(); },true);
 const GOSSIP_FEEDS=[
   {name:'ABC Entertainment', url:'https://abcnews.com/abcnews/entertainmentheadlines'},
   {name:'Fox Entertainment', url:'https://moxie.foxnews.com/google-publisher/entertainment.xml'},
@@ -5462,6 +5554,7 @@ $('#latestBtn').onclick=()=>load(null);
 $('#refreshBtn').onclick=async()=>{ if(typeof hsCheckForUpdate==='function') hsCheckForUpdate(true); await loadIndex(); loadDays(); loadSponsorDefaults(); loadCountdownDefaults(); loadStationReads(); loadGiveaways(); loadGuests(); if(typeof renderWeekCal==='function') renderWeekCal(); loadSchedules(); loadMovies(); loadTicker(true); if(typeof studioqLoad==='function') studioqLoad(); load(state.mode==='latest'?null:state.date); };
 
 
+$('#wxPanelAlert').onclick=()=>openWxAlert();
 /* weather alert banner: tap opens the full statement, tap again / outside / Escape closes */
 (function(){
   const adv=$('#adv'), m=$('#wxAlertModal');
@@ -5494,21 +5587,13 @@ addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#wxAlertModal') && $(
 /* ================= sunrise / sunset (computed on device, Traverse City) ================= */
 function sunTimes(ymd, lat=44.7417, lon=-85.5824){
   const [y,m,d]=ymd.split('-').map(Number); const rad=Math.PI/180;
-  const JD=Date.UTC(y,m-1,d,12)/864e5+2440587.5; const n=Math.ceil(JD-2451545.0+0.0008);
+  const JD=Date.UTC(y,m-1,d,12)/864e5+2440587.5; const n=Math.round(JD-2451545.0);   // JD is noon UTC of that date; rounding up returned the next day's sun
   const Js=n-lon/360; const M=(357.5291+0.98560028*Js)%360; const C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad);
   const L=(M+C+180+102.9372)%360; const Jt=2451545.0+Js+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*L*rad);
   const dec=Math.asin(Math.sin(L*rad)*Math.sin(23.4397*rad));
   const cw=(Math.sin(-0.833*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec)); if(cw<-1||cw>1) return null;
   const w=Math.acos(cw)/rad; const toD=J=>new Date((J-2440587.5)*864e5);
   return {rise:toD(Jt-w/360), set:toD(Jt+w/360)}; }
-function renderSun(){ const el=$('#wxSun'); if(!el) return; const t=sunTimes(etParts().date); if(!t){ el.textContent=''; return; }
-  const f=d=>d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit', timeZone:TZ});
-  const short=d=>f(d).replace(/\s?[AP]M$/,'');
-  el.innerHTML=''; el.title='Traverse City sunrise '+f(t.rise)+', sunset '+f(t.set)+' (calculated on this device)';
-  el.append(h('span',{className:'su'}, '🌅 ', h('b',{className:'w'}, 'Sunrise '), h('b',{className:'p'}, short(t.rise)), h('span',{className:'w'}, ' AM')),
-            h('span',{className:'sd'}, '🌇 ', h('b',{className:'w'}, 'Sunset '), h('b',{className:'p'}, short(t.set)), h('span',{className:'w'}, ' PM'))); }
-renderSun();
-
 /* ================= scores chip (ESPN public schedule JSON, ACAO *) ================= */
 const SCORE_TEAMS=[   // Detroit first: Lions, Tigers, Pistons, Red Wings, then Michigan / MSU
   {id:'lions', name:'Lions', icon:'🏈', path:'football/nfl/teams/det', lg:'nfl', ab:'DET'},
@@ -9907,7 +9992,7 @@ function b59CompactRow(){ const row=$('#daysRow'); if(!row) return; const p=etPa
   const openSec=()=>{ close(); secP.hidden=false; scrim.hidden=false; secBtn.setAttribute('aria-expanded','true');
     const on=nav.querySelector('[aria-selected="true"]'); setTimeout(()=>{ try{ (on||secClose).focus({preventScroll:true}); if(on) on.scrollIntoView({block:'nearest'}); }catch(e){} },20); };
   const openWx=()=>{ close(); wxP.hidden=false; scrim.hidden=false; wxTab.hidden=true; wxTab.setAttribute('aria-expanded','true');
-    try{ const tdb=$('#todayBtn'); if(tdb && tdb.getAttribute('aria-expanded')!=='true') tdb.click(); }catch(e){}   // full panel: week, hourly and radar open with it
+    wxHourSel=null; $('#hourlyGraph').scrollLeft=0; renderWeather(); fetchWxGrid(); loadRadar();   // always opens on the current hour
     setTimeout(()=>{ try{ wxClose.focus({preventScroll:true}); }catch(e){} },20); };
   secBtn.addEventListener('click', e=>{ e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); if(secP.hidden) openSec(); else close(); });
   wxTab.addEventListener('click', e=>{ e.stopPropagation(); if(typeof tapHaptic==='function') tapHaptic(); openWx(); });
