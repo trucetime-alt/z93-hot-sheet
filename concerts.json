@@ -2,12 +2,12 @@
  "version": 1,
  "tracking": {
   "status": "ok",
-  "newSinceYesterday": 9,
+  "newSinceYesterday": 16,
   "onSaleSoon": 0,
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-21T12:54:55-05:00",
+ "updated": "2026-12-21T20:24:28-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 617,
  "sources": {
@@ -67,7 +67,7 @@
    },
    "Northern Express live music": {
     "status": "ok",
-    "count": 21
+    "count": 27
    },
    "Soaring Eagle": {
     "status": "no-events-in-static-page",
@@ -91,8 +91,16 @@
    }
   },
   "googleNews": {
-   "status": "ok",
-   "count": 246
+   "status": "partial",
+   "count": 0,
+   "errors": [
+    "HTTPError",
+    "HTTPError",
+    "HTTPError",
+    "HTTPError",
+    "HTTPError",
+    "HTTPError"
+   ]
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -101,7 +109,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 245
+   "count": 0
   }
  },
  "shows": [
@@ -490,6 +498,195 @@
    ],
    "kind": "community",
    "firstSeen": "2026-12-21T04:31:56-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-loren-kranz-2-5-the-flexible-flyers-8-2026-12-27-vista-lounge",
+   "artist": "Loren Kranz, 2-5; The Flexible Flyers, 8-11",
+   "title": "Loren Kranz, 2-5; The Flexible Flyers, 8-11",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Vista Lounge, Crystal Mountain",
+   "city": "Thompsonville",
+   "region": "Northern Michigan",
+   "date": "2026-12-27",
+   "time": "14:00",
+   "daysOut": 6,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/loren-kranz-2-5-the-flexible-flyers-8-11/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-21T20:24:28-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-chris-calleja-2026-12-27-boyne-valley-v",
+   "artist": "Chris Calleja",
+   "title": "Chris Calleja",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Boyne Valley Vineyards",
+   "city": "Petoskey",
+   "region": "Northern Michigan",
+   "date": "2026-12-27",
+   "time": "14:30",
+   "daysOut": 6,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/chris-calleja-211/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-21T20:24:28-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-jane-amstutz-wsg-dogface-well-done-tim-2026-12-27-northern-natur",
+   "artist": "Jane Amstutz wsg Dogface & Well Done Tim",
+   "title": "Jane Amstutz wsg Dogface & Well Done Tim",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Northern Natural Cider House & Winery",
+   "city": "Kaleva",
+   "region": "Northern Michigan",
+   "date": "2026-12-27",
+   "time": "15:00",
+   "daysOut": 6,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/jane-amstutz-wsg-dogface-well-done-tim/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-21T20:24:28-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-rhett-john-2026-12-27-base-of-crysta",
+   "artist": "Rhett & John",
+   "title": "Rhett & John",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Base of Crystal Clipper Chairlift, Slopeside Tent, Crystal Mountain",
+   "city": "Thompsonville",
+   "region": "Northern Michigan",
+   "date": "2026-12-27",
+   "time": "15:00",
+   "daysOut": 6,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/rhett-john-187/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-21T20:24:28-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-two-track-mind-2026-12-27-pond-hill-farm",
+   "artist": "Two Track Mind",
+   "title": "Two Track Mind",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Pond Hill Farm",
+   "city": "Harbor Springs",
+   "region": "Northern Michigan",
+   "date": "2026-12-27",
+   "time": "17:00",
+   "daysOut": 6,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/two-track-mind-67/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-21T20:24:28-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-james-robnett-2026-12-27-fireside-loung",
+   "artist": "James Robnett",
+   "title": "James Robnett",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Fireside Lounge",
+   "city": "Bellaire",
+   "region": "Northern Michigan",
+   "date": "2026-12-27",
+   "time": "18:00",
+   "daysOut": 6,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/james-robnett-5/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-21T20:24:28-05:00",
+   "newSinceYesterday": true,
+   "onSaleSoon": false
+  },
+  {
+   "id": "cw-luke-woltanski-2026-12-27-inn-at-the-mou",
+   "artist": "Luke Woltanski",
+   "title": "Luke Woltanski",
+   "matched": [],
+   "inRotation": false,
+   "venue": "Inn at the Mountain Lobby, Bru Bar, Crystal Mountain",
+   "city": "Thompsonville",
+   "region": "Northern Michigan",
+   "date": "2026-12-27",
+   "time": "18:00",
+   "daysOut": 6,
+   "window": "soon",
+   "onSale": "",
+   "presale": [],
+   "url": "https://www.northernexpress.com/calendar/luke-woltanski-220/",
+   "source": "northern-express",
+   "priority": 20.0,
+   "why": "local live music",
+   "sources": [
+    "northern-express"
+   ],
+   "kind": "community",
+   "firstSeen": "2026-12-21T20:24:28-05:00",
    "newSinceYesterday": true,
    "onSaleSoon": false
   },
@@ -2287,5 +2484,5 @@
   }
  ],
  "announcements": [],
- "tookSec": 44.2
+ "tookSec": 75.3
 }
