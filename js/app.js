@@ -1541,8 +1541,8 @@ function renderWorkOnAll(){
   box.append(ol); return box; }
 
 /* Same story from two places: identical headline, or nearly all of the shorter one's words (scores count) inside the longer one. */
-const STORY_STOP=new Set('a an the and or of to in on at for with from by as is are was be after over its his her their this that new'.split(' '));
-function storyWords(t){ return new Set(normT(String(t||'').replace(/['’]s\b/g,'')).split(' ').filter(w=>w && !STORY_STOP.has(w))); }
+var STORY_STOP=new Set('a an the and or of to in on at for with from by as is are was be after over its his her their this that new'.split(' '));
+function storyWords(t){ return new Set(normT(String(t||'').replace(/['’]s\b/g,'')).split(' ').filter(w=>w && !(STORY_STOP && STORY_STOP.has(w)))); }
 function sameStory(a, b){ if(normT(a)===normT(b)) return !!normT(a); const A=storyWords(a), B=storyWords(b); const [S,G]=A.size<=B.size?[A,B]:[B,A];
   if(S.size<4) return false; let n=0; S.forEach(w=>{ if(G.has(w)) n++; }); return n/S.size>=0.8 || (n>=5 && n/S.size>=0.55); }
 /* Two cards for one story: matching headlines, or the same blurb under two headlines */
@@ -8419,7 +8419,7 @@ function remixBar(key, rx){ const pool=poolFor(key); const st=(remixSt[typeof pr
 loadPools();
 
 /* --- Show Wrap recaps: Hot Sheet "items"/"recap" fields first, else the first 1–2 sentences (≤180 chars) --- */
-const normT=t=>String(t||'').toLowerCase().replace(/^\s*\d+\)\s*/,'').replace(/&amp;/g,'&').replace(/[^a-z0-9]+/g,' ').trim();
+function normT(t){ return String(t||'').toLowerCase().replace(/^\s*\d+\)\s*/,'').replace(/&amp;/g,'&').replace(/[^a-z0-9]+/g,' ').trim(); }   // hoisted, not a const: the calendar paints from saved data before this line runs
 /* ================= song picks: vibe / mood / flash (write-your-own + remix + facts) ================= */
 const SONG_SECS=['vibe','mood','flash'];
 function isSongSec(k){ return SONG_SECS.includes(k); }
