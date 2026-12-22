@@ -1578,3 +1578,39 @@ body.sug-open{overflow:hidden}
 #bbModal .bbm-re{color:#7cc4ff;font-size:.8em}
 #bbModal .bbm-same,#bbModal .bbm-none{opacity:.7}
 @media (max-width:380px){ #bbModal .bbrow{grid-template-columns:1.7em minmax(0,1fr) 2.8em 2.3em 2.3em;gap:4px} }
+
+/* +hottopics: hot topic buttons and their clip list. Green play button = today's clip, yellow = older. */
+#topicChips{display:contents}
+.cdchip.topicchip{border-color:#ff7a3c;background:linear-gradient(180deg,#3a1c10,#271510);color:#ffe9dd}
+.cdchip.topicchip.talk{border-color:#ff9f43;background:var(--panel2)}
+.cdchip.topicchip .nt{color:#ffb48a;font-weight:800;white-space:nowrap}
+.player.older .pp{background:#ffd34d;color:#1a1200}
+.player.older.ready .hsclipst{color:#ffd34d}
+.player.older.playing .pp{background:var(--warn);color:#fff}
+.sclip.fresh{border-color:#2ecc71;background:linear-gradient(180deg,#4be08f,#2ab866);color:#06210f}
+.sclip.fresh.played:not(.playing){background:#2a2f3a;color:#5fe39a}
+.sclip.playing,.sclip.fresh.playing{background:var(--warn);border-color:var(--warn);color:#fff}
+.tpnews{display:block;color:var(--text);font-weight:700;line-height:1.35;text-decoration:none;margin:0 0 6px}
+.tpnews.more{font-size:.86em;color:var(--dim)}
+.tpsrc{color:var(--dim);font-size:.82em;font-weight:600}
+.tpmiss{font-size:.86em;color:var(--dim);margin:0 0 6px}
+.tpwho{display:flex;align-items:center;gap:8px;margin:16px 0 2px;font-weight:900}
+.tpwho span{font-size:.72em;color:var(--dim);background:var(--panel2);border-radius:999px;padding:2px 9px}
+.tpclip{padding:12px 0;border-top:1px solid var(--line)}
+.tpwho + .tpclip{border-top:0;padding-top:6px}
+.tphead{display:flex;gap:8px;align-items:center;font-size:.74em;font-weight:900}
+.tpday{color:var(--ok)}
+.tpclip.older .tpday{color:#ffd34d}
+.tprec{color:var(--dim)}
+.tptitle{font-weight:900;line-height:1.25;margin:2px 0 6px}
+.tpclip .player{margin:0 0 8px;padding:0;border:0;background:none;box-shadow:none}
+.tpclip .player .ptitle,.tpclip .player .hsclipst,.tpclip .player .stop{display:none}
+.tpclip .player .pp{width:60px;height:60px;font-size:1.4em}
+.tplead{font-weight:700;line-height:1.4;margin:0 0 4px}
+.tpwhat{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;text-align:left;font-size:.84em;font-weight:500;line-height:1.4;color:var(--dim)}
+.tpwhat.open{display:block}
+.tpflag{font-size:.82em;line-height:1.35;color:#ffe27a;margin-top:4px}
+.tpkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.76em;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.tpkey i{width:12px;height:12px;border-radius:50%;background:#ffd34d;margin-left:8px}
+.tpkey i.new{background:var(--ok);margin-left:0}
+.tpkey span{flex:1 0 100%}
