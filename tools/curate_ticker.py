@@ -1681,6 +1681,39 @@ def curate_music(now: datetime) -> dict:
             "artistsTracked": len(arts), "tookSec": round(time.time() - t0, 1)}
 
 
+# ---------------- sister stations: music news about the older artists on their own list ----------------
+STATIONS = ["gv1075"]
+
+
+def curate_station_music(now: datetime, station: str, items: list[dict]) -> dict:
+    """{picks, more, artistsTracked} in the same shape as "music". items: everything this run already fetched, so it
+    costs no extra requests. A story counts only when its headline names an artist on stations/<station>-artists.json."""
+    import station_artists as sa
+    arts = sa.load(station)
+    if not arts:
+        raise RuntimeError("no artist list")
+    keep = [it for it in items if not JUNK_MUSIC.search(it.get("title") or "") and sa.match(it.get("title") or "", arts)]
+    out = []
+    for cl in cluster_items(keep, now, MUSIC_WINDOW_H, MUSIC_WINDOW_H):
+        blob = cl["title"] + " " + (cl.get("desc") or "")
+        names = sa.match(cl["title"], arts)
+        if not names or topic_match(blob, "suppressTopics") or music_avoid(blob):
+            continue
+        age, votes = age_hours(cl.get("at"), now), cl.get("votes") or 1
+        big = bool(MUSIC_TOP_RX.search(cl["title"]))
+        pts = 30 + 14 * (votes - 1) + (22 if age <= 3 else 16 if age <= 8 else 10 if age <= 18 else 4 if age <= 30 else 0)
+        pts += (14 if BREAKING_RX.search(cl["title"]) else 0) - (30 if PROMO.search(blob) or CRIME_GORE.search(blob) else 0)
+        hot, hot_why = trend_flags(cl, "music", now)
+        cl.update(score=round(pts, 1), tag="ARTIST", tags=["music", "artist"], artists=names[:4], hot=hot,
+                  top=hot or (big and age <= 24), boost=300 if hot else 60 if big and age <= 24 else 30,
+                  why=" · ".join(["you play " + ", ".join(names[:3])] + ([f"{votes} sources"] if votes > 1 else []) + ([hot_why] if hot else [])))
+        out.append(cl)
+    out.sort(key=lambda c: (-(c["boost"] + c["score"]), -(c["at"].timestamp() if c.get("at") else 0)))
+    out, _ = dedupe_music(out)
+    rows = [dict(item_out(c, "mus"), tags=c["tags"], artists=c["artists"], top=c["top"], boost=c["boost"]) for c in out]
+    return {"picks": rows[:12], "more": rows[12:52], "artistsTracked": len(arts)}
+
+
 # ---------------- curation config: pin / suppress / trending (v59) ----------------
 CURATION: dict = {}
 
@@ -2008,6 +2041,14 @@ def main() -> int:
     except Exception as e:  # music must never break the ticker: local/national are already built
         print(f"  ! music: {type(e).__name__}: {e}", file=sys.stderr)
         doc["music"] = {"picks": [], "more": [], "sources": [], "fetched": {}, "errors": {"music": f"{type(e).__name__}: {e}"}}
+    doc["stations"] = {}
+    for st in STATIONS:
+        try:
+            sm = curate_station_music(now, st, music_cache_load() + nat_items)
+            doc["stations"][st] = {"music": sm}
+            print(f"  music {st}: {len(sm['picks'])} picks, {len(sm['more'])} more")
+        except Exception as e:  # the app filters the main music list itself when this is missing
+            print(f"  ! music {st}: {type(e).__name__}: {e}", file=sys.stderr)
     try:
         print(f"  played-summary.json: {write_played_summary(now)} songs")
     except Exception as e:

@@ -22,6 +22,10 @@ Output (tours.json):
            Michigan shows (Detroit, Grand Rapids, Lansing, Kalamazoo, Traverse City, anywhere MI) are primary;
            Chicago, Toledo, Cleveland and Toronto areas are secondary (mi: false).
 
+  stations: {gv1075: {asOf, artistsChecked, artistsListed, artists, nearby}} the same two lists for a sister station's
+            own older artists. Read after the main file is saved, for STATION_BUDGET_S at most, least recently tried
+            first, so a long list fills in over a few days and each artist keeps its own "checked" time.
+
 Call it from tools/publish_pages.sh right after concert_watch.py (it re-reads at most once per 20 h, so the
 5 AM run does the work and later publishes skip in under a second):
   timeout 300 python3 "$SRC/tools/tour_tracker.py" || echo "WARN: tour_tracker failed; keeping existing tours.json" >&2
@@ -42,6 +46,11 @@ try:
 except Exception as e:  # pragma: no cover
     print(f"  ! tour_tracker: cannot import curate_ticker ({type(e).__name__})", file=sys.stderr)
     ct = None
+try:
+    import station_artists as sa
+except Exception as e:  # pragma: no cover
+    print(f"  ! tour_tracker: cannot import station_artists ({type(e).__name__})", file=sys.stderr)
+    sa = None
 
 SRC = Path(os.environ.get("HS_SRC") or "/workspace/hot-sheet")
 OUT = Path(os.environ.get("HS_TOURS_OUT") or (SRC / "tours.json"))
@@ -50,6 +59,10 @@ BUDGET_S = float(os.environ.get("HS_TOURS_BUDGET") or 240)
 MAX_ARTISTS = 30
 MAX_PAGES = 5
 NEXT_PER_ARTIST = 8
+# sister stations with their own artist list (stations/<id>-artists.json) -> tours.json "stations"
+STATIONS = ["gv1075"]
+STATION_BUDGET_S = float(os.environ.get("HS_TOURS_STATION_BUDGET") or 90)
+HARD_STOP_S = 280           # publish_pages.sh kills this script at 300 s
 ET = ZoneInfo("America/New_York") if ZoneInfo else timezone(timedelta(hours=-5))
 
 POP_CORE = ["Olivia Rodrigo", "Taylor Swift", "Sabrina Carpenter", "Chappell Roan", "Billie Eilish", "Ariana Grande",
@@ -197,6 +210,103 @@ def pick_artists(now) -> list[str]:
     return out[:MAX_ARTISTS]
 
 
+def artist_rows(name: str, tm_id: str, url: str, evs: list[dict], now_et) -> tuple[dict, dict | None]:
+    """One artist's page events -> (artists[] entry, nearby[] row or None)."""
+    today, as_of = now_et.strftime("%Y-%m-%d"), now_et.isoformat(timespec="seconds")
+    ups = []
+    for ev in evs:
+        if ev.get("cancelled") or ev.get("virtual"):
+            continue
+        names_on_bill = [a.get("name", "").lower() for a in ev.get("artists") or []]
+        if names_on_bill and name.lower() not in names_on_bill:
+            continue
+        date, tm = local_start(ev)
+        if not date or date < today:
+            continue
+        v = ev.get("venue") or {}
+        lat, lon = v.get("latitude"), v.get("longitude")
+        ar = area_of(lat, lon, v.get("state"), v.get("countryCode"))
+        ups.append({
+            "date": date, "time": tm, "title": html.unescape(ev.get("title") or ""),
+            "venue": v.get("name") or "", "city": v.get("city") or "", "state": v.get("state") or "",
+            "country": v.get("countryCode") or "",
+            "mi": bool(ar and ar[2]), "area": ar[0] if ar else "",
+            "milesFromTC": round(miles((lat, lon), TC)) if lat is not None and lon is not None else None,
+            "postponed": bool(ev.get("postponed") or ev.get("rescheduled")), "soldOut": bool(ev.get("soldOut")),
+            "onSale": ((ev.get("dates") or {}).get("onsaleDate") or ""),
+            "url": ev.get("url") or url,
+        })
+    ups.sort(key=lambda x: (x["date"], x["time"]))
+    art = {"name": name, "tmId": tm_id, "url": url, "status": "touring" if ups else "no-dates",
+                    "total": len(ups), "next": ups[:NEXT_PER_ARTIST], "checked": as_of,
+                    "source": "Ticketmaster artist page"}
+    row = None
+    near = [u for u in ups if u["area"]]
+    if near:
+        mi = [u for u in near if u["mi"]]
+        first = (mi or near)[0]          # a Michigan show wins the row; the rest ride in "+N more dates"
+        others = [u for u in near if u is not first]
+        d0 = datetime.strptime(first["date"], "%Y-%m-%d").date()
+        row = dict(first, artist=name, daysAway=(d0 - now_et.date()).days,
+                         source="Ticketmaster artist page", sourceUrl=url, asOf=as_of,
+                         more=len(others), moreDates=[{"date": u["date"], "venue": u["venue"], "city": u["city"],
+                                                       "state": u["state"], "mi": u["mi"], "url": u["url"]}
+                                                      for u in others[:6]])
+    return art, row
+
+
+def save(doc: dict) -> None:
+    tmp = OUT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+    tmp.replace(OUT)
+
+
+def read_station(station: str, doc: dict, prev: dict, now_et, budget_end: float) -> None:
+    """Fill doc["stations"][station], saving after every artist so a killed run keeps what it read."""
+    names = [a["name"] for a in sa.load(station) if a["tours"]] if sa else []
+    if not names:
+        return
+    old = {a.get("name"): a for a in prev.get("artists") or [] if a.get("name") in names}
+    old_rows = {r.get("artist"): r for r in prev.get("nearby") or [] if r.get("artist") in names}
+    today, as_of = now_et.strftime("%Y-%m-%d"), now_et.isoformat(timespec="seconds")
+    ids = doc["ids"]
+    tried = {n: t for n, t in (prev.get("tried") or {}).items() if n in names}
+    names.sort(key=lambda n: tried.get(n) or "")     # never tried first, then the oldest; a failing artist waits its turn too
+    read = 0
+
+    def store():
+        rows = sorted((r for r in old_rows.values() if r.get("date", "") >= today), key=lambda r: (r["date"], not r["mi"]))
+        doc["stations"][station] = {"asOf": as_of, "artistsListed": len(names), "artistsChecked": len(old), "tried": tried,
+                                    "artists": sorted(old.values(), key=lambda a: a["name"].lower()), "nearby": rows}
+        save(doc)
+
+    for i, name in enumerate(names):
+        if time.time() > budget_end:
+            break
+        if i:
+            time.sleep(1.2)
+        tried[name] = as_of
+        try:
+            tm_id = ids.get(name) or find_id(name)
+            if not tm_id:
+                old[name] = {"name": name, "status": "not-found", "checked": as_of, "next": []}
+                old_rows.pop(name, None)
+            else:
+                ids[name] = tm_id
+                evs, _total, url = artist_events(name, tm_id, budget_end)
+                old[name], row = artist_rows(name, tm_id, url, evs, now_et)
+                old_rows.pop(name, None)
+                if row:
+                    old_rows[name] = row
+            read += 1
+        except Exception as e:                       # keep the last good read
+            print(f"  ! tours {station} {name}: {type(e).__name__}", file=sys.stderr)
+            continue
+        store()
+    store()
+    print(f"tours.json {station}: {read} artists read now, {len(old)}/{len(names)} known, {len(old_rows)} near Michigan")
+
+
 def main() -> int:
     t0 = time.time()
     # once a day is plenty (tour dates don't move hourly; keeps publishes fast and Ticketmaster happy)
@@ -254,45 +364,11 @@ def main() -> int:
                 artists.append({"name": name, "status": "error", "checked": as_of, "next": []})
             print(f"  ! tours {name}: {errors[name]}", file=sys.stderr)
             continue
-        ups = []
-        for ev in evs:
-            if ev.get("cancelled") or ev.get("virtual"):
-                continue
-            names_on_bill = [a.get("name", "").lower() for a in ev.get("artists") or []]
-            if names_on_bill and name.lower() not in names_on_bill:
-                continue
-            date, tm = local_start(ev)
-            if not date or date < today:
-                continue
-            v = ev.get("venue") or {}
-            lat, lon = v.get("latitude"), v.get("longitude")
-            ar = area_of(lat, lon, v.get("state"), v.get("countryCode"))
-            ups.append({
-                "date": date, "time": tm, "title": html.unescape(ev.get("title") or ""),
-                "venue": v.get("name") or "", "city": v.get("city") or "", "state": v.get("state") or "",
-                "country": v.get("countryCode") or "",
-                "mi": bool(ar and ar[2]), "area": ar[0] if ar else "",
-                "milesFromTC": round(miles((lat, lon), TC)) if lat is not None and lon is not None else None,
-                "postponed": bool(ev.get("postponed") or ev.get("rescheduled")), "soldOut": bool(ev.get("soldOut")),
-                "onSale": ((ev.get("dates") or {}).get("onsaleDate") or ""),
-                "url": ev.get("url") or url,
-            })
-        ups.sort(key=lambda x: (x["date"], x["time"]))
-        artists.append({"name": name, "tmId": tm_id, "url": url, "status": "touring" if ups else "no-dates",
-                        "total": len(ups), "next": ups[:NEXT_PER_ARTIST], "checked": as_of,
-                        "source": "Ticketmaster artist page"})
-        near = [u for u in ups if u["area"]]
-        if near:
-            mi = [u for u in near if u["mi"]]
-            first = (mi or near)[0]          # a Michigan show wins the row; the rest ride in "+N more dates"
-            others = [u for u in near if u is not first]
-            d0 = datetime.strptime(first["date"], "%Y-%m-%d").date()
-            rows.append(dict(first, artist=name, daysAway=(d0 - now_et.date()).days,
-                             source="Ticketmaster artist page", sourceUrl=url, asOf=as_of,
-                             more=len(others), moreDates=[{"date": u["date"], "venue": u["venue"], "city": u["city"],
-                                                           "state": u["state"], "mi": u["mi"], "url": u["url"]}
-                                                          for u in others[:6]]))
-        print(f"  ✓ tours {name}: {len(ups)} upcoming, {len(near)} near Michigan")
+        art, row = artist_rows(name, tm_id, url, evs, now_et)
+        artists.append(art)
+        if row:
+            rows.append(row)
+        print(f"  ✓ tours {name}: {art['total']} upcoming, {'a date' if row else 'none'} near Michigan")
     rows.sort(key=lambda r: (r["date"], not r["mi"]))
     ok = sum(1 for a in artists if a.get("status") in ("touring", "no-dates"))
     if not ok and prev:
@@ -302,11 +378,15 @@ def main() -> int:
            "region": "Michigan (primary) + Chicago, Toledo, Cleveland, Toronto (secondary)",
            "source": "Ticketmaster public artist pages (read once per publish; dates are never typed in by hand)",
            "artistsChecked": len(artists), "nearby": rows, "artists": artists, "ids": ids, "errors": errors,
-           "tookSec": round(time.time() - t0, 1)}
-    tmp = OUT.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
-    tmp.replace(OUT)
+           "stations": dict(prev.get("stations") or {}), "tookSec": round(time.time() - t0, 1)}
+    save(doc)
     print(f"tours.json: {len(rows)} nearby artists, {ok}/{len(artists)} artists read, {doc['tookSec']}s")
+    for st in STATIONS:
+        try:
+            read_station(st, doc, (prev.get("stations") or {}).get(st) or {}, now_et,
+                         min(time.time() + STATION_BUDGET_S, t0 + HARD_STOP_S - 25))
+        except Exception as e:                       # never undo the Z93 list that is already saved
+            print(f"  ! tours {st}: {type(e).__name__}: {e}", file=sys.stderr)
     return 0
 
 

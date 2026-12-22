@@ -153,10 +153,16 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 |---|---|---|
 | **Branding & Theme** | Z93 logo (`z93-logo.png`), default theme | Good Vibes logo (`stations/gv1075-logo.png`), `stations/gv1075-icon-*`, cyan/gold accents (`#22bfd0` / `#ffc233`), title `Good Vibes 107.5 Hot Sheet` |
 | **Local Storage** | Root `localStorage` (`ns: false`) | Namespaced under `gv1075|` (`ns: true`) so check-offs, pins, and notes stay isolated from Z93 |
-| **Hidden Sections** | None | `fb` (Z93 Facebook drafts), `mental` (Mental Health Minute) |
+| **Hidden Sections** | None | `fb` (Z93 Facebook drafts), `mental` (Mental Health Minute), `mood` (Mood Boost), AJ's Own Bits; Verse Reverse hides on days it is empty (`hideEmpty`) |
 | **Relabeled Sections** | Morning Rush hour-based labels | `buzz` -> `🔥 Local Buzz` ("Top local stories"), `vibe` -> `🧭 Show Opener` ("Show starters"); Z93 hour tags (`6 AM`, etc.) stripped |
 | **Hidden Z93-Only Features** | All enabled | Hidden via `hide` flags + CSS: Off the Charts (`otc`), promos, station reads, sponsors, studio line, giveaways & contest sounders (Gavin/Sugar Ray), guests, week calendar, Z93 events, host switcher, show clock, countdowns, save-for-show, flags, Show Wrap, device role modal (`who`), device sync (`sync`), station editors |
-| **Shared Across Both** | News/local buzz, audio clips, weather, movies, concerts/tours, events timeline, national days/birthdays, ticker, **Billboard chart modal** | Same |
+| **Shared Across Both** | News/local buzz, audio clips, weather, movies, concerts/tours, events timeline, national days/birthdays, ticker | Same data; music news, artist watch, tours and concerts are filtered to Good Vibes' own artists (below) |
+| **Billboard chart** | In the ☰ Sections menu | Hidden (`hide.billboard`) |
+
+**Good Vibes artist list:** `stations/gv1075-artists.json` holds the older artists the station plays, taken from its play log for Dec 16-22 2026 (onlineradiobox.com/us/wccwfm/playlist/). Edit that file by hand to add or drop an artist: `strict` is for names that are also ordinary words (1 needs a music word beside it, 2 needs a band-member word), and `tours: true` puts the artist on the tour-date lookup. `tools/station_artists.py` and `js/app.js` match headlines with the same rules; check both after a change with `python3 tools/test_station_artists.py`.
+
+- `tools/concert_watch.py` tags matching shows, and `tools/tour_tracker.py` adds `stations.gv1075` to `tours.json`. It reads for at most 90 seconds a day, so the tour list fills in over several days.
+- `tools/curate_ticker.py` adds `stations.gv1075.music` to `ticker.json`. If the ticker routine runs its own copy in `/workspace/hot-sheet/tools`, copy `curate_ticker.py` and `station_artists.py` there and `stations/gv1075-artists.json` to `/workspace/hot-sheet/stations/`. Until then the app picks matching stories out of the shared headlines itself.
 
 ---
 
@@ -194,7 +200,8 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 - **Audio Pad Colors:** Map clip kinds to known colors — opener/supercut = **yellow**, comedy = **pink**, news = **green**, trending = **cyan**, late-night = **purple**, guest/interview/station/sounder = **orange** ("GUEST"). Unknown kinds default to **cyan**, **never black**.
 - **Daily Opener:** Multi-cut supercut with a note explaining each cut.
 - **Off the Charts Placement:** Backlog lives in the **☰ Sections** menu — never as a separate top-bar button (AJ explicitly rejected a top-bar button).
-- **Billboard Chart Placement:** Lives in the **☰ Sections** menu (no top-bar button), tabbed for **Hot 100** and **Pop Airplay**, visible on both Z93 and Good Vibes.
+- **Billboard Chart Placement:** Lives in the **☰ Sections** menu (no top-bar button), tabbed for **Hot 100** and **Pop Airplay**. Z93 only; Good Vibes doesn't use it.
+- **AJ's Own Bits:** Only on AJ's own view. Never on Good Vibes or on another host's tabs.
 - **Contests:**
   - Sugar Ray runs in the Gavin format (names, keyword qualifying, Monday draw).
   - Contest sounders live inside the contest panel and stay hidden on Good Vibes.
