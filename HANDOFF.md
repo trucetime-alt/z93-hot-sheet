@@ -230,5 +230,6 @@ The publisher pulls `main` itself, so the app and the builders it runs from `_si
   - Gavin winners chip stays hidden with its underlying data preserved.
   - Jonas Brothers contest stays archived (less prominent).
   - Promo cards with station-read chips are skipped in the promo render.
+- **New Layout (opt-in):** `?layout=new` turns it on for that device and `?layout=classic` turns it off (also a row in Settings and tools). Classic is the default. It lives in `js/newlayout.js` + `css/newlayout.css`, calls `js/app.js` for everything it reads or marks, and shares the same saved data. Keep the `window.__nl` hooks in `js/app.js`.
 - **Legacy Redirect:** Never edit `z93-hot-sheet.html` directly; edit `index.html`, `css/`, and `js/app.js`.
 - **Git Hygiene:** Always pull/rebase from `main` before pushing; never force-push `main`.

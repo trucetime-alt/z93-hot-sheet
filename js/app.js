@@ -1542,8 +1542,8 @@ function flagJump(rec){
   if(rec.kind==='weather' && window.__hsChunk1){ __hsChunk1.openWx(); setTimeout(go, 80); return; }
   if(tab==='_weather' || rec.kind==='interview' || rec.kind==='countdown'){ flagRevealTop(); setTimeout(go, 80); return; }
   if(tab==='_weekcal' || rec.kind==='event' && jump.tab==='_weekcal'){ flagRevealTop(); if(jump.wcid && typeof openWeekCalDetail==='function'){ const it=(typeof weekCalCollect==='function'?weekCalCollect():[]).find(x=>x.id===jump.wcid); if(it){ openWeekCalDetail(it); return; } } setTimeout(go, 80); return; }
-  if(tab && typeof window.__hsTest==='object' && __hsTest.openTab){ __hsTest.openTab(tab); }
-  else if(tab && typeof renderTabs==='function'){ state.tab=tab; if(typeof tabPrefSave==='function') tabPrefSave(tab); renderTabs(); if(typeof renderView==='function') renderView(); if(window.__nl) __nl.asked(tab); }
+  if(tab && typeof window.__hsTest==='object' && __hsTest.openTab){ __hsTest.openTab(tab); if(window.__nl) __nl.asked(tab); }
+  else if(tab && typeof renderTabs==='function'){ state.tab=tab; if(typeof tabPrefSave==='function') tabPrefSave(tab); renderTabs(); if(typeof renderView==='function') renderView(); }
   if((rec.kind==='news' || tab==='news') && jump.col && typeof showNewsCol==='function') try{ showNewsCol(jump.col, false); }catch(e){}
   setTimeout(go, 220);
 }
@@ -2421,7 +2421,7 @@ $('#readClose').onclick=()=>$('#readModal').classList.remove('on');
 let toastT=null;
 function toast(text, undo){ $('#toastText').textContent=text; const u=$('#toastUndo'); u.style.display=undo?'':'none';
   u.onclick=()=>{ $('#toast').classList.remove('on'); if(undo) undo(); }; $('#toast').classList.add('on');
-  clearTimeout(toastT); toastT=setTimeout(()=>$('#toast').classList.remove('on'), 10000); }
+  clearTimeout(toastT); toastT=setTimeout(()=>$('#toast').classList.remove('on'), window.__nl?6000:10000); }
 function renderWxSponsor(){ const box=$('#wxSponsor'); box.innerHTML='';
   if(!(state.sheet && state.sheet.weather) && !liveWx.obs) return;
   for(const sp of sponsorsFor('weather')){ if(isRead(sp.id)) continue;
@@ -10500,6 +10500,6 @@ if(document.documentElement.classList.contains('nl') && window.HSNewLayout){ try
   clipPicks,hsAllTrendingClips,heldIncoming,heldAudioUrl,clipAudioUrl,clipFirstDate,clipIsCarryover,clipDate,clipLinesOf,clipSetupOf,clipPerformerOf,clipSecsOf,clipOlder,clipRecorded,clipTm,storyClipFor,audioKey,audioFamily,audioDone,audioUse,audioReset,audioPinned,audioPinSet,setClip,hsMediaBase,sheetIndex:()=>sheetIndex,topicNow:()=>topicNow,
   hsAbs,hsPlay,hsStopIf,hsEnsure,hsIsPlaying,audioCur:()=>hsAudioCur,audioEl:()=>hsAudio,playGen:()=>hsPlayGen,
   newsData,newsItemsWithKeep,newsCard,sameItem,hsPubWhen,b59IsGot,setNewsCol,fetchNews,fetchGossip,loadTicker,newsBusy:()=>newsBusy||gossipBusy||tickerBusy,
-  effectiveWeather,openScores,openDays,openBdays,openDrawer,renderTabs,renderView,tabPrefSave}); }catch(e){ console.error('new layout', e); try{ localStorage.setItem('hs:layout','classic'); }catch(_){} location.replace(location.pathname+location.search); } }
+  effectiveWeather,buildTicker,openScores,openDays,openBdays,openDrawer,renderTabs,renderView,tabPrefSave}); }catch(e){ console.error('new layout', e); try{ localStorage.setItem('hs:layout','classic'); }catch(_){} { const u=new URL(location.href); u.searchParams.set('layout','classic'); location.replace(u.href); } } }
 else document.documentElement.classList.remove('nl');   // its file is missing: the classic layout is always there
 })();
