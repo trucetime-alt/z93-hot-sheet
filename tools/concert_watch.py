@@ -28,6 +28,13 @@ except Exception as e:                   # pragma: no cover
     print(f"  ! concert_watch: cannot import curate_ticker ({type(e).__name__}); artists will be empty", file=sys.stderr)
     ct = None
 
+try:
+    import station_artists as sa        # sister stations' own artist lists
+except Exception as e:
+    print(f"  ! concert_watch: cannot import station_artists ({type(e).__name__})", file=sys.stderr)
+    sa = None
+STATIONS = ["gv1075"]
+
 SRC = Path(os.environ.get("HS_SRC") or "/workspace/hot-sheet")
 OUT = SRC / "concerts.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
@@ -716,6 +723,7 @@ def build(strict=False) -> dict:
         arts = ct.load_rotation_artists(NOW) if ct else {}
     except Exception as e:
         print(f"  ! rotation artists: {type(e).__name__}", file=sys.stderr)
+    station_arts = {st: sa.load(st) for st in STATIONS} if sa else {}
     report = {}
     raw = []
     key = os.environ.get("TICKETMASTER_API_KEY", "").strip()
@@ -755,15 +763,16 @@ def build(strict=False) -> dict:
         vi = venue_info(r.get("venue") or "", r.get("city") or "")
         blob = " ".join([title] + (r.get("attractions") or []))
         hits = match_artists(blob, arts, boost, suppress)
+        for_station = {st: m for st, a in station_arts.items() if (m := sa.match(blob, a, show=True))}
         room = r.get("venuePage") in MUSIC_ROOMS or (r.get("trusted") and not r.get("community"))
         if NON_MUSIC.search(title) or (set(r.get("categories") or []) & NON_MUSIC_CATS):
             if not hits:
                 continue      # trivia, open mics, films, comedy, galas, DJ nights ... are not concerts
         if not hits and r.get("desc") and NON_MUSIC_DESC.search(r["desc"]) and not MUSIC_DESC.search(r["desc"]):
             continue
-        if not hits and not vi and not r.get("onSale") and not room and not r.get("community"):
+        if not hits and not for_station and not vi and not r.get("onSale") and not room and not r.get("community"):
             continue
-        if not hits and not room and not r.get("community") and r.get("source") != "ticketmaster" and not re.search(r"concert|live|tour|band|symphony|orchestra|music|jazz|choir|festival|fest\b|in concert|presents", title, re.I):
+        if not hits and not for_station and not room and not r.get("community") and r.get("source") != "ticketmaster" and not re.search(r"concert|live|tour|band|symphony|orchestra|music|jazz|choir|festival|fest\b|in concert|presents", title, re.I):
             continue      # unmatched rows from general pages must look like a music event (skips conferences, clinics, trade shows)
         vdisp = (vi[0] if vi else r.get("venue") or "")
         sid = "cw-" + re.sub(r"[^a-z0-9]+", "-", f"{title[:40]}-{d}-{vdisp[:14]}".lower()).strip("-")
@@ -812,6 +821,8 @@ def build(strict=False) -> dict:
             "why": ("in rotation: " + ", ".join(d_["name"] for _, d_ in hits[:2])) if hits else ("local live music" if r.get("community") else "local concert room" if room else "big local venue"),
             "sources": [src_id], "page": r.get("venuePage") or src_id, "kind": "community" if r.get("community") else "ticketed",
         }
+        if for_station:
+            row["stations"] = for_station        # {"gv1075": ["Eagles"]}: a sister station plays them
         for k_ in ("ticketUrl", "onSaleStatus", "categories", "presentedBy"):
             if r.get(k_):
                 row[k_] = r[k_]
@@ -823,9 +834,10 @@ def build(strict=False) -> dict:
     # keep every matched show and every ticketed local-room show; cap community gigs and other unmatched filler
     matched = [s for s in shows if s["matched"]]
     rooms = [s for s in shows if not s["matched"] and s["why"] == "local concert room"]
-    community = [s for s in shows if not s["matched"] and s["kind"] == "community"][: int(C.get("maxCommunity", 40))]
-    filler = [s for s in shows if not s["matched"] and s["why"] == "big local venue"][: int(C.get("maxFiller", 25))]
-    shows = sorted(matched + rooms + community + filler, key=lambda s: (-s["priority"], s["date"]))[: int(C.get("max", 250))]
+    stationed = [s for s in shows if s.get("stations") and not s["matched"] and s["why"] != "local concert room"]
+    community = [s for s in shows if not s["matched"] and not s.get("stations") and s["kind"] == "community"][: int(C.get("maxCommunity", 40))]
+    filler = [s for s in shows if not s["matched"] and not s.get("stations") and s["why"] == "big local venue"][: int(C.get("maxFiller", 25))]
+    shows = sorted(matched + rooms + stationed + community + filler, key=lambda s: (-s["priority"], s["date"]))[: int(C.get("max", 250))]
     for a in ann:
         hits = match_artists(a["title"], arts, boost, suppress)
         a["artists"] = [d_["name"] for _, d_ in hits][:3]

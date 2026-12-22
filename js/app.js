@@ -10,10 +10,11 @@ const HS_STATIONS={
   gv1075:{id:'gv1075', alias:['gv','goodvibes','good-vibes','gv107.5'], name:'Good Vibes 107.5', short:'Good Vibes', mark:['GOOD VIBES','107.5'],
     title:'Good Vibes 107.5 Hot Sheet', appTitle:'GV Hot Sheet', logo:'stations/gv1075-logo.png' /* official logo from wccw.fm; '' = text placeholder */, iconBase:'stations/gv1075-icon-',
     colors:{accent:'#22bfd0', accent2:'#ffc233'}, ns:true,
-    hideSections:['fb','mental'] /* AJ 12/2: hide only Z93-sponsored/branded (Mental Health Minute, FB drafts); keep all other content, relabel by purpose */,
+    hideSections:['fb','mental','mood'] /* AJ 12/2: hide only Z93-sponsored/branded (Mental Health Minute, FB drafts); keep all other content, relabel by purpose. Dec 22: no Mood Boost either */,
+    hideEmpty:['verse'], artistsFile:'stations/gv1075-artists.json' /* the older artists they play: drives music news, concerts and tours */,
     relabel:{buzz:{title:'🔥 Local Buzz', category:'Top local stories'}, vibe:{title:'🧭 Show Opener', category:'Show starters'}},
     lineupNote:'Weekdays on air: Charlie D 6a-10a · Dave Gauthier 10a-2p · Rich Nadeau 2p-6p (wccw.fm/onair). Listener line 231-946-1075.',
-    hide:{otc:1, promos:1, stationReads:1, sponsors:1, studioLine:1, giveaways:1, guests:1, weekCal:1, z93Events:1, hosts:1, showClock:1, countdowns:1, saveForShow:1, flags:1, showWrap:1, who:1, sync:1, stationEditors:1}}
+    hide:{billboard:1, otc:1, promos:1, stationReads:1, sponsors:1, studioLine:1, giveaways:1, guests:1, weekCal:1, z93Events:1, hosts:1, showClock:1, countdowns:1, saveForShow:1, flags:1, showWrap:1, who:1, sync:1, stationEditors:1}}
 };
 const HS_REAL_LS=window.localStorage;
 const HS_STATION_LSKEY='hs:stationId';
@@ -45,6 +46,48 @@ function hsNsLS(ns){ const P=ns+'|', real=HS_REAL_LS;
   return { getItem:k=>real.getItem(P+k), setItem:(k,v)=>real.setItem(P+k,v), removeItem:k=>real.removeItem(P+k),
     key:i=>keys()[i]||null, get length(){ return keys().length; }, __keys:keys, clear:()=>keys().forEach(k=>real.removeItem(P+k)) }; }
 const LS = HS_ST.ns ? hsNsLS(HS_ST.id) : HS_REAL_LS;   /* Z93: the real localStorage, untouched */
+/* A station with its own artist list (HS_ST.artistsFile) sees music news, concerts and tours for those artists only.
+   Same matching rules as tools/station_artists.py; tools/station_artist_cases.json checks both. */
+const HS_OWN_MUSIC=!!HS_ST.artistsFile;
+var hsArtists=null;
+const hsFold=s=>String(s||'').replace(/[\u2018\u2019]/g,"'").replace(/&amp;/g,'&').replace(/\s*&\s*/g,' and ').replace(/\s+/g,' ').trim();
+function hsArtistsBuild(j){
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), bare=s=>s.replace(/^the /i,'');
+  const ci=s=>s.replace(/[a-z]/g,c=>'['+c+c.toUpperCase()+']');   // any-case words inside a case-sensitive pattern
+  const roleW=['frontman','frontwoman','singers?','vocalists?','guitarists?','drummers?','bassists?','keyboardists?','co-?founders?','founders?','bandmates?','rockers?'];
+  const musicW=['tours?','concerts?','albums?','reunion','setlist','residency','biopic','catalog','tribute','experience'];
+  const roles='(?:'+roleW.join('|')+')', music='(?:'+musicW.join('|')+')';
+  return ((j&&j.artists)||[]).filter(r=>r&&r.name).map(r=>{ const name=hsFold(r.name), strict=+r.strict||0, b=esc(bare(name)), the=strict===1&&/^The /.test(name);
+    const free=(r.also||[]).map(hsFold).concat(strict?[]:[name]), rx=[], show=[];
+    if(free.length) rx.push(new RegExp("(?<![\\w'])(?:"+free.map(esc).join('|')+')(?!\\w)','i'));
+    if(strict){ const n=the?'(?:[Tt]he '+b+'|THE '+b.toUpperCase()+')':'(?:'+b+'|'+b.toUpperCase()+')';
+      rx.push(new RegExp("(?<![\\w'])"+n+"(?:'[sS]|')? "+ci(strict===2?roles:'(?:'+roles+'|'+music+')')+'\\b|\\b'+ci('(?:'+roles+'|tribute)')+' '+ci('(?:(?:of|to|for) )?(?:the )?')+b+'(?!\\w)'));
+      show.push(new RegExp('^(?:the )?'+b+'(?:$|\\s*[:(,\u2013\u2014-]| (?:'+music+'|live|with)\\b)|\\b(?:tribute(?: night)?|salute|music|songs|best|members?|'+roles+') (?:(?:of|to|from) )?(?:the )?'+b+'(?!\\w)','i')); }
+    return {name:r.name, rx, show}; }); }
+function hsArtistHits(text, show){ const t=hsFold(text), out=[];
+  for(const a of hsArtists||[]){ let at=-1; for(const rx of show?a.rx.concat(a.show):a.rx){ const m=rx.exec(t); if(m && (at<0||m.index<at)) at=m.index; } if(at>=0) out.push([at,a.name]); }
+  return out.sort((x,y)=>x[0]-y[0] || (x[1]<y[1]?-1:1)).map(x=>x[1]); }
+if(HS_OWN_MUSIC){ try{ const c=JSON.parse(LS.getItem('hs:artists')||'null'); if(c) hsArtists=hsArtistsBuild(c); }catch(e){} }
+/* the lists below wait for this, so a first visit never paints Z93's pop artists */
+const hsArtistsReady=!HS_OWN_MUSIC ? Promise.resolve() : Promise.race([new Promise(r=>setTimeout(r,6000)), fetch(HS_ST.artistsFile,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j && Array.isArray(j.artists)){ hsArtists=hsArtistsBuild(j); try{ LS.setItem('hs:artists', JSON.stringify(j)); }catch(e){} } }).catch(()=>{})]);
+/* ticker.json -> the station's own music list: built by curate_ticker.py when it is there, else picked out of the shared headlines */
+function hsStationTicker(j){ if(!HS_OWN_MUSIC || !j || typeof j!=='object') return j;
+  const own=((j.stations||{})[HS_ST.id]||{}).music; if(own && Array.isArray(own.picks)) return Object.assign({}, j, {music:own});
+  const seen=new Set(), rows=[]; const add=(sec,nat)=>['picks','more','pool'].forEach(k=>((sec||{})[k]||[]).forEach(x=>{ const names=x&&hsArtistHits(x.title); if(!names || !names.length || seen.has(x.title)) return; seen.add(x.title);
+    rows.push(Object.assign({}, x, {artists:names.slice(0,4), tag:'ARTIST', tags:['music','artist'], why:'you play '+names.slice(0,3).join(', '), top:!!(nat?/\b(dies|dead at|death|hospitali[sz]ed)\b/i.test(x.title):x.top)})); }));
+  add(j.national,true); add(j.music,false);
+  rows.sort((a,b)=>(!!(b.top||b.hot)-!!(a.top||a.hot)) || (b.atMs||0)-(a.atMs||0));
+  return Object.assign({}, j, {music:{picks:rows.slice(0,12), more:rows.slice(12)}}); }
+/* concerts.json -> shows by the station's artists, tributes to them, and decades nights */
+const HS_DECADES=/(?:^|[^\w])(?:19)?[6-9]0'?s\b|\b(?:sixties|seventies|eighties|nineties)\b/i;
+function hsShowFit(title, tagged){ const names=hsArtistHits(title, true); (tagged||[]).forEach(n=>{ if(!names.includes(n)) names.push(n); });
+  if(names.length) return {names, label:(/\b(tribute|experience|salute|simply)\b/i.test(title)?'Tribute: ':'You play ')+names.slice(0,3).join(', ')};
+  return HS_DECADES.test(hsFold(title)) ? {names, label:'Decades night'} : null; }
+function hsStationConcerts(j){ if(!HS_OWN_MUSIC || !j || typeof j!=='object') return j;
+  const shows=(j.shows||[]).map(x=>{ const f=hsShowFit(x.title||x.artist||'', (x.stations||{})[HS_ST.id]); return f?Object.assign({}, x, {inRotation:false, fit:f.label, priority:f.names.length?50:40}):null; }).filter(Boolean);
+  const announcements=(j.announcements||[]).map(a=>{ const n=hsArtistHits(a.title); return n.length?Object.assign({}, a, {artists:n.slice(0,3)}):null; }).filter(Boolean);
+  return Object.assign({}, j, {shows, announcements}); }
+function hsStationTours(j){ if(!HS_OWN_MUSIC || !j) return j; if(j.station===HS_ST.id) return j; const t=(j.stations||{})[HS_ST.id]; return t && Array.isArray(t.artists) ? Object.assign({station:HS_ST.id}, t) : null; }
 function hsStationIcon(n){ try{ const c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d'); const a=(HS_ST.colors||{}).accent||'#ffcc33', b=(HS_ST.colors||{}).accent2||'#33d6ff';
     g.fillStyle='#0b0d10'; g.fillRect(0,0,n,n); g.textAlign='center'; g.textBaseline='middle';
     g.fillStyle=a; g.font='900 '+Math.round(n*.44)+'px system-ui,Arial,sans-serif'; g.fillText('GV',n/2,n*.40);
@@ -1742,7 +1785,7 @@ function b59Chips(it){ const o=[]; const pt=b59PinTopic(it); if(pt) o.push(h('sp
   (it.tags||[]).filter(t=>t!=='music').forEach(t=>o.push(h('span',{className:'b59chip '+t}, t==='artist'?'🎤 Artist':(t==='nostalgia'?'📼 Nostalgia':t))));
   if(it.artists&&it.artists.length) o.push(h('span',{className:'b59chip art'}, it.artists.slice(0,2).join(', '))); return o; }
 function b59MusicBanner(n){ const day=etParts().date+'|'+b59Prof(); if(LS.getItem('hs:musicBan')===day) return null;
-  const b=h('div',{className:'fbban b59mban', role:'status'}, h('b',{}, '🎵 Music news'), ' · '+n+' breaking item'+(n===1?'':'s')+' on artists in rotation. ',
+  const b=h('div',{className:'fbban b59mban', role:'status'}, h('b',{}, '🎵 Music news'), ' · '+n+' breaking item'+(n===1?'':'s')+(HS_OWN_MUSIC?' on artists you play. ':' on artists in rotation. '),
     h('button',{type:'button', className:'alertx', 'aria-label':'Dismiss music alert', title:'Dismiss', on:{click:()=>{ try{ LS.setItem('hs:musicBan', day); }catch(e){} b.remove(); }}}, '✕'),
     h('button',{type:'button', className:'b59go', on:{click:()=>{ tapHaptic(); showNewsCol('music', true); }}}, 'Open Music'));
   return b; }
@@ -1906,8 +1949,8 @@ function b59Summary(text){ const t=String(text||'').replace(/\s+/g,' ').trim(); 
   box.append(bar); return box; }
 
 /* ================= concerts (concerts.json from tools/concert_watch.py): strip at the top of the Music column ================= */
-var b59Conc=lsGet('hs:concerts', null);
-async function b59LoadConcerts(){ if(!isHttp) return; try{ const j=await fetchJson('concerts.json'); if(j && Array.isArray(j.shows)){ b59Conc=j; try{ LS.setItem('hs:concerts', JSON.stringify(j)); }catch(e){} if(state.tab==='news' && typeof renderView==='function') renderView(); } }catch(e){} }
+var b59Conc=hsStationConcerts(lsGet('hs:concerts', null));
+async function b59LoadConcerts(){ if(!isHttp) return; try{ await hsArtistsReady; const j=hsStationConcerts(await fetchJson('concerts.json')); if(j && Array.isArray(j.shows)){ b59Conc=j; try{ LS.setItem('hs:concerts', JSON.stringify(j)); }catch(e){} if(state.tab==='news' && typeof renderView==='function') renderView(); } }catch(e){} }
 function b59ConcertList(){ const d=b59Conc; if(!d||!Array.isArray(d.shows)) return []; const today=etParts().date; return d.shows.filter(x=>x.date>=today).slice().sort((a,b)=>(b.priority-a.priority) || a.date.localeCompare(b.date)); }
 function b59ConcertCount(){ return b59ConcertList().length + hsFreshAnn((b59Conc&&b59Conc.announcements)||[]).length + (((hsTours&&hsTours.artists)||[]).some(a=>(a.next||[]).length)?1:0); }
 function b59ChaseSet(show,on){ if(on) b59Chase[show.id]={t:Date.now(), by:b59Prof(), title:show.title||show.artist, artist:show.artist, date:show.date, venue:show.venue}; else delete b59Chase[show.id];
@@ -1923,7 +1966,7 @@ function b59ConcertRow(x){ const chased=b59Chase[x.id]; const bits=b59SaleBit(x)
     h('div',{className:'b59cmain'},
       h('a',{className:'b59ct', href:x.url||'#', target:'_blank', rel:'noopener'}, x.title||x.artist),
       h('div',{className:'b59cm'}, [x.venue, x.city&&x.city!==x.venue?x.city:'', b59FmtShowDate(x.date)+(x.time?' · '+fmt12(x.time):'')].filter(Boolean).join(' · ')),
-      h('div',{className:'b59cchips'}, h('span',{className:'b59chip win-'+x.window}, win), x.inRotation?h('span',{className:'b59chip artist'}, '🎵 In rotation'):null, ...bits.map(t=>h('span',{className:'b59chip pin'}, t)), chased?h('span',{className:'b59chip'}, '🎯 '+b59Name(chased.by)+' is chasing'):null)),
+      h('div',{className:'b59cchips'}, h('span',{className:'b59chip win-'+x.window}, win), (x.inRotation||x.fit)?h('span',{className:'b59chip artist'}, '🎵 '+(x.fit||'In rotation')):null, ...bits.map(t=>h('span',{className:'b59chip pin'}, t)), chased?h('span',{className:'b59chip'}, '🎯 '+b59Name(chased.by)+' is chasing'):null)),
     h('button',{type:'button', className:'b59chase'+(chased?' on':''), 'aria-pressed':String(!!chased), on:{click:e=>{ e.preventDefault(); e.stopPropagation(); tapHaptic(); b59ChaseSet(x,!chased); renderView(); }}}, chased?'✓ Chasing':'🎯 Chase tickets'));
   return row; }
 function hsFreshAnn(A){ const now=nowDate().getTime(), seen=new Set(); const touring=new Set(((hsTours&&hsTours.artists)||[]).filter(a=>(a.next||[]).length).map(a=>a.name.toLowerCase()));
@@ -1969,8 +2012,8 @@ function hsDedupeMusic(list){ const firstAt={}, out=[];
     const w=out[firstAt[key]]; w.collapsed=(w.collapsed||0)+1+(it.collapsed||0); w.votes=(w.votes||1)+1;
     if((it.at||0)>(w.at||0)){ ['title','link','at','desc','src','tid'].forEach(k=>{ if(it[k]) w[k]=it[k]; }); } }
   return out; }
-var hsTours=lsGet('hs:tours', null);
-async function hsLoadTours(){ if(!isHttp) return; try{ const j=await fetchJson('tours.json'); if(j && Array.isArray(j.artists)){ hsTours=j; try{ LS.setItem('hs:tours', JSON.stringify(j)); }catch(e){} if(state.tab==='news' && typeof renderView==='function') renderView(); } }catch(e){} }
+var hsTours=hsStationTours(lsGet('hs:tours', null));
+async function hsLoadTours(){ if(!isHttp) return; try{ const j=hsStationTours(await fetchJson('tours.json')); if(j && Array.isArray(j.artists)){ hsTours=j; try{ LS.setItem('hs:tours', JSON.stringify(j)); }catch(e){} if(state.tab==='news' && typeof renderView==='function') renderView(); } }catch(e){} }
 function hsDaysAway(ymd){ const t=parseYmd(etParts().date), d=parseYmd(ymd); return Math.round((d-t)/864e5); }
 function hsDayWord(ymd){ const n=hsDaysAway(ymd); return n===0?'Tonight':n===1?'Tomorrow':nice(ymd); }
 function hsAsOf(){ const u=hsTours&&hsTours.asOf; if(!u) return ''; try{ return fmtStamp(u); }catch(e){ return String(u).slice(0,16); } }
@@ -1981,8 +2024,8 @@ function hsTourRows(){ const today=etParts().date; return ((hsTours&&hsTours.nea
 function hsTourTracker(){ if(!hsTours) return null; const rows=hsTourRows();
   const d=h('details',{className:'tourtrk', id:'tourTrk', open:LS.getItem('hs:tourOpen')!=='0'}); d.addEventListener('toggle',()=>{ try{ LS.setItem('hs:tourOpen', d.open?'1':'0'); }catch(e){} });
   const nMi=rows.filter(r=>r.mi).length;
-  d.append(h('summary',{}, '🎤 Pop tours near Michigan', h('span',{className:'tchip'+(nMi?' mi':'')}, rows.length+(rows.length===1?' artist':' artists')+(nMi?' · '+nMi+' in MI':''))));
-  if(!rows.length) d.append(h('div',{className:'tsrc'}, 'No upcoming pop shows near Michigan for the '+(hsTours.artistsChecked||0)+' rotation artists checked.'));
+  d.append(h('summary',{}, HS_OWN_MUSIC?'🎤 Your artists on tour near Michigan':'🎤 Pop tours near Michigan', h('span',{className:'tchip'+(nMi?' mi':'')}, rows.length+(rows.length===1?' artist':' artists')+(nMi?' · '+nMi+' in MI':''))));
+  if(!rows.length) d.append(h('div',{className:'tsrc'}, HS_OWN_MUSIC?'No upcoming shows near Michigan for the '+(hsTours.artistsChecked||0)+' of your artists checked so far.':'No upcoming pop shows near Michigan for the '+(hsTours.artistsChecked||0)+' rotation artists checked.'));
   rows.forEach(r=>{ const P=r.date.split('-'); const n=hsDaysAway(r.date);
     const row=h('div',{className:'trow'+(r.mi?' mi':'')},
       h('div',{className:'tdate', 'aria-hidden':'true'}, h('span',{}, MONS[(+P[1])-1]), h('b',{}, String(+P[2])), h('span',{}, DAYS[parseYmd(r.date).getDay()])),
@@ -2009,7 +2052,7 @@ function hsTourDatesCard(tourNews){ if(!hsTours) return null; const today=etPart
   if(!on.length && !off.length) return null;
   const near=new Set(hsTourRows().map(r=>r.artist.toLowerCase()));
   const d=h('details',{className:'tourdates', open:LS.getItem('hs:tdOpen')!=='0'}); d.addEventListener('toggle',()=>{ try{ LS.setItem('hs:tdOpen', d.open?'1':'0'); }catch(e){} });
-  d.append(h('summary',{}, '🗓 Tour dates · rotation pop artists · '+on.length+' touring'));
+  d.append(h('summary',{}, '🗓 Tour dates · '+(HS_OWN_MUSIC?'artists you play':'rotation pop artists')+' · '+on.length+' touring'));
   on.forEach(a=>{ const box=h('div',{className:'tdart'+(near.has(a.name.toLowerCase())?' near':'')});
     const nr=hsTourRows().find(r=>r.artist.toLowerCase()===a.name.toLowerCase());
     box.append(h('div',{className:'tdh'}, h('b',{}, a.name), h('span',{className:'tchip'}, (a.total||a.next.length)+' upcoming'), nr?h('span',{className:'tchip'+(nr.mi?' mi':' sec')}, '📍 '+(nr.mi?'':'')+nr.city+' '+nice(nr.date).replace(/^\w+ /,'')):h('span',{className:'tchip sec'}, 'No Michigan-area date')));
@@ -3247,7 +3290,7 @@ if($('#otcModal')){
 }
 
 /* v59z-billboard: 📊 Billboard chart. Reads billboard.json (written by prep). Shape: {chart, week, source, entries:[{rank,title,artist,last,peak,weeks}]}
-   or, when several charts, a top-level "charts" array of those objects. Missing values show a dash; nothing is invented. Visible on every station view. */
+   or, when several charts, a top-level "charts" array of those objects. Missing values show a dash; nothing is invented. Off on stations with hide.billboard (Good Vibes). */
 var bbData=null, bbSel=0, bbLoading=false;
 function bbCharts(j){
   if(!j || typeof j!=='object') return [];
@@ -3309,7 +3352,7 @@ async function bbLoad(){
 function openBb(){ const m=$('#bbModal'); if(!m) return; m.classList.add('on'); if(!bbData){ const c=lsGet('hs:bbData',null); if(c) bbData=c; } if(bbData) bbBuild(); else $('#bbMeta').textContent='Loading chart…'; m.scrollTop=0; bbLoad(); }
 function closeBb(){ const m=$('#bbModal'); if(m) m.classList.remove('on'); }
 function bbMenuSync(){
-  const p=document.getElementById('secPanel'), nav=document.getElementById('tabs'); if(!p || !nav) return;
+  const p=document.getElementById('secPanel'), nav=document.getElementById('tabs'); if(!p || !nav || hsHides('billboard')) return;
   let b=document.getElementById('bbMenuBtn');
   if(!b){ b=h('button',{type:'button', id:'bbMenuBtn', 'aria-haspopup':'dialog'}, h('span',{}, '📊 Billboard chart'), h('span',{className:'cat'}, 'Hot 100 · Pop Airplay')); b.onclick=()=>{ const sb=document.getElementById('secBtn'); try{ if(sb && sb.getAttribute('aria-expanded')==='true') sb.click(); }catch(e){} openBb(); }; }
   const otc=document.getElementById('otcMenuBtn');
@@ -3321,7 +3364,7 @@ function bbMenuSync(){
 setTimeout(()=>{ const nav=document.getElementById('tabs'); if(nav){ bbMenuSync(); try{ new MutationObserver(()=>bbMenuSync()).observe(nav,{childList:true}); }catch(e){} } }, 0);
 if($('#bbModal')){
   $('#bbModal').addEventListener('click',e=>{ if(e.target.id==='bbModal') closeBb(); });
-  setTimeout(()=>{ if(isHttp) bbLoad(); },1800);
+  setTimeout(()=>{ if(isHttp && !hsHides('billboard')) bbLoad(); },1800);
   setTimeout(()=>{ if(window.__hsTest) Object.assign(window.__hsTest, {openBb, closeBb, bbCharts, bbMove}); }, 0);
 }
 
@@ -4629,6 +4672,8 @@ function isSliderStripOnly(k,v){
   if(cat==='promo' || typ==='promo' || /^promo\s*reads?$/i.test(cat) || /^promo\s*reads?$/i.test(title)) return true;
   return false;
 }
+function isAjsBits(k,v){ return /^ajs?-(?:own-)?bits$/i.test(String((v&&v.id)||k||'')) || /^ajs?-(?:own-)?bits$/i.test(String(k||'')) || /\bAJ['’]?s (?:own |personal |saved )?bits?\b/i.test(String((v&&v.title)||'')); }
+function ajsBitsOk(){ return !hsHides('hosts') && ((typeof viewProfile==='function'&&viewProfile())||'truce')==='truce'; }   /* AJ, Dec 22: his own bits are for him only, not Courtney, Cali or another station */
 function sectionListBase(){
   const s=state.sheet||{}; const out=[{key:'news', v:{title:'📰 News', category:'Local · National · Gossip', content:'x', virtual:true}}];
   if(typeof onAirProfile==='function' && onAirProfile('courtney') && etParts().dow>=1 && etParts().dow<=5){
@@ -4641,8 +4686,11 @@ function sectionListBase(){
   for(const [k,v] of Object.entries(s)){
     if(k==='weather' || k==='newsclips' || k==='courtney' || k==='callie' || k==='_normalized' || (k==='vibe' && isSection(s.mood)) || !isSection(v) || isClipKey(k,v) || isSliderStripOnly(k,v)) continue;
     if(k==='offcharts' && etParts().dow!==5) continue;   // Off the Charts: Fridays only (ET)
+    if(k==='mood' && hsHideSection(k,v)){ if(isSection(s.vibe)) out.push({key:'vibe', v:s.vibe}); continue; }   /* the opener rides in on Mood Boost's slot, so keep it when Mood Boost is hidden */
     if(hsHideSection(k,v)) continue;   /* v59r-goodvibes: Z93-only sheet cards (Facebook drafts) */
     if(hsHides('hosts') && /personal[\s_-]*bits?\b/i.test(String(v&&v.title||'')+'|'+String(v&&v.category||'')+'|'+String(v&&v.id||k||''))) continue;   /* a host's personal bits stay on that host's show */
+    if((HS_ST.hideEmpty||[]).indexOf(k)>=0 && !cleanText(v.content||'').trim()) continue;
+    if(isAjsBits(k,v) && !ajsBitsOk()) continue;
     { const ow=k==='clips'?'':sectionOwner(k,v); const vp=((typeof viewProfile==='function'&&viewProfile())||'truce'); if(ow && ow!==vp && vp!=='callie') continue; }   /* v59p-chunk2: Cali's view keeps the full main slider */   // v59p-chunk1: clips (Trending audio) is every host's   // v59i: personal bits stay on their own show
     if(k==='mood' && isSection(s.vibe)) out.push({key:'vibe', v:s.vibe}); // Vibe Check: own tab, right before Mood Boost
     if(k==='buzz' && typeof morningEnded==='function' && morningEnded()){ out.push({key:k, v:Object.assign({}, v, {title:'🔥 Trending Local Buzz', category:'From the morning'})}); continue; }
@@ -4696,13 +4744,14 @@ const NEWS_FEEDS=[
 let news=null; try{ news=JSON.parse(LS.getItem('hs:news')||'null'); }catch(e){}
 var newsErr=null;   /* v59u-ownbackend */
 let newsBusy=false;
-let tickerCur=null; try{ tickerCur=JSON.parse(LS.getItem('hs:tickerCur')||'null'); }catch(e){}
+let tickerCur=null; try{ tickerCur=hsStationTicker(JSON.parse(LS.getItem('hs:tickerCur')||'null')); }catch(e){}
+if(HS_OWN_MUSIC && !hsArtists && tickerCur) tickerCur.loadedAt=0;   /* headlines saved before the artist list reached this device were filtered against nothing: fetch them again */
 let tickerBusy=false;
 async function loadTicker(force){
   if(!isHttp || tickerBusy) return;
   if(!force && tickerCur && tickerFresh() && Date.now()-(tickerCur.loadedAt||0)<60*1000) return;
   tickerBusy=true; if(state.tab==='news') refreshNewsView();
-  try{ const j=await fetchJson('ticker.json'); if(j && (j.local||j.national)){ j.loadedAt=Date.now(); tickerCur=j; try{ LS.setItem('hs:tickerCur', JSON.stringify(j)); }catch(e){} } }
+  try{ await hsArtistsReady; const j=hsStationTicker(await fetchJson('ticker.json')); if(j && (j.local||j.national)){ j.loadedAt=Date.now(); tickerCur=j; try{ LS.setItem('hs:tickerCur', JSON.stringify(j)); }catch(e){} } }
   catch(e){} tickerBusy=false; renderTicker(); if(state.tab==='news') refreshNewsView(); }
 async function fetchFeed(f){
   const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),12000);
@@ -9578,7 +9627,7 @@ async function r1OpenArchive(){ const box=h('div',{}); const inp=h('input',{type
   box.append(inp, res); r1Modal('🔎 Did we already do this?', box); setTimeout(()=>inp.focus(), 50);
   if(!r1Arch){ try{ r1Arch=await fetchJson('archive-index.json'); }catch(e){ r1Arch={rows:[]}; } }
   const draw=()=>{ const q=normTick(inp.value); const toks=q.split(' ').filter(Boolean); res.innerHTML='';
-    const rows=(r1Arch.rows||[]).filter(r=>!toks.length || toks.every(t=>normTick(r.t+' '+r.s+' '+r.k+' '+r.d).includes(t))).slice(0,60);
+    const rows=(r1Arch.rows||[]).filter(r=>(ajsBitsOk() || !isAjsBits(r.s)) && (!toks.length || toks.every(t=>normTick(r.t+' '+r.s+' '+r.k+' '+r.d).includes(t)))).slice(0,60);
     if(!rows.length){ res.append(h('div',{className:'hint'}, toks.length?'Not in the last '+(r1Arch.days||0)+' sheets.':'No archive yet.')); return; }
     rows.forEach(r=>res.append(h('div',{className:'r1arow'}, h('span',{className:'r1ad'}, nice(r.d)), h('span',{className:'r1ak'}, r.k==='song'?'🎵':r.k==='clip'?'🎧':'📰'), ' ', r.u && /^https?:/.test(r.u)?h('a',{href:r.u, target:'_blank', rel:'noopener'}, r.t):r.t, h('span',{className:'r1ms'}, ' · '+r.s)))); };
   inp.addEventListener('input', draw); draw(); }
@@ -10189,8 +10238,12 @@ function evT(tm){ if(!/^\d\d:\d\d$/.test(tm||'')) return ''; const [H,M]=tm.spli
 function evCountdown(it, today){ if(it.endDate && it.date<=today && it.endDate>=today && it.endDate!==today) return 'Through '+evNice(it.endDate);
   const n=evDays(today, it._d||it.date); return n<=0?'Today':n===1?'Tomorrow':'In '+n+' days'; }
 function evVisibleShift(it, prof){ const s=Array.isArray(it.shifts)&&it.shifts.length?it.shifts:['all']; return s.indexOf('all')>=0 || s.indexOf(prof)>=0; }
+/* a station with its own artists: local shows stay, a Detroit or Z93-rotation show only when it fits what they play */
+function evStationFit(it){ if(!it || it.type!=='Concert') return it; const f=hsShowFit(it.title||'');
+  if(f) return Object.assign({}, it, {why:f.label+'.'});
+  return (it.region==='Detroit' || it.inRotation) ? null : it; }
 function evItems(){ const f=evFeed; if(!f||!Array.isArray(f.items)) return []; const today=evToday(); const end=(f.horizonEnd||'9999');
-  return f.items.filter(it=>it && it.id && it.date && !((it.sources||[]).includes('z93-events') && gvWinnerDup(it.title,it.date)) && ((it.endDate||it.date)>=today) && it.date<=end && !(hsHides('z93Events') && (it.group==='z93' || (it.sources||[]).some(x=>/^z93/.test(String(x)))))).map(it=>Object.assign({}, it, {_d:(it.date<today?today:it.date)})); }
+  return (HS_OWN_MUSIC?f.items.map(evStationFit).filter(Boolean):f.items).filter(it=>it && it.id && it.date && !((it.sources||[]).includes('z93-events') && gvWinnerDup(it.title,it.date)) && ((it.endDate||it.date)>=today) && it.date<=end && !(hsHides('z93Events') && (it.group==='z93' || (it.sources||[]).some(x=>/^z93/.test(String(x)))))).map(it=>Object.assign({}, it, {_d:(it.date<today?today:it.date)})); }
 function evProf(){ try{ return profileId()||'truce'; }catch(e){ return 'truce'; } }
 function evFiltered(){ const prof=evProf(); const allHosts=evUi.all || prof==='callie' || hsHides('hosts');
   return evItems().filter(it=> (allHosts || evVisibleShift(it, prof)) && (evUi.filter==='all' || (evUi.filter==='z93'?it.group==='z93':evUi.filter==='concerts'?it.type==='Concert':evUi.filter==='community'?it.type==='Community':true))); }
@@ -10251,7 +10304,7 @@ function evCard(){
   if(news.length){ const d=h('details',{className:'evnews'}, h('summary',{}, '📰 Local news · Northern Express ('+news.length+')')); news.forEach(n=>d.append(h('div',{className:'evn', 'data-ev-news':n.id||''}, h('a',{href:n.url, target:'_blank', rel:'noopener'}, n.title), h('div',{className:'evby'}, (n.pub?evNice(n.pub)+' · ':'')+'Source: Northern Express'+(n.section?' · '+n.section:'')), n.summary?h('div',{}, n.summary):null))); wrap.append(d); }
   return wrap; }
 window.__evTest={ajVisible:(s)=>ajVisible(s), evAjOwner, owners:()=>EV_OWNERS, feed:()=>evFeed, setFeed:(j)=>{ evFeed=j; evRepaintSoon(); }, state:()=>evNormState(), user:evUser, items:evFiltered, ui:evUi, pin:evTogglePin, hide:evToggleHide, owner:evSetOwner, syncApply:(k,v)=>syncApply(k,v), syncKeys:()=>Object.keys(syncSnap()), syncHas:()=>SYNC_KEYS.has('hs:evState')};
-try{ evLoad(); setInterval(evLoad, 60*60000); }catch(e){}
+try{ evLoad(); setInterval(evLoad, 60*60000); if(HS_OWN_MUSIC) hsArtistsReady.then(evRepaintSoon); }catch(e){}
 /* evRebuild-js:end */
 /* v59t-typingfix: typing is never lost. Background renders (clock tick, sync pull, new sheet, audio load, resume) wait while someone is typing in a text box (queued, run when the box loses focus or goes idle). Safety net: any render snapshots typed text + focus + caret and puts them back; drafts are also kept on this device (station-namespaced storage) so a reload keeps them. Passwords, sync codes and phone fields are never kept. */
 const HS_TXT_SEL='input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]):not([type=image]),textarea,[contenteditable=""],[contenteditable="true"]';
@@ -10319,7 +10372,7 @@ if(typeof renderJonasQual==='function') renderJonasQual=hsGuardRender(renderJona
 setTimeout(hsDraftScan, 1800); setTimeout(hsDraftScan, 6000);
 
 window.__hsTest = { spSettings:()=>((typeof spOv!=='undefined'&&spOv&&spOv.settings)||{}), setSpSetting:(k,v)=>{ spOv=spOv||{items:{},settings:{}}; spOv.settings=spOv.settings||{}; if(v==null) delete spOv.settings[k]; else spOv.settings[k]=v; try{ LS.setItem('hs:spLocal', JSON.stringify(spOv)); }catch(e){} }, wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), gvWinAdd, syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songDaySeed, songShuffle, songRotateList, songWeighted, songWantOut, songInSeason, songLibBadge, songCaliRec, songMarkShown, songSeenToday, songRecent:()=>songRecent, songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqPool, jqOpenPicker, closeJonasPicker, renderJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, ajNoteAdd, ajNotesToday, ajNoteText, renderAjNotes, ajNotePaint, ajNoteIsAj, hsAjNotes:()=>hsAjNotes, b59Lock, b59Unlock, fmtTime, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
-if(window.__hsTest) Object.assign(window.__hsTest, {HS_ST, HS_STATIONS, hsHides, syncReq, syncNow, hsNsLS, hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn, GV_FEATURES, gvFeatToday, gvFeatState, renderGvClock, renderGvClockView});
+if(window.__hsTest) Object.assign(window.__hsTest, {hsArtistHits, hsArtistsReady, hsSections:sectionList, evItems, HS_ST, HS_STATIONS, hsHides, syncReq, syncNow, hsNsLS, hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn, GV_FEATURES, gvFeatToday, gvFeatState, renderGvClock, renderGvClockView});
 
 /* ================= +xmas: light seasonal theme (Dec 1–Jan 1 ET). Canvas snow is pointer-events none, behind modals, paused when hidden, off under reduced motion. Pref in hs:xmas; default on in season. ================= */
 var XMAS_KEY='hs:xmas';

@@ -36,6 +36,9 @@ jobs:
       - name: Check the repeat guard
         run: python3 tools/test_repeats.py
 
+      - name: Check the Good Vibes artist matching
+        run: python3 tools/test_station_artists.py
+
       - name: Check data and page
         run: node .github/scripts/check-site.mjs
 
