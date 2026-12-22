@@ -10296,14 +10296,15 @@ function xmasMotionOff(){ return !!(window.matchMedia && matchMedia('(prefers-re
 function xmasSetPref(on){ try{ LS.setItem(XMAS_KEY, on?'on':'off'); }catch(e){} xmasApply(); }
 function xmasSize(){ if(!xmasCv) return; const dpr=Math.min(window.devicePixelRatio||1, 2); const w=window.innerWidth, h=window.innerHeight; xmasCv.width=Math.max(1,Math.round(w*dpr)); xmasCv.height=Math.max(1,Math.round(h*dpr)); xmasCv.style.width=w+'px'; xmasCv.style.height=h+'px'; xmasCtx=xmasCv.getContext('2d',{alpha:true}); if(xmasCtx) xmasCtx.setTransform(dpr,0,0,dpr,0,0); }
 function xmasSeed(){ const w=window.innerWidth||320, h=window.innerHeight||640; const n=Math.max(18, Math.min(36, Math.round(w/28))); xmasFlakes=[]; for(let i=0;i<n;i++){ xmasFlakes.push({x:Math.random()*w, y:Math.random()*h, r:1.1+Math.random()*2.2, vy:.28+Math.random()*.55, vx:(Math.random()-.5)*.35, a:.35+Math.random()*.4, ph:Math.random()*Math.PI*2}); } }
-function xmasTick(){ xmasRaf=0; if(!xmasCtx || document.hidden || !document.body.classList.contains('xmas-snow')) return;
-  const w=window.innerWidth, h=window.innerHeight; xmasCtx.clearRect(0,0,w,h);
+function xmasTick(now){ xmasRaf=0; if(!xmasCtx || document.hidden || !document.body.classList.contains('xmas-snow')) return;
+  const w=window.innerWidth, h=window.innerHeight, pile=window.hsSnowPile; xmasCtx.clearRect(0,0,w,h);
+  if(pile) try{ pile.tick(xmasCtx, now||performance.now()); }catch(e){ console.warn('snow pile off', e); pile.stop(); window.hsSnowPile=null; }
   xmasCtx.fillStyle='#fff';
-  for(const f of xmasFlakes){ f.ph+=0.02; f.x+=f.vx+Math.sin(f.ph)*0.18; f.y+=f.vy; if(f.y-f.r>h){ f.y=-4; f.x=Math.random()*w; } if(f.x< -4) f.x=w+4; else if(f.x>w+4) f.x=-4;
+  for(const f of xmasFlakes){ f.ph+=0.02; f.x+=f.vx+Math.sin(f.ph)*0.18; f.y+=f.vy; if(f.y-f.r>(window.hsSnowPile?window.hsSnowPile.floor(f.x):h)){ f.y=-4; f.x=Math.random()*w; } if(f.x< -4) f.x=w+4; else if(f.x>w+4) f.x=-4;
     xmasCtx.globalAlpha=f.a; xmasCtx.beginPath(); xmasCtx.arc(f.x,f.y,f.r,0,Math.PI*2); xmasCtx.fill(); }
   xmasCtx.globalAlpha=1; xmasRaf=requestAnimationFrame(xmasTick); }
 function xmasSnowStart(){ const cv=document.getElementById('xmasSnow'); if(!cv || xmasMotionOff()) return; xmasCv=cv; xmasSize(); if(!xmasFlakes.length) xmasSeed(); document.body.classList.add('xmas-snow'); cv.hidden=false; if(document.hidden) return; if(!xmasRaf) xmasRaf=requestAnimationFrame(xmasTick); }
-function xmasSnowStop(){ document.body.classList.remove('xmas-snow'); if(xmasRaf){ cancelAnimationFrame(xmasRaf); xmasRaf=0; } if(xmasCv&&xmasCtx){ const w=window.innerWidth,h=window.innerHeight; xmasCtx.clearRect(0,0,w,h); } const cv=document.getElementById('xmasSnow'); if(cv) cv.hidden=true; }
+function xmasSnowStop(){ document.body.classList.remove('xmas-snow'); if(window.hsSnowPile) window.hsSnowPile.stop(); if(xmasRaf){ cancelAnimationFrame(xmasRaf); xmasRaf=0; } if(xmasCv&&xmasCtx){ const w=window.innerWidth,h=window.innerHeight; xmasCtx.clearRect(0,0,w,h); } const cv=document.getElementById('xmasSnow'); if(cv) cv.hidden=true; }
 function xmasApply(){ const on=xmasPref(); document.body.classList.toggle('xmas', on);
   const btn=document.getElementById('xmasBtn'); if(btn) btn.setAttribute('aria-checked', String(on));
   const lights=document.getElementById('xmasLights'), wreath=document.getElementById('xmasWreath');
