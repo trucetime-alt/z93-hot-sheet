@@ -45,7 +45,7 @@ This repository (`trucetime-alt/z93-hot-sheet`) is the **single master** for the
    - **Safety stop:** exits with code 3, changing nothing, if more than 10% (and more than 2) of the published sheets, clips or FB graphics are missing from the source folders. Set `ALLOW_SHRINK=1` only to shrink the site on purpose.
 3. **Run data builders (all fail-soft):**
    1. `tools/national_days.py` -> `days.json`
-   2. `tools/normalize_sheet.py` -> normalizes today's sheet & `latest-hot-sheet.json`
+   2. `tools/normalize_sheet.py` -> normalizes today's sheet & `latest-hot-sheet.json`. Its **repeat guard** cuts a story that is already in another section or already ran in the last 5 sheets with nothing new, and prints `POSSIBLE REPEAT, left in:` for look-alikes that need a person to decide. Events, clips, promo reads and saved bits are exempt. Checks: `python3 tools/test_repeats.py`.
    3. `tools/build_index.py` -> `archive-index.json`
    4. `tools/build_song_db.py` -> `song-db.json`
    5. `tools/build_preview.py` -> `tomorrow-preview.json`

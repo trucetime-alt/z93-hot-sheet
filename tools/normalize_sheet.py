@@ -5,6 +5,10 @@ What it does, in order:
   1. Items in every section (not weather/fb/clips/newsclips): coerce top flags, dedupe
      (same URL, near-identical title, same audio file), rank (top, top_rank, local, freshness)
      into item.rank (the on-disk order is kept), and tag item.verify = Confirmed | Reported (an existing tag is kept).
+     A dropped item's text is also taken out of section.content, because the app prints that.
+     Then the repeat guard: a story already in another section today, or already run in the last
+     few sheets with nothing new, is cut. Look-alikes it isn't sure about are only reported.
+     What it did is kept in _normalized.repeats and _normalized.maybe_repeats.
   2. Per-section freshness: section.as_of (newest item time, else the file mtime the first
      time it runs) and section.stale_after (as_of + 12 h). The app flags stale from that.
   3. clips.clips[]: rebuilt from the day's clips folder + new-cuts.json + the existing list.
@@ -103,7 +107,13 @@ def norm_url(u):
         return ""
     p = urlsplit(u)
     host = p.netloc.lower().removeprefix("www.").removeprefix("m.")
-    return host + p.path.rstrip("/").lower()
+    path = p.path.rstrip("/").lower()
+    if host == "youtube.com" and path == "/watch":   # the video id is in the query; without it every YouTube link looks the same
+        v = re.search(r"(?:^|&)v=([\w-]+)", p.query)
+        return f"youtu.be/{v.group(1)}" if v else ""
+    if host == "youtu.be":
+        return "youtu.be" + p.path.rstrip("/")
+    return host + path
 
 
 def truthy(v):
@@ -188,9 +198,12 @@ def fix_items(sec, notes, key):
             keep.append(it)
             continue
         u, t, a = norm_url(it.get("article_url") or it.get("url")), norm_title(it.get("title")), item_audio(it)
+        if key == "events":
+            u = ""   # one article often lists several different events
         dup = (u and u in seen_u) or (a and a in seen_a) or any(near_same(t, x) for x in seen_t)
         if dup:
             notes.append(f"{key}: dropped duplicate item {it.get('id') or t[:40]!r}")
+            cut_text(sec, it)
             continue
         if u: seen_u.add(u)
         if t: seen_t.append(t)
@@ -203,6 +216,100 @@ def fix_items(sec, notes, key):
     # keep the sheet's own order on disk (story slots and remix state key off it); the app sorts by rank
     kept = {id(it) for it in keep}
     sec["items"] = [it for it in items if id(it) in kept]
+
+
+# ---------------- repeat guard ----------------
+# Who keeps a story when two sections have it. Events, clips, promo reads and saved bits are left out on purpose:
+# they repeat by design (a dated listing, a sound bite of a story, a scheduled read, a bit that stays until used).
+GUARD_SECS = ("buzz", "lifestyle", "officeschool", "mood", "mental", "flash", "cross")
+LOOK_BACK = 5          # earlier sheets to compare with (one show week)
+SHEET_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})-hot-sheet\.json$")
+
+
+def cut_text(sec, it):
+    """Take one item's body out of section.content. False if it isn't there word for word."""
+    content, body = sec.get("content"), it.get("body")
+    if not isinstance(content, str) or not isinstance(body, str) or not body.strip():
+        return False
+    at = content.rfind(body)   # the later copy, if the same text is printed twice
+    if at < 0:
+        return False
+    br = r"(?:\s*<br\s*/?>\s*)+"
+    left = re.sub(br + r"$", "", content[:at])
+    right = re.sub(r"^" + br, "", content[at + len(body):])
+    sec["content"] = left + ("<br><br>" if left and right else "") + right
+    return True
+
+
+def body_words(it):
+    return set(norm_title(it.get("body") or it.get("description")).split())
+
+
+def repeat_level(a, b, same_day=False):
+    """'same' = safe to cut, 'maybe' = tell a person, '' = different stories.
+    On a later day the bar is higher, because a returning story may carry an update."""
+    A, B = body_words(a), body_words(b)
+    small = min(len(A), len(B))
+    overlap = len(A & B) / small if small >= 15 else 0
+    title = near_same(norm_title(a.get("title")), norm_title(b.get("title")))
+    ua = norm_url(a.get("article_url") or a.get("url"))
+    link = bool(ua) and ua == norm_url(b.get("article_url") or b.get("url"))
+    if (title and (link or overlap >= 0.7)) or overlap >= (0.7 if same_day else 0.9):
+        return "same"
+    return "maybe" if title or overlap >= 0.7 else ""
+
+
+def guard_rows(sheet):
+    for key in GUARD_SECS:
+        sec = sheet.get(key)
+        if not isinstance(sec, dict):
+            continue
+        for lst in ("items", "localBench"):
+            for it in list(sec.get(lst) or []):
+                if isinstance(it, dict):
+                    yield key, sec, lst, it
+
+
+def earlier_sheets(path):
+    """[(date, sheet)] for the few sheets before this one, newest first."""
+    folder = os.path.dirname(os.path.abspath(path))
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})-", os.path.basename(path))
+    try:
+        day = m.group(1) if m else str((load(path).get("weather") or {}).get("updated") or "")[:10]
+        days = sorted((x.group(1) for x in map(SHEET_FILE.match, os.listdir(folder)) if x), reverse=True)
+    except (OSError, ValueError, AttributeError):
+        return []
+    out = []
+    for d in [d for d in days if day and d < day][:LOOK_BACK]:
+        try:
+            out.append((d, load(os.path.join(folder, f"{d}-hot-sheet.json"))))
+        except (OSError, ValueError):
+            continue
+    return out
+
+
+def guard_repeats(sheet, earlier, notes):
+    cuts, maybes, kept = [], [], []
+    old = [(f"{d} {k}", it, False) for d, doc in earlier if isinstance(doc, dict) for k, _s, _l, it in guard_rows(doc)]
+    for key, sec, lst, it in guard_rows(sheet):
+        name = str(it.get("title") or it.get("id") or "")[:90]
+        hits = [(w, lv) for w, o, today in kept + old for lv in [repeat_level(it, o, today)] if lv]
+        same = next((w for w, lv in hits if lv == "same"), None)
+        # never leave a section empty, and never cut a card whose text can't be taken off the page with it
+        if same and (lst == "localBench" or (len(sec["items"]) > 1 and cut_text(sec, it))):
+            sec[lst] = [x for x in sec[lst] if x is not it]
+            cuts.append({"title": name, "section": key, "already": same})
+            notes.append(f"repeat cut: {key}: {name!r} (already in {same})")
+            continue
+        if hits:
+            maybes.append({"title": name, "section": key, "already": same or hits[0][0]})
+            notes.append(f"POSSIBLE REPEAT, left in: {key}: {name!r} (see {same or hits[0][0]})")
+        kept.append((key, it, True))
+    for key in {c["section"] for c in cuts}:   # close the gaps so a second run writes the same file
+        items = [i for i in sheet[key].get("items") or [] if isinstance(i, dict)]
+        for n, it in enumerate(sorted(items, key=lambda i: i.get("rank") or 0), 1):
+            it["rank"] = n
+    return cuts, maybes
 
 
 def section_sig(sec):
@@ -470,13 +577,18 @@ def normalize(sheet, path, clips_root, notes):
         if not ("content" in v or "title" in v):
             continue
         fix_items(v, notes, k)
+    old = (sheet.get("_normalized") or {}).get("repeats") or []   # a second run finds nothing left to cut; keep the record
+    cuts, maybes = guard_repeats(sheet, earlier_sheets(path), notes)
+    for k, v in sheet.items():
+        if k in SKIP_SECS or not isinstance(v, dict) or not ("content" in v or "title" in v):
+            continue
         stamp_section(v, mtime)
     if date:
         build_clips(sheet, date, clips_root, notes)
     fill_all_clip_secs(sheet, date, clips_root, notes)
     if isinstance(sheet.get("clips"), dict):
         stamp_section(sheet["clips"], mtime)
-    sheet["_normalized"] = {"version": 1, "stale_hours": STALE_H}
+    sheet["_normalized"] = {"version": 1, "stale_hours": STALE_H, "repeats": old + cuts, "maybe_repeats": maybes}
     return sheet
 
 
