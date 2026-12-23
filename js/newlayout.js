@@ -67,7 +67,8 @@ function start(A){
   /* ---------- today's show as data ---------- */
   const LABELS={BAIT:'Ask listeners', TAKE:'Take', WHY:'Why it matters', 'LOCAL ANGLE':'Local angle'};
   // Headlines arrive in capitals. The copy under them shows how each word is really written (TVC, Chick-fil-A, DII).
-  function say(t,near){ near=String(near||'').replace(/\s*\n\s*(?:•\s*)?|^\s*•\s*/g,'. '); const was=String(t||''), out=A.HT.plainTitle({title:was, describer:near}); if(out===was||/[a-z].*[a-z]{3}.*[a-z]{3}/.test(was)) return out;   // already written normally: leave it
+  function say(t,near){ return sayIt(t,near).replace(/(?:\b[a-z]\.){2,}/gi,m=>/^[ap]\.m\.$/i.test(m)?m:m.toUpperCase()).replace(/((?:\$|\b)\d[\d,.]*)([mb])\b/g,(m,n,u)=>n+u.toUpperCase()).replace(/\bmi\b/g,'MI').replace(/\b(rudolph|santa)\b/g,cap); }   // Run-D.M.C., $3M, MI
+  function sayIt(t,near){ near=String(near||'').replace(/\s*\n\s*(?:•\s*)?|^\s*•\s*/g,'. '); const was=String(t||''), out=A.HT.plainTitle({title:was, describer:near}); if(out===was||/[a-z].*[a-z]{3}.*[a-z]{3}/.test(was)) return out;   // already written normally: leave it
     if(/^national days?\b/i.test(was)||/ — .+\(\d{4}\)$/.test(was)) return out.replace(/(^|[\s"“(])([a-z])(?!\w*\d)/g,(m,a,b,i)=>/^\s?(and|of|the|a|an|in|on|to|for)\b/.test(out.slice(i))&&!/^\s?(national)/i.test(out.slice(i))?m:a+b.toUpperCase()).replace(/\bu\.s\./gi,'U.S.');
     const seen=new Map(); for(const m of near.matchAll(/[A-Za-z][\w&'’-]*[\w]/g)) if(/[a-z]?.*[A-Z]/.test(m[0].slice(1))) seen.set(m[0].toLowerCase(),m[0]);
     return out.replace(/\bu\.s\./gi,'U.S.').replace(/[A-Za-z][\w&'’-]*[\w]/g,w=>seen.get(w.toLowerCase())||w).replace(/\(([a-z]{2,5})\)/g,(m,w)=>was.includes('('+w.toUpperCase()+')')?'('+w.toUpperCase()+')':m).replace(/-([A-Z])([a-z]+)/g,(m,a,b)=>near.includes(m)?m:'-'+a.toLowerCase()+b)
