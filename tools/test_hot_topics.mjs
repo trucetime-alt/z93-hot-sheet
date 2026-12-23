@@ -71,6 +71,12 @@ const tests = {
   'capital-letter titles read normally'() {
     assert.equal(HT.plainTitle(jt), 'JT on Keke Palmer\'s podcast: "Absolutely not"'); assert.equal(HT.plainTitle({ title: 'Already Fine' }), 'Already Fine');
   },
+  'a holiday, or a title in capitals, does not make a topic'() {
+    const x = n => clip('x' + n, 'Inside Edition: Family Tracks Down Singing Amazon Driver For Michigan Christmas', { describer: 'A Michigan Christmas story about a delivery driver.' });
+    assert.deepEqual(labels(run([18, 21, 22].map(n => day('2026-12-' + n, x(n))), [head('Storm threatens Christmas travel, Amazon Driver says', 50, [])])), []);
+    const r = run([day('2026-12-22', clip('g', 'Jimmy Kimmel Live: Robert Downey Jr. on Finally Getting His Star', { describer: 'Jimmy Kimmel teases Robert Downey Jr. about it.' }))]);
+    assert.deepEqual(r.interviews.map(c => c.speaker), ['Robert Downey Jr.']);
+  },
   'broken input does not throw'() { HT.find({ today: '2026-12-22', sheets: [null, { date: '2026-12-22' }, day('2026-12-22', null, {}, { file: 'a.mp3' })], ticker: null, memory: { x: null } }); },
 };
 let bad = 0;
