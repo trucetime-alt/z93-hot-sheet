@@ -164,6 +164,27 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 - `tools/concert_watch.py` tags matching shows, and `tools/tour_tracker.py` adds `stations.gv1075` to `tours.json`. It reads for at most 90 seconds a day, so the tour list fills in over several days.
 - `tools/curate_ticker.py` adds `stations.gv1075.music` to `ticker.json`. If the ticker routine runs its own copy in `/workspace/hot-sheet/tools`, copy `curate_ticker.py` and `station_artists.py` there and `stations/gv1075-artists.json` to `/workspace/hot-sheet/stations/`. Until then the app picks matching stories out of the shared headlines itself.
 
+### Hot Topics (both stations)
+
+When something is hot, the app adds a button for it at the top of the extras row and gathers every clip about it from the last 14 days. The button stays 2 more show days after the story cools. Recent interviews that aren't in a topic get their own **Interviews** button, grouped by person.
+
+- **`js/hottopics.js`** decides what is hot, with no page code in it. A topic is hot when a recent clip has a hand-set `topic`, when enough outlets carry the story and we have audio on it, or when a name keeps turning up in our clips. The numbers are at the top of the file. At most 3 topics show.
+- **Clip fields it reads** (all optional, in the sheet's `clips` array): `topic`, `people`, `speaker`, `kind: "interview"`, `recorded`.
+- **`tools/hot_topics.mjs`** prints the same list for show prep, plus whose voice is missing. It needs `node`. `tools/test_hot_topics.mjs` checks the rules.
+- Good Vibes leaves out music topics about artists it doesn't play.
+- **How a clip finds its button:** by the full names in its title, `describer`, `leadIn`, `speaker` and `people`. Nothing has to say where it goes. A hand-set `topic` only names a button, and joins the automatic one about the same people.
+- The app can only group audio that prep has cut; it can't fetch new audio itself. Prep's rules are the "HOT TOPICS AND INTERVIEW AUDIO" entry in `prep/routine-addenda.md`.
+
+### Maintainer Steps After a Merge
+
+The publisher pulls `main` itself, so the app and the builders it runs from `_site/tools` update on their own. The files the prep host and ticker routine read from other folders do not. PR 12's files are in place (its `stations` section showed up in `ticker.json` on Dec 23 2026). The other two are not confirmed yet.
+
+| From | Copy to | Why |
+|---|---|---|
+| PR 6 | `tools/publish_pages.sh` -> `/workspace/hot-sheet/tools/` | The safety stop. An older copy can delete published sheets and clips when a source folder is empty. |
+| PR 12 | `tools/curate_ticker.py`, `tools/station_artists.py` -> `/workspace/hot-sheet/tools/`; `stations/gv1075-artists.json` -> `/workspace/hot-sheet/stations/` | Good Vibes' own music headlines. Done when `ticker.json` has a `stations` section. |
+| PR 13 | The "HOT TOPICS AND INTERVIEW AUDIO" entry -> the end of `/workspace/morning-rush/routine-addenda.md`; the two "HOT TOPICS" lines in `prep/routine-prompt.md` -> the live prep prompt | Interview audio and clip labels. Add these lines; don't overwrite the live files. |
+
 ---
 
 ## 6. Known Issues, Unfinished Work & Cloudflare Audio Status
@@ -197,6 +218,7 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 - **Hidden IDs:** Do **not** rename the internal hidden IDs `callie` and `truce`.
 - **AJ Update Popup:** Keep the exact wording: `"AJ's doing an update."` / `"Your shit's getting better."`
 - **Audio Cards:** Every clip card must display a describer ("What it is") and a lead-in, every day.
+- **Play Button Colors:** On audio cards and hot topic clips, **green** play = from today's sheet, **yellow** play = an older clip.
 - **Audio Pad Colors:** Map clip kinds to known colors — opener/supercut = **yellow**, comedy = **pink**, news = **green**, trending = **cyan**, late-night = **purple**, guest/interview/station/sounder = **orange** ("GUEST"). Unknown kinds default to **cyan**, **never black**.
 - **Daily Opener:** Multi-cut supercut with a note explaining each cut.
 - **Off the Charts Placement:** Backlog lives in the **☰ Sections** menu — never as a separate top-bar button (AJ explicitly rejected a top-bar button).
