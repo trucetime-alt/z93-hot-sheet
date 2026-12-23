@@ -35,7 +35,8 @@
   /* One-word artist tags the headline builder also finds in ordinary sentences. */
   const PLAIN_WORDS=new Set('justice chance country fun jewel absolutely future train heart bread boston chicago america europe journey live common pink kiss poison war yes'.split(' '));
   const EDGE=/^(?:the|a|an|and|of|to|in|on|for|from|with|here|here's|listen|now|today|this|that|after|when|he|she|his|her|they|it|if|how|why|what|comedian|comic|coach|anchor|host|reporter|sister|brother|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)$/i;
-  const okName=n=>{ const l=n.toLowerCase(); return n.length>=4 && !/^(?:NBC|CBS|ABC|CNN|ESPN|NFL|SNL|GMA|AP) /.test(n) && !NOT_TOPIC.has(l) && !NOT_TOPIC.has(l.replace(/^the /,'').replace(/'s?$/,'')) && !PLAIN_WORDS.has(l); };
+  const SEASON=/\b(?:christmas|xmas|holidays?|hanukkah|kwanzaa|thanksgiving|halloween|easter|santa|new year'?s?)\b/;   // half the clips in December mention it
+  const okName=n=>{ const l=n.toLowerCase(); return n.length>=4 && !SEASON.test(l) && !/^(?:NBC|CBS|ABC|CNN|ESPN|NFL|SNL|GMA|AP) /.test(n) && !NOT_TOPIC.has(l) && !NOT_TOPIC.has(l.replace(/^the /,'').replace(/'s?$/,'')) && !PLAIN_WORDS.has(l); };
 
   /* Names in a line of text: runs of two or more capitalized words, and quoted titles. */
   function namesIn(text){
@@ -48,8 +49,12 @@
     return out;
   }
   /* "Detroit Lions" also answers to "Lions". */
-  const nameRx=n=>{ const w=low(n).split(' '); const team=w.length===2 && NOT_TOPIC.has(w[0]) && /s$/.test(w[1]) && w[1].length>4;
+  const nameRx=n=>{ const w=low(n).split(' '); const team=w.length===2 && /^(?:lions|tigers|pistons|wolverines|spartans|chippewas)$/.test(w[1]);
     return new RegExp("(?<![\\w])"+(team?'(?:'+esc(w[0])+' )?'+esc(w[1]):esc(low(n)))+"(?![\\w])"); };
+
+  /* Titles written Like This make every pair of words look like a name, so those only count when the describer has them too. */
+  const headCase=s=>{ const w=(fold(s).match(/[A-Za-z][\w'-]{3,}/g)||[]); return w.length>=4 && w.filter(x=>/^[A-Z]/.test(x)).length/w.length>.7; };
+  function titleNames(c, text){ const n=[...namesIn(text)]; if(!headCase(c.title)) return n; const d=namesIn(c.describer); return n.filter(x=>d.has(x)); }
 
   const fileOf=c=>(String(c.file||c.audio||'').match(/([\w.-]+\.(?:mp3|m4a|wav|aac|ogg))$/i)||[])[1]||'';
   const isOpener=c=>/supercut|opener/i.test([c.kind,c.slot,c.title].join(' '));
@@ -65,9 +70,10 @@
   /* Who is talking: the speaker field when prep set it, else the name the title or description starts with. */
   function speakerOf(c){
     const f=[].concat(c.speaker||[])[0]||''; if(fold(f)) return fold(f);
-    const near=(s,max)=>{ for(const n of namesIn(s)) { const i=fold(s).indexOf(n); if(i>=0 && i<=max) return n; } return ''; };
+    const near=(s,max,names)=>{ for(const n of names||namesIn(s)) { const i=fold(s).indexOf(n); if(i>=0 && i<=max) return n; } return ''; };
     const coach=fold(c.describer).match(/\b(?:coach|quarterback|safety|singer|actor|actress|comedian) ([A-Z][\w'.-]+ [A-Z][\w'-]+(?: Jr\.?)?)/);
-    return (coach&&okName(coach[1])&&coach[1]) || near(fold(c.title).replace(TALK_SHOW,'').replace(/^[^:]{3,30}:\s*/,''),4) || near(c.describer,4) || near(c.describer,40) || '';
+    const title=fold(c.title).replace(TALK_SHOW,'').replace(/^[^:]{3,30}:\s*/,'');
+    return (coach&&okName(coach[1])&&coach[1]) || near(title,4,titleNames(c,title)) || near(c.describer,4) || near(c.describer,40) || '';
   }
 
   /* Every playable clip from the sheets, newest first, each file once. sheets: [{date, sheet, files}] (files = what is online for that day). */
@@ -80,7 +86,7 @@
         const key=s.date+'/'+file; if(seen.has(key)) continue; seen.add(key);
         const text=[c.title,c.describer,c.setup||c.set_up,c.leadIn,c.recap,c.speaker,c.performer,[].concat(c.people||[]).join(', '),c.topic].map(fold).join(' \n ');
         out.push({key, date:s.date, file, raw:c, text:text.toLowerCase(), opener:isOpener(c), comedy:isComedy(c), interview:isInterview(c), topic:fold(c.topic), speaker:speakerOf(c), tagged:[].concat(c.people||[],c.speaker||[]).map(fold).filter(Boolean),
-          names:new Set([].concat(c.people||[],c.speaker||[]).map(fold).filter(Boolean).concat(...[c.describer,c.setup||c.set_up,c.leadIn,c.title].map(x=>[...namesIn(x)])))}); }
+          names:new Set([].concat(c.people||[],c.speaker||[]).map(fold).filter(Boolean).concat(...[c.describer,c.setup||c.set_up,c.leadIn].map(x=>[...namesIn(x)]), titleNames(c,c.title)))}); }
     return out;
   }
 

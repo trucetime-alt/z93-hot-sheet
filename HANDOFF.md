@@ -177,7 +177,7 @@ When something is hot, the app adds a button for it at the top of the extras row
 
 ### Maintainer Steps After a Merge
 
-The publisher pulls `main` itself, so the app and the builders it runs from `_site/tools` update on their own. The files the prep host and ticker routine read from other folders do not. Status as of Dec 22 2026: none of these is confirmed done.
+The publisher pulls `main` itself, so the app and the builders it runs from `_site/tools` update on their own. The files the prep host and ticker routine read from other folders do not. PR 12's files are in place (its `stations` section showed up in `ticker.json` on Dec 23 2026). The other two are not confirmed yet.
 
 | From | Copy to | Why |
 |---|---|---|
