@@ -1,39 +1,135 @@
 {
  "version": 1,
- "updated": "2026-12-22T12:59:03-05:00",
- "updatedMs": 1797962343017,
+ "updated": "2026-12-23T08:58:01-05:00",
+ "updatedMs": 1798034281240,
  "games": [
   {
-   "id": "401873139",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1797902100000,
+   "id": "401925759",
+   "league": "mens-college-basketball",
+   "sport": "basketball",
+   "atMs": 1797980400000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "12",
-    "abbr": "KC",
-    "name": "Chiefs",
-    "score": "20",
-    "winner": false,
-    "rank": null,
-    "record": "9-5"
+    "id": "127",
+    "abbr": "MSU",
+    "name": "Michigan St",
+    "score": "100",
+    "winner": true,
+    "rank": 5,
+    "record": "12-1"
    },
    "away": {
-    "id": "17",
-    "abbr": "NE",
-    "name": "Patriots",
-    "score": "23",
-    "winner": true,
+    "id": "2473",
+    "abbr": "OAK",
+    "name": "Oakland",
+    "score": "57",
+    "winner": false,
     "rank": null,
-    "record": "8-6"
+    "record": "1-13"
    },
-   "detroit": false,
+   "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873139/patriots-chiefs",
-   "weight": 15,
-   "line": "Patriots beat the Chiefs 23-20 on DeVito-to-Henry TD pass with 8 seconds left in wild comeback"
+   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401925759/oakland-michigan-st",
+   "weight": 50,
+   "line": "Jordan Scott scores career-high 21 points to help No. 5 Michigan State rout Oakland 100-57"
+  },
+  {
+   "id": "401910170",
+   "league": "nba",
+   "sport": "basketball",
+   "atMs": 1797987600000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "25",
+    "abbr": "OKC",
+    "name": "Thunder",
+    "score": "117",
+    "winner": false,
+    "rank": null,
+    "record": "15-14"
+   },
+   "away": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Pistons",
+    "score": "127",
+    "winner": true,
+    "rank": null,
+    "record": "17-12"
+   },
+   "detroit": true,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nba/game/_/gameId/401910170/pistons-thunder",
+   "weight": 40,
+   "line": "Pistons beat the Thunder 127-117 in a matchup of short-handed teams"
+  },
+  {
+   "id": "401892988",
+   "league": "nhl",
+   "sport": "hockey",
+   "atMs": 1797984000000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "5",
+    "abbr": "DET",
+    "name": "Red Wings",
+    "score": "6",
+    "winner": true,
+    "rank": null,
+    "record": ""
+   },
+   "away": {
+    "id": "21",
+    "abbr": "TOR",
+    "name": "Maple Leafs",
+    "score": "3",
+    "winner": false,
+    "rank": null,
+    "record": ""
+   },
+   "detroit": true,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nhl/game/_/gameId/401892988/maple-leafs-red-wings",
+   "weight": 40,
+   "line": "Dach scores his first Detroit goal as Red Wings hand Maple Leafs sixth straight loss, 6-3"
+  },
+  {
+   "id": "401874411",
+   "league": "college-football",
+   "sport": "football",
+   "atMs": 1797990000000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "264",
+    "abbr": "WASH",
+    "name": "Washington",
+    "score": "41",
+    "winner": true,
+    "rank": 22,
+    "record": "9-4"
+   },
+   "away": {
+    "id": "9",
+    "abbr": "ASU",
+    "name": "Arizona St",
+    "score": "23",
+    "winner": false,
+    "rank": null,
+    "record": "6-7"
+   },
+   "detroit": false,
+   "postseason": true,
+   "note": "Radiance Technologies Independence Bowl",
+   "link": "https://www.espn.com/college-football/game/_/gameId/401874411/arizona-st-washington",
+   "weight": 25,
+   "line": "No. 19 Washington beats former Pac-12 foe Arizona State 41-23 in Independence Bowl"
   }
  ],
  "local": [

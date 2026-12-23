@@ -1,7 +1,7 @@
 {
  "version": 1,
- "for": "2026-12-23",
- "built_from": "2026-12-22",
+ "for": "2026-12-24",
+ "built_from": "2026-12-23",
  "note": "Built from schedules and data files only; no research.",
  "items": [
   {
@@ -57,7 +57,7 @@
    "kind": "clock",
    "time": "08:30",
    "host": "truce",
-   "title": "Old vs New",
+   "title": "AJ's Mini Mix",
    "src": "station.json"
   },
   {
@@ -172,13 +172,6 @@
    "src": "sponsors.json"
   },
   {
-   "kind": "sponsor",
-   "host": "courtney",
-   "title": "🐾 Paws'd in Time read",
-   "note": "Cherryland Humane Society Pet of the Week, presented by Paws'd in Time. From the website, confirm with the hourly log.",
-   "src": "sponsors.json"
-  },
-  {
    "kind": "segment",
    "time": "10:20 AM",
    "host": "courtney",
@@ -210,14 +203,6 @@
   },
   {
    "kind": "segment",
-   "time": "Wednesday",
-   "host": "courtney",
-   "title": "Pet of the Week (Cherryland Humane Society)",
-   "note": "Paws'd in Time",
-   "src": "schedules.json"
-  },
-  {
-   "kind": "segment",
    "time": "2:20 PM",
    "host": "callie",
    "title": "93 Minutes commercial-free",
@@ -233,34 +218,39 @@
    "src": "schedules.json"
   },
   {
-   "kind": "birthday",
-   "title": "Finn Wolfhard, Canadian actor and musician (2002)",
-   "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Finn_Wolfhard"
+   "kind": "day",
+   "title": "Christmas Eve",
+   "src": "days.json"
   },
   {
    "kind": "birthday",
-   "title": "Reed Alexander, American actor (1994)",
+   "title": "Joshua Primo, Canadian basketball player (2002)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Reed_Alexander"
+   "src": "https://en.wikipedia.org/wiki/Joshua_Primo"
   },
   {
    "kind": "birthday",
-   "title": "Spencer Daniels, American actor (1992)",
+   "title": "Jeremiah Trotter Jr., American football player (2002)",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Spencer_Daniels"
+   "src": "https://en.wikipedia.org/wiki/Jeremiah_Trotter_Jr."
+  },
+  {
+   "kind": "birthday",
+   "title": "Choi Sung-beom, South Korean football player (2001)",
+   "note": "unverified (Wikipedia)",
+   "src": "https://en.wikipedia.org/wiki/Choi_Sung-beom"
   },
   {
    "kind": "thisday",
-   "title": "2008: The Guinean military engineered a coup d'état, announcing that it planned to rule the country for two years prior to a new presidential election.",
+   "title": "1973: The U.S. Congress granted home rule to Washington, D.C., allowing the residents to elect their own mayor and a city council.",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Republic_of_Guinea_Armed_Forces"
+   "src": "https://en.wikipedia.org/wiki/United_States_Congress"
   },
   {
    "kind": "thisday",
-   "title": "1997: The Pioneer Helmet, one of only six Anglo-Saxon helmets to be discovered, was first placed on public display.",
+   "title": "1968: Piloted by Jim Lovell, Apollo 8 became the first human spaceflight to reach and orbit the Moon (Earthrise pictured).",
    "note": "unverified (Wikipedia)",
-   "src": "https://en.wikipedia.org/wiki/Pioneer_Helmet"
+   "src": "https://en.wikipedia.org/wiki/Jim_Lovell"
   },
   {
    "kind": "flashback",
