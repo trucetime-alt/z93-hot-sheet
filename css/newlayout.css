@@ -237,3 +237,12 @@ html.nl #topInfo{padding:0 0 10px;display:block;flex:none;height:auto}html.nl #t
 @media (prefers-reduced-motion:reduce){#nl *{animation:none!important;transition:none!important}}
 @media (min-width:1080px){html.nl[data-nl-place=more] #nl .nlpage,html.nl[data-nl-place=news] #nl .nlpage{max-width:920px}}
 @media (min-width:1700px){html.nl[data-nl-place=show] #nlRun{flex-basis:430px}html.nl #nlAud{flex-basis:600px}#nl .nlstory,#nl .nlacts{max-width:820px}}
+#nl .nlswap{display:flex;flex-direction:column;gap:8px}
+#nl .nlsongrow{display:flex;flex-wrap:wrap;gap:8px}#nl .nlsongrow .nltools{flex:none}
+#nl .nlbtn.remix{display:inline-flex;align-items:center;gap:8px;min-height:48px}
+#nlSong{flex:1 1 180px;min-width:0;min-height:48px;border:0;border-radius:11px;background:var(--panel2);color:var(--text);font:500 17px/1.2 var(--ui);padding:0 14px}#nlSong::placeholder{color:#A6AAB3}
+#nl .nlsongs:empty{display:none}#nl .nlsongs{background:var(--panel);border-radius:14px;padding:6px 14px}
+#nl .nlcrumb:has(.ghost){position:sticky;top:-4px;z-index:5;background:var(--bg);margin:0 -4px;padding:4px}
+#nl .nlround.ghost{background:var(--panel2);margin-left:0;margin-right:4px}
+html.nl #nlMain .nlcrumb:has(.ghost){top:-4px}@media (min-width:1080px){html.nl #nlMain .nlcrumb:has(.ghost){top:-24px}html.nl #nlAud .nlcrumb:has(.ghost){top:-16px}}
+#nl .nlround.ghost{display:inline-flex;align-items:center;gap:2px;width:auto;padding:0 14px 0 8px;border-radius:22px;font:650 16px/1 var(--ui);white-space:nowrap}

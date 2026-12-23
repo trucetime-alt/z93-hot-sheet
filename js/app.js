@@ -4973,6 +4973,16 @@ function buzzRemixNext(slot, orig){
   if(!pick){ toast('No backups left'); return false; }
   buzzRemixTo(slot, orig, pick); return true;
 }
+/* new layout: compare headlines only. buzzNext compares whole stories, and any two local stories share words like Traverse and Michigan, so it runs out while good backups are left. */
+function buzzSwapNext(slot, orig){
+  const day=bzDay(), seen=new Set((day[slot]||{}).seen||[]), used=[...buzzOrigLocals().map(s=>s.title), ...Object.entries(day).filter(([k,st])=>k!==slot && st && st.id).map(([k,st])=>st.title)];
+  const fits=(list,kind)=>list.filter(it=>it.id!=null && !used.some(t=>normT(t)===normT(it.title) || buzzOverlap(t, it.title))).map(it=>({it,kind}));
+  const all=[...fits(buzzBench(),'bench'), ...fits(buzzTickerLocals(),'ticker')], cur=String((day[slot]||{}).id||'');
+  const pick=all.find(p=>!seen.has(String(p.it.id))) || all.find(p=>String(p.it.id)!==cur);
+  if(!pick){ toast('No other local stories loaded right now'); return; }
+  if(seen.has(String(pick.it.id))) day[slot].seen=[];   // been through them all: start over
+  buzzRemixTo(slot, orig, pick);
+}
 function buzzRemixBack(slot){ const d=bzDay(); delete d[slot]; bzSave(); rerender(); }
 function buzzAirKey(shown){ return shown&&shown.id ? 'it:'+shown.id : 'h:buzz:'+fnv(normT(shown&&shown.title||'')); }
 function buzzAirBody(shown){
@@ -8457,7 +8467,7 @@ function normPoolItem(x){ if(!x) return null; if(typeof x==='string'){ const t=c
   const script=cleanText(String(x.script||x.content||x.body||'')).trim(); const title=String(x.title||script.split('\n')[0]||'').trim(); if(!script) return null;
   return {id:String(x.id||('p'+fnv(title+script.slice(0,40)))), title, script, evidence:cleanText(String(x.evidence||x.notes||''))}; }
 function poolFor(key){ if(!key) return []; const sh=(state.sheet && Array.isArray(state.sheet[key+'_pool'])) ? state.sheet[key+'_pool'] : [];
-  const out=[], seen=new Set(); for(const x of [...sh, ...((((poolData||{}).pools)||{})[key]||[])]){ const n=normPoolItem(x); if(n && !seen.has(n.title.toLowerCase())){ seen.add(n.title.toLowerCase()); out.push(n); } } return out; }
+  const out=[], seen=new Set(); for(const x of [...sh, ...((window.HS_POOL_EXTRA||{})[key]||[]), ...((((poolData||{}).pools)||{})[key]||[])]){ const n=normPoolItem(x); if(n && !seen.has(n.title.toLowerCase())){ seen.add(n.title.toLowerCase()); out.push(n); } } return out; }
 function rxDay(){ const d=typeof profileBucket==='function'?profileBucket():etParts().date; remixSt[d]=remixSt[d]||{}; return remixSt[d]; }
 function rxSave(){ const dates=[...new Set(Object.keys(remixSt).map(k=>k.slice(0,10)))].sort().slice(-5); remixSt=Object.fromEntries(Object.entries(remixSt).filter(([k])=>dates.includes(k.slice(0,10)))); lsSet('hs:remix', remixSt); }
 function remixView(key, v){ const st=((remixSt||{})[(typeof profileBucket==='function'?profileBucket():etParts().date)]||{})[key]; if(!st || !st.id) return null; const it=poolFor(key).find(x=>x.id===st.id); if(!it) return null;
@@ -8484,7 +8494,7 @@ var songPicks=lsGet('hs:songPicks', {});
 var songLookupCache=lsGet('hs:songLookup', {});
 async function loadSongs(){ if(isHttp){ try{ const j=await fetchJson('songs.json'); if(j && j.pools){ songsData=j; lsSet('hs:songs', j); } }catch(e){} } if(state.sheet && (isSongSec(state.tab)||state.tab==='battle')) rerender(); }
 function allSongList(){ const p=(songsData&&songsData.pools)||{}; return [].concat(p.vibe||[], p.mood||[], p.flash||[]); }
-function songPool(key){ const all=(typeof allSongList==='function'?allSongList():[]); if(key==='battleA'||key==='battleB'||key==='vibe'||key==='mood'||key==='flash') return all.filter(songInSeason); return ((((songsData||{}).pools)||{})[key]||[]).slice(); }
+function songPool(key){ const all=(typeof allSongList==='function'?allSongList():[]); if(key==='guilty'){ const p=(songsData&&songsData.pools)||{}; return [].concat(p.mood||[], p.flash||[]).filter(songInSeason); } if(key==='battleA'||key==='battleB'||key==='vibe'||key==='mood'||key==='flash') return all.filter(songInSeason); return ((((songsData||{}).pools)||{})[key]||[]).slice(); }
 function songById(id){ return allSongList().find(s=>s.id===id); }
 function skDay(){ const d=typeof profileBucket==='function'?profileBucket():etParts().date; songPicks[d]=songPicks[d]||{}; return songPicks[d]; }
 function skSave(){ const dates=[...new Set(Object.keys(songPicks).map(k=>k.slice(0,10)))].sort().slice(-14);
@@ -8615,7 +8625,7 @@ function songLock(key, text){
   if(!pick.id && typeof r1DbFind==='function'){ const db=r1DbFind(pick.title, pick.artist); if(db){ if(db.year && !pick.year) pick.year=db.year; if(db.chart_peak && !(pick.charts||[]).length) pick.charts=[db.chart_peak]; if(db.background && !pick.story) pick.story=db.background; if(db.album) pick.album=db.album; } }
   const snap=songSnapshot(pick);
   const st=Object.assign({}, prev, {locked:true, lockedAt:Date.now(), snap, title:pick.title||'', artist:pick.artist||'', seen:prev.seen||[]});
-  if(pick.id) st.id=pick.id; else if(!typed) delete st.id;
+  if(pick.id) st.id=pick.id; else delete st.id;   // a typed song must not keep the last song's id, or it shows that song's facts
   if(typed) st.custom=typed; else delete st.custom;
   skDay()[key]=st; skSave(); if(typeof r1LockSet==='function') r1LockSet(key, st);
   if(typeof songMarkShown==='function') songMarkShown(pick.id);
@@ -8716,7 +8726,7 @@ function songApplyRemix(key, nx, opts){
   skDay()[key]=st; if(typeof songMarkShown==='function') songMarkShown(nx.id); if(!(opts&&opts.quiet)){ skSave(); rerender(); }
 }
 function songRemix(key, opts){
-  const pool=songPool(key); if(!pool.length) return null;
+  const pool=(opts&&opts.pool&&opts.pool.length)?opts.pool:songPool(key); if(!pool.length) return null;
   const cur=songPick(key); const curId=cur&&cur.id, curT=normT(cur&&cur.title);
   const sh=sheetSong(key); const skip=new Set([curId, sh&&sh.id].filter(Boolean));
   const skipT=new Set([curT, normT(sh&&sh.title)].filter(Boolean));
@@ -8777,7 +8787,7 @@ function songRemixPair(){
 }
 function songBack(key, opts){ const d=skDay(); delete d[key]; if(!(opts&&opts.quiet)){ skSave(); rerender(); } else skSave(); }
 function songBackPair(){ songBack('battleA',{quiet:true}); songBack('battleB'); }
-function songLabel(key){ return key==='vibe'?'Today’s slow jam':key==='mood'?'Mood Booster':key==='flash'?'9 AM Flashback':key==='battleA'?'Battle song 1':key==='battleB'?'Battle song 2':'Today’s song'; }
+function songLabel(key){ return key==='vibe'?'Today’s slow jam':key==='mood'?'Mood Booster':key==='flash'?'9 AM Flashback':key==='battleA'?'Battle song 1':key==='battleB'?'Battle song 2':key==='guilty'?'Guilty Pleasure':'Today’s song'; }
 function fmtYmd(iso){ const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return iso;
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   return months[+m[2]-1]+' '+(+m[3])+', '+m[1]; }
@@ -8947,6 +8957,26 @@ function fillSongCard(card, pick, key){
   }).catch(()=>{ if(box.isConnected) box.remove(); });
 }
 fillSongCard._tok=0;
+/* new layout: one call swaps a song (typed text, or Remix when there is none), and Undo puts back exactly what was there */
+function songSwap(key, text){ const copy=x=>x?JSON.parse(JSON.stringify(x)):null, was=copy(skDay()[key]), lock=copy(r1LockGet(key)), typed=String(text||'').trim();
+  const put=()=>{ if(was) skDay()[key]=was; else delete skDay()[key]; if(lock) r1Locks[r1LockKey(key)]=lock; else delete r1Locks[r1LockKey(key)]; lsSet('hs:songLocks', r1Locks); skSave(); rerender(); };
+  if(lock) r1Unlock(key, true);   // a song they picked before gives way to the one they are picking now
+  if(typed) songLock(key, typed); else if(!songRemix(key, {silent:true, pool:(((songsData||{}).pools||{})[key]||[]).filter(songInSeason)}))   // a Flashback stays a throwback, a slow jam stays slow; any song can still be typed in
+   { put(); toast('No other songs loaded yet'); return; }
+  const p=songPick(key); toast((typed?'Your song: ':'Remixed: ')+songAirTitle(p), put); songEnrich(key); }
+/* a typed song that is not in our own list: look up its year and story, and keep them with the pick */
+async function songEnrich(key){ const p=songPick(key); if(!p || !p.title || p.id || p.story || p.about) return;
+  let got=null; try{ got=await lookupSong(p.title, p.artist||''); }catch(e){ return; }
+  const now=songPick(key); if(!got || !now || normT(now.title)!==normT(p.title) || normT(now.artist)!==normT(p.artist)) return;
+  const a=normT(got.title), b=normT(p.title), ga=normT(got.artist), pa=normT(p.artist);
+  if(!(a===b || a.startsWith(b+' ') || b.startsWith(a+' ')) || (pa && ga && !ga.includes(pa) && !pa.includes(ga))) return;   // the search found some other song
+  if(!got.year && !got.about && !got.story) return;
+  const m=Object.assign({}, p, got, {title:p.title, artist:p.artist||got.artist||'', lookup:false}), st=Object.assign({}, skDay()[key]||{}, {snap:songSnapshot(m), title:m.title, artist:m.artist});
+  skDay()[key]=st; skSave(); if(r1LockGet(key)) r1LockSet(key, st); if(typeof r1QueueSong==='function') r1QueueSong(m); rerender(); }
+function songFind(q, n){ const w=normT(q).split(' ').filter(Boolean); if(!w.length) return []; const seen=new Set(), out=[];
+  for(const s of [...allSongList(), ...(r1SongDb||[])]){ if(!s.title) continue; const t=normT(s.title), k=t+'|'+normT(s.artist); if(seen.has(k)) continue; seen.add(k); const all=(t+' '+normT(s.artist)).split(' ');
+    if(w.every(x=>all.some(y=>y.startsWith(x)))) out.push([t.startsWith(w[0])?0:1, s.title, s.artist||'']); }
+  return out.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).slice(0,n||6).map(x=>({title:x[1], artist:x[2]})); }
 function songPanel(key){
   const sit0={title:songLabel(key), _id:'song:'+key, src:'', tag:key}; if(b59IsGot(sit0, b59Date('sheet'))) return b59GotLine(sit0, key, '', songLabel(key));
   const wrap=h('div',{className:'songpanel', id:'songpanel-'+key});
@@ -10495,7 +10525,8 @@ if(window.__hsTest) Object.assign(window.__hsTest, {openEasyGives, closeEasyGive
 /* ================= new layout (js/newlayout.js): opt-in per device, ?layout=new turns it on and ?layout=classic turns it off =================
    It draws its own screens but calls the functions below for everything it reads or changes, so both layouts share one set of marks. */
 if(document.documentElement.classList.contains('nl') && window.HSNewLayout){ try{ HSNewLayout.start({h,$,state,LS,HT:window.HotTopics,HS_ST,hsHides,SHOW_TABS,showTabLabel,viewProfile,setViewProfile,viewedShift,etParts,hmMin,fmt12,fmtTime,isShowDay,nice,fnv,normT,cleanText,richText,toast,tapHaptic,load,
-  sectionList,sheetItems,isBitSec,parseBits,buzzParse,buzzOrigLocals,buzzResolve,buzzAirKey,buzzAirBody,isSongSec,songPick,songAirId,remixView,remixSig:()=>[bzDay(),(remixSt||{})[profileBucket()],SONG_SECS.map(songPick).map(p=>p&&[p.title,p.from])],stripJokeLines,collectJokes,jokeSecsSkip,storyArticle,WEATHER_RE,sponsorsFor,activeSponsors,isRead,setRead,openRead,spById,
+  sectionList,sheetItems,isBitSec,parseBits,buzzParse,buzzOrigLocals,buzzResolve,buzzAirKey,buzzAirBody,isSongSec,songPick,songAirId,remixView,remixSig:()=>[bzDay(),sxDay(),(remixSt||{})[profileBucket()],((poolData||{}).pools?Object.keys(poolData.pools).length:0),[...SONG_SECS,'guilty'].map(songPick).map(p=>p&&[p.title,p.artist,p.from,!!(p.story||p.about),p.year])],
+  songSwap,b59CaliAdd,b59InLibrary,b59LogPlayOpen,songBack:k=>{ if(r1LockGet(k)) r1Unlock(k,true); songBack(k); },songFind,songAirTitle,r1LoadSongDb,poolFor,remixNext,remixBack,buzzSwapNext,buzzRemixBack,storyNext,storyRemixTo,storyResolve,storyBack:slot=>{ sxDay()[slot]={id:null, seen:(sxDay()[slot]||{}).seen||[]}; sxSave(); rerender(); },stripJokeLines,collectJokes,jokeSecsSkip,storyArticle,WEATHER_RE,sponsorsFor,activeSponsors,isRead,setRead,openRead,spById,
   r1Clock,r1SlotKey,r1Aired,r1IsToday,r1Issues,r1Trigger,r1OpenTrigger,r1IsSkipped,r1SetSkip,r1Modal,r1OpenArchive,r1ClipKind,gvFeatState,airEntryFor,airSet,
   clipPicks,hsAllTrendingClips,heldIncoming,heldAudioUrl,clipAudioUrl,clipFirstDate,clipIsCarryover,clipDate,clipLinesOf,clipSetupOf,clipPerformerOf,clipSecsOf,clipOlder,clipRecorded,clipTm,storyClipFor,audioKey,audioFamily,audioDone,audioUse,audioReset,audioPinned,audioPinSet,setClip,hsMediaBase,sheetIndex:()=>sheetIndex,topicNow:()=>topicNow,
   hsAbs,hsPlay,hsStopIf,hsEnsure,hsIsPlaying,audioCur:()=>hsAudioCur,audioEl:()=>hsAudio,playGen:()=>hsPlayGen,
