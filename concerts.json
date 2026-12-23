@@ -7,9 +7,9 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-23T08:59:55-05:00",
+ "updated": "2026-12-23T12:58:26-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
- "artistsWatched": 625,
+ "artistsWatched": 626,
  "sources": {
   "ticketmaster": {
    "status": "skipped",
@@ -82,8 +82,8 @@
     "count": 0
    },
    "313 Presents (Fox, Saint Andrew's, LCA)": {
-    "status": "ok",
-    "count": 7
+    "status": "no-events-in-static-page",
+    "count": 0
    },
    "Ford Field": {
     "status": "no-events-in-static-page",
@@ -92,7 +92,7 @@
   },
   "googleNews": {
    "status": "ok",
-   "count": 122
+   "count": 157
   },
   "hidden": {
    "file": "concerts-hidden.json",
@@ -105,40 +105,10 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 114
+   "count": 149
   }
  },
  "shows": [
-  {
-   "id": "cw-katseye-2027-01-08-little-caesars",
-   "artist": "KATSEYE",
-   "title": "KATSEYE",
-   "matched": [
-    "KATSEYE"
-   ],
-   "inRotation": true,
-   "venue": "Little Caesars Arena",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2027-01-08",
-   "time": "20:00",
-   "daysOut": 16,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.313presents.com/events/detail/katseye",
-   "source": "venue-jsonld",
-   "priority": 98,
-   "why": "in rotation: KATSEYE",
-   "sources": [
-    "venue-page"
-   ],
-   "page": "313 Presents (Fox, Saint Andrew's, LCA)",
-   "kind": "ticketed",
-   "firstSeen": "2026-12-14T04:37:00-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
   {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
    "artist": "Stella Lefty",
@@ -230,36 +200,6 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-jewel-an-evening-with-jewel-2027-05-27-the-fillmore-d",
-   "artist": "Jewel",
-   "title": "Jewel - An Evening with Jewel",
-   "matched": [
-    "Jewel"
-   ],
-   "inRotation": true,
-   "venue": "The Fillmore Detroit",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2027-05-27",
-   "time": "19:00",
-   "daysOut": 155,
-   "window": "plan",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.livenation.com/event/vv1FOZ_b1faxZdCA8/jewel-an-evening-with-jewel",
-   "source": "venue-jsonld",
-   "priority": 77.2,
-   "why": "in rotation: Jewel",
-   "sources": [
-    "venue-page"
-   ],
-   "page": "The Fillmore Detroit",
-   "kind": "ticketed",
-   "firstSeen": "2026-12-07T13:00:23-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
    "id": "cw-tori-kelly-god-must-really-love-me-wor-2027-04-23-the-fillmore-d",
    "artist": "Tori Kelly",
    "title": "TORI KELLY - GOD MUST REALLY LOVE ME WORLD TOUR",
@@ -290,32 +230,32 @@
    "onSaleSoon": false
   },
   {
-   "id": "cw-trans-siberian-orchestra-2026-12-23-little-caesars",
-   "artist": "Trans-Siberian Orchestra",
-   "title": "Trans-Siberian Orchestra",
+   "id": "cw-jewel-an-evening-with-jewel-2027-05-27-the-fillmore-d",
+   "artist": "Jewel",
+   "title": "Jewel - An Evening with Jewel",
    "matched": [
-    "Trans-Siberian Orchestra"
+    "Jewel"
    ],
    "inRotation": true,
-   "venue": "Little Caesars Arena",
+   "venue": "The Fillmore Detroit",
    "city": "Detroit",
    "region": "Detroit",
-   "date": "2026-12-23",
-   "time": "15:00",
-   "daysOut": 0,
-   "window": "soon",
+   "date": "2027-05-27",
+   "time": "19:00",
+   "daysOut": 155,
+   "window": "plan",
    "onSale": "",
    "presale": [],
-   "url": "https://www.313presents.com/events/detail/trans-siberian-orchestra",
+   "url": "https://www.livenation.com/event/vv1FOZ_b1faxZdCA8/jewel-an-evening-with-jewel",
    "source": "venue-jsonld",
-   "priority": 66.4,
-   "why": "in rotation: Trans-Siberian Orchestra",
+   "priority": 69.4,
+   "why": "in rotation: Jewel",
    "sources": [
     "venue-page"
    ],
-   "page": "313 Presents (Fox, Saint Andrew's, LCA)",
+   "page": "The Fillmore Detroit",
    "kind": "ticketed",
-   "firstSeen": "2026-12-10T04:56:54-05:00",
+   "firstSeen": "2026-12-07T13:00:23-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -1323,34 +1263,6 @@
    "ticketUrl": "https://prod5.agileticketing.net/websales/pages/info.aspx?evtinfo=581546~4398ba77-24fb-4c97-ba39-c7c52fa2fcaf&epguid=74eb51fc-b7f1-435b-877f-e12668802434&mdy=9/19/2027&",
    "onSaleStatus": "on sale now",
    "firstSeen": "2026-12-04T04:31:58-05:00",
-   "newSinceYesterday": false,
-   "onSaleSoon": false
-  },
-  {
-   "id": "cw-wwe-holiday-live-tour-2026-12-29-little-caesars",
-   "artist": "WWE Holiday Live Tour",
-   "title": "WWE® Holiday Live Tour",
-   "matched": [],
-   "inRotation": false,
-   "venue": "Little Caesars Arena",
-   "city": "Detroit",
-   "region": "Detroit",
-   "date": "2026-12-29",
-   "time": "19:30",
-   "daysOut": 6,
-   "window": "soon",
-   "onSale": "",
-   "presale": [],
-   "url": "https://www.313presents.com/events/detail/wwe-live",
-   "source": "venue-jsonld",
-   "priority": 8.0,
-   "why": "big local venue",
-   "sources": [
-    "venue-page"
-   ],
-   "page": "313 Presents (Fox, Saint Andrew's, LCA)",
-   "kind": "ticketed",
-   "firstSeen": "2026-12-12T04:59:01-05:00",
    "newSinceYesterday": false,
    "onSaleSoon": false
   },
@@ -2868,5 +2780,5 @@
   }
  ],
  "announcements": [],
- "tookSec": 37.2
+ "tookSec": 38.1
 }
