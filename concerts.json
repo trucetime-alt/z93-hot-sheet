@@ -7,7 +7,7 @@
   "stateFile": "concerts-state.json",
   "note": "newSinceYesterday = first seen by the finder in the last 24 h; onSaleSoon = on-sale or presale within 7 days"
  },
- "updated": "2026-12-24T05:47:50-05:00",
+ "updated": "2026-12-24T06:37:07-05:00",
  "region": "Detroit, Grand Rapids, Lansing, Kalamazoo, Northern Michigan",
  "artistsWatched": 631,
  "sources": {
@@ -92,9 +92,8 @@
   },
   "googleNews": {
    "status": "partial",
-   "count": 98,
+   "count": 143,
    "errors": [
-    "HTTPError",
     "HTTPError",
     "HTTPError"
    ]
@@ -110,7 +109,7 @@
   },
   "announcementsDropped": {
    "olderThanDays": 14,
-   "count": 95
+   "count": 142
   }
  },
  "shows": [
@@ -2897,5 +2896,5 @@
   }
  ],
  "announcements": [],
- "tookSec": 54.2
+ "tookSec": 52.3
 }
