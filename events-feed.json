@@ -1,7 +1,7 @@
 {
  "version": 1,
  "build": "events-v1",
- "updated": "2026-12-24T05:03:47-05:00",
+ "updated": "2026-12-24T05:47:50-05:00",
  "today": "2026-12-24",
  "horizonDays": 60,
  "horizonEnd": "2027-02-21",
@@ -14,11 +14,10 @@
   "Community"
  ],
  "counts": {
-  "items": 112,
+  "items": 110,
   "bySource": {
    "northern-express": 87,
    "fillmore": 9,
-   "venue-page": 2,
    "little-river": 1,
    "odawa": 1,
    "alluvion": 9,
@@ -28,10 +27,10 @@
   },
   "byType": {
    "Community": 43,
-   "Concert": 69
+   "Concert": 67
   },
   "news": 20,
-  "flagged": 56,
+  "flagged": 54,
   "newSinceYesterday": 9
  },
  "sources": {
@@ -41,9 +40,9 @@
   },
   "concerts": {
    "status": "ok",
-   "count": 62,
+   "count": 60,
    "file": "concerts.json",
-   "updated": "2026-12-24T05:03:46-05:00"
+   "updated": "2026-12-24T05:47:50-05:00"
   },
   "giveaways": {
    "status": "ok",
@@ -1530,37 +1529,6 @@
    "newSinceYesterday": true
   },
   {
-   "id": "cw-wwe-holiday-live-tour-2026-12-29-little-caesars",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "WWE® Holiday Live Tour",
-   "date": "2026-12-29",
-   "time": "19:30",
-   "where": "Little Caesars Arena, Detroit",
-   "who": "WWE Holiday Live Tour",
-   "why": "Big local venue.",
-   "desc": "",
-   "url": "https://www.313presents.com/events/detail/wwe-live",
-   "ticketUrl": "",
-   "sources": [
-    "venue-page"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Detroit",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": false,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-12T05:02:04-05:00",
-   "newSinceYesterday": false
-  },
-  {
    "id": "nx-freshwater-concerts-larry-mccray",
    "type": "Concert",
    "tag": "music",
@@ -2085,37 +2053,6 @@
    "newSinceYesterday": false,
    "announcedAt": "2026-12-10T13:03:06-05:00",
    "onSaleSoon": false
-  },
-  {
-   "id": "cw-katseye-2027-01-08-little-caesars",
-   "type": "Concert",
-   "group": "concerts",
-   "title": "KATSEYE",
-   "date": "2027-01-08",
-   "time": "20:00",
-   "where": "Little Caesars Arena, Detroit",
-   "who": "KATSEYE",
-   "why": "In rotation: katseye.",
-   "desc": "",
-   "url": "https://www.313presents.com/events/detail/katseye",
-   "ticketUrl": "",
-   "sources": [
-    "venue-page"
-   ],
-   "shifts": [
-    "all"
-   ],
-   "region": "Detroit",
-   "onSale": "",
-   "onSaleSoon": false,
-   "announcedAt": "",
-   "inRotation": true,
-   "kind": "ticketed",
-   "flags": [
-    "no-description"
-   ],
-   "firstSeen": "2026-12-14T04:39:26-05:00",
-   "newSinceYesterday": false
   },
   {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
@@ -3959,15 +3896,6 @@
    "url": "https://www.northernexpress.com/calendar/chris-smith-316/"
   },
   {
-   "id": "cw-wwe-holiday-live-tour-2026-12-29-little-caesars",
-   "title": "WWE® Holiday Live Tour",
-   "date": "2026-12-29",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.313presents.com/events/detail/wwe-live"
-  },
-  {
    "id": "cw-family-tradition-2026-12-31-little-river-c",
    "title": "Family Tradition",
    "date": "2026-12-31",
@@ -3984,15 +3912,6 @@
     "no-description"
    ],
    "url": "https://www.odawacasino.com/entertainment/mega-80s-victories-january-2/"
-  },
-  {
-   "id": "cw-katseye-2027-01-08-little-caesars",
-   "title": "KATSEYE",
-   "date": "2027-01-08",
-   "flags": [
-    "no-description"
-   ],
-   "url": "https://www.313presents.com/events/detail/katseye"
   },
   {
    "id": "cw-stella-lefty-long-way-home-tour-2027-01-09-the-fillmore-d",
@@ -4185,5 +4104,5 @@
   }
  ],
  "note": "Built by tools/events_build.py. Every item links to the page it came from; Z93 items link to the station's own data file.",
- "tookSec": 1.3
+ "tookSec": 0.7
 }
