@@ -246,3 +246,27 @@ html.nl #topInfo{padding:0 0 10px;display:block;flex:none;height:auto}html.nl #t
 #nl .nlround.ghost{background:var(--panel2);margin-left:0;margin-right:4px}
 html.nl #nlMain .nlcrumb:has(.ghost){top:-4px}@media (min-width:1080px){html.nl #nlMain .nlcrumb:has(.ghost){top:-24px}html.nl #nlAud .nlcrumb:has(.ghost){top:-16px}}
 #nl .nlround.ghost{display:inline-flex;align-items:center;gap:2px;width:auto;padding:0 14px 0 8px;border-radius:22px;font:650 16px/1 var(--ui);white-space:nowrap}
+
+/* each section of the show has its own colour in the rundown: a bar beside it and its name. Red stays for "On now" and Stop. */
+#nl [data-c]{--s:#A6AAB3}
+#nl [data-c=vibe]{--s:#FFD24A}#nl [data-c=buzz]{--s:#FF9F55}#nl [data-c=mood]{--s:#FF93C4}#nl [data-c=flash]{--s:#BBA2FF}#nl [data-c=cross]{--s:#4FD9C5}
+#nl [data-c=lifestyle]{--s:#BCE56F}#nl [data-c=officeschool]{--s:#85B8FF}#nl [data-c="ajs-bits"]{--s:#FFA193}#nl [data-c=gta6]{--s:#EE9BFF}#nl [data-c=mental]{--s:#84E3A6}
+#nl [data-c=verse]{--s:#68D3FF}#nl [data-c=offcharts]{--s:#E6BE6A}#nl [data-c=guilty]{--s:#FF9AA8}#nl [data-c=events]{--s:#A8D8F0}#nl [data-c=reads]{--s:#D9D6CF}
+#nl .nlseg[data-c]{position:relative}
+#nl .nlseg[data-c]::before{content:"";flex:none;width:5px;height:34px;border-radius:3px;background:var(--s);margin-right:10px}
+#nl .nlseg[data-c] .nlwhat b,#nl .nllead[data-c] .nlleadh h1,#nl .nlin[data-c]{color:var(--s)}
+#nl .nlseg.done[data-c]::before{opacity:.35}#nl .nlseg.done[data-c] .nlwhat b{color:color-mix(in srgb,var(--s) 45%,#9A9EA8)}
+#nl .nllead[data-c]{border-top:4px solid var(--s)}
+#nl .nlchips .nlbtn[data-c]{box-shadow:inset 5px 0 0 var(--s);padding-left:18px;color:var(--s)}
+#nl .nlchips .nlbtn.done[data-c]{color:#A6AAB3}#nl .nlchips .nlbtn.on[data-c]{background:var(--s);color:var(--ink)}
+@media (min-width:1080px){#nl .nlseg[data-c] .nlsegb{padding-left:0}#nl .nllead[data-c]{border-top:0}#nl .nllead[data-c] .nlleadh{border-left:5px solid var(--s);padding:3px 12px 3px 10px;margin-bottom:6px}}
+
+/* undo that stays after the message fades */
+#nl .nlundo,html.nl .modal .nlundo{display:flex;align-items:center;gap:10px}
+#nl .nlundo.last{border-radius:14px;background:var(--panel2);padding:6px 6px 6px 14px}
+#nl .nlundo.last .nlwhat{border:0;background:none;text-align:left;padding:4px 0;min-height:44px;justify-content:center}
+#nl .nlundo.last b{font:650 15px/1.25 var(--ui);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#nl .nlundo.last .nlwhat small{text-decoration:underline;text-underline-offset:3px;font-size:14px}
+#nl .nlundo.last .nlbtn{flex:none;background:var(--text);color:var(--ink)}
+html.nl .modal .nlundo .nlwhat{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}html.nl .modal .nlundo small{color:var(--dim)}html.nl .modal .nlundo .nlbtn{width:auto;flex:none;padding:0 18px}
+html.nl .modal .nlundos{clear:both;padding-top:8px}html.nl .modal .nlundos .nlsegs{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}html.nl .modal .nlundos b{font:650 16px/1.3 var(--ui)}
