@@ -40,6 +40,8 @@ This repository (`trucetime-alt/z93-hot-sheet`) is the **single master** for the
 | **Always on** | 24/7 | Live API backend | Cloudflare Worker (`hot-sheet-api`) | Serves `/bin` (device sync KV), `/feed` (RSS/news proxy), and `/otc` (Off the Charts KEEP/REMIX/TRASH votes). |
 
 ### Exact Order Inside `tools/publish_pages.sh`
+Only one publish runs at a time. A second one waits up to 15 minutes for `/workspace/hs-tmp/publish.lock`, then exits with code 4.
+
 1. **Pull first (when `--push` / `--setup`):** Fetches `origin/main` via a one-shot `GITHUB_TOKEN_HOTSHEET` credential helper and fast-forwards/merges cleanly. Aborts on conflict — never force-pushes or overwrites repo-owned app code.
 2. **Verify split app:** Confirms `index.html`, `css/app.css`, and `js/app.js` exist in `_site` and mirrors them read-only to `/workspace/hot-sheet/`.
    - **Safety stop:** exits with code 3, changing nothing, if more than 10% (and more than 2) of the published sheets, clips or FB graphics are missing from the source folders. Set `ALLOW_SHRINK=1` only to shrink the site on purpose.
@@ -54,9 +56,10 @@ This repository (`trucetime-alt/z93-hot-sheet`) is the **single master** for the
    8. `tools/concert_watch.py` -> `concerts.json`
    9. `tools/tour_tracker.py` -> `tours.json`
    10. `tools/events_build.py` -> `events-feed.json`
-4. **Refresh generated data only in `_site`:** Replaces `clips/`, `fb/`, dated `YYYY-MM-DD-hot-sheet*.json`, `sheets.json`, and data JSONs. Preserves all repo-owned files (`index.html`, `css/`, `js/`, `sw.js`, `HANDOFF.md`, `.github/`, `worker/`, `docs/`, `tools/`, `prep/`, `stations/`, static icons/sounders).
-5. **Sanitize clips & build `sheets.json`:** Resolves current + carryover MP3s (including held clips from `holds-YYYY-MM-DD.json`), strips metadata via `tools/sanitize_clips.py`, warns on repeat clips (ignoring `opener-supercut`), and writes `sheets.json`.
-6. **Commit & push:** Normal `git commit` + `sync_with_remote` + `git push` to `main`. Never uses `--force` or `--force-with-lease`.
+4. **Refresh generated data only in `_site`** (`tools/sync_site.py`): Copies only the sheets, clips, FB graphics and data JSONs that changed, and removes the ones that no longer have a source. Preserves all repo-owned files (`index.html`, `css/`, `js/`, `sw.js`, `HANDOFF.md`, `.github/`, `worker/`, `docs/`, `tools/`, `prep/`, `stations/`, static icons/sounders).
+   - `YYYY-MM-DD-hot-sheet-audio.json` is published only for a day with clips that have no MP3 in `clips/`. Prep still writes the file for every day.
+5. **Sanitize clips & build `sheets.json`:** Resolves current + carryover MP3s (including held clips from `holds-YYYY-MM-DD.json`), cleans new or replaced clips via `tools/sanitize_clips.py` (what each clip was made from is remembered in `/workspace/hot-sheet/.publish-clips.json`; deleting it is safe and makes the next publish redo every clip), warns on repeat clips (ignoring `opener-supercut`), and writes `sheets.json`.
+6. **Commit & push:** Exits with code 5, committing nothing, if a sheet or clip listed in `sheets.json` is missing from the commit. Normal `git commit` + `sync_with_remote` + `git push` to `main`. Never uses `--force` or `--force-with-lease`.
 
 ---
 
@@ -181,7 +184,7 @@ The publisher pulls `main` itself, so the app and the builders it runs from `_si
 
 | From | Copy to | Why |
 |---|---|---|
-| PR 6 | `tools/publish_pages.sh` -> `/workspace/hot-sheet/tools/` | The safety stop. An older copy can delete published sheets and clips when a source folder is empty. |
+| PR 6 and the faster publish | `tools/publish_pages.sh` -> `/workspace/hot-sheet/tools/` | The safety stop, the one-at-a-time lock and copying only what changed. An older copy is slow, can overlap another publish, and can delete published sheets and clips when a source folder is empty. |
 | PR 12 | `tools/curate_ticker.py`, `tools/station_artists.py` -> `/workspace/hot-sheet/tools/`; `stations/gv1075-artists.json` -> `/workspace/hot-sheet/stations/` | Good Vibes' own music headlines. Done when `ticker.json` has a `stations` section. |
 | PR 13 | The "HOT TOPICS AND INTERVIEW AUDIO" entry -> the end of `/workspace/morning-rush/routine-addenda.md`; the two "HOT TOPICS" lines in `prep/routine-prompt.md` -> the live prep prompt | Interview audio and clip labels. Add these lines; don't overwrite the live files. |
 
