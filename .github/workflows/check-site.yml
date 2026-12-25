@@ -39,6 +39,9 @@ jobs:
       - name: Check the Good Vibes artist matching
         run: python3 tools/test_station_artists.py
 
+      - name: Check the publisher's file sync
+        run: python3 tools/test_sync_site.py
+
       - name: Check the hot topic rules
         run: node tools/test_hot_topics.mjs
 
