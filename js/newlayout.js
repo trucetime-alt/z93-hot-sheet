@@ -5,7 +5,7 @@
 
    Shape: a phone has four places in one bottom bar (Show, Audio, News, More). A studio PC (1080px and up) shows the
    rundown, the story and the audio side by side. Colour means audio kind; red means "on now" or Stop;
-   a green play button is today's clip, a yellow one is older. */
+   a green play button is today's clip, a yellow one is older. In the rundown each section has its own colour (data-c, hues in css/newlayout.css). */
 (function(root){
 'use strict';
 const LSKEY='hs:layout';
@@ -67,7 +67,7 @@ function start(A){
   /* ---------- today's show as data ---------- */
   const LABELS={BAIT:'Ask listeners', TAKE:'Take', WHY:'Why it matters', 'LOCAL ANGLE':'Local angle'};
   // Headlines arrive in capitals. The copy under them shows how each word is really written (TVC, Chick-fil-A, DII).
-  function say(t,near){ return sayIt(t,near).replace(/(?:\b[a-z]\.){2,}/gi,m=>/^[ap]\.m\.$/i.test(m)?m:m.toUpperCase()).replace(/((?:\$|\b)\d[\d,.]*)([mb])\b/g,(m,n,u)=>n+u.toUpperCase()).replace(/\bmi\b/g,'MI').replace(/\b(rudolph|santa)\b/g,cap); }   // Run-D.M.C., $3M, MI
+  function say(t,near){ return sayIt(t,near).replace(/(?:\b[a-z]\.){2,}/gi,m=>/^[ap]\.m\.$/i.test(m)?m:m.toUpperCase()).replace(/((?:\$|\b)\d[\d,.]*)([mb])\b/g,(m,n,u)=>n+u.toUpperCase()).replace(/\bmi\b/g,'MI').replace(/\b(rudolph|santa|americans?|america|michigan)\b/g,cap); }   // Run-D.M.C., $3M, MI
   function sayIt(t,near){ near=String(near||'').replace(/\s*\n\s*(?:•\s*)?|^\s*•\s*/g,'. '); const was=String(t||''), out=A.HT.plainTitle({title:was, describer:near}); if(out===was||/[a-z].*[a-z]{3}.*[a-z]{3}/.test(was)) return out;   // already written normally: leave it
     if(/^national days?\b/i.test(was)||/ — .+\(\d{4}\)$/.test(was)) return out.replace(/(^|[\s"“(])([a-z])(?!\w*\d)/g,(m,a,b,i)=>/^\s?(and|of|the|a|an|in|on|to|for)\b/.test(out.slice(i))&&!/^\s?(national)/i.test(out.slice(i))?m:a+b.toUpperCase()).replace(/\bu\.s\./gi,'U.S.');
     const seen=new Map(); for(const m of near.matchAll(/[A-Za-z][\w&'’-]*[\w]/g)) if(/[a-z]?.*[A-Z]/.test(m[0].slice(1))) seen.set(m[0].toLowerCase(),m[0]);
@@ -112,7 +112,8 @@ function start(A){
     const bits=A.parseBits(sec,text).filter(b=>b.title||b.lines.join('').trim());
     return bits.map((b,i)=>{ const body=A.stripJokeLines(b.lines.join('\n')); let key=b.item&&b.item.id?'it:'+b.item.id:'h:'+sec+':'+A.fnv(b.title||body||String(i));
       if(pk && i===0){ if(mine) return songStory(sec,pk,0,bits.length); key=A.songAirId(sec,pk); }
-      const s=storyOf(sec, b.title||plain(v.title), b.lines, b.item, i, bits.length, key); if(A.isSongSec(sec)&&i===0) s.song=true;
+      const headed=b.rest&&b.rest.length<=95&&!/[.!]$/.test(b.rest)&&b.lines[0]===b.rest, s=storyOf(sec, b.title||plain(v.title), headed?b.lines.slice(1):b.lines, b.item, i, bits.length, key);
+      if(headed) s.title+=(b.rest[0]==='('?' ':': ')+say(b.rest, A.stripJokeLines(b.lines.slice(1).join('\n'))); /* "Slow jam: Boyz II Men, ..." says what it is before you open it */ if(A.isSongSec(sec)&&i===0) s.song=true;
       return pool&&bits.length===1?Object.assign(s,poolBtns):NEWSY[sec]?swapStory(sec,s,sec+':'+(i+1)):s; }); }
   const sections=()=>once('sec',()=>A.sectionList());
   function secTitle(k){ if(k==='guilty') return 'Guilty Pleasure'; const s=sections().find(x=>x.key===k); return plain((s&&s.v&&s.v.title)||((state.sheet||{})[k]||{}).title||k); }
@@ -149,8 +150,8 @@ function start(A){
     const sub=!s.ok?'Nothing on the sheet today':l.length>1?(left===l.length?l.length+' stories':left?left+' of '+l.length+' left':'All done'):l.length?l[0].title:s.note||'';
     const inner=[E('span','nlwhen',hmShort(s.at)), E('span','nlwhat', E('b','',s.title), sub?E('small','',sub):null)];
     const can=(s.sec&&s.ok)||s.trigger;
-    const row=E('div','nlseg'+(s.aired?' done':'')); row.dataset.sec=s.sec;
-    const reads=!can&&/sponsor reads?/i.test(s.title), flip=()=>{ const on=!s.aired; if(s.trigger&&A.r1Trigger(s.trigger)&&A.spById(A.r1Trigger(s.trigger).sponsor)) A.setRead(A.r1Trigger(s.trigger).sponsor,on); else A.airSet(s.key,on,s.title,s.sec||'clock',true); changed(); };
+    const reads=!can&&/sponsor reads?/i.test(s.title), row=E('div','nlseg'+(s.aired?' done':'')); row.dataset.sec=s.sec; row.dataset.c=s.sec||(reads?'reads':'');
+    const flip=()=>{ const set=on=>{ if(s.trigger&&A.r1Trigger(s.trigger)&&A.spById(A.r1Trigger(s.trigger).sponsor)) A.setRead(A.r1Trigger(s.trigger).sponsor,on); else A.airSet(s.key,on,s.title,s.sec||'clock',true); changed(); }, on=!s.aired; set(on); if(on) A.toast('Done: '+s.title,()=>set(false),s.key); else dropUndo(s.key); };
     row.append(btn('nlsegb',can?()=>openSeg(s.sec,s):reads?openReads:flip,...inner));
     const ck=btn('nltick'+(s.aired?' on':''),flip, s.aired?svg(IC.check,18):null);
     label(ck,(s.aired?'Done, tap to undo: ':'Mark done: ')+s.title); ck.setAttribute('aria-pressed',String(!!s.aired)); row.append(ck);
@@ -165,17 +166,17 @@ function start(A){
     const today=A.etParts().date, old=state.date&&state.date!==today&&state.sheet;
     const iss=state.sheet&&A.r1IsToday()&&!isGv?A.r1Issues():[], bad=iss.length;
     const upcoming=S.segs.filter(s=>S.live&&!S.over?s.m>S.now:true), earlier=S.segs.filter(s=>S.live&&!S.over&&s.m<=S.now&&s!==S.cur&&s.sec!==lead);
-    const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,s.m>S.now,s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile()]);
-    if(sig===runSig) return; runSig=sig; const y=run.scrollTop, out=[];
+    const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,s.m>S.now,s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile(),undos.length,undos[0]&&undos[0].at]);
+    if(sig===runSig) return; runSig=sig; const y=run.scrollTop, out=[undoBar()];
     if(!state.sheet) out.push(E('p','nlempty','No sheet loaded yet. If this stays here, open More, then Settings and tools, then Refresh.'));
     else if(old) out.push(E('div','nlnote', E('span','', state.mode==='date'?'You are looking at '+A.nice(state.date)+'.':'This is '+A.nice(state.date)+"'s sheet. Today's is not out yet."), state.mode==='date'?btn('nlbtn',()=>A.load(null),'Go to the latest'):null));
     if(lead){ const oneScreen=!l.length, nextAt=S.cur&&upcoming[0];
-      out.push(E('section','nllead', E('div','nlleadh', S.cur?E('span','nlnow','On now'):null, E('h1','',secTitle(lead)), l.length?E('span','nlleft', (left?left+' left':'All done')+(nextAt?', until '+hmShort(nextAt.at):'')):null),
+      out.push(E('section',{className:'nllead', 'data-c':lead}, E('div','nlleadh', S.cur?E('span','nlnow','On now'):null, E('h1','',secTitle(lead)), l.length?E('span','nlleft', (left?left+' left':'All done')+(nextAt?', until '+hmShort(nextAt.at):'')):null),
         oneScreen?btn('nlrow',()=>go({t:'view',tab:lead,seg:S.cur&&S.cur.key}),E('span','nlrt','Open '+secTitle(lead))):storyRows(l))); }
     out.push(teaseBox, readsBox, guestBox);
     if(isGv){ const f=S.feats||[]; if(f.length) out.push(box("Today's features", E('div','nlsegs', f.map(x=>E('div','nlseg'+(x.kind==='past'?' done':''), E('div','nlsegb', E('span','nlwhen', x.hm?hmShort(x.hm):''), E('span','nlwhat', E('b','',x.title), E('small','', x.kind==='now'?'On now':[x.who,x.hm?'':x.timeLabel].filter(Boolean).join(', ')))))))), btn('nlbtn wide',()=>go({t:'view',tab:'gvclock'}),'Details for each feature')); }
     if(upcoming.length) out.push(box(S.live&&!S.over?'Coming up':'The show clock', E('div','nlsegs', upcoming.map(s=>segRow(s, isOpen(s.sec)&&s.sec!==lead&&upcoming.find(x=>x.sec===s.sec)===s)).flat())));
-    if(any.length) out.push(box('Use any time', E('div','nlchips', any.map(s=>{ const sl=stories(s.key), done=sl.length&&!todo(sl).length; const b=btn('nlbtn'+(done?' done':'')+(isOpen(s.key)?' on':''),()=>openSeg(s.key,null), plain(s.v.title)); b.dataset.sec=s.key; return b; })), any.filter(s=>isOpen(s.key)&&stories(s.key).length>1).map(s=>storyRows(stories(s.key),'in'))));
+    if(any.length) out.push(box('Use any time', E('div','nlchips', any.map(s=>{ const sl=stories(s.key), done=sl.length&&!todo(sl).length; const b=btn('nlbtn'+(done?' done':'')+(isOpen(s.key)?' on':''),()=>openSeg(s.key,null), plain(s.v.title)); b.dataset.sec=b.dataset.c=s.key; return b; })), any.filter(s=>isOpen(s.key)&&stories(s.key).length>1).map(s=>storyRows(stories(s.key),'in'))));
     if(earlier.length) out.push(box('Earlier', E('div','nlsegs', earlier.map(s=>segRow(s, isOpen(s.sec)&&!upcoming.some(x=>x.sec===s.sec)&&earlier.filter(x=>x.sec===s.sec).pop()===s)).flat())));
     if(bad) out.push(btn('nlline',()=>{ A.r1Modal('Check before the show', E('div','nlsegs', iss.slice(0,20).map(i=>btn('nlbtn wide',()=>{ $('#r1Modal').classList.remove('on'); if(i.sec) openAny(i.sec); }, i.text)))); }, E('span','', bad+(bad===1?' thing':' things')+' to check on this sheet'), svg(IC.next,18)));
     put(run,out); run.scrollTop=y; }
@@ -217,7 +218,7 @@ function start(A){
     const step=(x,ic,t)=>{ const b=label(btn('nlround',()=>openStory(x),svg(ic,20)),t); b.disabled=!x; return b; };
     const left=todo(seg).filter(x=>x!==s), nextUp=left.find(x=>x.i>s.i)||left[0];
     const body=E('article','nlstory',
-      E('div','nlcrumb', phone?label(btn('nlround ghost',back,svg(IC.back,24),E('span','','Back')),'Back'):null, E('span','nlin', secTitle(s.sec)+(seg.length>1?', '+(s.i+1)+' of '+seg.length:'')), step(prev,IC.back,'Previous story'), step(next,IC.next,'Next story')),
+      E('div','nlcrumb', phone?label(btn('nlround ghost',back,svg(IC.back,24),E('span','','Back')),'Back'):null, E('span',{className:'nlin', 'data-c':s.sec}, secTitle(s.sec)+(seg.length>1?', '+(s.i+1)+' of '+seg.length:'')), step(prev,IC.back,'Previous story'), step(next,IC.next,'Next story')),
       h('h1',{tabIndex:-1}, s.title),
       s.empty?E('p','nlmeta','Hit Remix for an idea, or type the one you want.'):E('p','nlmeta', 'About '+mmss(Math.max(5,words/RATE))+' to read'+(s.item&&s.item.verify?', '+String(s.item.verify).toLowerCase():'')+(on?', read on air at '+A.fmtTime(on.t):'')),
       swapBar(s), P.read.map(t=>rich('p','nlread',t)), clip?clipCard(clip):null,
@@ -229,13 +230,20 @@ function start(A){
       :[btn('nlbtn big',()=>skip(s,!sk), sk?'Un-skip':'Skip'), btn('nlbtn big main',()=>done(s), nextUp?'Done, next story':'Done')];
     main.classList.add('withacts'); put(main, body, E('div','nlacts',foot)); paintPlay(); }
   function size(d){ (d>0?$('#fontUp'):$('#fontDown')).click(); }
+  // Undo that stays: anything the app offers to undo is kept here after its message fades, newest first.
+  let undos=[]; const dropUndo=tag=>{ if(tag) undos=undos.filter(u=>u.tag!==tag); };
+  function keepUndo(text,fn,tag){ const day=A.etParts().date; undos=undos.filter(x=>x.day===day&&(!tag||x.tag!==tag)); const u={text:String(text), tag, day, at:new Date().toISOString()};
+    u.run=()=>{ if(!undos.includes(u)) return; undos=undos.filter(x=>x!==u); fn(); runSig=mainSig=audSig=''; changed(); }; undos.unshift(u); undos.length=Math.min(undos.length,30); changed(); return u.run; }
+  function undoList(){ const rows=E('div','nlsegs'), draw=()=>rows.replaceChildren(...(undos.length?undos.map(u=>E('div','nlundo', E('span','nlwhat', E('b','',u.text), E('small','',A.fmtTime(u.at))), label(btn('nlbtn',()=>{ u.run(); draw(); },'Undo'),'Undo: '+u.text))):[E('p','nlempty','Nothing left to undo.')]));
+    draw(); A.r1Modal('Undo', E('div','nlundos', rows, sections().some(s=>s.key==='wrap')?btn('nlbtn wide',()=>{ $('#r1Modal').classList.remove('on'); go({t:'view',tab:'wrap'}); },'Everything aired today'):null)); }
+  function undoBar(){ const u=undos[0]; if(!u) return null; return E('div',{className:'nlundo last'}, undos.length>1?label(btn('nlwhat',undoList, E('b','',u.text), E('small','','See all '+undos.length)),'See everything you can undo'):E('span','nlwhat', E('b','',u.text)), label(btn('nlbtn',u.run,'Undo'),'Undo: '+u.text)); }
   const played=new Set(), did=new Map();   // clips played since the page opened; what each Done changed, so Undo puts back exactly that
   function markClip(s){ if(!s.clip) return null; const c=clipModel(s.clip); if(!c.pick.id||A.audioDone(c.pick)||!played.has(c.url)) return null; A.audioUse(c.pick); return c.pick; }   // only a clip that really played counts as aired
-  function undoAir(s){ const d=did.get(s.key); did.delete(s.key); A.airSet(s.key,false); if(d){ if(d.clip) A.audioReset(d.clip); d.segs.forEach(k=>A.airSet(k,false)); } changed(); }
+  function undoAir(s){ dropUndo(s.key); const d=did.get(s.key); did.delete(s.key); A.airSet(s.key,false); if(d){ if(d.clip) A.audioReset(d.clip); d.segs.forEach(k=>A.airSet(k,false)); } changed(); }
   const tooSoon=()=>performance.now()-shownAt<450;   // a double tap must not mark the story that just slid in
   function done(s){ if(tooSoon()) return; if(s.empty){ A.toast('Pick a song first'); return; } A.airSet(s.key,true,s.title,s.sec,true,s.body,s.item&&s.item.id); const clip=markClip(s); if(s.item&&A.r1IsSkipped(s.item.id)) A.r1SetSkip(s.item.id,s.raw,s.sec,false);
-    A.toast('Read: '+s.title,()=>undoAir(s)); did.set(s.key,{clip, segs:segDone(s.sec)}); advance(s); }
-  function skip(s,on){ if(tooSoon()) return; if(!s.item){ A.toast('Moved on: '+s.title); advance(s); return; } A.r1SetSkip(s.item.id,s.raw,s.sec,on); const segs=on?segDone(s.sec):[]; if(on) A.toast('Skipped: '+s.title,()=>{ A.r1SetSkip(s.item.id,s.raw,s.sec,false); segs.forEach(k=>A.airSet(k,false)); changed(); }); if(on) advance(s); else changed(); }
+    A.toast('Read: '+s.title,()=>undoAir(s),s.key); did.set(s.key,{clip, segs:segDone(s.sec)}); advance(s); }
+  function skip(s,on){ if(tooSoon()) return; if(!on) dropUndo(s.key); if(!s.item){ A.toast('Moved on: '+s.title); advance(s); return; } A.r1SetSkip(s.item.id,s.raw,s.sec,on); const segs=on?segDone(s.sec):[]; if(on) A.toast('Skipped: '+s.title,()=>{ A.r1SetSkip(s.item.id,s.raw,s.sec,false); segs.forEach(k=>A.airSet(k,false)); changed(); },s.key); if(on) advance(s); else changed(); }
   function segDone(sec){ const l=stories(sec); if(!l.length||todo(l).length||!l.some(aired)) return []; const S=show(), g=S.segs.filter(x=>x.sec===sec&&!x.aired&&(!S.live||x.m<=S.now+30)); g.forEach(x=>A.airSet(x.key,true,x.title,sec,true)); return g.map(x=>x.key); }
   function advance(s){ const l=todo(stories(s.sec)).filter(x=>x.key!==s.key), n=l.find(x=>x.i>s.i)||l[0];
     if(n){ openStory(n); return; }
@@ -277,7 +285,7 @@ function start(A){
   function flagLine(c){ return c.flag&&!/^clean\b[^a-z]*$/i.test(c.flag)?E('p','nlflag'+(/^\W*clean\b/i.test(c.flag)?' ok':''),c.flag.replace(/^⚠️\s*/,'')):null; }
   function clipCard(c){ return E('div','nlclip', playBtn(c), E('div','nlcliptx', E('b','',c.title), clipText(c), flagLine(c)), lenTag(c)); }
   function lenTag(c,cls){ const t=E('span',cls||'nllen'); t.dataset.len=c.url?A.hsAbs(c.url):''; t.dataset.s=c.secs||0; return t; }
-  function airTool(c){ if(!c.pick.id) return null; const dn=A.audioDone(c.pick); const b=btn('nlbtn'+(dn?' on':''),()=>{ if(dn) A.audioReset(c.pick); else { A.audioUse(c.pick); A.toast('Aired: '+c.title,()=>{ A.audioReset(c.pick); changed(); }); } changed(); }, dn?'Aired '+A.clipTm(dn.at):'Mark aired'); b.setAttribute('aria-pressed',String(!!dn)); return b; }
+  function airTool(c){ if(!c.pick.id) return null; const dn=A.audioDone(c.pick); const b=btn('nlbtn'+(dn?' on':''),()=>{ const tg='clip:'+c.pick.id; if(dn){ A.audioReset(c.pick); dropUndo(tg); } else { A.audioUse(c.pick); A.toast('Aired: '+c.title,()=>{ A.audioReset(c.pick); changed(); },tg); } changed(); }, dn?'Aired '+A.clipTm(dn.at):'Mark aired'); b.setAttribute('aria-pressed',String(!!dn)); return b; }
   function pinTool(c){ if(topic||!c.pick.id) return null; const on=A.audioPinned(c.pick); const b=btn('nlbtn'+(on?' on':''),()=>{ A.audioPinSet(c.pick,!on); changed(); }, on?'Unpin':'Pin first'); b.setAttribute('aria-pressed',String(!!on)); return b; }
   function pad(c,i){ const dn=c.pick.id&&A.audioDone(c.pick); const p=E('div','nlpad k-'+c.kind+(dn?' aired':'')+(pick===c.url&&isWide()?' sel':'')); p.dataset.u=c.url?A.hsAbs(c.url):'';
     p.append(btn('nlpadt',()=>{ if(isWide()){ if(pick===c.url&&!isOn(c.url)) hit(c); else if(isOn(c.url)) stop(); else { pick=c.url; paintAud(); } } else hit(c); }, E('span','nlkind', E('span','',KIND[c.kind]||'Trending'), i<9?E('span','nlkey',String(i+1)):null), E('span','nlpt',c.title), c.who?E('span','nlwho',c.who):null, isWide()?null:E('span','nlpl',c.lead||c.what)),
@@ -354,7 +362,7 @@ function start(A){
     const sig=['view',pg.tab,state.tab===pg.tab,pg.find&&pg.find.key,seg&&!!seg.aired].join('|'); if(sig===mainSig) return; const first=!mainSig.startsWith('view|'+pg.tab+'|'); mainSig=sig;
     if(first||state.tab!==pg.tab){ state.tab=pg.tab; A.tabPrefSave(pg.tab); W.__hsMorningPeek=true; quiet(()=>{ const c=cyc; cyc=null; try{ A.renderTabs(); A.renderView(); }finally{ cyc=c?{}:null; } }); mainSig=['view',pg.tab,true,pg.find&&pg.find.key,seg&&!!seg.aired].join('|'); }
     main.classList.toggle('withacts',!!seg);
-    put(main, E('div','nlpage', crumb(ttl), E('div','nlold',view)), seg?E('div','nlacts', btn('nlbtn big main',()=>{ const on=!seg.aired; A.airSet(seg.key,on,seg.title,seg.sec,true); if(on) A.toast('Done: '+seg.title,()=>{ A.airSet(seg.key,false); changed(); }); mainSig=''; if(on&&!isWide()) back(); else changed(); }, seg.aired?'Undo done':'Done')):null);
+    put(main, E('div','nlpage', crumb(ttl), E('div','nlold',view)), seg?E('div','nlacts', btn('nlbtn big main',()=>{ const on=!seg.aired; A.airSet(seg.key,on,seg.title,seg.sec,true); if(on) A.toast('Done: '+seg.title,()=>{ A.airSet(seg.key,false); changed(); },seg.key); else dropUndo(seg.key); mainSig=''; if(on&&!isWide()) back(); else changed(); }, seg.aired?'Undo done':'Done')):null);
     if(first&&pg.find) setTimeout(()=>{ const el=view.querySelector('[data-air="'+CSS.escape(pg.find.key)+'"]'); const c=el&&(el.closest('article')||el); if(c) c.scrollIntoView({block:'start'}); },40); }
 
   /* ---------- More ---------- */
@@ -428,7 +436,7 @@ function start(A){
   let vy=0; const before=()=>{ vy=main.scrollTop; }, after=()=>{ if(view.isConnected&&main.contains(view)&&vy) main.scrollTop=vy; changed(); };
   // the snow settles while the page is still, and falls apart when any column scrolls
   [run,main,aud].forEach(el=>{ let y=0; el.addEventListener('scroll',()=>{ const d=el.scrollTop-y; y=el.scrollTop; if(W.hsSnowPile&&W.hsSnowPile.scrolled) W.hsSnowPile.scrolled(d); },{passive:true}); });
-  root.__nl={changed, before, after, asked, tick:paintPlay, paint, clipFailed:t=>A.toast('That clip would not load: '+(t||'clip')), unfade:()=>{ if(fading) unfade(); }, test:{stories, show, clips, place, state:()=>({at,pages:pages.map(p=>p.t),topic:topic&&topic.label,lastStory})}};
+  root.__nl={keepUndo, changed, before, after, asked, tick:paintPlay, paint, clipFailed:t=>A.toast('That clip would not load: '+(t||'clip')), unfade:()=>{ if(fading) unfade(); }, test:{stories, show, clips, place, state:()=>({at,pages:pages.map(p=>p.t),topic:topic&&topic.label,lastStory})}};
   D.title=(A.HS_ST.title||D.title); try{ if(histDepth()) history.replaceState({nlDepth:0},''); }catch(e){}
   paint();
 }

@@ -405,36 +405,37 @@ function appendArticleAndJokes(card, opts){
   }
   return art;
 }
+// "🚗 DRIVE TEASE: Windy with snow": what follows the title on the title's own line is part of the story, so it must be shown.
+function bitHeadRest(line, title){
+  const head=String(line||''), p=head.toLowerCase().indexOf(title.toLowerCase());
+  const tidy=x=>{ const t=x.replace(/^["”’'](?=\s|$)/,'').replace(/^[\s:.,—–-]+/,'').trim(); return /[A-Za-z0-9]/.test(t.replace(/^\((?:[A-Z]+|\d{4})\)$/,''))?t:''; };   // a leftover year or quote mark says nothing
+  if(p>=0) return tidy(head.slice(p+title.length));
+  if(head.length>140 && /^\s*•/.test(head)) return head.trim();   // a whole bullet that only resembles the title is story text, not a heading
+  const m=head.match(/^[^A-Za-z0-9]*[A-Z][A-Z0-9 '&/#-]{2,28}(?:\([^)]*\))?\s*:\s*(.+)$/u), rest=m?tidy(m[1]):'';   // the title is worded differently: keep the line unless it only says the headline again
+  if(!rest || !/[a-z]{3}/.test(rest)) return '';
+  const nt=normT(title); return normT(rest).split(' ').every(w=>w.length<4 || nt.includes(w)) ? '' : rest;
+}
 function parseBits(sec, txt){
   const text=cleanText(txt||'').trim();
   const its=(typeof sheetItems==='function'?sheetItems(sec):[])||[];
-  const hits=[];
-  its.forEach((it,i)=>{
-    const title=String(it.title||'').trim(); if(!title) return;
-    const re=new RegExp('(?:^|\n)([^\n]*'+title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[^\n]*)','i');
-    const m=re.exec(text);
-    let at=-1, head=title;
-    if(m){ at=m.index+(m[0].charAt(0)==='\n'?1:0); head=m[1]; }
-    else {
-      const lines=text.split('\n');
-      const nt=normT(title); const words=nt.split(' ').filter(w=>w.length>3);
-      for(let li=0; li<lines.length; li++){
-        const L=normT(lines[li]);
-        if(L.includes(nt) || (nt.length>=8 && L.includes(nt.slice(0,12))) || (words.length>=2 && words.filter(w=>L.includes(w)).length>=2)){
-          at=lines.slice(0,li).join('\n').length+(li?1:0); head=lines[li]; break;
-        }
-      }
-    }
-    hits.push({it, title, at, head, i});
-  });
+  // Find the line each story starts on. A line belongs to one story only, and the best match wins, so two stories never share one text.
+  const rows=text.split('\n'), offs=[]; { let o=0; rows.forEach(r=>{ offs.push(o); o+=r.length+1; }); }
+  const opens=rows.map((r,i)=>!!r.trim() && (i===0 || !rows[i-1].trim())), rowN=rows.map(r=>normT(r));
+  const hits=its.map((it,i)=>({it, title:String(it.title||'').trim(), at:-1, row:-1, i})).filter(x=>x.title), pairs=[];
+  hits.forEach(x=>{ const nt=normT(x.title), words=[...new Set(nt.split(' ').filter(w=>w.length>2&&!/^(?:the|and|for|are|was)$/.test(w)))], low=x.title.toLowerCase();
+    rows.forEach((r,li)=>{ const L=rowN[li]; if(!L) return; const p=r.toLowerCase().indexOf(low), n=words.filter(w=>L.includes(w)).length; let sc=0;   // n: how many of the title's words are on this line
+      if(p>=0) sc=200+(p<20?50:0); else if(nt && L.includes(nt)) sc=180;
+      else if(/^\s*(?:😂|➜)/u.test(r)) return;   // a joke or a question is never where a story starts
+      else if(nt.length>=8 && L.includes(nt.slice(0,12))) sc=100+n; else if(words.length>=2 && n>=2) sc=60*n/words.length;
+      if(sc) pairs.push({x, li, sc:sc+(opens[li]?40:0)}); }); });
+  const taken=new Set(); pairs.sort((a,b)=>b.sc-a.sc || a.x.i-b.x.i || a.li-b.li).forEach(({x,li})=>{ if(x.row>=0 || taken.has(li)) return; x.row=li; x.at=offs[li]; taken.add(li); });
   const found=hits.filter(x=>x.at>=0).sort((a,b)=>a.at-b.at || a.i-b.i);
   if(found.length){
-    const used=new Set(found.map(x=>x.it));
+    const lead=text.slice(0,found[0].at).split('\n').filter(l=>l.trim().length>60 && /[a-z]{3}/.test(l));   // story text above the first title
     const bits=found.map((h,i,arr)=>{
       const end=i+1<arr.length?arr[i+1].at:text.length;
-      const chunk=text.slice(h.at,end).trim();
-      const lines=chunk.split('\n');
-      return {title:h.title, lines:lines.slice(1), item:h.it};
+      const lines=text.slice(h.at,end).trim().split('\n'), rest=bitHeadRest(lines[0], h.title);
+      return {title:h.title, lines:(i===0&&sec!=='offcharts'?lead:[]).concat(rest?[rest]:[], lines.slice(1)), item:h.it, rest};
     });
     hits.filter(x=>x.at<0).forEach(h=>{
       const extra=[h.it.body||h.it.recap||h.it.desc||''].filter(Boolean);
@@ -1401,7 +1402,7 @@ function saveStory(it, on, sec, col){
     if(typeof saveStore==='function') saveStore();
   }
   storyKeep.saves[p][id]={id, sec:snap.sec, col:snap.col, savedAt:new Date().toISOString(), fromDate:today, appearOn:appear, savedId:sid, snap};
-  storyKeepSave(); toast('📥 Saved for tomorrow · also in the Saved tab'); const __fast=skFast('save', it, true); skAfterPaint(()=>{ try{ b59LogAct(it, sec||'news', col||'', 'save', true); }catch(e){} if(!__fast && typeof rerender==='function') rerender(); }); return true;
+  storyKeepSave(); toast('📥 Saved for tomorrow · also in the Saved tab', ()=>{ if(storyKeep.saves[p]&&storyKeep.saves[p][id]) saveStory(it,false,sec,col); }, 'save:'+id); const __fast=skFast('save', it, true); skAfterPaint(()=>{ try{ b59LogAct(it, sec||'news', col||'', 'save', true); }catch(e){} if(!__fast && typeof rerender==='function') rerender(); }); return true;
 }
 function storyKeepBar(it, sec, col){
   const id=storyKeepId(it);
@@ -2419,7 +2420,8 @@ function openRead(id){ const sp=spById(id); if(!sp) return;
   $('#readModal').classList.add('on'); }
 $('#readClose').onclick=()=>$('#readModal').classList.remove('on');
 let toastT=null;
-function toast(text, undo){ $('#toastText').textContent=text; const u=$('#toastUndo'); u.style.display=undo?'':'none';
+function toast(text, undo, tag){ if(undo && window.__nl && window.__nl.keepUndo) undo=window.__nl.keepUndo(text, undo, tag);   // the new layout keeps the Undo after the message goes
+  $('#toastText').textContent=text; const u=$('#toastUndo'); u.style.display=undo?'':'none';
   u.onclick=()=>{ $('#toast').classList.remove('on'); if(undo) undo(); }; $('#toast').classList.add('on');
   clearTimeout(toastT); toastT=setTimeout(()=>$('#toast').classList.remove('on'), window.__nl?6000:10000); }
 function renderWxSponsor(){ const box=$('#wxSponsor'); box.innerHTML='';
@@ -6147,11 +6149,11 @@ function openSave(pre, id){ const b=$('#saveBody'); b.innerHTML=''; const o=id?s
   const drawOwns=()=>{ owns.innerHTML=''; [['truce','AJ'],['courtney','Courtney'],['callie','Cali']].forEach(([k,l])=>{ const c=h('button',{type:'button', className:'svcat'+(k===owner?' on':''), role:'radio', 'aria-checked':String(k===owner)}, l); c.dataset.owner=k; c.onclick=()=>{ tapHaptic(); owner=k; drawOwns(); }; owns.append(c); }); }; drawOwns();
   const save=h('button',{type:'button', className:'svsave'}, id?'💾 Save changes':'📥 Save');
   save.onclick=()=>{ const title=ti.value.trim(), url=ur.value.trim(); if(!title && !url){ ti.focus(); return; }
-    const now=new Date().toISOString(); const k=id||('s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+    const now=new Date().toISOString(); const k=id||('s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), was=savedMap[k]?Object.assign({},savedMap[k]):null;
     savedMap[k]=Object.assign({}, savedMap[k]||{at:now, src:pre&&pre.src||'manual'}, {title:title||url, url, note:nt.value.trim(), cat, upd:now, profile:owner}); if(!savedMap[k].used) savedMap[k].used=false;
     if(!id && !savedMap[k].by) savedMap[k].by=(typeof deviceRole==='function'&&deviceRole())||'unpinned';
     const here=(typeof profileId==='function'&&profileId())||'truce';
-    saveStore(); $('#saveModal').classList.remove('on'); toast(id?'Saved changes':(owner===here?'📥 Saved for show':'📥 Saved to '+saveOwnerName(owner))); if(state.tab==='saved') rerender(); else renderTabs(); };
+    saveStore(); $('#saveModal').classList.remove('on'); toast(id?'Saved changes':(owner===here?'📥 Saved for show':'📥 Saved to '+saveOwnerName(owner)), ()=>{ if(was) savedMap[k]=Object.assign(was,{upd:new Date().toISOString()}); else delete savedMap[k]; saveStore(); renderTabs(); if(state.tab==='saved') rerender(); }, 'saved:'+k); if(state.tab==='saved') rerender(); else renderTabs(); };
   b.append(h('label',{},'Title'), ti, h('label',{},'Link'), ur, h('label',{},'Note'), nt, h('label',{},'Category'), cats, h('label',{},'For whose show'), owns,
     h('div',{className:'rowb'}, save, h('button',{type:'button', on:{click:()=>$('#saveModal').classList.remove('on')}}, 'Cancel')));
   $('#saveModal').classList.add('on'); }
@@ -9396,7 +9398,7 @@ function r1MissingStrip(){ const list=r1Missing(); if(list.length<1) return null
   const d=h('details',{className:'r1miss'}, h('summary',{}, '🧩 What\'s missing? '+list.length+' scanned stories not on the sheet'));
   list.forEach(it=>{ const row=h('div',{className:'r1mrow'}, h('div',{className:'r1mt'}, (it.scope==='local'?'📍 ':'🇺🇸 ')+it.title, h('span',{className:'r1ms'}, ' · '+(it.source||'')+(it.votes>1?' +'+(it.votes-1):''))));
     row.append(h('button',{type:'button', className:'r1pill', on:{click:()=>{ tapHaptic(); const now=new Date().toISOString(); const k='m'+fnv(it.title||'')+Date.now().toString(36);
-      savedMap[k]={at:now, src:'missing', title:it.title, url:it.link||'', note:(it.source||'')+(it.desc?': '+it.desc:''), cat:'buzz', upd:now, profile:profileId(), used:false}; saveStore(); renderTabs(); row.remove(); toast('Added to 📥 Saved for Show'); }}}, '＋ Add'));
+      savedMap[k]={at:now, src:'missing', title:it.title, url:it.link||'', note:(it.source||'')+(it.desc?': '+it.desc:''), cat:'buzz', upd:now, profile:profileId(), used:false}; saveStore(); renderTabs(); row.remove(); toast('Added to 📥 Saved for Show', ()=>{ delete savedMap[k]; saveStore(); renderTabs(); if(state.tab==='saved') rerender(); }); }}}, '＋ Add'));
     d.append(row); });
   return d; }
 /* ---- Courtney: Keeping Up With Courtney, studio-line question, Song Battle matchups ---- */
