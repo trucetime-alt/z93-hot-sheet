@@ -22,8 +22,20 @@ AUDIO_DAYS="${AUDIO_DAYS:-30}"     # keep audio (-audio.json + MP3s) for the new
 MODE="${1:-}"
 
 # sanitize_clips.py needs TMPDIR on the same disk as _site (cross-device link error on /tmp).
+mkdir -p /workspace/hs-tmp
 case "${TMPDIR:-/tmp}" in /workspace/*) ;; *) export TMPDIR=/workspace/hs-tmp ;; esac
 mkdir -p "$TMPDIR"
+
+# One publish at a time. Two at once share _site, and one can commit while the other is halfway through its files.
+# Released when this script exits, however it exits.
+exec 8>/workspace/hs-tmp/publish.lock
+if ! flock -n 8; then
+  echo "another publish is running; waiting for it to finish"
+  flock -w 900 8 || { echo "ERROR: another publish is still running after 15 minutes; nothing published." >&2; exit 4; }
+fi
+
+# git can leave a cleanup job running after it returns; don't let that job hold the publish lock.
+git() { command git "$@" 8>&-; }
 
 # Token supplied by a one-shot credential helper reading the env; nothing is stored in .git/config.
 git_auth() {
@@ -83,7 +95,7 @@ if [ ! -s "$SITE/index.html" ] || ! grep -q '<script src="js/app.js"></script>' 
 fi
 
 # --- Safety stop: never publish from a machine whose source folders are empty or incomplete ---
-# Step 3 deletes the published sheets, clips and FB graphics and copies them back from $SRC, $CLIPS and /workspace/z93/fb.
+# Step 3 removes published sheets, clips and FB graphics that are no longer in $SRC, $CLIPS or /workspace/z93/fb.
 # If those folders can't supply what is already published, stop here, before anything is changed.
 # To shrink the site on purpose: ALLOW_SHRINK=1 tools/publish_pages.sh ...
 if [ "${ALLOW_SHRINK:-0}" != 1 ]; then
@@ -94,13 +106,14 @@ def files(root):
     return [os.path.relpath(os.path.join(r, f), root) for r, _d, fs in os.walk(root) for f in fs]
 pat = re.compile(r'^(\d{4}-\d{2}-\d{2})-hot-sheet(-br|-audio)?\.json$')
 pub = [(m.group(1), m.group(2) or '', f) for f in os.listdir(site) for m in [pat.match(f)] if m]
-kept = set(sorted({d for d, k, _ in pub if k == '-audio'}, reverse=True)[:keep])   # audio older than AUDIO_DAYS is meant to drop off
+clip_files = files(os.path.join(site, 'clips'))
+kept = set(sorted({f.split(os.sep)[0] for f in clip_files}, reverse=True)[:keep])   # audio older than AUDIO_DAYS is meant to drop off
 have_clips = {os.path.basename(f) for f in files(clips)}
 have_fb = set(files(os.path.join(src, 'fb'))) | set(files(fb2))
 groups = {
     'daily sheets': [(f, os.path.isfile(os.path.join(src, f))) for _d, k, f in pub if k != '-audio'],
     'audio sheets': [(f, os.path.isfile(os.path.join(src, f))) for d, k, f in pub if k == '-audio' and d in kept],
-    'audio clips': [(f, os.path.basename(f) in have_clips) for f in files(os.path.join(site, 'clips')) if f.split(os.sep)[0] in kept],
+    'audio clips': [(f, os.path.basename(f) in have_clips) for f in clip_files if f.split(os.sep)[0] in kept],
     'FB graphics': [(f, f in have_fb) for f in files(os.path.join(site, 'fb')) if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp'))],
 }
 stop = False
@@ -126,6 +139,7 @@ cp "$SITE/js/app.js" "$SRC/js/app.js"
 # Resolve tools directory (prefer repo's own tools/ so GitHub edits take effect automatically)
 TOOLS="$SITE/tools"
 [ -d "$TOOLS" ] && [ -f "$TOOLS/normalize_sheet.py" ] || TOOLS="$SRC/tools"
+[ -f "$TOOLS/sync_site.py" ] || { echo "ERROR: $TOOLS/sync_site.py is missing. Pull from GitHub main first; nothing published." >&2; exit 1; }
 
 # --- Step 2: Refresh generated daily data JSONs in $SRC (all steps fail-soft) ---
 timeout 180 python3 "$TOOLS/national_days.py" >/dev/null || echo "WARN: national_days.py failed; keeping existing days.json" >&2
@@ -151,10 +165,6 @@ timeout 150 python3 "$TOOLS/events_build.py" --src "$SRC" || echo "WARN: events_
 # Repo-owned files (.git, .github, .gitignore, HANDOFF.md, README.md, CLAUDE.md, index.html,
 # z93-hot-sheet.html, sw.js, manifest.webmanifest, icon.svg, css/, js/, worker/, docs/, tools/,
 # prep/, stations/, static icons/sounders) are PRESERVED untouched from GitHub main.
-rm -rf "$SITE/clips" "$SITE/fb"
-find "$SITE" -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}-[0-9]{2}-[0-9]{2}-hot-sheet(-(br|audio))?\.json$' -delete
-rm -f "$SITE/sheets.json"
-
 touch "$SITE/.nojekyll"
 [ -f "$SRC/latest-hot-sheet.json" ] && cp "$SRC/latest-hot-sheet.json" "$SITE/"
 [ -f "$SRC/days.json" ] && cp "$SRC/days.json" "$SITE/"
@@ -186,148 +196,9 @@ for f in "${STATIC_ASSETS[@]}"; do
   [ ! -f "$SITE/$f" ] && [ -f "$SRC/$f" ] && cp "$SRC/$f" "$SITE/"
 done
 
-# Facebook post graphics (PNG/JPG/WebP only). Copy date folders from
-# $SRC/fb/<date>/ and /workspace/z93/fb/<date>/ into the site's fb/ folder.
-python3 - "$SRC/fb" "/workspace/z93/fb" "$SITE/fb" <<'FBPY'
-import os, shutil, sys
-sources, dest = sys.argv[1:-1], sys.argv[-1]
-for src in sources:
-    if not os.path.isdir(src):
-        continue
-    for root, _dirs, files in os.walk(src):
-        for name in files:
-            if not name.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
-                continue
-            rel = os.path.relpath(os.path.join(root, name), src)
-            top = rel.split(os.sep)[0]
-            if not (len(top)==10 and top[4]=='-' and top[7]=='-' and top[:4].isdigit()):
-                continue
-            out = os.path.join(dest, rel)
-            src_path = os.path.join(root, name)
-            if os.path.isfile(out) and os.path.getmtime(out) >= os.path.getmtime(src_path):
-                continue
-            os.makedirs(os.path.dirname(out), exist_ok=True)
-            shutil.copy2(src_path, out)
-FBPY
-
-python3 - "$SRC" "$SITE" "$CLIPS" "$AUDIO_DAYS" "$TOOLS" <<'PY'
-import json, os, re, shutil, sys, subprocess
-src, site, clips, keep, tools = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5]
-pat = re.compile(r'^(\d{4}-\d{2}-\d{2})-hot-sheet(?:-(br|audio))?\.json$')
-def list_clip_days(root):
-    if not os.path.isdir(root): return []
-    return sorted(n for n in os.listdir(root) if re.match(r'^\d{4}-\d{2}-\d{2}$', n) and os.path.isdir(os.path.join(root, n)))
-def resolve_clip(root, day, name, all_days):
-    direct=os.path.join(root, day, name)
-    if os.path.isfile(direct): return direct, day
-    for d in reversed([x for x in all_days if x<day]):
-        cand=os.path.join(root, d, name)
-        if os.path.isfile(cand): return cand, d
-    return None, None
-dates = {}
-for f in sorted(os.listdir(src)):
-    m = pat.match(f)
-    if m: dates.setdefault(m.group(1), set()).add(m.group(2) or 'main')
-audio_dates = sorted([d for d, v in dates.items() if 'audio' in v], reverse=True)[:keep]
-mp3re = re.compile(r'[\w.-]+\.(?:mp3|m4a|wav|aac|ogg)\b', re.I)
-# clips held for tomorrow (holds-YYYY-MM-DD.json from tools/fetch_holds.py): always keep their audio
-held = {}
-for f in os.listdir(src):
-    hm = re.match(r'^holds-(\d{4}-\d{2}-\d{2})\.json$', f)
-    if not hm: continue
-    try: hdoc = json.load(open(os.path.join(src, f)))
-    except Exception: continue
-    for c in hdoc.get('clips') or []:
-        if c.get('held'): held.setdefault(hm.group(1), set()).update(mp3re.findall(str(c.get('audio') or '')))
-index = []
-for d in sorted(dates):
-    v = dates[d]; entry = {'date': d, 'br': 'br' in v, 'audio': False, 'files': []}
-    for kind in ('main', 'br', 'audio'):
-        if kind not in v: continue
-        name = f'{d}-hot-sheet{"" if kind=="main" else "-"+kind}.json'
-        if kind == 'audio' and d not in audio_dates: continue
-        shutil.copyfile(os.path.join(src, name), os.path.join(site, name))
-        if kind == 'audio': entry['audio'] = True
-    names = set(held.get(d, ()))
-    if d in audio_dates or 'audio' not in v:
-        for kind in v:
-            name = f'{d}-hot-sheet{"" if kind=="main" else "-"+kind}.json'
-            try: sheet = json.load(open(os.path.join(src, name)))
-            except Exception: continue
-            for key in ('clips', 'newsclips'):
-                names |= set(mp3re.findall(json.dumps(sheet.get(key) or {})))
-    all_clip_days = list_clip_days(clips)
-    if names:
-        for n in sorted(names):
-            src_path, src_day = resolve_clip(clips, d, n, all_clip_days)
-            if not src_path:
-                print(f'WARNING: clip referenced in {d} sheet but no audio file anywhere: {n}', file=sys.stderr)
-                continue
-            os.makedirs(os.path.join(site, 'clips', d), exist_ok=True)
-            dest = os.path.join(site, 'clips', d, n)
-            shutil.copyfile(src_path, dest)
-            if src_day != d:
-                print(f'carryover: {n} from {src_day} -> clips/{d}/')
-            sanit = os.path.join(tools, 'sanitize_clips.py')
-            if os.path.isfile(sanit):
-                subprocess.run(['python3', sanit, dest], check=False)
-            entry['files'].append(n)
-    entry['main'] = 'main' in v
-    index.append(entry)
-latest = None
-try:
-    w = json.load(open(os.path.join(src, 'latest-hot-sheet.json'))).get('weather', {})
-    latest = str(w.get('updated', ''))[:10] or None
-except Exception: pass
-def clip_tokens(sheet):
-    out = []
-    for key in ('clips', 'newsclips'):
-        sec = sheet.get(key) or {}
-        if isinstance(sec, dict) and isinstance(sec.get('clips'), list):
-            for x in sec['clips']:
-                if not isinstance(x, dict):
-                    continue
-                cid = str(x.get('id') or '').strip()
-                audio = str(x.get('audio') or '')
-                m = mp3re.search(audio)
-                fn = (m.group(0) if m else '').split('/')[-1]
-                if fn:
-                    out.append(('file:' + fn.lower(), fn))
-                if cid:
-                    out.append(('id:' + cid.lower(), cid))
-        else:
-            for n in set(mp3re.findall(json.dumps(sec))):
-                fn = n.split('/')[-1]
-                out.append(('file:' + fn.lower(), fn))
-    return out
-clip_first = {}
-clip_history = {}
-for d in sorted(dates):
-    toks = []
-    for kind in dates[d]:
-        name = f'{d}-hot-sheet{"" if kind=="main" else "-"+kind}.json'
-        path = os.path.join(src, name)
-        if not os.path.isfile(path):
-            continue
-        try:
-            sheet = json.load(open(path))
-        except Exception:
-            continue
-        toks.extend(clip_tokens(sheet))
-    toks = [t for t in toks if 'opener-supercut' not in t[0]]
-    repeats, warned = [], set()
-    for tok, label in toks:
-        if tok in clip_first and clip_first[tok] < d:
-            if label not in warned:
-                print(f'WARNING: repeat clip in {d} sheet: {label} (first seen {clip_first[tok]})', file=sys.stderr)
-                warned.add(label)
-                repeats.append({'name': label, 'first': clip_first[tok]})
-        else:
-            clip_first.setdefault(tok, d)
-    clip_history[d] = {'repeats': repeats}
-json.dump({'latest': latest, 'dates': index, 'clipFirst': clip_first, 'clipHistory': clip_history}, open(os.path.join(site, 'sheets.json'), 'w'), indent=1)
-print(f"dates: {len(index)}  with audio: {len(audio_dates)}  latest: {latest}  clipFirst: {len(clip_first)}")
-PY
+# Dated sheets, audio clips, Facebook graphics and sheets.json: only what changed is copied or re-encoded.
+python3 "$TOOLS/sync_site.py" --src "$SRC" --site "$SITE" --clips "$CLIPS" --audio-days "$AUDIO_DAYS" \
+  --fb "$SRC/fb" --fb /workspace/z93/fb
 
 SIZE_MB=$(du -sm --exclude=.git "$SITE" | cut -f1)
 GIT_MB=$(du -sm "$SITE/.git" | cut -f1)
@@ -336,6 +207,11 @@ echo "site: ${SIZE_MB} MB  (git history: ${GIT_MB} MB)"
 
 # --- Step 4: Commit normal commit and push to main (never force-push) ---
 git add -A
+if ! python3 "$TOOLS/sync_site.py" --verify --site "$SITE"; then
+  git reset -q
+  echo "ERROR: this publish is incomplete; nothing committed, nothing published." >&2
+  exit 5
+fi
 if git diff --cached --quiet; then
   echo "no changes to commit"
 else
