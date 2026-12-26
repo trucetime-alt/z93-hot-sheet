@@ -1,39 +1,103 @@
 {
  "version": 1,
- "updated": "2026-12-25T05:00:33-05:00",
- "updatedMs": 1798192833848,
+ "updated": "2026-12-26T05:00:49-05:00",
+ "updatedMs": 1798279249585,
  "games": [
   {
-   "id": "401873140",
+   "id": "401873143",
    "league": "nfl",
    "sport": "football",
-   "atMs": 1798161300000,
+   "atMs": 1798247700000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "21",
-    "abbr": "PHI",
-    "name": "Eagles",
+    "id": "26",
+    "abbr": "SEA",
+    "name": "Seahawks",
+    "score": "20",
+    "winner": true,
+    "rank": null,
+    "record": "10-5"
+   },
+   "away": {
+    "id": "14",
+    "abbr": "LAR",
+    "name": "Rams",
     "score": "13",
     "winner": false,
     "rank": null,
-    "record": "4-11"
-   },
-   "away": {
-    "id": "34",
-    "abbr": "HOU",
-    "name": "Texans",
-    "score": "17",
-    "winner": true,
-    "rank": null,
-    "record": "6-9"
+    "record": "8-7"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873140/texans-eagles",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873143/rams-seahawks",
    "weight": 15,
-   "line": "Stroud connects with Harrison to rally Texans past Eagles 17-13 in rainy Philly"
+   "line": "Seahawks capitalize on Rams' costly fourth-down gamble to strengthen playoff position"
+  },
+  {
+   "id": "401873142",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1798234200000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "7",
+    "abbr": "DEN",
+    "name": "Broncos",
+    "score": "20",
+    "winner": false,
+    "rank": null,
+    "record": "11-4"
+   },
+   "away": {
+    "id": "2",
+    "abbr": "BUF",
+    "name": "Bills",
+    "score": "24",
+    "winner": true,
+    "rank": null,
+    "record": "13-2"
+   },
+   "detroit": false,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873142/bills-broncos",
+   "weight": 15,
+   "line": "Josh Allen’s late 46-yard TD stuns the Broncos, snapping Denver’s 18-game one-score streak"
+  },
+  {
+   "id": "401873141",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1798221600000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "3",
+    "abbr": "CHI",
+    "name": "Bears",
+    "score": "21",
+    "winner": true,
+    "rank": null,
+    "record": "12-3"
+   },
+   "away": {
+    "id": "9",
+    "abbr": "GB",
+    "name": "Packers",
+    "score": "19",
+    "winner": false,
+    "rank": null,
+    "record": "8-7"
+   },
+   "detroit": false,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873141/packers-bears",
+   "weight": 15,
+   "line": "Swift scores 2 TDs as the Bears beat the Packers 21-19 to clinch playoff spot"
   }
  ],
  "local": [
