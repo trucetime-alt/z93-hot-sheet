@@ -1,103 +1,135 @@
 {
  "version": 1,
- "updated": "2026-12-26T05:00:49-05:00",
- "updatedMs": 1798279249585,
+ "updated": "2026-12-27T05:01:08-05:00",
+ "updatedMs": 1798365668320,
  "games": [
   {
-   "id": "401873143",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1798247700000,
+   "id": "401910192",
+   "league": "nba",
+   "sport": "basketball",
+   "atMs": 1798333200000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "26",
-    "abbr": "SEA",
-    "name": "Seahawks",
-    "score": "20",
+    "id": "4",
+    "abbr": "CHI",
+    "name": "Bulls",
+    "score": "106",
+    "winner": false,
+    "rank": null,
+    "record": "13-18"
+   },
+   "away": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Pistons",
+    "score": "115",
     "winner": true,
+    "rank": null,
+    "record": "18-13"
+   },
+   "detroit": true,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nba/game/_/gameId/401910192/pistons-bulls",
+   "weight": 40,
+   "line": "Joe hits key 3-pointer, finishes with season-best 28 points as Pistons top Bulls 115-106"
+  },
+  {
+   "id": "401893000",
+   "league": "nhl",
+   "sport": "hockey",
+   "atMs": 1798329600000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "27",
+    "abbr": "NSH",
+    "name": "Predators",
+    "score": "3",
+    "winner": true,
+    "rank": null,
+    "record": ""
+   },
+   "away": {
+    "id": "5",
+    "abbr": "DET",
+    "name": "Red Wings",
+    "score": "1",
+    "winner": false,
+    "rank": null,
+    "record": ""
+   },
+   "detroit": true,
+   "postseason": false,
+   "note": "",
+   "link": "https://www.espn.com/nhl/game/_/gameId/401893000/red-wings-predators",
+   "weight": 40,
+   "line": "Forsberg breaks 3rd-period tie in the Predators' 3-1 win over the Red Wings"
+  },
+  {
+   "id": "401873147",
+   "league": "nfl",
+   "sport": "football",
+   "atMs": 1798333200000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "16",
+    "abbr": "MIN",
+    "name": "Vikings",
+    "score": "10",
+    "winner": false,
     "rank": null,
     "record": "10-5"
    },
    "away": {
-    "id": "14",
-    "abbr": "LAR",
-    "name": "Rams",
-    "score": "13",
-    "winner": false,
+    "id": "28",
+    "abbr": "WSH",
+    "name": "Commanders",
+    "score": "17",
+    "winner": true,
     "rank": null,
-    "record": "8-7"
+    "record": "7-7-1"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873143/rams-seahawks",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873147/commanders-vikings",
    "weight": 15,
-   "line": "Seahawks capitalize on Rams' costly fourth-down gamble to strengthen playoff position"
+   "line": "Commanders get late stop in 17-10 win to keep Vikings from clinching"
   },
   {
-   "id": "401873142",
+   "id": "401873145",
    "league": "nfl",
    "sport": "football",
-   "atMs": 1798234200000,
+   "atMs": 1798320600000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "7",
-    "abbr": "DEN",
-    "name": "Broncos",
-    "score": "20",
+    "id": "11",
+    "abbr": "IND",
+    "name": "Colts",
+    "score": "23",
     "winner": false,
     "rank": null,
-    "record": "11-4"
+    "record": "4-11"
    },
    "away": {
-    "id": "2",
-    "abbr": "BUF",
-    "name": "Bills",
-    "score": "24",
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "score": "41",
     "winner": true,
     "rank": null,
-    "record": "13-2"
+    "record": "10-5"
    },
    "detroit": false,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873142/bills-broncos",
+   "link": "https://www.espn.com/nfl/game/_/gameId/401873145/bengals-colts",
    "weight": 15,
-   "line": "Josh Allen’s late 46-yard TD stuns the Broncos, snapping Denver’s 18-game one-score streak"
-  },
-  {
-   "id": "401873141",
-   "league": "nfl",
-   "sport": "football",
-   "atMs": 1798221600000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "3",
-    "abbr": "CHI",
-    "name": "Bears",
-    "score": "21",
-    "winner": true,
-    "rank": null,
-    "record": "12-3"
-   },
-   "away": {
-    "id": "9",
-    "abbr": "GB",
-    "name": "Packers",
-    "score": "19",
-    "winner": false,
-    "rank": null,
-    "record": "8-7"
-   },
-   "detroit": false,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nfl/game/_/gameId/401873141/packers-bears",
-   "weight": 15,
-   "line": "Swift scores 2 TDs as the Bears beat the Packers 21-19 to clinch playoff spot"
+   "line": "Perine's strong running gives AFC North-leading Bengals boost in crucial 41-23 victory over Colts"
   }
  ],
  "local": [
