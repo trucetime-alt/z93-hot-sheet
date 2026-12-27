@@ -36,8 +36,8 @@ if alerts:
 else:
     advisory = "No advisories"
     adv_detail = {"active": False}
-    traffic = "Roads clear"
-# Routine passes a verified roads note as argv[2]; otherwise the safe default above stands
+    traffic = "Roads not checked"
+# Pass a verified roads note as argv[2]. No note means nobody checked, so never claim the roads are clear.
 if len(sys.argv) > 2 and sys.argv[2].strip():
     traffic = sys.argv[2].strip()[:80]
 def icon_for(text, daytime=True):
