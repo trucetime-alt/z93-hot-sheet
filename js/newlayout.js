@@ -160,7 +160,7 @@ function start(A){
   const box=(title,...kids)=>E('section','nlsec', title?E('h2','nlh',title):null, ...kids);
   const readsBox=E('div',{id:'nlReads'}), guestBox=E('div',{id:'nlGuests'}), teaseBox=E('div',{id:'nlTease'}); if(reads) readsBox.append(reads); if(guests) guestBox.append(guests);
   // The show opener is on no clock and in no section, so it gets its own row and tick. Same mark and same saved text as the opener card on the Show Wrap page.
-  const canWrap=()=>!A.hsHides('showWrap')&&A.r1IsToday(), openerBox=E('div',{id:'nlOpener'}), openerIn=h('input',{type:'text', id:'nlOpenerText', placeholder:'What did you open with?', autocomplete:'off'});
+  const canMark=()=>A.r1IsToday(), openerBox=E('div',{id:'nlOpener'}), openerIn=h('input',{type:'text', id:'nlOpenerText', placeholder:'What did you open with?', autocomplete:'off'});
   openerIn.setAttribute('aria-label','Show opener: what did you open with?'); openerIn.setAttribute('enterkeyhint','done');
   openerIn.addEventListener('input',()=>{ A.openerDraftWrite(openerIn.value); const e=A.airEntryFor('opener'); if(e){ e.title=openerIn.value.trim()||'Opener'; A.airSave(); } });
   openerIn.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); openerIn.blur(); if(!A.airEntryFor('opener')) openerFlip(); } });
@@ -178,7 +178,7 @@ function start(A){
     const iss=state.sheet&&A.r1IsToday()&&!isGv?A.r1Issues():[], bad=iss.length;
     const upcoming=S.segs.filter(s=>S.live&&!S.over?s.m>S.now:true), earlier=S.segs.filter(s=>S.live&&!S.over&&s.m<=S.now&&s!==S.cur&&s.sec!==lead);
     const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,s.m>S.now,s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,!!A.airEntryFor('sec:'+s.key),stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile(),undos.length,undos[0]&&undos[0].at]);
-    const op=!!state.sheet&&canWrap(); if(op) paintOpener();
+    const op=!!state.sheet&&canMark()&&!A.hsHides('showWrap');   // Good Vibes already has a Show Opener section if(op) paintOpener();
     if(sig===runSig) return; runSig=sig; const y=run.scrollTop, out=[undoBar()];
     if(!state.sheet) out.push(E('p','nlempty','No sheet loaded yet. If this stays here, open More, then Settings and tools, then Refresh.'));
     else if(old) out.push(E('div','nlnote', E('span','', state.mode==='date'?'You are looking at '+A.nice(state.date)+'.':'This is '+A.nice(state.date)+"'s sheet. Today's is not out yet."), state.mode==='date'?btn('nlbtn',()=>A.load(null),'Go to the latest'):null));
@@ -365,14 +365,14 @@ function start(A){
       E('div','nltools', btn('nlbtn',()=>{ A.loadTicker(true); A.fetchNews(true); A.fetchGossip(true); A.toast('Checking for new headlines'); },'Refresh'), btn('nlbtn',()=>{ A.setNewsCol(col); go({t:'view',tab:'news'}); }, col==='music'?'Tours and concerts':'All news tools')))); main.scrollTop=keep; }
   let moreNews=false;
   function paintItem(pg){ const sig='item|'+pg.it.title+'|'+!!A.b59IsGot(pg.it)+'|'+!!pg.it.pinned+'|'+!!(pg.air&&A.airEntryFor(pg.air)); if(sig===mainSig) return;
-    const c=A.newsCard(pg.it,pg.col), air=canWrap()&&c.querySelector('.nclip .airbtn[data-air]'), hd=c.querySelector('.nhd'), b=c.querySelector('.nbody'); pg.air=air?air.dataset.air:''; const on=!!(pg.air&&A.airEntryFor(pg.air)); mainSig=['item',pg.it.title,!!A.b59IsGot(pg.it),!!pg.it.pinned,on].join('|'); main.classList.toggle('withacts',!!air); if(b) b.hidden=false; c.classList.add('open'); if(hd){ hd.onclick=null; hd.removeAttribute('role'); hd.tabIndex=-1; }
+    const c=A.newsCard(pg.it,pg.col), air=canMark()&&c.querySelector('.nclip .airbtn[data-air]'), hd=c.querySelector('.nhd'), b=c.querySelector('.nbody'); pg.air=air?air.dataset.air:''; const on=!!(pg.air&&A.airEntryFor(pg.air)); mainSig=['item',pg.it.title,!!A.b59IsGot(pg.it),!!pg.it.pinned,on].join('|'); main.classList.toggle('withacts',!!air); if(b) b.hidden=false; c.classList.add('open'); if(hd){ hd.onclick=null; hd.removeAttribute('role'); hd.tabIndex=-1; }
     put(main, E('div','nlpage', crumb((COLS.find(x=>x[0]===pg.col)||[])[1]||'News'), E('div','nlold',c), http(pg.it.link)?h('a',{className:'nlbtn', href:pg.it.link, target:'_blank', rel:'noopener'},'Open the article'):null), air?E('div','nlacts', btn('nlbtn big main',()=>{ air.click(); if(!on&&!isWide()) back(); else changed(); }, on?'Undo done':'Done')):null); }
   const crumb=t=>E('div','nlcrumb', !pages.length?null:label(btn('nlround ghost',back,svg(IC.back,24),E('span','','Back')),'Back'), h('h1',{tabIndex:-1,className:'small'},t));
 
   /* ---------- a classic section, on its own page ---------- */
   // a section opened outside the clock can be marked done too: its clock slot when it has one, or the section itself
   const NO_DONE=new Set(['news','clips','saved','wrap','fb','liners','gvclock']);
-  function pageSeg(pg,title){ if(pg.find||NO_DONE.has(pg.tab)||!canWrap()) return null; const key='sec:'+pg.tab; return show().segs.find(s=>s.sec===pg.tab)||{key, title, sec:pg.tab, aired:A.airEntryFor(key)}; }
+  function pageSeg(pg,title){ if(pg.find||NO_DONE.has(pg.tab)||!canMark()) return null; const key='sec:'+pg.tab; return show().segs.find(s=>s.sec===pg.tab)||{key, title, sec:pg.tab, aired:A.airEntryFor(key)}; }
   function paintView(pg){ const ttl=pg.tab==='news'?'News':pg.tab==='clips'?'All audio':secTitle(pg.tab), seg=pg.seg?show().segs.find(s=>s.key===pg.seg):pageSeg(pg,ttl);
     const there=sections().some(s=>s.key===pg.tab); if(pg.seen&&!there){ if(pages.length) back(); return; } pg.seen=there;   // the shift changed and this host doesn't have it
     const sig=['view',pg.tab,state.tab===pg.tab,pg.find&&pg.find.key,seg&&!!seg.aired].join('|'); if(sig===mainSig) return; const first=!mainSig.startsWith('view|'+pg.tab+'|'); mainSig=sig;
