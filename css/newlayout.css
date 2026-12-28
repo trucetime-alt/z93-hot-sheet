@@ -270,3 +270,7 @@ html.nl #nlMain .nlcrumb:has(.ghost){top:-4px}@media (min-width:1080px){html.nl 
 #nl .nlundo.last .nlbtn{flex:none;background:var(--text);color:var(--ink)}
 html.nl .modal .nlundo .nlwhat{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}html.nl .modal .nlundo small{color:var(--dim)}html.nl .modal .nlundo .nlbtn{width:auto;flex:none;padding:0 18px}
 html.nl .modal .nlundos{clear:both;padding-top:8px}html.nl .modal .nlundos .nlsegs{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}html.nl .modal .nlundos b{font:650 16px/1.3 var(--ui)}
+/* the show opener: what you opened with, and its tick */
+#nlOpener{display:flex;align-items:center;border-radius:14px;background:var(--panel2);padding:8px 4px 8px 14px}
+#nlOpener .nlopen{flex:1;min-width:0;display:flex;flex-direction:column}#nlOpener b{font:650 16px/1.25 var(--ui)}#nlOpener.done b{color:#9A9EA8}
+#nlOpenerText{width:100%;min-height:44px;border:0;background:none;color:var(--text);font:500 16px/1.2 var(--ui);padding:0}#nlOpenerText::placeholder{color:#A6AAB3}
