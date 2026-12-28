@@ -10429,7 +10429,7 @@ function xmasMakeArt(){ const mk=f=>{ const c=document.createElement('canvas'); 
     star:mk(g=>{ g.strokeStyle='#fff'; g.lineWidth=3; g.lineCap='round'; for(let i=0;i<6;i++){ g.rotate(Math.PI/3); g.beginPath(); g.moveTo(0,0); g.lineTo(0,-27); g.moveTo(-7,-24); g.lineTo(0,-16); g.lineTo(7,-24); g.moveTo(-6,-14); g.lineTo(0,-8); g.lineTo(6,-14); g.stroke(); } })}; }
 // near: 0 is far away (small, slow, faint), 1 is close (big, quick, bright)
 function xmasSeed(){ const w=window.innerWidth||320, h=window.innerHeight||640, n=Math.max(40, Math.min(110, Math.round(w/14))); xmasFlakes=[];
-  for(let i=0;i<n;i++){ const near=Math.pow(Math.random(),1.8), star=near>.6; xmasFlakes.push({x:Math.random()*w, y:Math.random()*h, near, star, r:star?4+near*4:1.4+near*3.2, vy:16+near*44, a:.3+near*.5, ph:Math.random()*Math.PI*2, rot:Math.random()*6, vr:(Math.random()-.5)*.8}); } }
+  for(let i=0;i<n;i++){ const near=Math.pow(Math.random(),1.8), star=near>.6; xmasFlakes.push({x:Math.random()*w, y:Math.random()*h, near, star, r:star?4+near*4:1.4+near*3.2, vy:16+near*44, a:star?.2+near*.3:.3+near*.5, ph:Math.random()*Math.PI*2, rot:Math.random()*6, vr:(Math.random()-.5)*.8}); } }
 function xmasTick(now){ xmasRaf=0; if(!xmasCtx || document.hidden || !document.body.classList.contains('xmas-snow')) return;
   now=now||performance.now(); const dt=xmasLast?Math.min(.1,Math.max(0,(now-xmasLast)/1000)):0; xmasLast=now;
   const w=window.innerWidth, h=window.innerHeight, pile=window.hsSnowPile, nye=window.hsNewYear; xmasCtx.clearRect(0,0,w,h);
