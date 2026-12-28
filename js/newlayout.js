@@ -178,7 +178,7 @@ function start(A){
     const iss=state.sheet&&A.r1IsToday()&&!isGv?A.r1Issues():[], bad=iss.length;
     const upcoming=S.segs.filter(s=>S.live&&!S.over?s.m>S.now:true), earlier=S.segs.filter(s=>S.live&&!S.over&&s.m<=S.now&&s!==S.cur&&s.sec!==lead);
     const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,s.m>S.now,s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,!!A.airEntryFor('sec:'+s.key),stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile(),undos.length,undos[0]&&undos[0].at]);
-    const op=!!state.sheet&&canMark()&&!A.hsHides('showWrap');   // Good Vibes already has a Show Opener section if(op) paintOpener();
+    const op=!!state.sheet&&canMark()&&!A.hsHides('showWrap'); if(op) paintOpener();   // Good Vibes already has a Show Opener section
     if(sig===runSig) return; runSig=sig; const y=run.scrollTop, out=[undoBar()];
     if(!state.sheet) out.push(E('p','nlempty','No sheet loaded yet. If this stays here, open More, then Settings and tools, then Refresh.'));
     else if(old) out.push(E('div','nlnote', E('span','', state.mode==='date'?'You are looking at '+A.nice(state.date)+'.':'This is '+A.nice(state.date)+"'s sheet. Today's is not out yet."), state.mode==='date'?btn('nlbtn',()=>A.load(null),'Go to the latest'):null));
