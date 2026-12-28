@@ -1,13 +1,13 @@
 {
  "weather": {
-  "temp": "",
-  "cond": "Mostly Clear",
+  "temp": "19°",
+  "cond": "Clear",
   "advisory": "No advisories",
-  "traffic": "State highways near TC: nothing listed on Mi Drive (4:46 PM Sun)",
+  "traffic": "State highways near TC: nothing listed on Mi Drive (4 AM Mon)",
   "high": "38°",
   "low": "25°",
   "tonight": "Mostly Cloudy",
-  "updated": "2026-12-27T15:40-05:00",
+  "updated": "2026-12-28T04:02-05:00",
   "source": [
    "https://api.weather.gov/stations/KTVC/observations/latest",
    "https://api.weather.gov/gridpoints/APX/30,46/forecast",
@@ -16,23 +16,23 @@
   "advisory_detail": {
    "active": false
   },
-  "today": "Mostly Sunny",
-  "icon": "sunny",
+  "today": "Areas Of Fog then Mostly Sunny",
+  "icon": "fog",
   "week": [
    {
     "day": "Mon",
     "date": "2026-12-28",
     "high": 38,
     "low": 25,
-    "short": "Mostly Sunny",
-    "icon": "sunny",
+    "short": "Areas Of Fog then Mostly Sunny",
+    "icon": "fog",
     "pop": 1
    },
    {
     "day": "Tue",
     "date": "2026-12-29",
     "high": 36,
-    "low": 28,
+    "low": 26,
     "short": "Mostly Cloudy",
     "icon": "cloudy",
     "pop": 0
@@ -41,89 +41,98 @@
     "day": "Wed",
     "date": "2026-12-30",
     "high": 38,
-    "low": 29,
-    "short": "Partly Sunny",
-    "icon": "partly",
-    "pop": 15
+    "low": 27,
+    "short": "Mostly Sunny",
+    "icon": "sunny",
+    "pop": 2
    },
    {
     "day": "Thu",
     "date": "2026-12-31",
     "high": 37,
-    "low": 29,
-    "short": "Slight Chance Snow Showers",
-    "icon": "snow",
+    "low": 30,
+    "short": "Partly Sunny",
+    "icon": "partly",
     "pop": 15
    },
    {
     "day": "Fri",
     "date": "2027-01-01",
     "high": 36,
-    "low": 29,
-    "short": "Partly Sunny",
-    "icon": "partly",
-    "pop": 5
+    "low": 28,
+    "short": "Slight Chance Snow Showers",
+    "icon": "snow",
+    "pop": 15
    },
    {
     "day": "Sat",
     "date": "2027-01-02",
-    "high": 38,
-    "low": 32,
+    "high": 36,
+    "low": 28,
     "short": "Mostly Sunny",
     "icon": "sunny",
-    "pop": 2
+    "pop": 3
+   },
+   {
+    "day": "Sun",
+    "date": "2027-01-03",
+    "high": 40,
+    "low": null,
+    "short": "Partly Sunny",
+    "icon": "partly",
+    "pop": 6
    }
   ],
-  "wind": "SE 0-5 mph",
+  "wind": "Calm",
   "waves": "Bay 2 ft or less · Lake MI 2 ft or less, light winds",
   "hourly": [
    {
     "t": "4 AM",
-    "temp": 23
+    "temp": 21
    },
    {
     "t": "5 AM",
-    "temp": 22
+    "temp": 20
    },
    {
     "t": "6 AM",
-    "temp": 22
+    "temp": 19
    },
    {
     "t": "7 AM",
-    "temp": 22
+    "temp": 19
    },
    {
     "t": "8 AM",
-    "temp": 22
+    "temp": 18
    },
    {
     "t": "9 AM",
-    "temp": 22
+    "temp": 19
    },
    {
     "t": "10 AM",
-    "temp": 25
+    "temp": 23
    },
    {
     "t": "11 AM",
-    "temp": 29
+    "temp": 27
    },
    {
     "t": "12 PM",
-    "temp": 33
+    "temp": 31
    },
    {
     "t": "1 PM",
-    "temp": 36
+    "temp": 33
    },
    {
     "t": "2 PM",
-    "temp": 37
+    "temp": 35
    },
    {
     "t": "3 PM",
-    "temp": 37
+    "temp": 36
    },
    {
     "t": "4 PM",
@@ -131,7 +140,7 @@
    },
    {
     "t": "5 PM",
-    "temp": 35
+    "temp": 34
    },
    {
     "t": "6 PM",
@@ -143,7 +152,7 @@
    },
    {
     "t": "8 PM",
-    "temp": 31
+    "temp": 30
    },
    {
     "t": "9 PM",
@@ -165,7 +174,7 @@
   "content": "PROMO READ: 90s, 2K & TODAY DANCE PARTY (ONCE PER SHIFT · KILL 12/31)<br>📣 STATION READ: \"Join AJ for the 90s, 2K and Today Dance Party at The Pub and North Bar every Saturday night! It's a double shot of dance with bangers from the 90s and 2000s at The Pub and today's hits at North Bar! Two bars, two vibes! One amazing Saturday night! It's Traverse City's hottest dance party, every Saturday night! Don't miss it!\"",
   "notes": "Kill date: 12/31. AJ confirmed the party is on for Saturday, January 2.",
   "items": [],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "promo-teacher": {
   "id": "promo-teacher",
@@ -177,7 +186,7 @@
   "content": "PROMO READ: Z93 TEACHER OF THE MONTH (ONCE PER SHIFT · KILL TBD)<br>📣 STATION READ: \"Know a teacher who deserves recognition? Nominate them for the Z93 Teacher of the Month Award at z93hits.com. Each month we'll choose a winner, highlight them on the air and award them with a prize package. We'll announce a winner on the third Thursday of each month.\"",
   "notes": "Kill date: TBD.",
   "items": [],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "promo-kurtz": {
   "id": "promo-kurtz",
@@ -189,7 +198,7 @@
   "content": "PROMO READ: KURTZ CAR STEREO 93-MINUTE COMMERCIAL-FREE PLAYLIST (ONCE PER SHIFT · KILL 12/31)<br>📣 STATION READ: \"Tune in and turn it up with Kurtz Car Stereo and Z93's 93-minute commercial-free playlist at 10:20, 2:20 and 6:20 every weekday.\"",
   "notes": "Kill date: 12/31.",
   "items": [],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "ajs-bits": {
   "id": "ajs-bits",
@@ -217,7 +226,7 @@
     "summary": "AJ shared his saved bit about spending $36 on protein chips and protein applesauce and asked listeners for the weirdest protein product they have bought."
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "vibe": {
   "id": "vibe",
@@ -225,7 +234,7 @@
   "category": "Daily",
   "type": "text",
   "custom": false,
-  "content": "<b>🎵 SLOW JAM: Savage Garden, \"I Knew I Loved You\" (1999)</b><br>• Savage Garden's label wanted another \"Truly Madly Deeply,\" and singer Darren Hayes says he wrote this one in about 40 minutes, out of spite toward the record company. The spite worked. It spent four weeks at #1 on the Hot 100 in early 2000 and 124 weeks on the Adult Contemporary chart, breaking the record set by \"Truly Madly Deeply.\" The girl on the subway in the video is Kirsten Dunst.<br>😂 JOKES: Darren Hayes got a number one hit out of spite in 40 minutes. All I ever got out of spite was a very clean garage. / He knew he loved her before he met her. I can't commit to a sandwich until I've seen the whole menu.<br><br><b>🚗 DRIVE TEASE:</b> A dry, sunny Monday near 38 after a 22-degree start, and the Lions are on national TV tonight with the division still in reach.<br><br><b>📅 THIS DAY (Dec. 28, 1958): \"THE GREATEST GAME EVER PLAYED\"</b><br>• The Baltimore Colts beat the New York Giants 23-17 at Yankee Stadium in the first NFL championship game to go to overtime. About 64,000 people were in the seats and an estimated 45 million watched on TV, and it's often credited with making pro football a television sport. Sixty-eight years later to the day, the Giants are on national TV again, this time in Detroit.<br>😂 JOKES: Forty-five million people watched that game in 1958, and every one of them had a dad standing up holding the antenna. / They called it the Greatest Game Ever Played, which is a bold thing to say before anybody had invented the seven-layer dip.<br><br><b>💡 FUN FACT: THE JACK IS THE BOSS IN EUCHRE</b><br>• In most card games the ace or the king runs the table. In euchre it's the jack, called the bower, and that name may come from the German word \"bauer,\" which means farmer. So in Michigan's favorite card game, the farmer beats the king.<br>😂 JOKES: The farmer beats the king. That's either euchre or the line for parking at the Northwestern Michigan Fair. / It's the only game where a guy named Jack outranks everybody, and he's never once let my uncle forget it.<br><br><b>🎉 NATIONAL DAYS</b><br>• Card Playing Day · Chocolate Candy Day · Short Film Day · Call a Friend Day · Pledge of Allegiance Day. Coming up: Bacon Day on Wednesday and New Year's Eve on Thursday.<br><br><b>🌤️ MONDAY OPENER</b><br>• Good morning, Northern Michigan! It's a cold start near 22, then mostly sunny with a high near 38 and hardly any wind. Tonight turns mostly cloudy with a low near 25. <b>🌊 WIND & WAVES:</b> Light winds with waves 2 feet or less on Grand Traverse Bay and Lake Michigan. <b>🏫 SCHOOLS:</b> Winter break. 9&10 News listed no closings Sunday afternoon. <b>🛣️ ROADS:</b> Mi Drive listed no crashes, closures or work on state highways near Traverse City at 4:46 PM Sunday. County roads aren't on that list.",
+  "content": "<b>🎵 SLOW JAM: Savage Garden, \"I Knew I Loved You\" (1999)</b><br>• Savage Garden's label wanted another \"Truly Madly Deeply,\" and singer Darren Hayes says he wrote this one in about 40 minutes, out of spite toward the record company. The spite worked. It spent four weeks at #1 on the Hot 100 in early 2000 and 124 weeks on the Adult Contemporary chart, breaking the record set by \"Truly Madly Deeply.\" The girl on the subway in the video is Kirsten Dunst.<br>😂 JOKES: Darren Hayes got a number one hit out of spite in 40 minutes. All I ever got out of spite was a very clean garage. / He knew he loved her before he met her. I can't commit to a sandwich until I've seen the whole menu.<br><br><b>🚗 DRIVE TEASE:</b> Fog in spots early, then a sunny Monday near 38, and the Lions are on national TV tonight with the division still in reach.<br><br><b>📅 THIS DAY (Dec. 28, 1958): \"THE GREATEST GAME EVER PLAYED\"</b><br>• The Baltimore Colts beat the New York Giants 23-17 at Yankee Stadium in the first NFL championship game to go to overtime. About 64,000 people were in the seats and an estimated 45 million watched on TV, and it's often credited with making pro football a television sport. Sixty-eight years later to the day, the Giants are on national TV again, this time in Detroit.<br>😂 JOKES: Forty-five million people watched that game in 1958, and every one of them had a dad standing up holding the antenna. / They called it the Greatest Game Ever Played, which is a bold thing to say before anybody had invented the seven-layer dip.<br><br><b>💡 FUN FACT: THE JACK IS THE BOSS IN EUCHRE</b><br>• In most card games the ace or the king runs the table. In euchre it's the jack, called the bower, and that name may come from the German word \"bauer,\" which means farmer. So in Michigan's favorite card game, the farmer beats the king.<br>😂 JOKES: The farmer beats the king. That's either euchre or the line for parking at the Northwestern Michigan Fair. / It's the only game where a guy named Jack outranks everybody, and he's never once let my uncle forget it.<br><br><b>🎉 NATIONAL DAYS</b><br>• Card Playing Day · Chocolate Candy Day · Short Film Day · Call a Friend Day · Pledge of Allegiance Day. Coming up: Bacon Day on Wednesday and New Year's Eve on Thursday.<br><br><b>🌤️ MONDAY OPENER</b><br>• Good morning, Northern Michigan! It's a cold start near 20 with areas of fog, then mostly sunny with a high near 38 and hardly any wind. Tonight turns mostly cloudy with a low near 25. <b>🌊 WIND & WAVES:</b> Light winds with waves 2 feet or less on Grand Traverse Bay and Lake Michigan. <b>🏫 SCHOOLS:</b> Winter break. 9&10 News listed no closings at 4 AM. <b>🛣️ ROADS:</b> Mi Drive listed no crashes, closures or work on state highways near Traverse City at 4 AM. County roads aren't on that list. Watch for patchy fog early.",
   "notes": "1: https://en.wikipedia.org/wiki/I_Knew_I_Loved_You<br>2: https://en.wikipedia.org/wiki/1958_NFL_Championship_Game<br>3: https://www.interlochenpublicradio.org/michigan-arts-culture/2017-02-21/is-michigan-the-buckle-of-the-euchre-belt<br>4: https://nationaldaycalendar.com/december/days?week=5<br>5: https://api.weather.gov/gridpoints/APX/30,46/forecast",
   "article_url": "https://en.wikipedia.org/wiki/I_Knew_I_Loved_You",
   "article_title": "I Knew I Loved You - Wikipedia",
@@ -298,10 +307,10 @@
    {
     "id": "2026-12-28-vibe-05",
     "title": "MONDAY OPENER",
-    "body": "<b>🌤️ MONDAY OPENER</b><br>• Good morning, Northern Michigan! It's a cold start near 22, then mostly sunny with a high near 38 and hardly any wind. Tonight turns mostly cloudy with a low near 25. <b>🌊 WIND & WAVES:</b> Light winds with waves 2 feet or less on Grand Traverse Bay and Lake Michigan. <b>🏫 SCHOOLS:</b> Winter break. 9&10 News listed no closings Sunday afternoon. <b>🛣️ ROADS:</b> Mi Drive listed no crashes, closures or work on state highways near Traverse City at 4:46 PM Sunday. County roads aren't on that list.",
-    "description": "Good morning, Northern Michigan! It's a cold start near 22, then mostly sunny with a high near 38 and hardly any wind. Tonight turns mostly cloudy with a low near 25. 🌊 WIND & WAVES: Light winds with waves 2 feet or less on Grand Traverse Bay and Lake Michigan. 🏫 SCHOOLS: Winter break. 9&10 News listed no closings Sunday afternoon. 🛣️ ROADS: Mi Drive listed no crashes, closures or work on state highways near Traverse City at 4:46 PM Sunday. County roads aren't on that list.",
-    "summary": "Good morning, Northern Michigan! It's a cold start near 22, then mostly sunny with a high near 38 and hardly any wind. Tonight turns mostly cloudy with a low near 25. 🌊 WIND & WAVES: Light winds with waves 2 feet or less on Grand Traverse Bay and Lake Michigan. 🏫 SCHOOLS: Winter break. 9&10 News listed no closings Sunday afternoon. 🛣️ ROADS: Mi Drive listed no crashes, closures or work on state highways near Traverse City at 4:46 PM Sunday. County roads aren't on that list.",
-    "recap": "Monday starts near 22 and climbs to about 38 with sun and light wind.",
+    "body": "<b>🌤️ MONDAY OPENER</b><br>• Good morning, Northern Michigan! It's a cold start near 20 with areas of fog, then mostly sunny with a high near 38 and hardly any wind. Tonight turns mostly cloudy with a low near 25. <b>🌊 WIND & WAVES:</b> Light winds with waves 2 feet or less on Grand Traverse Bay and Lake Michigan. <b>🏫 SCHOOLS:</b> Winter break. 9&10 News listed no closings at 4 AM. <b>🛣️ ROADS:</b> Mi Drive listed no crashes, closures or work on state highways near Traverse City at 4 AM. County roads aren't on that list. Watch for patchy fog early.",
+    "description": "Good morning, Northern Michigan! It's a cold start near 20 with areas of fog, then mostly sunny with a high near 38 and hardly any wind. Tonight turns mostly cloudy with a low near 25. 🌊 WIND & WAVES: Light winds with waves 2 feet or less on Grand Traverse Bay and Lake Michigan. 🏫 SCHOOLS: Winter break. 9&10 News listed no closings at 4 AM. 🛣️ ROADS: Mi Drive listed no crashes, closures or work on state highways near Traverse City at 4 AM. County roads aren't on that list. Watch for patchy fog early.",
+    "summary": "Good morning, Northern Michigan! It's a cold start near 20 with areas of fog, then mostly sunny with a high near 38 and hardly any wind. Tonight turns mostly cloudy with a low near 25. 🌊 WIND & WAVES: Light winds with waves 2 feet or less on Grand Traverse Bay and Lake Michigan. 🏫 SCHOOLS: Winter break. 9&10 News listed no closings at 4 AM. 🛣️ ROADS: Mi Drive listed no crashes, closures or work on state highways near Traverse City at 4 AM. County roads aren't on that list. Watch for patchy fog early.",
+    "recap": "Monday starts near 20 with some fog and climbs to about 38 with sun and light wind.",
     "article_url": "https://api.weather.gov/gridpoints/APX/30,46/forecast",
     "article_title": "National Weather Service Gaylord forecast",
     "jokes": [],
@@ -309,7 +318,7 @@
     "verify": "Confirmed"
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "mood": {
   "id": "mood",
@@ -343,7 +352,7 @@
     "verify": "Reported"
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "buzz": {
   "id": "buzz",
@@ -351,7 +360,7 @@
   "category": "7AM",
   "type": "text",
   "custom": false,
-  "content": "━━ LOCAL ━━<br><br><b>LIONS HOST THE GIANTS TONIGHT WITH THE DIVISION STILL IN REACH</b><br>• The 11-3 Lions play the 8-5-1 Giants tonight at 8:15 at Ford Field, on ESPN and ABC with Joe Buck and Troy Aikman. It's the last regular-season home game. Detroit already has a playoff spot, which it clinched on Christmas when the Bears beat the Packers 21-19. Chicago leads the NFC North at 12-3, but if the Lions win their last three, the division is theirs. The Bears are up next, in Chicago on Sunday.<br>➜ TAKE: Detroit clinched a playoff spot from the couch on Christmas Day. That's the best gift anybody in Michigan got, and nobody had to find the receipt.<br>➜ BAIT: Text 231-929-4487: what's your Lions good-luck ritual that nobody in your house is allowed to mess with?<br>😂 JOKES: The Lions are 11-3 and in the playoffs. Every dad in Michigan is still whispering it so he doesn't jinx it. / An 8:15 kickoff on a Monday means Tuesday's meetings up here will be run entirely by coffee.<br><br><b>BATA RIDERS CAN SOON TAP A CARD OR PHONE TO PAY</b><br>• The Bay Area Transportation Authority says you'll be able to pay your fare with a contactless card or your phone starting in January. It follows the EZfare app and smartcard, which launched December 7. Cash still works, but you'll need exact change for a single trip. The old blue, green and red passes, change cards and paper transfers stop working March 31. If you pay cash, load it on an EZfare card at the Hall Street station to keep free transfers and fare caps.<br>➜ TAKE: If there's an old BATA pass in your junk drawer, use it up before the end of March.<br>➜ BAIT: Text 231-929-4487: what's the oldest pass, punch card or gift card still riding around in your wallet?<br>😂 JOKES: Tap to pay on the bus is great news for everybody who has ever held up a line digging for a nickel under a mitten. / I tapped my phone to pay once and accidentally called my mom. That was the most expensive ride of the week.<br><br><b>A $962,000 CHECK SHOWED UP IN THE MAIL FOR A CADILLAC VETERANS GROUP</b><br>• Veterans Serving Veterans in Cadillac opened the mail and found a check for $962,000. It came from Tony and Fran Fortuna of Mesick. Tony, a Navy veteran and businessman, passed away in June. The group's biggest gift before this was $24,000. The money will help rebuild the 1908 Octagon Building, which they bought for a dollar, and finish the road and fencing at a regional veterans cemetery. Roger Bandeen of the group told 9&10 News, \"We were just amazed.\"<br>➜ TAKE: A small group that takes care of veterans just got about 40 times its biggest gift ever, and it came with a stamp on it.<br>➜ BAIT: Text 231-929-4487: what's the best thing that ever showed up in your mailbox?<br>😂 JOKES: Nine hundred sixty-two thousand dollars in the mail. The best thing I've gotten lately is a coupon for gutters. / They bought that building for a dollar, which in Northern Michigan real estate now gets you a photo of a building.<br><br><b>SUTTONS BAY COACH GIVES HIS TOY COLLECTION TO LOCAL KIDS</b><br>• Jim Harrelson coached for decades at Suttons Bay, Glen Lake and other area schools. He also collected die-cast banks and trucks, many still in the box, including Texaco trucks and John Deere tractors. This year about 200 of them went into the back of a pickup and out to kids in five counties for Christmas, through Toys for Tots. Toys for Tots of Northwest Michigan says it gave out about 20,000 toys to more than 6,000 kids this season, plus 154 bikes from Piper's Project.<br>➜ TAKE: Collectors say never open the box. Two hundred kids opened the box, and that's what the toys were for.<br>➜ BAIT: Text 231-929-4487: what toy from when you were a kid do you wish you still had?<br>😂 JOKES: Every one of those toys was kept in the original box for years. A six-year-old fixed that in four seconds. / A coach gave away 200 trucks. Somewhere in Leelanau County, a kid now has a bigger fleet than the road commission.<br><br><b>2026 BY THE NUMBERS: 19.8 INCHES, 69 DEGREES AND 218 DAYS</b><br>• The Ticker added up the year in Northern Michigan. The March blizzard dropped 19.8 inches of snow between the 11th and the 17th. April was the wettest on record with 8.63 inches. Then Traverse City hit a record 69 degrees on November 21. Cherry Capital Airport counted 893,042 passengers through November. And it took 218 days for Beitner Bridge to go from collapse to open again.<br>➜ TAKE: We got a blizzard, a record soaking and a 69-degree day in deer season. That's not a year, that's a sampler platter.<br>➜ BAIT: Text 231-929-4487: what's your number for 2026? Miles driven, fish caught, trips to Meijer, whatever you kept count of.<br>😂 JOKES: It hit 69 degrees in late November, and half of Traverse City was grilling in shorts next to a neighbor hanging lights. / My own number for 2026 is 41. That's how many reusable bags I own, and every one of them is at home.<br><br>━━ NATIONAL ━━<br><br><b>MOVER DRIVES 16 HOURS TO GET A STOWAWAY CAT HOME FOR CHRISTMAS</b><br>• Chicago mover Anthony Zeri found a surprise after a job in Higginsville, Missouri. An eight-month-old cat named Miss Elvis had hopped into the truck and ridden along. So he put her in his own car and drove more than 16 hours round trip to get her back to owner Evelyn Elmore in time for Christmas. \"She was riding on my shoulder,\" he told ABC 7 Chicago.<br>➜ TAKE: Most movers won't come back for a lamp. This guy came back with the cat.<br>➜ BAIT: Text 231-929-4487: where's the strangest place your pet ever turned up?<br>😂 JOKES: Miss Elvis has left the building. Then she left Missouri. / Sixteen hours with a cat on his shoulder. Most cats won't sit still for the six minutes to the vet.<br><br><b>FLYING EAST TODAY? CHECK YOUR CONNECTION FIRST</b><br>• A nor'easter is expected to hit the Northeast today and tomorrow, and it could slow flights in New York, Boston and possibly Philadelphia. JetBlue is letting people at 11 airports rebook without a fee for travel today and tomorrow, as long as they fly by December 31. This comes after more than 12,000 delays and 1,200 cancellations across Christmas Eve and Christmas Day. Traverse City's weather looks fine, but your connection may not be.<br>➜ TAKE: If you're dropping family at TVC, don't strip the guest bed until the plane is in the air.<br>➜ BAIT: Text 231-929-4487: what's the longest you've ever been stuck in an airport, and what did you eat?<br>😂 JOKES: Your in-laws' flight home may be delayed. I'll give you a moment to practice your surprised face. / Airport rules: a nine-dollar pretzel counts as dinner, and the floor by the outlet counts as a hotel.<br><br>━━ BITS ━━<br><br><b>WHO TAUGHT YOU EUCHRE?</b><br>• It's Card Playing Day, and in Michigan that means one thing. Euchre was once called the queen of all card games across the country, then it faded nearly everywhere except here and a few neighbors, known as the Euchre Belt. Interlochen Public Radio looked into why it stuck, and the answer was family. Almost everybody learned it from a relative at a kitchen table.<br>➜ TAKE: You can learn everything about a person by whether they play stick the dealer.<br>➜ BAIT: Text 231-929-4487: who taught you euchre, and what's the house rule your family will fight about?<br>😂 JOKES: I've seen couples survive a kitchen remodel and then not speak for a week over a trumped ace. / Nobody in Michigan remembers learning euchre. You just wake up one day at a cabin and Grandma's mad at you.<br><br><b>WHEN DOES THE TREE COME DOWN?</b><br>• It's three days after Christmas, and every street has both kinds of people. One house has the tree at the curb already. The other will still be glowing on Valentine's Day. UpNorthLive put the question to viewers last week in a poll on how long decorations stay up. There's no wrong answer, but there's always a neighbor with an opinion.<br>➜ TAKE: Outdoor lights get a pass until the ladder isn't frozen to the ground.<br>➜ BAIT: Text 231-929-4487: is your tree down, still up, or up until somebody complains?<br>😂 JOKES: If the lights are still up in March, they're not Christmas lights anymore. They're landscaping. / Putting the tree up is a family memory. Taking it down is one person, a vacuum and a lot of quiet resentment.<br><br>━━ SPORTS ━━<br><br><b>TC WEST WRESTLERS SWEEP THEIR HOME TOURNAMENT</b><br>• The local headline going into the break belongs to Traverse City West wrestling. The Titans' boys and girls teams both won their home holiday tournament last week, the Record-Eagle reports. Schools are on winter break, so check with yours for any holiday tournaments.<br>➜ TAKE: Two trophies, one gym, and nobody had to get on a bus.<br><br><b>PISTONS BEAT THE BULLS 115-106; WINGS FALL IN NASHVILLE</b><br>• The Pistons beat Chicago 115-106 on Saturday, led by a season-high 28 points from Isaiah Joe and 21 from Norman Powell. That made them 18-13 going into Sunday night's game with Portland. <b>⚠️ PORTLAND SCORE NOT IN YET. CHECK BEFORE AIR.</b> The Red Wings lost 3-1 in Nashville on Saturday after Filip Forsberg broke a tie in the third period.<br>➜ TAKE: The Pistons are home again Wednesday night at 7 against New Orleans.<br><br><b>CENTRAL MICHIGAN FALLS TO MARSHALL IN ITS BOWL GAME</b><br>• Central Michigan's season ended Saturday with a 41-24 loss to Marshall in the 68 Ventures Bowl. In the NFL, Washington beat Minnesota 17-10 on Saturday. The Bears' Christmas win over Green Bay is the one that put the Lions in the playoffs.<br>➜ TAKE: Tough finish for the Chippewas, but playing football the day after Christmas is still a good season.",
+  "content": "━━ LOCAL ━━<br><br><b>LIONS HOST THE GIANTS TONIGHT WITH THE DIVISION STILL IN REACH</b><br>• The 11-3 Lions play the 8-5-1 Giants tonight at 8:15 at Ford Field, on ESPN and ABC with Joe Buck and Troy Aikman. It's the last regular-season home game. Detroit already has a playoff spot, which it clinched on Christmas when the Bears beat the Packers 21-19. Chicago leads the NFC North at 12-3, but if the Lions win their last three, the division is theirs. The Bears are up next, in Chicago on Sunday.<br>➜ TAKE: Detroit clinched a playoff spot from the couch on Christmas Day. That's the best gift anybody in Michigan got, and nobody had to find the receipt.<br>➜ BAIT: Text 231-929-4487: what's your Lions good-luck ritual that nobody in your house is allowed to mess with?<br>😂 JOKES: The Lions are 11-3 and in the playoffs. Every dad in Michigan is still whispering it so he doesn't jinx it. / An 8:15 kickoff on a Monday means Tuesday's meetings up here will be run entirely by coffee.<br><br><b>BATA RIDERS CAN SOON TAP A CARD OR PHONE TO PAY</b><br>• The Bay Area Transportation Authority says you'll be able to pay your fare with a contactless card or your phone starting in January. It follows the EZfare app and smartcard, which launched December 7. Cash still works, but you'll need exact change for a single trip. The old blue, green and red passes, change cards and paper transfers stop working March 31. If you pay cash, load it on an EZfare card at the Hall Street station to keep free transfers and fare caps.<br>➜ TAKE: If there's an old BATA pass in your junk drawer, use it up before the end of March.<br>➜ BAIT: Text 231-929-4487: what's the oldest pass, punch card or gift card still riding around in your wallet?<br>😂 JOKES: Tap to pay on the bus is great news for everybody who has ever held up a line digging for a nickel under a mitten. / I tapped my phone to pay once and accidentally called my mom. That was the most expensive ride of the week.<br><br><b>A $962,000 CHECK SHOWED UP IN THE MAIL FOR A CADILLAC VETERANS GROUP</b><br>• Veterans Serving Veterans in Cadillac opened the mail and found a check for $962,000. It came from Tony and Fran Fortuna of Mesick. Tony, a Navy veteran and businessman, passed away in June. The group's biggest gift before this was $24,000. The money will help rebuild the 1908 Octagon Building, which they bought for a dollar, and finish the road and fencing at a regional veterans cemetery. Roger Bandeen of the group told 9&10 News, \"We were just amazed.\"<br>➜ TAKE: A small group that takes care of veterans just got about 40 times its biggest gift ever, and it came with a stamp on it.<br>➜ BAIT: Text 231-929-4487: what's the best thing that ever showed up in your mailbox?<br>😂 JOKES: Nine hundred sixty-two thousand dollars in the mail. The best thing I've gotten lately is a coupon for gutters. / They bought that building for a dollar, which in Northern Michigan real estate now gets you a photo of a building.<br><br><b>SUTTONS BAY COACH GIVES HIS TOY COLLECTION TO LOCAL KIDS</b><br>• Jim Harrelson coached for decades at Suttons Bay, Glen Lake and other area schools. He also collected die-cast banks and trucks, many still in the box, including Texaco trucks and John Deere tractors. This year about 200 of them went into the back of a pickup and out to kids in five counties for Christmas, through Toys for Tots. Toys for Tots of Northwest Michigan says it gave out about 20,000 toys to more than 6,000 kids this season, plus 154 bikes from Piper's Project.<br>➜ TAKE: Collectors say never open the box. Two hundred kids opened the box, and that's what the toys were for.<br>➜ BAIT: Text 231-929-4487: what toy from when you were a kid do you wish you still had?<br>😂 JOKES: Every one of those toys was kept in the original box for years. A six-year-old fixed that in four seconds. / A coach gave away 200 trucks. Somewhere in Leelanau County, a kid now has a bigger fleet than the road commission.<br><br><b>2026 BY THE NUMBERS: 19.8 INCHES, 69 DEGREES AND 218 DAYS</b><br>• The Ticker added up the year in Northern Michigan. The March blizzard dropped 19.8 inches of snow between the 11th and the 17th. April was the wettest on record with 8.63 inches. Then Traverse City hit a record 69 degrees on November 21. Cherry Capital Airport counted 893,042 passengers through November. And it took 218 days for Beitner Bridge to go from collapse to open again.<br>➜ TAKE: We got a blizzard, a record soaking and a 69-degree day in deer season. That's not a year, that's a sampler platter.<br>➜ BAIT: Text 231-929-4487: what's your number for 2026? Miles driven, fish caught, trips to Meijer, whatever you kept count of.<br>😂 JOKES: It hit 69 degrees in late November, and half of Traverse City was grilling in shorts next to a neighbor hanging lights. / My own number for 2026 is 41. That's how many reusable bags I own, and every one of them is at home.<br><br>━━ NATIONAL ━━<br><br><b>MOVER DRIVES 16 HOURS TO GET A STOWAWAY CAT HOME FOR CHRISTMAS</b><br>• Chicago mover Anthony Zeri found a surprise after a job in Higginsville, Missouri. An eight-month-old cat named Miss Elvis had hopped into the truck and ridden along. So he put her in his own car and drove more than 16 hours round trip to get her back to owner Evelyn Elmore in time for Christmas. \"She was riding on my shoulder,\" he told ABC 7 Chicago.<br>➜ TAKE: Most movers won't come back for a lamp. This guy came back with the cat.<br>➜ BAIT: Text 231-929-4487: where's the strangest place your pet ever turned up?<br>😂 JOKES: Miss Elvis has left the building. Then she left Missouri. / Sixteen hours with a cat on his shoulder. Most cats won't sit still for the six minutes to the vet.<br><br><b>FLYING EAST TODAY? CHECK YOUR CONNECTION FIRST</b><br>• A nor'easter is expected to hit the Northeast today and tomorrow, and it could slow flights in New York, Boston and possibly Philadelphia. JetBlue is letting people at 11 airports rebook without a fee for travel today and tomorrow, as long as they fly by December 31. This comes after more than 12,000 delays and 1,200 cancellations across Christmas Eve and Christmas Day. Traverse City's weather looks fine, but your connection may not be.<br>➜ TAKE: If you're dropping family at TVC, don't strip the guest bed until the plane is in the air.<br>➜ BAIT: Text 231-929-4487: what's the longest you've ever been stuck in an airport, and what did you eat?<br>😂 JOKES: Your in-laws' flight home may be delayed. I'll give you a moment to practice your surprised face. / Airport rules: a nine-dollar pretzel counts as dinner, and the floor by the outlet counts as a hotel.<br><br>━━ BITS ━━<br><br><b>WHO TAUGHT YOU EUCHRE?</b><br>• It's Card Playing Day, and in Michigan that means one thing. Euchre was once called the queen of all card games across the country, then it faded nearly everywhere except here and a few neighbors, known as the Euchre Belt. Interlochen Public Radio looked into why it stuck, and the answer was family. Almost everybody learned it from a relative at a kitchen table.<br>➜ TAKE: You can learn everything about a person by whether they play stick the dealer.<br>➜ BAIT: Text 231-929-4487: who taught you euchre, and what's the house rule your family will fight about?<br>😂 JOKES: I've seen couples survive a kitchen remodel and then not speak for a week over a trumped ace. / Nobody in Michigan remembers learning euchre. You just wake up one day at a cabin and Grandma's mad at you.<br><br><b>WHEN DOES THE TREE COME DOWN?</b><br>• It's three days after Christmas, and every street has both kinds of people. One house has the tree at the curb already. The other will still be glowing on Valentine's Day. UpNorthLive put the question to viewers last week in a poll on how long decorations stay up. There's no wrong answer, but there's always a neighbor with an opinion.<br>➜ TAKE: Outdoor lights get a pass until the ladder isn't frozen to the ground.<br>➜ BAIT: Text 231-929-4487: is your tree down, still up, or up until somebody complains?<br>😂 JOKES: If the lights are still up in March, they're not Christmas lights anymore. They're landscaping. / Putting the tree up is a family memory. Taking it down is one person, a vacuum and a lot of quiet resentment.<br><br>━━ SPORTS ━━<br><br><b>TC WEST WRESTLERS SWEEP THEIR HOME TOURNAMENT</b><br>• The local headline going into the break belongs to Traverse City West wrestling. The Titans' boys and girls teams both won their home holiday tournament last week, the Record-Eagle reports. Schools are on winter break, so check with yours for any holiday tournaments.<br>➜ TAKE: Two trophies, one gym, and nobody had to get on a bus.<br><br><b>PISTONS WIN TWO THIS WEEKEND; WINGS FALL IN NASHVILLE</b><br>• The Pistons beat Chicago 115-106 on Saturday, led by a season-high 28 points from Isaiah Joe and 21 from Norman Powell. Then they beat Portland 104-97 at home Sunday night, which makes them 19-13. The Red Wings lost 3-1 in Nashville on Saturday after Filip Forsberg broke a tie in the third period.<br>➜ TAKE: The Pistons are home again Wednesday night at 7 against New Orleans.<br><br><b>CENTRAL MICHIGAN FALLS TO MARSHALL IN ITS BOWL GAME</b><br>• Central Michigan's season ended Saturday with a 41-24 loss to Marshall in the 68 Ventures Bowl. In the NFL, Washington beat Minnesota 17-10 on Saturday. The Bears' Christmas win over Green Bay is the one that put the Lions in the playoffs.<br>➜ TAKE: Tough finish for the Chippewas, but playing football the day after Christmas is still a good season.",
   "notes": "2026-12-28-buzz-01: https://sports.yahoo.com/nfl/articles/detroit-lions-play-today-time-135556241.html<br>2026-12-28-buzz-02: https://www.9and10news.com/2026/12/24/bata-riders-will-soon-be-able-to-tap-to-pay-with-cards-and-phones/<br>2026-12-28-buzz-03: https://www.9and10news.com/2026/12/23/veterans-serving-veterans-receives-record-962000-donation/<br>2026-12-28-buzz-04: https://www.record-eagle.com/news/toy-story-suttons-bay-man-leaves-collectible-toy-legacy-to-kids/article_97685c0a-93a6-48ee-8d01-440689bd983f.html<br>2026-12-28-buzz-05: https://www.traverseticker.com/news/2026-by-the-numbers-northern-michigans-most-eye-popping-statistics-from-the-past-12-months/<br>2026-12-28-buzz-06: https://abc7chicago.com/post/chicago-moving-truck-driver-anthony-zeri-returns-higginsville-missouri-cat-miss-elvis-evelyn-elmore-christmas-2026/20195463/<br>2026-12-28-buzz-07: https://travel.yahoo.com/advice/article/a-powerful-noreaster-could-disrupt-flights-monday-and-tuesday-heres-what-to-do-if-yours-is-delayed-or-canceled-231711128.html<br>2026-12-28-buzz-08: https://www.interlochenpublicradio.org/michigan-arts-culture/2017-02-21/is-michigan-the-buckle-of-the-euchre-belt<br>2026-12-28-buzz-09: https://upnorthlive.com/news/local/poll-how-long-do-christmas-decorations-stay-up-at-your-home-12-23-2026<br>2026-12-28-buzz-10: https://www.record-eagle.com/sports/prep-roundup-tc-west-girls-boys-win-home-tournament/article_267172a5-5e9d-43f1-955a-8317b3e51220.html<br>2026-12-28-buzz-11: https://www.espn.com/nba/game/_/gameId/401910192/pistons-bulls<br>2026-12-28-buzz-12: https://www.ncaa.com/game/6679731<br>Lions playoff picture: https://www.nfl.com/news/bears-lions-clinch-playoff-berths-packers-loss<br>Lions schedule math: https://www.detroitlionspodcast.com/dlp-beat-bot/2026/12/27/sunday-updated-lions-week-16-rooting-guide-2026/<br>Toys for Tots totals: https://www.9and10news.com/2026/12/24/toys-for-tots-of-northwest-michigan-distributes-20000-toys-to-6000-children-this-holiday-season/<br>Red Wings: https://www.nhl.com/news/detroit-red-wings-nashville-predators-game-recap-december-26-2026",
   "article_url": "https://sports.yahoo.com/nfl/articles/detroit-lions-play-today-time-135556241.html",
   "article_title": "Do the Detroit Lions play today? Time, TV channel | Yahoo Sports",
@@ -527,11 +536,11 @@
    },
    {
     "id": "2026-12-28-buzz-11",
-    "title": "PISTONS BEAT THE BULLS 115-106; WINGS FALL IN NASHVILLE",
-    "body": "<b>PISTONS BEAT THE BULLS 115-106; WINGS FALL IN NASHVILLE</b><br>• The Pistons beat Chicago 115-106 on Saturday, led by a season-high 28 points from Isaiah Joe and 21 from Norman Powell. That made them 18-13 going into Sunday night's game with Portland. <b>⚠️ PORTLAND SCORE NOT IN YET. CHECK BEFORE AIR.</b> The Red Wings lost 3-1 in Nashville on Saturday after Filip Forsberg broke a tie in the third period.<br>➜ TAKE: The Pistons are home again Wednesday night at 7 against New Orleans.",
-    "description": "The Pistons beat Chicago 115-106 on Saturday, led by a season-high 28 points from Isaiah Joe and 21 from Norman Powell. That made them 18-13 going into Sunday night's game with Portland. ⚠️ PORTLAND SCORE NOT IN YET. CHECK BEFORE AIR. The Red Wings lost 3-1 in Nashville on Saturday after Filip Forsberg broke a tie in the third period.",
-    "summary": "The Pistons beat Chicago 115-106 on Saturday, led by a season-high 28 points from Isaiah Joe and 21 from Norman Powell. That made them 18-13 going into Sunday night's game with Portland. ⚠️ PORTLAND SCORE NOT IN YET. CHECK BEFORE AIR. The Red Wings lost 3-1 in Nashville on Saturday after Filip Forsberg broke a tie in the third period.",
-    "recap": "The Pistons beat the Bulls 115-106 Saturday, and the Red Wings lost 3-1 in Nashville.",
+    "title": "PISTONS WIN TWO THIS WEEKEND; WINGS FALL IN NASHVILLE",
+    "body": "<b>PISTONS WIN TWO THIS WEEKEND; WINGS FALL IN NASHVILLE</b><br>• The Pistons beat Chicago 115-106 on Saturday, led by a season-high 28 points from Isaiah Joe and 21 from Norman Powell. Then they beat Portland 104-97 at home Sunday night, which makes them 19-13. The Red Wings lost 3-1 in Nashville on Saturday after Filip Forsberg broke a tie in the third period.<br>➜ TAKE: The Pistons are home again Wednesday night at 7 against New Orleans.",
+    "description": "The Pistons beat Chicago 115-106 on Saturday, led by a season-high 28 points from Isaiah Joe and 21 from Norman Powell. Then they beat Portland 104-97 at home Sunday night, which makes them 19-13. The Red Wings lost 3-1 in Nashville on Saturday after Filip Forsberg broke a tie in the third period.",
+    "summary": "The Pistons beat Chicago 115-106 on Saturday, led by a season-high 28 points from Isaiah Joe and 21 from Norman Powell. Then they beat Portland 104-97 at home Sunday night, which makes them 19-13. The Red Wings lost 3-1 in Nashville on Saturday after Filip Forsberg broke a tie in the third period.",
+    "recap": "The Pistons beat the Bulls 115-106 and Portland 104-97, and the Red Wings lost 3-1 in Nashville.",
     "article_url": "https://www.espn.com/nba/game/_/gameId/401910192/pistons-bulls",
     "article_title": "Pistons 115-106 Bulls (Dec 26, 2026) | ESPN",
     "jokes": [],
@@ -552,7 +561,7 @@
     "verify": "Reported"
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00",
+  "as_of": "2026-12-28T04:02-05:00",
   "localBench": [
    {
     "id": "2026-12-28-bench-01",
@@ -653,7 +662,7 @@
     "verify": "Reported"
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "lifestyle": {
   "id": "lifestyle",
@@ -703,7 +712,7 @@
     "verify": "Reported"
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "officeschool": {
   "id": "officeschool",
@@ -786,7 +795,7 @@
     "local": true
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "verse": {
   "id": "verse",
@@ -800,7 +809,7 @@
   "article_title": "",
   "jokes": [],
   "items": [],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "mental": {
   "id": "mental",
@@ -828,7 +837,7 @@
     "verify": "Reported"
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "flash": {
   "id": "flash",
@@ -862,7 +871,7 @@
     "verify": "Reported"
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00",
+  "as_of": "2026-12-28T04:02-05:00",
   "requester": "",
   "song": "Right Here, Right Now",
   "artist": "Jesus Jones",
@@ -908,7 +917,7 @@
     "verify": "Reported"
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "offcharts": {
   "id": "offcharts",
@@ -922,7 +931,7 @@
   "article_title": "",
   "jokes": [],
   "items": [],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "events": {
   "id": "events",
@@ -1049,7 +1058,7 @@
     "local": true
    }
   ],
-  "as_of": "2026-12-27T15:40-05:00"
+  "as_of": "2026-12-28T04:02-05:00"
  },
  "newsclips": {
   "id": "newsclips",
@@ -1063,7 +1072,7 @@
   "article_title": "",
   "jokes": [],
   "items": [],
-  "as_of": "2026-12-27T15:40-05:00",
+  "as_of": "2026-12-28T04:02-05:00",
   "clips": []
  },
  "clips": {
@@ -1078,7 +1087,7 @@
   "article_title": "",
   "jokes": [],
   "items": [],
-  "as_of": "2026-12-27T15:40-05:00",
+  "as_of": "2026-12-28T04:02-05:00",
   "clips": []
  },
  "fb": {
@@ -1096,7 +1105,7 @@
  },
  "courtney": {
   "owner": "courtney",
-  "as_of": "2026-12-27T15:40-05:00",
+  "as_of": "2026-12-28T04:02-05:00",
   "songBattle": [
    {
     "battleTitle": "Boy Band Showdown",
@@ -1128,7 +1137,7 @@
     "id": "court-hw-01",
     "headline": "Avengers: Doomsday holds off Jumanji on Christmas weekend",
     "summary": "Avengers: Doomsday made an estimated $117.9 million in its second weekend, for $637.2 million so far. Jumanji: Open World opened in second with $56 million. These are Sunday estimates.",
-    "as_of": "2026-12-27T15:40-05:00",
+    "as_of": "2026-12-28T04:02-05:00",
     "article_url": "https://variety.com/2026/film/box-office/christmas-box-office-avengers-doomsday-dominates-jumanji-3-starts-strong-1236984730/",
     "article_title": "Christmas Box Office: 'Avengers: Doomsday' Dominates, 'Jumanji 3' Starts Strong | Variety",
     "jokes": [
@@ -1140,7 +1149,7 @@
     "id": "court-hw-02",
     "headline": "Pink and Carey Hart spend Christmas together with their kids",
     "summary": "Pink and Carey Hart got together for Christmas with their two kids, a few weeks after news of their split in early December, E! reports.",
-    "as_of": "2026-12-27T15:40-05:00",
+    "as_of": "2026-12-28T04:02-05:00",
     "article_url": "https://www.yahoo.com/entertainment/celebrity/articles/see-pink-carey-hart-reunite-135031308.html",
     "article_title": "See Pink and Carey Hart reunite for Christmas | E! via Yahoo",
     "jokes": []
@@ -1149,7 +1158,7 @@
     "id": "court-hw-03",
     "headline": "New Year's Rockin' Eve lineup is loaded with 90s and 2000s names",
     "summary": "Ryan Seacrest and Rita Ora host New Year's Rockin' Eve on Thursday at 8 PM on ABC, with Lainey Wilson headlining Times Square. The lineup also has Boyz II Men, Third Eye Blind, Train, Hilary Duff, Natasha Bedingfield, Nelly, Ashanti and NE-YO.",
-    "as_of": "2026-12-27T15:40-05:00",
+    "as_of": "2026-12-28T04:02-05:00",
     "article_url": "https://www.detpress.com/abc/pressrelease/dick-clarks-new-years-rockin-eve-with-ryan-seacrest-2027-reveals-electrifying-performance-lineup/",
     "article_title": "Dick Clark's New Year's Rockin' Eve with Ryan Seacrest 2027 lineup | ABC",
     "jokes": [
@@ -1161,7 +1170,7 @@
     "id": "court-hw-04",
     "headline": "'Last Christmas' is the UK's Christmas #1 for a record third time",
     "summary": "Wham!'s 'Last Christmas' is the UK's Christmas #1 for 2026, after also doing it in 2023 and 2024. No other song has done it three times. When it came out in 1984 it lost to Band Aid.",
-    "as_of": "2026-12-27T15:40-05:00",
+    "as_of": "2026-12-28T04:02-05:00",
     "article_url": "https://www.yahoo.com/entertainment/music/articles/wham-last-christmas-u-k-154859783.html",
     "article_title": "Wham!'s 'Last Christmas' is U.K.'s Christmas No. 1 for record third time | Billboard via Yahoo",
     "jokes": [
@@ -1188,7 +1197,7 @@
    }
   ],
   "box_office": {
-   "as_of": "2026-12-27T15:40-05:00",
+   "as_of": "2026-12-28T04:02-05:00",
    "source": "Variety, Deadline (Sunday estimates)",
    "article_url": "https://variety.com/2026/film/box-office/christmas-box-office-avengers-doomsday-dominates-jumanji-3-starts-strong-1236984730/",
    "total_weekend": "Not confirmed yet",
