@@ -1459,8 +1459,20 @@ body.xmas #view h2:first-of-type::before,body.xmas .sec>h2:first-of-type::before
 body.xmas #tabs button[aria-selected="true"]{box-shadow:inset 0 3px 0 0 #c4121b, inset 3px 0 0 0 #f5f5f5, inset 0 -3px 0 0 #c4121b; color:#111}
 body.xmas #showTabs button.on::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;pointer-events:none;background:repeating-linear-gradient(-45deg,#c4121b 0 4px,#f7f7f7 4px 8px);border-radius:1px 0 0 1px}
 @media (prefers-reduced-motion:reduce){
-  #xmasLights::before,#xmasLights::after{animation:none;opacity:.8}
+  #xmasLights::before,#xmasLights::after,#nyeFoil{animation:none;opacity:.8}
 }
+/* New Year's look, Dec 26–Jan 1 (js/newyear.js): a gold foil fringe along the top edge and a countdown by the logo */
+#nyeFoil{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:9px;pointer-events:none;z-index:11;
+  background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) 0 0/340px 100%,repeating-linear-gradient(90deg,#8f6410 0 1px,#f3c64f 1px 3px,#fff0b8 3px 4px,#d79b22 4px 6px,#6e4b09 6px 7px,#dfe5ee 7px 9px,#a8afbb 9px 10px,#e9b93e 10px 13px);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 4px) 0 0/100% 5px no-repeat,linear-gradient(90deg,#000 0 3px,transparent 3px 7px,#000 7px 9px,transparent 9px 13px) 0 0/13px 9px repeat-x,linear-gradient(90deg,transparent 0 11px,#000 11px 14px,transparent 14px 19px) 0 0/19px 7px repeat-x;
+  mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 4px) 0 0/100% 5px no-repeat,linear-gradient(90deg,#000 0 3px,transparent 3px 7px,#000 7px 9px,transparent 9px 13px) 0 0/13px 9px repeat-x,linear-gradient(90deg,transparent 0 11px,#000 11px 14px,transparent 14px 19px) 0 0/19px 7px repeat-x;
+  animation:nyeShine 7s linear infinite}
+@keyframes nyeShine{to{background-position:340px 0,0 0}}
+#nyeFoil[hidden],#nyeCount[hidden]{display:none}
+#nyeCount{display:inline-flex;flex-direction:column;flex:none;margin-left:4px;font:600 13px/1.15 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;color:#ffe9a8}
+#nyeCount b{font-weight:850;font-size:17px;line-height:1;color:#ffd04a}#nyeCount i{font-style:normal}
+body.nye #weekCal>summary::before{content:"🎉 "}
+body.nye #tabs button[aria-selected="true"]{box-shadow:inset 0 3px 0 0 #ffd04a,inset 0 -3px 0 0 #ffd04a}
 
 /* v59x-bdays: 🎂 Celebrity Birthdays button next to 📅 Days */
 .bdayschip{background:#2a1530;border-color:#c060d8;white-space:nowrap}

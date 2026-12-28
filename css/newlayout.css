@@ -11,7 +11,7 @@ html:not(.nl) #nl{display:none}
 /* frame */
 #nl{position:fixed;inset:0;display:flex;flex-direction:column;color:var(--text);font:17px/1.4 var(--rd);z-index:1}
 /* snow falls behind the words, never across them */
-html.nl body #xmasSnow,html.nl body #xmasPile,html.nl body .xmasPileGone{z-index:0;opacity:.55}
+html.nl body #xmasSnow{z-index:0;opacity:.75}html.nl body #xmasPile,html.nl body .xmasPileGone{z-index:0;opacity:.55}
 #nl *{box-sizing:border-box}
 #nl [hidden]{display:none!important}
 #nl button{font-family:var(--ui);color:var(--text)}
@@ -19,6 +19,7 @@ html.nl body #xmasSnow,html.nl body #xmasPile,html.nl body .xmasPileGone{z-index
 #nl h1:focus{outline:none}
 .nlic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #nlTop{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;flex:none}
+#nlTime{display:flex;align-items:center;gap:14px;flex:none}#nl #nyeCount{margin:0;font-family:var(--ui)}
 #nlLogo{height:32px;width:auto;max-width:120px;object-fit:contain}
 #nlClock{font:750 28px/1 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .nlgap{flex:1}
@@ -210,6 +211,7 @@ html.nl #controls .tx{display:none}html.nl #controls #dateLabel{position:static;
 html.nl #topInfo{padding:0 0 10px;display:block;flex:none;height:auto}html.nl #topInfo>*{margin:0 0 8px;height:auto;min-height:0}html.nl #topInfo>:empty{display:none}
 
 @media (max-width:599px){#nl .nlpbx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:15px}#nlPlay{gap:8px;padding-left:12px}#nl .nlfade{padding:0 11px}#nl .nlstop{padding:0 14px}}
+@media (max-width:430px){#nlTime{flex-direction:column;align-items:flex-start;gap:3px}#nl #nyeCount{flex-direction:row;gap:4px;font-size:12px;line-height:1}#nl #nyeCount b{font-size:12px}}
 @media (max-width:430px){#nlTop{gap:8px}#nlLogo{height:28px}#nlClock{font-size:25px}#nl .nlchip,#nl .nlhost{padding:0 11px;font-size:15px}}
 @media (min-width:600px){#nl .nlpads{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}#nl .nlgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#nlRun,#nlAud{align-items:stretch}#nlRun>*{width:100%;max-width:760px}}
 
@@ -270,3 +272,7 @@ html.nl #nlMain .nlcrumb:has(.ghost){top:-4px}@media (min-width:1080px){html.nl 
 #nl .nlundo.last .nlbtn{flex:none;background:var(--text);color:var(--ink)}
 html.nl .modal .nlundo .nlwhat{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}html.nl .modal .nlundo small{color:var(--dim)}html.nl .modal .nlundo .nlbtn{width:auto;flex:none;padding:0 18px}
 html.nl .modal .nlundos{clear:both;padding-top:8px}html.nl .modal .nlundos .nlsegs{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}html.nl .modal .nlundos b{font:650 16px/1.3 var(--ui)}
+/* the show opener: what you opened with, and its tick */
+#nlOpener{display:flex;align-items:center;border-radius:14px;background:var(--panel2);padding:8px 4px 8px 14px}
+#nlOpener .nlopen{flex:1;min-width:0;display:flex;flex-direction:column}#nlOpener b{font:650 16px/1.25 var(--ui)}#nlOpener.done b{color:#9A9EA8}
+#nlOpenerText{width:100%;min-height:44px;border:0;background:none;color:var(--text);font:500 16px/1.2 var(--ui);padding:0}#nlOpenerText::placeholder{color:#A6AAB3}
