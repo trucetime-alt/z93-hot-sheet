@@ -2802,9 +2802,10 @@ function openDay(date, idx){
     add('kd','span',x.kind);
     if(x.what){ add('lab','div','What it is'); add('','p',x.what); }
     if(x.why){ add('lab','div','Background'); add('','p',x.why); }
+    if(x.how){ add('lab','div','How to celebrate'); add('','p',x.how); }
     if(x.angle){ add('lab','div','On-air angle'); add('angle','p',x.angle); }
     if(typeof airBtn==='function') c.append(airBtn('d:'+fnv(x.name), (x.icon?x.icon+' ':'')+x.name, 'days', false, x.angle||x.what||''));
-    const links=[[x.source,'Wikipedia'],[x.un_list,'UN observances list'],[x.opm,'OPM federal holidays']].filter(l=>l[0]);
+    const links=[[x.source,'Wikipedia'],[x.source_url,x.source_name||'Source'],[x.un_list,'UN observances list'],[x.opm,'OPM federal holidays']].filter(l=>l[0]);
     if(links.length){ const src=document.createElement('div'); src.className='src'; src.append('Source: ');
       links.forEach(([u,t],j)=>{ if(j) src.append(' · '); const a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener'; a.textContent=t; src.append(a); }); c.append(src); }
     wrap.append(c);
@@ -2873,18 +2874,21 @@ function dbLookAhead(date){
     if(mm && (mm[1].toUpperCase()+' '+Number(mm[2]))===want) return mm[3].trim(); }
   return '';
 }
+// a sheet's row for the Days page, from its "days" list (today) or "daysNext" list (tomorrow)
+function dbRow(x){ return {name:String(x.name), kind:x.kind||'', icon:x.icon||'', what:x.what||'', why:x.why||'', how:x.how||'', src:x.source||'', links:x.source_url?[[x.source_url,x.source_name||'Source']]:[], angle:x.angle||x.what||'', clipIds:[].concat(x.clip||x.clips||x.clipId||[]).map(c=>String(c).toLowerCase()), quiet:!!x.quiet, talkOnly:!!x.talkOnly, j:x}; }
+function dbNextDays(date){ const s=state.sheet; return s && Array.isArray(s.daysNext) && (!state.date || state.date===todayET()) && date===ymdAdd(todayET(),1) ? s.daysNext.filter(x=>x && x.name).map(dbRow) : []; }
 function dbList(date){
   const sheetOwn = state.sheet && Array.isArray(state.sheet.days) && state.sheet.days.length && (!state.date || state.date===date) && date===todayET()
     ? state.sheet.days.map(x=> typeof x==='string' ? {name:x} : x).filter(x=>x && x.name) : null;
   const base=(daysData && daysData.dates && daysData.dates[date]) ? daysData.dates[date].map(e=>Object.assign({}, e, (daysData.info||{})[e.key]||{})) : [];
   const out=[];
-  const sheetRows = sheetOwn ? sheetOwn.map(x=>({name:String(x.name), src:x.source||'', angle:x.angle||x.what||'', clipIds:[].concat(x.clip||x.clips||x.clipId||[]).map(c=>String(c).toLowerCase()), quiet:!!x.quiet, talkOnly:!!x.talkOnly, j:x}))
-    : (date===todayET() ? dbSheetDays(date) : []);
+  const sheetRows = sheetOwn ? sheetOwn.map(dbRow)
+    : (date===todayET() ? dbSheetDays(date) : dbNextDays(date));
   for(const r of sheetRows){ out.push(Object.assign({kind:'',icon:'',links:[]}, r)); }
   for(const e of base){
     const hit=out.find(o=>dbNorm(o.name)===dbNorm(e.name));
     const links=[[e.source,'Wikipedia'],[e.un_list,'UN observances list'],[e.opm,'OPM federal holidays']].filter(l=>l[0]);
-    if(hit){ hit.kind=hit.kind||e.kind||''; hit.icon=hit.icon||e.icon||''; hit.links=links; if(!hit.angle) hit.angle=e.angle||e.what||''; hit.why=e.why||''; hit.what=e.what||''; }
+    if(hit){ hit.kind=hit.kind||e.kind||''; hit.icon=hit.icon||e.icon||''; hit.links=(hit.links||[]).concat(links); if(!hit.angle) hit.angle=e.angle||e.what||''; hit.why=hit.why||e.why||''; hit.what=hit.what||e.what||''; }
     else out.push({name:e.name, src:'', angle:e.angle||'', what:e.what||'', why:e.why||'', clipIds:[], quiet:false, talkOnly:false, kind:e.kind||'', icon:e.icon||'', links});
   }
   const quietLast=out.filter(o=>!o.quiet).concat(out.filter(o=>o.quiet));
@@ -2916,6 +2920,7 @@ function dbDayCard(day, date){
   if(day.quiet) hd.append(h('span',{className:'dbk quiet'}, 'Acknowledge only'));
   card.append(hd);
   const angle=dbTxt(day.angle||day.what||'');
+  [['What it is',day.what],['Why',day.why],['How to celebrate',day.how]].forEach(([k,t])=>{ t=dbTxt(t); if(t && t!==angle) card.append(h('div',{className:'dbangle'}, h('b',{}, k+' '), t)); });
   if(angle) card.append(h('div',{className:'dbangle'}, h('b',{}, day.quiet?'Note ':'Bit '), angle));
   else if(!day.quiet) card.append(h('div',{className:'dbangle dim'}, 'On the calendar. No bit written yet.'));
   const clips=day.quiet?[]:dbClipsFor(day,date);
@@ -2956,7 +2961,8 @@ function dbSheetHistory(date){
   return {title:m[1].trim(), body:first, take, link:link?link[0]:''};
 }
 const dbMon=date=>date.slice(5,7);
-function dbHistRec(date){ const j=dbHistM[dbMon(date)]; return (j && j.days && j.days[date.slice(5)]) || null; }
+// the sheet's own onThisDay record (same shape as a library day) wins for its date
+function dbHistRec(date){ const own=state.sheet && state.sheet.onThisDay; if(own && date===todayET() && (!state.date || state.date===date)) return own; const j=dbHistM[dbMon(date)]; return (j && j.days && j.days[date.slice(5)]) || null; }
 async function dbLoadHist(date){   /* one small file per month (history-days-MM.json), fetched when first needed, then kept on the device */
   if(!isHttp) return; const mm=dbMon(date);
   if(!dbHistM[mm]){ try{ const c=JSON.parse(LS.getItem('hs:hist:'+mm)||'null'); if(c && c.days){ dbHistM[mm]=c; } }catch(e){} }
@@ -2975,12 +2981,12 @@ function dbHistoryBlock(date){
   if(!rec){ wrap.append(h('div',{className:'dim dbnote'}, dbHistBusy?'Loading the history library…':(isHttp?'History library not available right now.':'History library needs the web version.'))); return wrap; }
   if(rec.mi && rec.mi.length){ wrap.append(h('div',{className:'dbsub'}, '🌲 Michigan')); rec.mi.forEach(x=>wrap.append(dbHistRow(x,date,x.kind==='born'?'born':'event'))); }
   else wrap.append(h('div',{className:'dbsub dim'}, '🌲 Michigan: nothing on file for this date'));
-  const ev=rec.events||[], bi=rec.births||[];
-  if(ev.length){ wrap.append(h('div',{className:'dbsub'}, '🌎 Nationally and worldwide')); ev.slice(0,3).forEach(x=>wrap.append(dbHistRow(x,date,'event')));
-    if(ev.length>3){ const dt=h('details',{className:'dbmore'}, h('summary',{}, 'More ('+(ev.length-3)+')')); ev.slice(3).forEach(x=>dt.append(dbHistRow(x,date,'event'))); wrap.append(dt); } }
-  if(bi.length){ wrap.append(h('div',{className:'dbsub'}, '🎂 Born today')); bi.slice(0,3).forEach(x=>wrap.append(dbHistRow(x,date,'born')));
-    if(bi.length>3){ const dt=h('details',{className:'dbmore'}, h('summary',{}, 'More ('+(bi.length-3)+')')); bi.slice(3).forEach(x=>dt.append(dbHistRow(x,date,'born'))); wrap.append(dt); } }
-  wrap.append(h('div',{className:'dim dbnote'}, 'Wikipedia/Wikidata, not checked by Hot Sheet. Confirm before air.'));
+  const ev=rec.events||[], bi=rec.births||[], top=rec.checked?99:3;
+  if(ev.length){ wrap.append(h('div',{className:'dbsub'}, '🌎 Nationally and worldwide')); ev.slice(0,top).forEach(x=>wrap.append(dbHistRow(x,date,'event')));
+    if(ev.length>top){ const dt=h('details',{className:'dbmore'}, h('summary',{}, 'More ('+(ev.length-top)+')')); ev.slice(top).forEach(x=>dt.append(dbHistRow(x,date,'event'))); wrap.append(dt); } }
+  if(bi.length){ wrap.append(h('div',{className:'dbsub'}, '🎂 Born today')); bi.slice(0,top).forEach(x=>wrap.append(dbHistRow(x,date,'born')));
+    if(bi.length>top){ const dt=h('details',{className:'dbmore'}, h('summary',{}, 'More ('+(bi.length-top)+')')); bi.slice(top).forEach(x=>dt.append(dbHistRow(x,date,'born'))); wrap.append(dt); } }
+  wrap.append(h('div',{className:'dim dbnote'}, rec.checked ? 'Picked for today\'s sheet. Tap the arrow for the source.' : 'Wikipedia/Wikidata, not checked by Hot Sheet. Confirm before air.'));
   return wrap;
 }
 function dbRender(){
