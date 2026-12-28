@@ -23,8 +23,9 @@
 
 <link rel="stylesheet" id="gvclock-css" href="css/gvclock.css">
 <link rel="stylesheet" id="newlayout-css" href="css/newlayout.css">
-<script>/* new layout: on for this device only when chosen. ?layout=new or ?layout=classic picks one and it is remembered. */
-(function(d){ var v=''; try{ var q=new URLSearchParams(location.search).get('layout'); if(q==='new'||q==='classic'){ localStorage.setItem('hs:layout',q); var u=new URL(location.href); u.searchParams.delete('layout'); history.replaceState(null,'',u.href); } v=q||localStorage.getItem('hs:layout')||''; }catch(e){} if(v==='new') d.classList.add('nl'); })(document.documentElement);</script>
+<script>/* The new layout is what every device opens to. ?layout=classic (or Settings and tools) picks the old one for this device, and ?layout=new goes back.
+   The choice is kept in hs:layout2; choices saved before Dec 28, 2026 (hs:layout) no longer count, so every device moved over once. */
+(function(d){ var v='', q=''; try{ q=new URLSearchParams(location.search).get('layout'); if(q==='new'||q==='classic'){ v=q; localStorage.setItem('hs:layout2',q); var u=new URL(location.href); u.searchParams.delete('layout'); history.replaceState(null,'',u.href); } v=v||localStorage.getItem('hs:layout2')||''; }catch(e){} if(v!=='classic') d.classList.add('nl'); })(document.documentElement);</script>
 </head>
 <body>
 <canvas id="xmasSnow" hidden aria-hidden="true"></canvas>
@@ -36,12 +37,13 @@
 </div></div>
 <div id="spBanner" role="alert"><span class="t" id="spBannerText"></span><button id="spBannerBtn">Read it</button><button id="spBannerX" class="alertx" type="button" aria-label="Clear alert" title="Clear" onclick="this.parentNode.classList.remove('on')">✕</button></div>
 <div id="xmasLights" hidden aria-hidden="true"></div>
+<div id="nyeFoil" hidden aria-hidden="true"></div>
 <div id="r1Bar" hidden aria-label="Now and on deck"></div>
 <header id="top">
   <div id="readStrip" hidden></div>
   <div id="topFold"><div id="topFoldIn">
   <div class="row">
-    <div class="brand"><img class="blogo" src="z93-logo.png" alt="Z93" width="166" height="72" decoding="async"><span class="bx">HOT<br class="bbr"> SHEET</span><svg id="xmasWreath" hidden viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="18" r="10.2" fill="none" stroke="#1b6b32" stroke-width="5.2"/><circle cx="16" cy="18" r="10.2" fill="none" stroke="#2f9a4a" stroke-width="2.2" stroke-dasharray="3.2 3.6" stroke-linecap="round"/><circle cx="16" cy="8.2" r="1.35" fill="#c4121b"/><circle cx="23.6" cy="13.2" r="1.2" fill="#c4121b"/><circle cx="22.6" cy="23.4" r="1.2" fill="#c4121b"/><circle cx="9.4" cy="23.4" r="1.2" fill="#c4121b"/><circle cx="8.4" cy="13.2" r="1.2" fill="#c4121b"/><path d="M16 3.2c-2.2 1.8-4.8 1.2-6.2-.1 1.8 2.6 4.4 3.1 6.2 1.6 1.8 1.5 4.4 1 6.2-1.6-1.4 1.3-4 .2-6.2.1z" fill="#c4121b"/><circle cx="16" cy="5.4" r="1.15" fill="#e8c44a"/></svg></div>
+    <div class="brand"><img class="blogo" src="z93-logo.png" alt="Z93" width="166" height="72" decoding="async"><span class="bx">HOT<br class="bbr"> SHEET</span><svg id="xmasWreath" hidden viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="18" r="10.2" fill="none" stroke="#1b6b32" stroke-width="5.2"/><circle cx="16" cy="18" r="10.2" fill="none" stroke="#2f9a4a" stroke-width="2.2" stroke-dasharray="3.2 3.6" stroke-linecap="round"/><circle cx="16" cy="8.2" r="1.35" fill="#c4121b"/><circle cx="23.6" cy="13.2" r="1.2" fill="#c4121b"/><circle cx="22.6" cy="23.4" r="1.2" fill="#c4121b"/><circle cx="9.4" cy="23.4" r="1.2" fill="#c4121b"/><circle cx="8.4" cy="13.2" r="1.2" fill="#c4121b"/><path d="M16 3.2c-2.2 1.8-4.8 1.2-6.2-.1 1.8 2.6 4.4 3.1 6.2 1.6 1.8 1.5 4.4 1 6.2-1.6-1.4 1.3-4 .2-6.2.1z" fill="#c4121b"/><circle cx="16" cy="5.4" r="1.15" fill="#e8c44a"/></svg><span id="nyeCount" role="img" hidden><b></b><i></i></span></div>
     <div id="daysRow"><span id="dowLabel"></span><div id="guestChips"></div><div id="dayChips"></div></div>
     <div id="clock">--:--</div>
   </div>
@@ -101,7 +103,7 @@
     <div class="dgroup"><div class="dlab">Display</div>
       <div class="drow stepper" role="group" aria-label="Text size"><span class="ic" aria-hidden="true">🔠</span><span class="tx">Text size</span><button id="fontDown" type="button" aria-label="Smaller text">A−</button><output id="fsVal" aria-live="polite">20</output><button id="fontUp" type="button" aria-label="Bigger text">A+</button></div>
       <button class="drow act" id="flyRow" type="button" role="switch" aria-checked="false"><span class="ic" aria-hidden="true">⤒</span><span class="tx">Full-screen sections<small>Fly away the top block</small></span><span class="sw" aria-hidden="true"></span></button>
-      <button class="drow act" id="layoutBtn" type="button"><span class="ic" aria-hidden="true">🗂</span><span class="tx"><span id="layoutBtnT">Try the new layout</span><small>This device only, switch back any time</small></span></button>
+      <button class="drow act" id="layoutBtn" type="button"><span class="ic" aria-hidden="true">🗂</span><span class="tx"><span id="layoutBtnT">Go to the new layout</span><small>This device only, switch back any time</small></span></button>
       <button class="drow act" id="xmasBtn" type="button" role="switch" aria-checked="false"><span class="ic" aria-hidden="true">❄️</span><span class="tx">Snow & decorations<small>On by default Dec 1–Jan 1</small></span><span class="sw" aria-hidden="true"></span></button>
     </div>
     <div class="dgroup"><div class="dlab">Station</div>
@@ -217,6 +219,7 @@
 <button id="flyBtn" type="button" aria-label="Fly away the top" aria-pressed="false">⤒</button>
 <div id="drop">Drop a hot-sheet JSON here</div>
 <script src="js/snowpile.js"></script>
+<script src="js/newyear.js"></script>
 <script src="js/hottopics.js"></script>
 <script src="js/pool-extra.js"></script>
 <script src="js/newlayout.js"></script>

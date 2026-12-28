@@ -1,14 +1,14 @@
 /* New layout for the Hot Sheet. It is a second way to look at the same app: every mark, read, pin, saved item and clip
    goes through the same functions and the same storage as the classic layout, so a device can switch either way at any time.
    js/app.js calls HSNewLayout.start(api) at the end of its boot, and only when <html> has the class "nl"
-   (set in index.html from ?layout=new or the saved choice). Nothing here runs in the classic layout.
+   (set in index.html unless this device chose the old layout). Nothing here runs in the classic layout.
 
    Shape: a phone has four places in one bottom bar (Show, Audio, News, More). A studio PC (1080px and up) shows the
    rundown, the story and the audio side by side. Colour means audio kind; red means "on now" or Stop;
    a green play button is today's clip, a yellow one is older. In the rundown each section has its own colour (data-c, hues in css/newlayout.css). */
 (function(root){
 'use strict';
-const LSKEY='hs:layout';
+const LSKEY='hs:layout2';
 function start(A){
   const {h,$,state}=A, W=root, D=document;
   const wide=W.matchMedia('(min-width:1080px)');
@@ -43,7 +43,8 @@ function start(A){
     E('div',{id:'nlBody'}, run, main, aud), E('div',{id:'nlFoot'}, bar, nav('nlNav')));
   D.body.append(frame);
   // Pieces of the classic page that carry their own behaviour move in whole, so there is one copy of each.
-  [['spBanner',alerts],['status',alerts],['xmasLights',frame]].forEach(([id,to])=>{ const e=D.getElementById(id); if(e) to.append(e); });
+  [['spBanner',alerts],['status',alerts],['xmasLights',frame],['nyeFoil',frame]].forEach(([id,to])=>{ const e=D.getElementById(id); if(e) to.append(e); });
+  { const n=D.getElementById('nyeCount'); if(n){ const t=E('span',{id:'nlTime'}); clock.before(t); t.append(clock,n); } }
   { const info=$('#topInfo'), grid=$('#wxGrid'); if(info&&grid) grid.before(info); }
   const reads=$('#readStrip'), guests=$('#guestChips'), counts=$('#countdowns'), week=$('#weekCal'), view=$('#view');
 
@@ -441,6 +442,6 @@ function start(A){
   paint();
 }
 function setLayout(v){ const u=new URL(location.href); u.searchParams.set('layout',v); u.hash=''; location.replace(u.href); }   // index.html saves the choice and tidies the address
-{ const b=document.getElementById('layoutBtn'), nl=document.documentElement.classList.contains('nl'); if(b){ document.getElementById('layoutBtnT').textContent=nl?'Back to the old layout':'Try the new layout'; b.addEventListener('click',()=>setLayout(nl?'classic':'new')); } }
+{ const b=document.getElementById('layoutBtn'), nl=document.documentElement.classList.contains('nl'); if(b){ document.getElementById('layoutBtnT').textContent=nl?'Back to the old layout':'Go to the new layout'; b.addEventListener('click',()=>setLayout(nl?'classic':'new')); } }
 root.HSNewLayout={start, setLayout, LSKEY};
 })(window);
