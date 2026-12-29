@@ -480,7 +480,41 @@ function bitCard(opts){
   if(typeof attachStoryAudio==='function') attachStoryAudio(card, item||{title:opts.title, lines:rawLines, body:bodyTxt, recap:bodyTxt});   // v59p-audiobadge
   return card;
 }
+/* Facebook drafts: one card per draft, with a button that copies the post and one that copies the first comment. Nothing is ever posted from here. */
+function fbDrafts(txt){
+  const out=[], intro=[]; const HEAD=/^\s*(?:POST\s+)?(?:\d\ufe0f?\u20e3|\d+[A-Z]?\s*(?:[:·—–(]|-\s))/i, COM=/^\W*FIRST COMMENT:\s*/i, MED=/^\W*MEDIA:/i, TAGS=/^\W*HASHTAGS:\s*/i, NOTE=/^\s*(?:📝|🚫|📸\s*Photo:|EMBARGO:)/iu;
+  cleanText(txt||'').split(/\n[^\S\n]*\n/).forEach(b=>{
+    const ls=b.split('\n').map(l=>l.trim()).filter(Boolean); if(!ls.length) return;
+    let d=out[out.length-1];
+    if(HEAD.test(ls[0]) || (ls.length>1 && ls.some(l=>COM.test(l)||MED.test(l)))){ d={title:ls.shift(), body:[], comment:'', media:[], notes:[]}; out.push(d); }
+    else if(!d){ intro.push(...ls); return; }
+    else if(d.body.length) d.body.push('');   // a post written in more than one paragraph
+    ls.forEach(l=>{ if(COM.test(l)) d.comment=[d.comment,l.replace(COM,'')].filter(Boolean).join('\n'); else if(MED.test(l)) d.media.push(l); else if(TAGS.test(l)) d.body.push(l.replace(TAGS,'')); else if(NOTE.test(l)) d.notes.push(l); else d.body.push(l); });
+  });
+  out.forEach(d=>{ d.post=d.body.join('\n').trim(); });
+  return {intro, drafts:out};
+}
+function fbCopyBtn(label, text, msg){
+  const b=h('button',{type:'button', className:'fbcopy', on:{click:async()=>{ tapHaptic(); if(await b59Copy(text, msg)){ b.textContent='✓ Copied'; b.classList.add('did'); clearTimeout(b._t); b._t=setTimeout(()=>{ b.textContent=label; b.classList.remove('did'); },2500); } }}}, label);
+  return b;
+}
+function fbDraftCard(d){
+  const card=h('article',{className:'buzzcard fbdraftcard'}, h('div',{className:'headline buzzhd'}, d.title));
+  d.notes.filter(l=>/🚫|EMBARGO/.test(l)).forEach(l=>card.append(h('div',{className:'fbnote stop'}, l)));
+  if(d.post){ const t=h('div',{className:'buzzbody fbtext'}); richText(t, d.post); card.append(t, fbCopyBtn('Copy post', d.post, 'Post copied')); }
+  if(d.comment){ const t=h('div',{className:'buzzbody fbtext'}); richText(t, d.comment); card.append(h('div',{className:'fblabel'}, 'First comment'), t, fbCopyBtn('Copy first comment', d.comment, 'First comment copied')); }
+  d.media.forEach(l=>{ if(!appendFbArt(card, l)) card.append(h('div',{className:'fbartcap'}, l)); });
+  d.notes.filter(l=>!/🚫|EMBARGO/.test(l)).forEach(l=>{ const n=h('div',{className:'fbnote'}); richText(n, l); card.append(n); });
+  return card;
+}
+function renderFbDrafts(c, txt){
+  const r=fbDrafts(txt); if(!r.drafts.length) return false;
+  if(r.intro.length) c.append(h('p',{className:'hint'}, r.intro.join('\n')));
+  r.drafts.forEach(d=>c.append(fbDraftCard(d)));
+  return true;
+}
 function renderBitSec(c, sec, txt){
+  if(sec==='fb' && renderFbDrafts(c, txt)) return;
   const bits=parseBits(sec, txt);
   if(!bits.length){ if(txt) richLines(c, txt); return; }
   bits.forEach((b,i)=> c.append(bitCard({sec, index:i, total:bits.length, title:b.title, lines:b.lines, item:b.item})));
@@ -9972,8 +10006,7 @@ function calFullCard(R, x, sec){
     if(typeof attachStoryAudio==='function') attachStoryAudio(card, it); else if(!card.querySelector('.sclipw')){ let c=null; try{ c=storyClipFor(it); }catch(e){} if(c) card.append(inlineClipBtn(c)); }   // v59p-audiobadge
     wrap.append(card); return wrap; }
   if(R.kind==='fb'){ const ls=R.text.split('\n'); wrap.append(h('div',{className:'calfrom'}, '↪ From the sheet · '+secTitle));
-    const card=bitCard({sec:'fb', index:0, total:1, title:ls[0], lines:ls.slice(1)});
-    card.append(h('div',{className:'b59calrow'}, h('button',{type:'button', className:'b59sb', on:{click:()=>{ tapHaptic(); b59Copy(ls.filter(l=>!/^\s*(?:📷\s*)?MEDIA:|^\s*📝/i.test(l)).join('\n'), 'Facebook draft copied'); }}}, '⧉ Copy draft')));
+    const card=fbDraftCard(fbDrafts(R.text).drafts[0]||{title:ls[0], post:ls.slice(1).join('\n'), comment:'', media:[], notes:[]});
     wrap.append(card); return wrap; }
   if(R.kind==='clip'){ wrap.append(h('div',{className:'calfrom'}, '↪ Audio clip'), h('article',{className:'ncard b59cal', 'data-clip':R.clip.id}, h('div',{className:'tt'}, R.clip.title||calTtl(x)), inlineClipBtn(R.clip))); return wrap; }
   if(R.kind==='sec' && R.v && R.v.content){ wrap.append(h('div',{className:'calfrom'}, '↪ From the sheet · '+secTitle)); const c=h('div',{className:'content'}); richLines(c, cleanText(R.v.content)); wrap.append(c); return wrap; }
@@ -10402,8 +10435,13 @@ function hsRestoreFields(snap){ if(!snap||!snap.length) return; const claimed=ne
     t.__hsDirty=1; t.__hsKey=s.key; t.__hsDraftSeen=true;
     if(s.focus){ try{ t.focus({preventScroll:true}); if(s.s!=null && t.setSelectionRange) t.setSelectionRange(s.s,s.en); t.scrollTop=s.st; }catch(_){} } } }
 function hsRenderFlush(){ if(!hsRenderQ.size || hsShouldDefer()) return; const q=[...hsRenderQ.values()]; hsRenderQ.clear(); for(const j of q){ try{ j.fn.apply(j.self,j.args); }catch(e){ console.warn('deferred render', e); } } }
-function hsGuardRender(fn, key){ const g=function(){ if(hsShouldDefer()){ hsRenderQ.set(key,{fn:g,self:this,args:arguments}); return; }
-    const snap=hsSnapFields(); let r; try{ r=fn.apply(this,arguments); } finally{ hsRestoreFields(snap); } return r; }; g.__hsGuarded=true; return g; }
+/* Text being highlighted on the page: hold background redraws, or the highlight vanishes before it can be copied. Changing pages, pressing a control, or a minute with no change to the highlight lets the redraw through. */
+let hsSelAt=0, hsCtlAt=0, hsViewDrawn='';
+document.addEventListener('selectionchange',()=>{ hsSelAt=Date.now(); });
+document.addEventListener('click',e=>{ if(e.target && e.target.closest && e.target.closest('button,[role=button],input,select,summary,a')) hsCtlAt=Date.now(); },true);
+function hsSelecting(){ try{ if(hsViewDrawn!==state.tab+'|'+state.date || Date.now()-hsSelAt>60000 || Date.now()-hsCtlAt<1500) return false; const g=getSelection(), v=document.getElementById('view'); return !!(g && !g.isCollapsed && v && v.contains(g.anchorNode)); }catch(_){ return false; } }
+function hsGuardRender(fn, key){ const g=function(){ if(hsShouldDefer() || (key==='view' && hsSelecting())){ hsRenderQ.set(key,{fn:g,self:this,args:arguments}); return; }
+    const snap=hsSnapFields(); let r; try{ r=fn.apply(this,arguments); } finally{ hsRestoreFields(snap); if(key==='view') hsViewDrawn=state.tab+'|'+state.date; } return r; }; g.__hsGuarded=true; return g; }
 document.addEventListener('input',e=>{ const t=e.target; if(!hsIsTxt(t)) return; hsLastAct=Date.now(); t.__hsDirty=1; t.__hsDraftSeen=true; hsDraftSave(t); },true);
 document.addEventListener('keydown',e=>{ if(hsIsTxt(e.target)){ hsLastAct=Date.now(); if(e.key==='Enter') hsSubmitSweep(e.target); } },true);
 document.addEventListener('compositionupdate',()=>{ hsLastAct=Date.now(); },true);

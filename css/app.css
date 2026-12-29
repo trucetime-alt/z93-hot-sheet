@@ -419,6 +419,13 @@ body.flown #flyBtn{background:var(--accent2)}
 #tickerWrap.none{display:none}
 .headline{display:inline-block;font-weight:900;color:var(--accent);font-size:1.08em;scroll-margin-top:var(--hdr,200px)}
 img.fbart{display:block;width:100%;max-width:560px;height:auto;border-radius:14px;margin:8px 0 4px;border:2px solid var(--line);background:#111}
+.fbtext{user-select:text;-webkit-user-select:text}
+.fbcopy{display:block;width:100%;max-width:560px;min-height:52px;margin:10px 0 16px;padding:8px 16px;border-radius:12px;border:2px solid var(--accent);background:var(--panel2);color:var(--fg,inherit);font:inherit;font-weight:900;cursor:pointer}
+.fbcopy.did{border-color:#3ddc84;color:#3ddc84}
+.fbcopy:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fblabel{font-size:.8em;font-weight:800;color:var(--dim);margin:0 0 4px}
+.fbnote{font-size:.8em;color:var(--dim);margin:0 0 8px;overflow-wrap:anywhere}
+.fbnote.stop{color:#ff8a80;font-weight:800;font-size:.95em}
 .fbartcap{font-size:.8em;color:var(--dim);font-weight:700;margin:0 0 10px}
 .subhead{display:inline-block;font-weight:900;color:var(--accent2);letter-spacing:.06em}
 .flashhit{animation:flashhit 1.6s ease-out}
