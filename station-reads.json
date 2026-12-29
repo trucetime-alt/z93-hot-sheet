@@ -3,26 +3,27 @@
   "sheetDate": "2026-12-04",
   "title": "Z93 Hot Sheet (station reads)",
   "note": "PARAPHRASING/CUSTOMIZING OK UNLESS OTHERWISE NOTED",
-  "source": "Official station hot sheet dated 12/4/26",
+  "source": "Official station hot sheet dated 12/4/26, copy AJ sent 12/29/26",
   "reads": [
     {
-      "id": "st-jonas-keyword",
-      "name": "Jonas Brothers Text to Win",
-      "short": "Jonas Text to Win",
-      "icon": "🎤",
-      "kill": "2026-12-03",
-      "text": "LISTEN FOR YOUR TEXT TO WIN KEYWORD WITH AJ, COURTNEY AND CALI ALL THIS WEEK FOR A CHANCE TO SCORE TICKETS TO SEE THE JONAS BROTHERS AT VAN ANDEL ARENA IN GRAND RAPIDS ON DECEMBER 15TH.",
-      "sourceNote": "Official once-per-shift read, word for word, from the station hot sheet dated 11/23/26 (updated copy AJ sent 12/2). Kill 12/3.",
+      "id": "st-cherry-t-ball-drop",
+      "name": "Cherry T Ball Drop",
+      "short": "Cherry T",
+      "icon": "🍒",
+      "kill": "2026-12-31",
+      "text": "Z93 WELCOMES THE CHERRY T BALL DROP, AND IT’S PARTY FOR A PURPOSE, IN DOWNTOWN TC THIS NEW YEAR’S EVE! BUNDLE UP AND HEAD TO FRONT STREET FOR AN UNFORGETTABLE NIGHT OF MUSIC, LIGHTS AND CHEER! GATES OPEN AT 10PM AND ALL PROCEEDS BENEFIT THE NORTHWEST FOOD COALITION!",
+      "sourceNote": "Official once-per-shift read from the station hot sheet dated 12/4/26, copy AJ sent 12/29 (MINIMUM ONCE PER SHIFT). Kill 12/31. All hosts. The sheet spells it \"Norwest\"; corrected here to Northwest.",
       "active": true,
       "freq": "shift"
     },
     {
-      "id": "st-teacher-of-month",
-      "name": "Teacher of the Month",
-      "short": "Teacher of Month",
-      "icon": "🍎",
-      "kill": "TBD",
-      "text": "KNOW A TEACHER WHO DESERVES RECOGNITION? NOMINATE THEM FOR THE Z93 TEACHER OF THE MONTH AWARD AT Z93 HITS DOT COM. EACH MONTH WE’LL CHOOSE A WINNER, HIGHLIGHT THEM ON THE AIR AND AWARD THEM WITH A PRIZE PACKAGE. WE’LL ANNOUNCE A WINNER ON THE THIRD THURSDAY OF EACH MONTH.",
+      "id": "st-turtle-creek-nye",
+      "name": "Turtle Creek New Year's Eve",
+      "short": "Turtle Creek NYE",
+      "icon": "🥂",
+      "kill": "2026-12-31",
+      "text": "DON’T MISS A NIGHT TO SHINE NEW YEAR’S EVE CELEBRATION AT TURTLE CREEK CASINO AND HOTEL FEATURING HOURLY CASH PRIZE DRAWINGS, LIVE MUSIC, A PRIME RIB AND CRAB LEG BUFFET AND TWO-DOLLAR CHAMPAGNE POURS. CHECK OUT OUR EVENTS PAGE AT Z93 HITS DOT COM FOR ALL THE DETAILS!",
+      "sourceNote": "Official once-per-shift read from the station hot sheet dated 12/4/26, copy AJ sent 12/29 (MINIMUM ONCE PER SHIFT). Kill 12/31. All hosts.",
       "active": true,
       "freq": "shift"
     },
@@ -38,13 +39,12 @@
       "freq": "shift"
     },
     {
-      "id": "st-secret-santa",
-      "name": "Secret Santa",
-      "short": "Secret Santa",
-      "icon": "🎅",
-      "kill": "2026-12-10",
-      "text": "BE A SECRET SANTA TO SOMEBODY THIS CHRISTMAS BY SIGNING THEM UP TO WIN SOME AMAZING GIFTS FROM OUR MERCHANT PARTNERS. OVER A THOUSAND DOLLARS IN PRIZES ARE UP FOR GRABS. HEAD OVER TO Z93 HITS DOT COM AND NOMINATE SOMEBODY TODAY!",
-      "sourceNote": "Official once-per-shift read, word for word, from station-hot-sheet-2026-11-23.txt (MINIMUM ONCE PER SHIFT). Kill 12/10.",
+      "id": "st-teacher-of-month",
+      "name": "Teacher of the Month",
+      "short": "Teacher of Month",
+      "icon": "🍎",
+      "kill": "TBD",
+      "text": "KNOW A TEACHER WHO DESERVES RECOGNITION? NOMINATE THEM FOR THE Z93 TEACHER OF THE MONTH AWARD AT Z93 HITS DOT COM. EACH MONTH WE’LL CHOOSE A WINNER, HIGHLIGHT THEM ON THE AIR AND AWARD THEM WITH A PRIZE PACKAGE. WE’LL ANNOUNCE A WINNER ON THE THIRD THURSDAY OF EACH MONTH.",
       "active": true,
       "freq": "shift"
     },
@@ -60,6 +60,28 @@
       "freq": "shift"
     },
     {
+      "id": "st-jonas-keyword",
+      "name": "Jonas Brothers Text to Win",
+      "short": "Jonas Text to Win",
+      "icon": "🎤",
+      "kill": "2026-12-03",
+      "text": "LISTEN FOR YOUR TEXT TO WIN KEYWORD WITH AJ, COURTNEY AND CALI ALL THIS WEEK FOR A CHANCE TO SCORE TICKETS TO SEE THE JONAS BROTHERS AT VAN ANDEL ARENA IN GRAND RAPIDS ON DECEMBER 15TH.",
+      "sourceNote": "Official once-per-shift read, word for word, from the station hot sheet dated 11/23/26 (updated copy AJ sent 12/2). Kill 12/3.",
+      "active": true,
+      "freq": "shift"
+    },
+    {
+      "id": "st-secret-santa",
+      "name": "Secret Santa",
+      "short": "Secret Santa",
+      "icon": "🎅",
+      "kill": "2026-12-10",
+      "text": "BE A SECRET SANTA TO SOMEBODY THIS CHRISTMAS BY SIGNING THEM UP TO WIN SOME AMAZING GIFTS FROM OUR MERCHANT PARTNERS. OVER A THOUSAND DOLLARS IN PRIZES ARE UP FOR GRABS. HEAD OVER TO Z93 HITS DOT COM AND NOMINATE SOMEBODY TODAY!",
+      "sourceNote": "Official once-per-shift read, word for word, from station-hot-sheet-2026-11-23.txt (MINIMUM ONCE PER SHIFT). Kill 12/10.",
+      "active": true,
+      "freq": "shift"
+    },
+    {
       "id": "st-precision-furnace",
       "name": "Precision Plumbing and Heating Furnace Makeover",
       "short": "Furnace Makeover",
@@ -67,8 +89,9 @@
       "kill": "2026-12-31",
       "text": "KNOW SOMEBODY THAT MAY NEED A LITTLE WARMTH THIS WINTER WITH A NEW FURNACE? NOMINATE THEM FOR THE ANNUAL PRECISION PLUMBING AND HEATING FURNACE MAKEOVER. EACH YEAR THEY CHOOSE A PERSON OR FAMILY IN NEED TO RECEIVE A NEW TRANE COMFORT SYSTEM FOR THEIR HOME. NOMINATE SOMEBODY YOU KNOW TODAY AT PRECISION TC DOT COM.",
       "sourceNote": "Official once-per-shift read, word for word, from the station hot sheet dated 12/4/26 (MINIMUM ONCE PER SHIFT). Kill 12/31. All hosts.",
-      "active": true,
-      "freq": "shift"
+      "active": false,
+      "freq": "shift",
+      "note": "Not on the copy of the 12/4/26 sheet AJ sent 12/29, so it is off. Set active to true to bring it back; kill 12/31."
     },
     {
       "id": "st-kurtz-car-stereo",
@@ -260,7 +283,7 @@
       "id": "ln-cali-afternoons-2",
       "group": "Cali (Afternoons)",
       "kill": "TFN",
-      "text": "LISTEN TO CALI IN THE AFTERNOONS FOR HER RANDOM FACT OF THE DAY.  IT MAY BE USELESS KNOWLEDGE, BUT IF YOU DON’T KNOW, NOW YOU KNOW. WEEKDAY AFTERNOONS AT 5:40"
+      "text": "LISTEN TO CALI IN THE AFTERNOONS FOR HER RANDOM FACT OF THE DAY. IT MAY BE USELESS KNOWLEDGE, BUT IF YOU DON’T KNOW, NOW YOU KNOW. WEEKDAY AFTERNOONS AT 5:40"
     },
     {
       "id": "ln-cali-afternoons-3",
@@ -272,7 +295,7 @@
       "id": "ln-cali-afternoons-4",
       "group": "Cali (Afternoons)",
       "kill": "TFN",
-      "text": "TUNE IN EVERY FRIDAY AT 3:50   PM FOR THE WEEKEND WATCHLIST. CALI GIVES YOU A LOOK AT THE LATEST MOVIES AND SHOWS COMING TO THEATERS AND STREAMING SERVICES."
+      "text": "TUNE IN EVERY FRIDAY AT 3:50 PM FOR THE WEEKEND WATCHLIST. CALI GIVES YOU A LOOK AT THE LATEST MOVIES AND SHOWS COMING TO THEATERS AND STREAMING SERVICES."
     }
   ],
   "shifts": [

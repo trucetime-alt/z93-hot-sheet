@@ -187,6 +187,7 @@ The publisher pulls `main` itself, so the app and the builders it runs from `_si
 | PR 6 and the faster publish | `tools/publish_pages.sh` -> `/workspace/hot-sheet/tools/` | The safety stop, the one-at-a-time lock and copying only what changed. An older copy is slow, can overlap another publish, and can delete published sheets and clips when a source folder is empty. |
 | PR 12 | `tools/curate_ticker.py`, `tools/station_artists.py` -> `/workspace/hot-sheet/tools/`; `stations/gv1075-artists.json` -> `/workspace/hot-sheet/stations/` | Good Vibes' own music headlines. Done when `ticker.json` has a `stations` section. |
 | PR 13 | The "HOT TOPICS AND INTERVIEW AUDIO" entry -> the end of `/workspace/morning-rush/routine-addenda.md`; the two "HOT TOPICS" lines in `prep/routine-prompt.md` -> the live prep prompt | Interview audio and clip labels. Add these lines; don't overwrite the live files. |
+| Station liner sheet, Dec 29 2026 | `station-reads.json` -> `/workspace/hot-sheet/` | The publisher copies its own `station-reads.json` over GitHub's, so an old copy there takes the New Year's Eve reads back off. |
 
 ---
 
