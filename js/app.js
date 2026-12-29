@@ -2439,9 +2439,14 @@ function sheetPromoAll(){ const s=state.sheet; const out=[]; if(!s || typeof s!=
   for(const [k,v] of Object.entries(s)){ if(!/^promo[-_]/i.test(k) || !v || typeof v!=='object') continue;
     out.push({id:'sheet:'+k, key:k, title:String(v.title||k).replace(/^\s*promo\s*reads?\s*:\s*/i,'').trim()||k, text:String(v.content||v.body||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'')}); }
   return out; }
+/* A sheet's promo card says its own kill date ("KILL 12/31"). Past it, the card goes away even if the sheet still carries it. */
+function promoExpired(p){ const m=String(p.text||'').match(/\bKILL:?\s*(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)/i); if(!m) return false;
+  const day=clipDate(); let k=normKill(m[1], day);
+  if(!/\/\d+\//.test(m[1]) && k<dateAdd(day,-180)) k=(+k.slice(0,4)+1)+k.slice(4);   // a December sheet with a January kill date
+  return !killLive(k); }
 function sheetPromoReads(){
   const live=(typeof liveStationReads==='function') ? liveStationReads() : [];
-  return sheetPromoAll().filter(p=>{ const slug=p.key.replace(/^promo[-_]/i,'').toLowerCase();
+  return sheetPromoAll().filter(p=>{ if(promoExpired(p)) return false; const slug=p.key.replace(/^promo[-_]/i,'').toLowerCase();
     if(slug && live.some(r=>String(r.id||'').toLowerCase().includes(slug))) return false;
     if(/^sugar[-_]?ray$/.test(slug) && gvAnnounceToday('gv-sugar-ray')) return false;   // winner day: the winners item below is the whole read
     return !isRead(p.id); }); }
@@ -6826,7 +6831,7 @@ function liveLiners(){ return allLiners().filter(l=>l.active!==false && killLive
 function stAsSp(id){ const r=allStReads().find(x=>x.id===id); if(!r) return null;
   return {id:r.id, name:r.name, short:r.short||r.name, icon:r.icon||'📻', read:r.text||'', station:true, freq:(r.freq==='day'?'day':'shift')}; }
 // readable type for ALL-CAPS station copy: original text kept, shown in sentence case with names restored
-const ST_CAPS=['Secret Santa','Christmas','Z93 Hits dot com','Z93hits.com','@Z93hits','Z93','AJ','TC','KAIR','Kurtz Car Stereo','Teacher of the Month','Kalkaska Festival of Trees','Kalkaska','Festival of Trees','Patriot Farms','Traverse City','Garfield','Highland','Facebook','Morning Rush','Courtney Rehmer','Courtney','Jimmy John\u2019s',"Jimmy John's",'Rihanna','Project Feed the Kids','Cali\u2019s Tea Party',"Cali's Tea Party",'Cali','Weekend Watchlist','This Day, Back in the Day','Random Fact of the Day','Off the Charts','Precision Plumbing and Heating Furnace Makeover','Precision Plumbing and Heating','Trane Comfort System','Precision TC dot com','The Pub','North Bar','2K','2000s','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','November','December','October','90s','AM','PM','I','I\u2019m',"I'm"];
+const ST_CAPS=['2K and Today Dance Party','Cherry T Ball Drop','Party for a Purpose','Front Street','Northwest Food Coalition','A Night to Shine New Year\u2019s Eve Celebration','New Year\u2019s Eve','Turtle Creek Casino and Hotel','Secret Santa','Christmas','Z93 Hits dot com','Z93hits.com','@Z93hits','Z93','AJ','TC','KAIR','Kurtz Car Stereo','Teacher of the Month','Kalkaska Festival of Trees','Kalkaska','Festival of Trees','Patriot Farms','Traverse City','Garfield','Highland','Facebook','Morning Rush','Courtney Rehmer','Courtney','Jimmy John\u2019s',"Jimmy John's",'Rihanna','Project Feed the Kids','Cali\u2019s Tea Party',"Cali's Tea Party",'Cali','Weekend Watchlist','This Day, Back in the Day','Random Fact of the Day','Off the Charts','Precision Plumbing and Heating Furnace Makeover','Precision Plumbing and Heating','Trane Comfort System','Precision TC dot com','The Pub','North Bar','2K','2000s','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','November','December','October','90s','AM','PM','I','I\u2019m',"I'm"];
 function readable(t){ t=String(t||''); const L=t.replace(/[^A-Za-z]/g,''); if(!L || L.replace(/[^A-Z]/g,'').length/L.length<0.7) return t;
   let o=t.toLowerCase().replace(/(^|[.!?]\s+|[—–]\s*|…\s*|\?\s*)([a-z])/g,(a,b,c)=>b+c.toUpperCase());
   for(const w of [...ST_CAPS].sort((a,b)=>b.length-a.length)){ const re=new RegExp('(^|[^A-Za-z0-9@])('+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-z])','gi'); o=o.replace(re,(a,b)=>b+w); }
@@ -8325,7 +8330,7 @@ function wrapIsGiveawayRead(key){ if(!/^rd:/.test(key||'')) return false; const 
 function wrapIsDailyAd(key){ return /^rd:/.test(key||'') && !wrapIsGiveawayRead(key); }
 function wrapSponsorName(sp){ if(sp && sp.wrapName) return String(sp.wrapName).trim(); const n=String((sp&&(sp.name||sp.short))||'').trim(); const m=n.match(/^(.*?)\s*\(([^)]+)\)\s*$/); if(m && m[2].length>4 && m[2].split(/\s+/).length>=2) return m[2].trim(); return n; }
 function wrapSponsorNames(){ const names=[], seen=new Set(); const add=n=>{ n=String(n||'').trim(); if(!n) return; const k=n.toLowerCase(); if(seen.has(k)) return; seen.add(k); names.push(n); };
-  const promo=new Set(['st-teacher-of-month','st-dance-party','st-secret-santa','st-precision-furnace']);
+  const promo=new Set(['st-teacher-of-month','st-dance-party','st-secret-santa','st-precision-furnace','st-cherry-t-ball-drop','st-turtle-creek-nye']);
   if(typeof activeSponsors==='function') for(const sp of activeSponsors()) add(wrapSponsorName(sp));
   if(typeof liveStationReads==='function') for(const r of liveStationReads()){ if(promo.has(r.id)) continue; add(wrapSponsorName(typeof stAsSp==='function'?(stAsSp(r.id)||r):r)); }
   return names; }
