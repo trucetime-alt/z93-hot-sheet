@@ -42,6 +42,9 @@ jobs:
       - name: Check the publisher's file sync
         run: python3 tools/test_sync_site.py
 
+      - name: Check the private bits filter
+        run: python3 tools/test_strip_private.py
+
       - name: Check the hot topic rules
         run: node tools/test_hot_topics.mjs
 

@@ -753,6 +753,7 @@ async function load(date, opts={}){
 }
 
 async function showSheet(sheet, date){
+  hsDropPrivate(sheet);
   blobUrls.forEach(u=>URL.revokeObjectURL(u)); blobUrls=[];
   state.sheet=sheet; state.date=date||null; state.clips=[]; state.clipsLoaded=false; state.clipsText=null;
   renderSheetTag();
@@ -4683,7 +4684,9 @@ function isSliderStripOnly(k,v){
   return false;
 }
 function isAjsBits(k,v){ return /^ajs?-(?:own-)?bits$/i.test(String((v&&v.id)||k||'')) || /^ajs?-(?:own-)?bits$/i.test(String(k||'')) || /\bAJ['’]?s (?:own |personal |saved )?bits?\b/i.test(String((v&&v.title)||'')); }
-function ajsBitsOk(){ return !hsHides('hosts') && ((typeof viewProfile==='function'&&viewProfile())||'truce')==='truce'; }   /* AJ, Dec 22: his own bits are for him only, not Courtney, Cali or another station */
+/* Truce, Dec 28: AJ's bits are private and this site is public with no sign-in, so they show on no tab. tools/strip_private.py keeps them out of the published files; this drops them from copies a device saved earlier. */
+function hsDropPrivate(sheet){ let n=0; if(sheet && typeof sheet==='object') for(const k of Object.keys(sheet)) if(sheet[k] && typeof sheet[k]==='object' && isAjsBits(k,sheet[k])){ delete sheet[k]; n++; } return n; }
+try{ (LS.__keys?LS.__keys():Object.keys(LS)).filter(k=>/^hs:sheet:/.test(k)).forEach(k=>{ let s; try{ s=JSON.parse(LS.getItem(k)); }catch(e){ return; } if(hsDropPrivate(s)) LS.setItem(k, JSON.stringify(s)); }); }catch(e){}
 function sectionListBase(){
   const s=state.sheet||{}; const out=[{key:'news', v:{title:'📰 News', category:'Local · National · Gossip', content:'x', virtual:true}}];
   if(typeof onAirProfile==='function' && onAirProfile('courtney') && etParts().dow>=1 && etParts().dow<=5){
@@ -4700,7 +4703,7 @@ function sectionListBase(){
     if(hsHideSection(k,v)) continue;   /* v59r-goodvibes: Z93-only sheet cards (Facebook drafts) */
     if(hsHides('hosts') && /personal[\s_-]*bits?\b/i.test(String(v&&v.title||'')+'|'+String(v&&v.category||'')+'|'+String(v&&v.id||k||''))) continue;   /* a host's personal bits stay on that host's show */
     if((HS_ST.hideEmpty||[]).indexOf(k)>=0 && !cleanText(v.content||'').trim()) continue;
-    if(isAjsBits(k,v) && !ajsBitsOk()) continue;
+    if(isAjsBits(k,v)) continue;
     { const ow=k==='clips'?'':sectionOwner(k,v); const vp=((typeof viewProfile==='function'&&viewProfile())||'truce'); if(ow && ow!==vp && vp!=='callie') continue; }   /* v59p-chunk2: Cali's view keeps the full main slider */   // v59p-chunk1: clips (Trending audio) is every host's   // v59i: personal bits stay on their own show
     if(k==='mood' && isSection(s.vibe)) out.push({key:'vibe', v:s.vibe}); // Vibe Check: own tab, right before Mood Boost
     if(k==='buzz' && typeof morningEnded==='function' && morningEnded()){ out.push({key:k, v:Object.assign({}, v, {title:'🔥 Trending Local Buzz', category:'From the morning'})}); continue; }
@@ -6121,8 +6124,10 @@ function heldGroups(list){ const by={}; list.forEach(p=>{ (by[p.heldFrom]=by[p.h
 var savedMap=lsGet('hs:saved', {}); if(!savedMap || typeof savedMap!=='object' || Array.isArray(savedMap)) savedMap={};
 const SAVE_CATS=[['buzz','Buzz'],['news','News'],['clip','Clip/Audio'],['bit','Bit idea'],['flash','Flashback'],['other','Other']];
 const saveCatLabel=c=>(SAVE_CATS.find(x=>x[0]===c)||SAVE_CATS[5])[1];
-function savedList(){ const prof=(typeof profileId==='function'&&profileId())||'truce'; const all=prof==='callie';   // v59p-chunk2: Cali sees every host's saves
-  return Object.entries(savedMap||{}).filter(([,o])=>o&&typeof o==='object' && (all || (o.profile||'truce')===prof)).map(([id,o])=>({id,...o})).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))); }
+/* Truce, Dec 28: AJ's saves are for AJ. They never show on another host's tab, nor on the AJ tab of a device set up as Courtney's or Cali's. */
+function savedPrivate(o){ if((o.profile||'truce')!=='truce') return false; const prof=(typeof profileId==='function'&&profileId())||'truce', role=(typeof deviceRole==='function'&&deviceRole())||''; return prof!=='truce' || role==='courtney' || role==='callie'; }
+function savedList(){ const prof=(typeof profileId==='function'&&profileId())||'truce'; const all=prof==='callie';   // v59p-chunk2: Cali sees the other hosts' saves, except AJ's
+  return Object.entries(savedMap||{}).filter(([,o])=>o&&typeof o==='object' && !savedPrivate(o) && (all || (o.profile||'truce')===prof)).map(([id,o])=>({id,...o})).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))); }
 function saveStore(){ lsSet('hs:saved', savedMap); }
 function extractUrl(t){ const m=String(t||'').match(/https?:\/\/[^\s<>"'”’)\]]+/i); return m?m[0].replace(/[.,;:!?]+$/,''):''; }
 function parseShare(sp){ const title=(sp.get('title')||'').trim(), text=(sp.get('text')||'').trim(); let url=(sp.get('url')||'').trim();
@@ -9672,7 +9677,7 @@ async function r1OpenArchive(){ const box=h('div',{}); const inp=h('input',{type
   box.append(inp, res); r1Modal('🔎 Did we already do this?', box); setTimeout(()=>inp.focus(), 50);
   if(!r1Arch){ try{ r1Arch=await fetchJson('archive-index.json'); }catch(e){ r1Arch={rows:[]}; } }
   const draw=()=>{ const q=normTick(inp.value); const toks=q.split(' ').filter(Boolean); res.innerHTML='';
-    const rows=(r1Arch.rows||[]).filter(r=>(ajsBitsOk() || !isAjsBits(r.s)) && (!toks.length || toks.every(t=>normTick(r.t+' '+r.s+' '+r.k+' '+r.d).includes(t)))).slice(0,60);
+    const rows=(r1Arch.rows||[]).filter(r=>!isAjsBits(r.s,{title:r.t}) && (!toks.length || toks.every(t=>normTick(r.t+' '+r.s+' '+r.k+' '+r.d).includes(t)))).slice(0,60);
     if(!rows.length){ res.append(h('div',{className:'hint'}, toks.length?'Not in the last '+(r1Arch.days||0)+' sheets.':'No archive yet.')); return; }
     rows.forEach(r=>res.append(h('div',{className:'r1arow'}, h('span',{className:'r1ad'}, nice(r.d)), h('span',{className:'r1ak'}, r.k==='song'?'🎵':r.k==='clip'?'🎧':'📰'), ' ', r.u && /^https?:/.test(r.u)?h('a',{href:r.u, target:'_blank', rel:'noopener'}, r.t):r.t, h('span',{className:'r1ms'}, ' · '+r.s)))); };
   inp.addEventListener('input', draw); draw(); }

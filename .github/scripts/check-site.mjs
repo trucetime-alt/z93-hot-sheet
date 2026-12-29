@@ -56,6 +56,16 @@ for (const f of files.filter(f => f.endsWith('.json') || f.endsWith('.webmanifes
 }
 console.log(`  ${jsonCount} JSON files parsed`);
 
+// AJ's own bits are private and everything here is public (tools/strip_private.py takes them out).
+section('Private bits');
+for (const [f, v] of Object.entries(json)) {
+  if (!v || typeof v !== 'object') continue;
+  const isBits = (k, s) => /^ajs?-(?:own-)?bits$/i.test(k) || /\bAJ['’]?s (?:own |personal |saved )?bits?\b/i.test(String(s || ''));
+  const bad = f === 'archive-index.json' ? (v.rows || []).some(r => isBits(r.s, r.t))
+    : /-hot-sheet(-br)?\.json$/.test(f) && Object.entries(v).some(([k, s]) => s && typeof s === 'object' && (isBits(k, s.title) || isBits(String(s.id || ''), '')));
+  if (bad) err(`${f} carries AJ's private bits. Run: python3 tools/strip_private.py --fix`, f);
+}
+
 // ---- 2. sheets.json consistency -------------------------------------------
 section('Sheet index');
 const sheets = json['sheets.json'];

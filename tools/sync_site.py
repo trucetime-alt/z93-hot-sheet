@@ -15,6 +15,8 @@ made from is remembered in <src>/.publish-clips.json. Deleting that file is safe
 """
 import argparse, filecmp, json, os, re, shutil, subprocess, sys, tempfile
 
+import strip_private
+
 DATED = re.compile(r'^(\d{4}-\d{2}-\d{2})-hot-sheet(?:-(br|audio))?\.json$')
 DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 AUDIO = re.compile(r'[\w.-]+\.(?:mp3|m4a|wav|aac|ogg)\b', re.I)
@@ -264,6 +266,7 @@ def main():
     written, gone = sync_fb(a.fb, os.path.join(a.site, 'fb'))
     print(f'fb graphics: {written} copied, {gone} removed')
     sync_sheets(a.src, a.site, a.clips, a.audio_days)
+    strip_private.run([a.site], fix=True)      # AJ's own bits never go public, whatever the source folder holds
     return 0
 
 

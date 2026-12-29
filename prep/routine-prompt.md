@@ -14,7 +14,7 @@ USED-TOPICS LEDGER + RUBRIC: read /workspace/morning-rush/week-used.md and never
 
 SPORTS BY DAY: FRIDAYS preview the weekend's football (HS list, U-M, MSU, Lions). MONDAYS full weekend recap, local HS first. Tue-Thu: NO weekend recap/preview, but include any area HS team playing a playoff/state game that day or just advanced midweek; otherwise only genuine new updates or a same-day game. If nothing qualifies, leave sports out. Only verified scores.
 
-TRUCE'S OWN TALK TOPICS: check /workspace/morning-rush/carryover-YYYY-MM-DD.md for today; if it exists, put its bits at TOP under "AJ's Own Bits" (air-clean), not counted as Buzz.
+STANDING, replaces the older rule that was here. PRIVATE BITS (Truce 2026-12-28): AJ's bits are for AJ only, and the sheet JSON is public. Never put anything from personal-bits, saved-bits or a carryover file in a sheet, its notes, a Facebook draft or this repo. 
 
 BREAKER'S CITY PULSE: check /workspace/morning-rush/tc-city-pulse-YYYY-MM-DD.md for today; if it exists, use its weather, schools and road notes and honor every "don't air / not confirmed" flag. Always check one backup closings source (WPBN/UpNorthLive or TCAPS) before writing "no closings"; otherwise "not checked." Weather numbers must match the forecast block.
 

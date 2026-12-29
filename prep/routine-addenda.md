@@ -112,7 +112,7 @@ Before handoff, every card in every section of the sheet JSON (buzz items, vibe,
 
 STANDING (Truce 2026-11-21 6:28 PM ET): AUDIO CLIPPING PLAYBOOK. Every cut, including the supercut opener, follows /workspace/ops/learned/audio-clipping-playbook.md, and it overrides the routine's old "30 ms fades, -1 dBTP" line. Use 80/120 ms fades and 50-100 ms padding, never chop a word, hold the laugh or applause tail, highpass 90, light afftdn only if needed, and acrossfade joins. Radio clips are -16 LUFS with TP -1.5; reels and the opener are -14 (pending Truce's confirmation). Run cut.py with the persistent venv: /workspace/tools/clips-venv/bin/python /workspace/morning-rush/clips/cut.py LIST.txt --date YYYY-MM-DD (never /tmp/clips-venv). For one-offs use /workspace/tools/clip.py cut|concat. Log refinements in the playbook's Refinements log.
 
-STANDING (Truce 2026-11-21 8:40 PM): PERSONAL BITS. Read /workspace/morning-rush/personal-bits/queue.md every pass. Put each UNUSED bit at the top of the sheet as a short "AJ's personal bit" reminder card (his story, the take, a phone-topic hook), then mark it USED with the date. Truce adds these from his talk-to-text journal; read them phonetically.
+STANDING, replaces the older rule that was here. PRIVATE BITS (Truce 2026-12-28): AJ's bits are for AJ only, and the sheet JSON is public. Never put anything from personal-bits, saved-bits or a carryover file in a sheet, its notes, a Facebook draft or this repo. 
 
 STANDING (Truce 2026-11-23 5:14 AM, voice): CLIP MIX. [SUPERSEDED 2026-11-25 10:47 AM: no animal slot; animal clips only if truly breaking/viral.] Max ONE Dodo/pets/animal clip a day. Most clips must tie to the day's news stories. If a story has no audio of its own, PIGGYBACK: find a recognizable sound that evokes it (a movie line, TV moment, famous bit, song hook) so AJ can play it off the story. Label these "PIGGYBACK for <story>" on the card.
 
@@ -192,7 +192,7 @@ STANDING (Truce 2026-12-03 8:11-9:16 PM ET): SUPERCUT OPENER RULES. These overri
 - Transcribe-QA it before it ships.
 - Misses to avoid: 12/3 "Warm Hugs" (six unrelated bites, unclear topic) and 12/4 Cookie v1 (four of five bites from Friends and Seinfeld).
 
-STANDING (Truce 2026-12-03): SAVED BITS. Also read /workspace/morning-rush/saved-bits/queue.md every pass. Every OPEN bit goes in AJ's Bits at the top of the sheet until AJ confirms he used it.
+STANDING, replaces the older rule that was here. PRIVATE BITS (Truce 2026-12-28): AJ's bits are for AJ only, and the sheet JSON is public. Never put anything from personal-bits, saved-bits or a carryover file in a sheet, its notes, a Facebook draft or this repo. 
 
 - [DONE 2026-12-04] 2026-12-04 ONLY (approved by AJ 12/3 11:16 PM ET): c00 opener is LOCKED. Use the existing /workspace/morning-rush/clips/2026-12-04/c00-opener-supercut.mp3 (from opener-2026-12-04-v3.wav, Cookie Day piggyback, 8 bites). Do NOT cut a new opener or overwrite it.
 
