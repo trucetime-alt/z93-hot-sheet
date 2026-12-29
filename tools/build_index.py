@@ -5,6 +5,7 @@ Bots read this instead of opening old sheets ("did we already do this?"). No AI,
 Row format (short keys to stay small): {"d": date, "k": "story|clip|song", "s": section, "t": title, "u": url}"""
 from __future__ import annotations
 import argparse, glob, html, json, os, re
+from strip_private import is_private
 
 def clean(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(s or "")))).strip()
 def dicts(v): return [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []   # some sheets carry plain-text notes in these lists
@@ -30,7 +31,7 @@ def main():
         try: sh = json.load(open(f))
         except Exception: continue
         for key, sec in sh.items():
-            if key in SKIP or not isinstance(sec, dict): continue
+            if key in SKIP or not isinstance(sec, dict) or is_private(key, sec): continue
             items = [i for i in sec.get("items") or [] if isinstance(i, dict) and i.get("title")]
             for it in items: add(d, "story", key, it["title"], it.get("article_url") or "")
             if not items and sec.get("content"): add(d, "story", key, clean(sec["content"].split("<br>")[0]))

@@ -1,0 +1,55 @@
+name: Keep AJ's bits private
+
+# This repo and site are public. If any publisher puts AJ's own bits into a sheet file on main,
+# this takes them out again and rebuilds the site, usually within a few minutes.
+on:
+  push:
+    branches: [main]
+    paths: ['*.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: keep-bits-private
+
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Only the sheet files are fetched: the whole repo is about 2 GB.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*-hot-sheet.json
+            /*-hot-sheet-br.json
+            /archive-index.json
+            /tools/strip_private.py
+
+      - name: Take out private bits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The big audio files are only fetched when this push changed them.
+          git diff --name-only --no-renames --diff-filter=AM HEAD^ HEAD -- '*-hot-sheet-audio.json' | sed 's|^|/|' > /tmp/audio
+          if [ -s /tmp/audio ]; then git sparse-checkout add --stdin < /tmp/audio; fi
+          git config user.name 'Hot Sheet privacy guard'
+          git config user.email 'hot-sheet@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            python3 tools/strip_private.py --fix .
+            if git diff --quiet; then echo 'nothing private in the published files'; exit 0; fi
+            git commit -qam 'Take private bits out of the published files'
+            if git push -q origin HEAD:main; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"   # a push made by a workflow does not rebuild the site
+              exit 0
+            fi
+            git fetch -q --depth 2 origin main && git reset -q --hard FETCH_HEAD
+          done
+          echo '::error::Private bits are still on main'; exit 1
