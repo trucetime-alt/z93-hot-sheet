@@ -76,7 +76,7 @@ function start(A){
       .replace(/\b(jan|feb|aug|sept?|oct|nov|dec|january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g,cap); }
   function storyOf(sec, title, lines, item, i, n, key){
     const text=lines.join('\n'), near=[item&&item.recap, A.stripJokeLines(text)].filter(Boolean).join('. ');
-    return {sec, i, n, key, item, raw:title, title:say(title,near)||cap(title), lines, text, body:A.stripJokeLines(text).replace(/\s*\((?:clip )?c\d{1,3}\)/gi,''), clip:A.storyClipFor([title, ...lines, (item&&item.article_url)||''], item)||null}; }
+    return {sheet:state.sheet, sec, i, n, key, item, raw:title, title:say(title,near)||cap(title), lines, text, body:A.stripJokeLines(text).replace(/\s*\((?:clip )?c\d{1,3}\)/gi,''), clip:A.storyClipFor([title, ...lines, (item&&item.article_url)||''], item)||null}; }
   let memoSig='', memo={}, cyc=null;   // cyc: answers that cannot change during one repaint, worked out once
   const once=(k,f)=>cyc?(k in cyc?cyc[k]:cyc[k]=f()):f();
   function stories(sec){ // [] when the section needs its own screen
@@ -132,7 +132,8 @@ function start(A){
   const todo=l=>l.filter(s=>!aired(s)&&!skipped(s));
 
   /* ---------- Show: the rundown ---------- */
-  let openSec=null, runSig='', held=null, shownAt=0;
+  let openSec=null, runSig='', held=null, shownAt=0, readAt=performance.now();
+  ['pointerdown','keydown','wheel','touchmove'].forEach(e=>D.addEventListener(e,()=>{ readAt=performance.now(); },{capture:true,passive:true}));
   const hmShort=m=>{ const t=A.fmt12(m).replace(/ (AM|PM)$/,''); return /:/.test(t)?t:t+':00'; };
   function openSeg(sec, seg){ if(seg&&seg.trigger&&A.r1Trigger(seg.trigger)&&!sec){ A.r1OpenTrigger(seg.trigger); return; }
     const l=stories(sec);
@@ -143,6 +144,7 @@ function start(A){
   const isOpen=sec=>!!sec&&(openSec===sec||isWide()&&!!lastStory&&lastStory.sec===sec);
   function openStory(s){ if(!lastStory||lastStory.key!==s.key) shownAt=performance.now(); lastStory={sec:s.sec, key:s.key}; held=s; if(isWide() && at==='show' && !pages.length){ paint(); main.scrollTop=0; return; } if(isWide() && at==='show'){ pages=[]; paint(); main.scrollTop=0; return; } go({t:'story'}, top()&&top().t==='story'); }
   function curStory(){ if(!lastStory) return null; const l=stories(lastStory.sec), s=l.find(x=>x.key===lastStory.key)||(held&&held.key===lastStory.key?l.find(x=>x.raw===held.raw)||((held.song||held.remix)&&l[held.i]&&(l[held.i].song||l[held.i].remix)?l[held.i]:null):null);   // a swapped story or song: follow its place in the show, so Undo shows up at once
+    if(s&&held&&s!==held&&held.key===s.key&&held.text!==s.text&&held.sheet!==s.sheet&&performance.now()-readAt<600000) return held;   // the sheet was published again with other words for the story being read: they show once the host moves on, or after 10 minutes untouched
     if(s){ held=s; if(s.key!==lastStory.key) lastStory.key=s.key; return s; } return held&&held.sec===lastStory.sec&&held.key===lastStory.key?held:null; }   // a refresh that drops the story leaves it up until the host moves on
   const storyRows=(l,cls)=>E('div','nlrows '+(cls||''), l.map(s=>{ const on=aired(s), sk=skipped(s), sel=isWide()&&at==='show'&&!pages.length&&lastStory&&lastStory.key===s.key;
     const b=btn('nlrow'+(on?' done':sk?' skip':'')+(sel?' sel':''),()=>openStory(s), E('span','nlno', on?svg(IC.check,18):String(s.i+1)), E('span','nlrt', s.title), sk?E('span','nltag','Skipped'):null, s.clip?label(E('span',{className:'nlclipic',role:'img'}, svg(IC.audio,18)),'Has a clip'):null);
@@ -453,9 +455,14 @@ function start(A){
   let vy=0; const before=()=>{ vy=main.scrollTop; }, after=()=>{ if(view.isConnected&&main.contains(view)&&vy) main.scrollTop=vy; changed(); };
   // the snow settles while the page is still, and falls apart when any column scrolls
   [run,main,aud].forEach(el=>{ let y=0; el.addEventListener('scroll',()=>{ const d=el.scrollTop-y; y=el.scrollTop; if(W.hsSnowPile&&W.hsSnowPile.scrolled) W.hsSnowPile.scrolled(d); },{passive:true}); });
-  root.__nl={keepUndo, changed, before, after, asked, tick:paintPlay, paint, clipFailed:t=>A.toast('That clip would not load: '+(t||'clip')), unfade:()=>{ if(fading) unfade(); }, test:{stories, show, clips, place, state:()=>({at,pages:pages.map(p=>p.t),topic:topic&&topic.label,lastStory})}};
+  // app.js reloads a page nobody is using to start new app code: note the place, and go back to it
+  const PLACE='hs:nlBack', leave=()=>sessionStorage.setItem(PLACE,JSON.stringify({t:Date.now(), day:state.date, at, lastStory, story:!!(top()&&top().t==='story'), y:[run,main,aud].map(e=>e.scrollTop)}));
+  function comeBack(){ let b=null; try{ b=JSON.parse(sessionStorage.getItem(PLACE)); sessionStorage.removeItem(PLACE); }catch(e){} if(!b||Date.now()-b.t>60000) return;
+    const t0=performance.now(), wait=setInterval(()=>{ if(performance.now()-t0>15000||readAt>t0){ clearInterval(wait); return; } if(!state.sheet) return; clearInterval(wait); if(state.date!==b.day) return;
+      at=b.at; lastStory=b.lastStory; paint(); if(b.story&&curStory()) go({t:'story'}); [run,main,aud].forEach((e,i)=>{ e.scrollTop=b.y[i]; }); },200); }
+  root.__nl={keepUndo, leave, changed, before, after, asked, tick:paintPlay, paint, clipFailed:t=>A.toast('That clip would not load: '+(t||'clip')), unfade:()=>{ if(fading) unfade(); }, test:{stories, show, clips, place, state:()=>({at,pages:pages.map(p=>p.t),topic:topic&&topic.label,lastStory})}};
   D.title=(A.HS_ST.title||D.title); try{ if(histDepth()) history.replaceState({nlDepth:0},''); }catch(e){}
-  paint();
+  paint(); comeBack();
 }
 function setLayout(v){ const u=new URL(location.href); u.searchParams.set('layout',v); u.hash=''; location.replace(u.href); }   // index.html saves the choice and tidies the address
 { const b=document.getElementById('layoutBtn'), nl=document.documentElement.classList.contains('nl'); if(b){ document.getElementById('layoutBtnT').textContent=nl?'Back to the old layout':'Go to the new layout'; b.addEventListener('click',()=>setLayout(nl?'classic':'new')); } }
