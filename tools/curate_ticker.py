@@ -232,10 +232,7 @@ def fetch(url: str, timeout: int = 15, retries: int = 1) -> tuple[int, str, byte
 
 # ---- longer story text: keep 2–4 full sentences (~60-120 words) per story (article prose, not a headline cluster)
 DESC_WORDS = 120
-DESC_MIN_WORDS = 45          # shorter than this -> try the article page
-DESC_CACHE = SRC / "desc-cache.json"
-DESC_BUDGET_S = 75           # total time we may spend fetching article pages per run
-DESC_MAX_FETCH = 70
+ARTICLE_CACHE = SRC / "article-cache.json"   # the opening lines of each article: tools/article_text.py
 
 
 def clean_text(t: str) -> str:
@@ -313,19 +310,6 @@ def desc_quality(t: str) -> tuple:
     return (1 if is_prose(t) else 0, min(len(sents), 4), len(t.split()))
 
 
-def desc_needs_enrichment(desc: str) -> bool:
-    """Fetch the article page when the RSS/cluster text is short or is not 2–4 real sentences."""
-    d = desc or ""
-    w = len(d.split())
-    if w < DESC_MIN_WORDS:
-        return True
-    if not is_prose(d):
-        return True
-    if len(sentences_of(d)) < 2:
-        return True
-    return False
-
-
 def trim_words(t: str, n: int = DESC_WORDS) -> str:
     """Keep 2–4 complete sentences within n words. Never cut mid-sentence or add a dangling ellipsis."""
     t = clean_text(t)
@@ -366,33 +350,6 @@ def clip_chars(t: str, n: int = 1200) -> str:
     if m:
         return cut[: m[-1].end()].strip()
     return cut.rsplit(" ", 1)[0].rstrip(",;:—- ")
-
-
-def article_text(page: str) -> str:
-    """og:description / meta description first, then the first real paragraph(s). Cleaned, deduped."""
-    parts = []
-    for pat in (r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']',
-                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']',
-                r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']'):
-        m = re.search(pat, page, re.I)
-        if m:
-            parts.append(clean_text(m.group(1)))
-            break
-    body = page
-    m = re.search(r"(?is)<article\b.*?</article>", page)
-    if m:
-        body = m.group(0)
-    paras = [clean_text(x) for x in re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", body)]
-    paras = [x for x in paras if len(x.split()) >= 12 and not re.search(r"(?i)cookie|subscribe|sign up|newsletter|copyright|all rights|advertis|follow us|download our app", x)]
-    for x in paras[:3]:
-        if parts and (x[:60] in parts[0] or parts[0][:60] in x):
-            if len(x) > len(parts[0]):
-                parts[0] = x
-            continue
-        parts.append(x)
-        if len(" ".join(parts).split()) >= DESC_WORDS * 0.8:
-            break
-    return trim_words(" ".join(parts), DESC_WORDS)
 
 
 # ---------------- freshness (v59h): every item carries its publish date; old ones are flagged, very old ones dropped ----
@@ -600,75 +557,6 @@ def dedupe_music(out: list[dict]) -> tuple[list[dict], int]:
         win["collapsed"] = len(g) - 1
         res.append(win)
     return res, merged
-
-
-def enrich_descriptions(doc: dict) -> dict:
-    """Fail-soft: fill in longer descriptions for picks and top 'more' items. Cached by link, polite, time-boxed."""
-    stats = {"fetched": 0, "ok": 0, "cached": 0, "skipped": 0, "errors": 0}
-    try:
-        cache = json.loads(DESC_CACHE.read_text()) if DESC_CACHE.exists() else {}
-    except Exception:
-        cache = {}
-    t0 = time.time()
-    todo = []
-    for scope in ("local", "national", "music"):
-        sec = doc.get(scope) or {}
-        for it in (sec.get("picks") or []) + (sec.get("more") or []):
-            if not it.get("link") or not desc_needs_enrichment(it.get("desc") or ""):
-                continue
-            todo.append(it)
-    seen_links = set()
-    for it in todo:
-        link = it["link"]
-        if link in seen_links:
-            continue
-        seen_links.add(link)
-        if link in cache:
-            if cache[link] and looks_like_code(cache[link]):
-                cache[link] = ""
-            if cache[link]:
-                it["desc"] = cache[link]
-            stats["cached"] += 1
-            continue
-        host = urllib.parse.urlparse(link).netloc
-        if "news.google.com" in host or not link.startswith("http") or stats["fetched"] >= DESC_MAX_FETCH or time.time() - t0 > DESC_BUDGET_S:
-            stats["skipped"] += 1
-            continue
-        stats["fetched"] += 1
-        try:
-            _st, _url, raw = fetch(link, timeout=8, retries=0)
-            _pg = raw[:600_000].decode("utf-8", "replace")
-            text = article_text(_pg)
-            try:
-                _dt = page_pub_date(_pg)
-                if _dt:                      # only a hit is cached here; a miss gets a full-page look in verify_dates
-                    pub_cache()[link] = _dt.isoformat()
-            except Exception:
-                pass
-            if text and desc_quality(text) > desc_quality(it.get("desc") or ""):
-                it["desc"] = trim_words(text, DESC_WORDS)
-                cache[link] = it["desc"]
-                stats["ok"] += 1
-            elif text and is_prose(text):
-                cache[link] = trim_words(text, DESC_WORDS)
-            else:
-                cache[link] = ""
-        except Exception:
-            cache[link] = ""
-            stats["errors"] += 1
-        time.sleep(0.25)
-    for scope in ("local", "national", "music"):   # same story, same text across scopes
-        sec = doc.get(scope) or {}
-        for it in (sec.get("picks") or []) + (sec.get("more") or []):
-            if it.get("link") and cache.get(it["link"]) and desc_quality(cache[it["link"]]) > desc_quality(it.get("desc") or ""):
-                it["desc"] = cache[it["link"]]
-    if len(cache) > 600:
-        cache = dict(list(cache.items())[-400:])
-    try:
-        DESC_CACHE.write_text(json.dumps(cache, ensure_ascii=False))
-    except Exception:
-        pass
-    return stats
 
 
 def localname(tag: str) -> str:
@@ -2183,7 +2071,8 @@ def main() -> int:
     except Exception as e:
         print(f"  ! alt sources: {type(e).__name__}: {e}", file=sys.stderr)
     try:
-        ds = enrich_descriptions(doc)
+        import article_text
+        ds = article_text.fill(doc, ARTICLE_CACHE)
         print(f"  story text: {ds}")
     except Exception as e:  # longer text is a bonus, never a blocker
         print(f"  ! story text: {type(e).__name__}: {e}", file=sys.stderr)

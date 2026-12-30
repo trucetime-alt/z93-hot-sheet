@@ -51,6 +51,9 @@ jobs:
       - name: Check the private bits filter
         run: python3 tools/test_strip_private.py
 
+      - name: Check the article text
+        run: python3 tools/test_article_text.py
+
       - name: Check the hot topic rules
         run: node tools/test_hot_topics.mjs
 
