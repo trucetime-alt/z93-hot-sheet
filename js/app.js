@@ -9492,6 +9492,7 @@ function r1Piece(kind, it){
   const title=readable(String(it.title||'')).replace(/\s+/g,' ').trim(); const tc=title.toLowerCase().replace(/(^|[\s:(“"-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
   const sum=String(cleanText(it.summary||it.recap||it.description||'')).split(/(?<=[.!?])\s+/)[0]||'';
   const line=spSettings().studioLine||r1Station().studioLine||'';
+  if(kind==='tease' && typeof it.tease==='string' && it.tease.trim()) return cleanText(it.tease).trim();
   if(kind==='tease') return 'Coming up: '+tc+(it.twist?'. And there\'s a twist you won\'t see coming.':'. Stick around.');
   if(kind==='phone') return (it.take?'Our take: '+cleanText(it.take)+' ':'')+'What do you think about '+tc.replace(/[.!?]$/,'')+'? Call or text the studio line, '+line+'.';
   return tc+'. '+sum+' 📻 Z93';
@@ -9971,11 +9972,15 @@ function b59AutoBuzz(){ const date=etParts().date; const C=b59BuzzCands(); if(!C
   card.append(b59MoreBox('local', null, 'local stories')); return card; }
 /* ---------- item 24b: auto-tease ---------- */
 var b59TeaseSt=lsGet('hs:tease',{});
+/* A written tease (a "tease" on the section or on a story in it) leaves the answer out, so Up Next reads that instead of the headline. No tease on the sheet: the headline line, as before. */
+function b59TeaseWritten(sec){ const s=state.sheet||{}, c=s.courtney||{}; const v=({kuwc:{items:c.hollywood}, battle:{items:c.songBattle}, studioq:{items:c.studioLine}})[sec]||s[sec]; if(!sec || !v || typeof v!=='object') return '';
+  const line=x=>x && typeof x.tease==='string' ? cleanText(x.tease).replace(/\s+/g,' ').trim() : '';
+  return line(v) || (Array.isArray(v.items)?v.items:[]).map(line).find(Boolean) || ''; }
 function b59TeaseLine(x){ const it=(typeof sectionList==='function'?sectionList():[]).find(s=>s.key===x.sec); let top=''; if(it && it.v && it.v.content && !it.v.virtual){ const t=cleanText(it.v.content).split('\n').map(s=>s.trim()).filter(s=>s && s.length>12)[0]||''; top=t.replace(/^[-•\d.\s]+/,'').slice(0,100); } return top; }
 function b59PaintTease(){ if(hsHides('showClock')) return; const bar=document.getElementById('r1Bar'); if(!bar) return; let el=document.getElementById('b59Tease'); if(!el){ el=h('div',{id:'b59Tease', hidden:true}); bar.after(el); }
   const p=etParts(); if(!(isShowDay(p) && r1IsToday())){ el.hidden=true; return; } const prof=viewProfile(p); const now=hmMin(p.hm);
   const x=r1Clock(prof).filter(c=>!r1Aired(c)).find(c=>hmMin(c.at)>=now); if(!x){ el.hidden=true; return; }
-  const key=p.date+'|'+x.at+'|'+prof; const auto='Up next at '+r1Fmt(x.at)+': '+x.title+(b59TeaseLine(x)?' — '+b59TeaseLine(x):''); const txt=b59TeaseSt[key]||auto;
+  const key=p.date+'|'+x.at+'|'+prof; const wrote=b59TeaseWritten(x.sec); const auto='Up next at '+r1Fmt(x.at)+': '+(wrote || x.title+(b59TeaseLine(x)?' — '+b59TeaseLine(x):'')); const txt=b59TeaseSt[key]||auto;
   if(el.dataset.k===key+'|'+txt && !el.querySelector('input')) { el.hidden=false; return; } { const ti=el.querySelector('input'); if(ti && (ti===document.activeElement || (ti.__hsDirty && Date.now()-hsLastAct<HS_TYPING_IDLE_MS*2))) return; }   /* v59t-typingfix: never wipe the tease box mid-edit */ el.dataset.k=key+'|'+txt; el.innerHTML=''; el.hidden=false;
   const edit=h('button',{type:'button', className:'b59ted', 'aria-label':'Edit the tease line', title:'Edit', on:{click:()=>{ const inp=h('input',{type:'text', value:txt, className:'r1search', 'aria-label':'Tease line'}); const ok=h('button',{type:'button', className:'b59ted', on:{click:()=>{ const v=inp.value.trim(); if(v && v!==auto) b59TeaseSt[key]=v; else delete b59TeaseSt[key]; try{ LS.setItem('hs:tease', JSON.stringify(b59TeaseSt)); }catch(e){} el.dataset.k=''; b59PaintTease(); }}}, 'Save'); el.innerHTML=''; el.append(inp, ok); inp.focus(); }}}, '✎');
   const cp=h('button',{type:'button', className:'b59ted', 'aria-label':'Copy the tease line', on:{click:()=>b59Copy(txt,'Tease copied')}}, '⧉');
