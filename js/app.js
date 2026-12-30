@@ -4006,37 +4006,51 @@ let liveWx={obs:null, alerts:null, at:0, alertsAt:0};
 try{ const s=JSON.parse(LS.getItem('hs:liveWx')||'null'); if(s) liveWx=s; }catch(e){}
 async function nwsJson(u){ const r=await fetch(u,{headers:{'Accept':'application/geo+json'},cache:'no-store'}); if(!r.ok) throw new Error('NWS '+r.status); return r.json(); }
 /* Current temp: NWS /observations/latest lags (at 8:40 it still returned the 7:55 hourly report, rounded to whole °C),
-   so read KTVC's recent observation list (5–20 min reports, 0.1 °C) and use the newest valid one if it is ≤40 min old;
-   otherwise Open-Meteo "current" (15-min, CORS-open); otherwise an older KTVC report (≤3 h); otherwise the sheet. */
+   so read KTVC's recent observation list too and use the newest valid report. The airport always files at least hourly,
+   so its thermometer wins for WX_OBS_MAX minutes. Past that the temp is an estimate and says so with a "~": Open-Meteo
+   "current", else the NWS forecast for this hour (see wxNow). The sheet's early-morning temp is never shown as the current one later on. */
+const WX_OBS_MAX=75;
+const WX_CHECK='https://forecast.weather.gov/MapClick.php?lat=44.7417&lon=-85.5824';   // the public NWS page with the same airport reading
+const wxObsAge=o=>{ const a=o&&o.time?(Date.now()-new Date(o.time))/60000:NaN; return isNaN(a)?1e9:a; };
+function wxFeels(t,ws){ return ws==null||t==null?null:(t<=50&&ws>=3?Math.round(35.74+.6215*t-35.75*Math.pow(ws,.16)+.4275*t*Math.pow(ws,.16)):t); }   // NWS wind chill; calm or mild air feels like the temp
 const NWS_OBS_LIST='https://api.weather.gov/stations/KTVC/observations?limit=8';
 const OM_CURRENT='https://api.open-meteo.com/v1/forecast?latitude=44.7417&longitude=-85.5824&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=UTC';
 const WX_DIRS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 function wmoText(c){ c=+c; return c===0?'Clear':c===1?'Mostly Clear':c===2?'Partly Cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow Showers':'Thunderstorms'; }
-function obsFromNws(p){ const c=p.temperature&&p.temperature.value; if(c==null || !p.timestamp) return null;
+function obsFromNws(p){ const c=p.temperature&&p.temperature.value; if(c==null || !p.timestamp || /^[XQB]$/.test(p.temperature.qualityControl||'')) return null;   // X, Q, B: NWS flagged the reading as bad
   const toF=v=>v&&v.value!=null?Math.round(v.value*9/5+32):null, milesOf=m=>{ const x=m/1609.344; return x>=3?Math.round(x):Math.round(x*10)/10; };
   const day=!/\/night\//.test(p.icon||''); const kmh=v=>v&&v.value!=null?Math.round(v.value*0.621371):null;
   const deg=p.windDirection&&p.windDirection.value; const ws=kmh(p.windSpeed), wg=kmh(p.windGust); const dir=deg!=null?WX_DIRS[Math.round(deg/22.5)%16]:'';
   const wind = ws==null ? null : (ws===0 ? 'Calm' : (dir?dir+' ':'')+ws+' mph'+(wg&&wg>ws?', gusts '+wg:''));
   return {tempF:Math.round(c*9/5+32), cond:p.textDescription||'', icon:iconFor(p.textDescription||'', day), time:p.timestamp, wind, src:'KTVC',
-    dir, ws, wg, feels:toF(p.windChill)!=null?toF(p.windChill):toF(p.heatIndex), rh:p.relativeHumidity&&p.relativeHumidity.value!=null?Math.round(p.relativeHumidity.value):null,
+    dir, ws, wg, feels:toF(p.windChill)!=null?toF(p.windChill):toF(p.heatIndex)!=null?toF(p.heatIndex):wxFeels(Math.round(c*9/5+32),ws), rh:p.relativeHumidity&&p.relativeHumidity.value!=null?Math.round(p.relativeHumidity.value):null,
     dew:toF(p.dewpoint), vis:p.visibility&&p.visibility.value!=null?milesOf(p.visibility.value):null}; }
 async function fetchCurrentWx(){
   const [lst,lat]=await Promise.allSettled([nwsJson(NWS_OBS_LIST), nwsJson(NWS_OBS)]);
   let cands=[]; if(lst.status==='fulfilled') cands=(lst.value.features||[]).map(f=>obsFromNws(f.properties||{})).filter(Boolean);
   if(lat.status==='fulfilled'){ const o=obsFromNws(lat.value.properties||{}); if(o) cands.push(o); }
+  if(liveWx.obs && liveWx.obs.src==='KTVC') cands.push(liveWx.obs);   // a failed check must not swap a good reading for an estimate
   cands.sort((a,b)=>new Date(b.time)-new Date(a.time)); const best=cands[0]||null;
   // fill a blank condition from the newest report that has one
   if(best && !best.cond){ const w=cands.find(x=>x.cond); if(w){ best.cond=w.cond; best.icon=w.icon; } }
-  const age=o=>o?(Date.now()-new Date(o.time))/60000:1e9;
-  if(best && age(best)<=40) return best;
+  const age=wxObsAge;
+  if(best && age(best)<=WX_OBS_MAX) return best;
   try{ const r=await fetch(OM_CURRENT,{cache:'no-store'}); if(r.ok){ const j=await r.json(), c=j.current||{};
       if(c.temperature_2m!=null && c.time){ const t=c.time.length===16?c.time+':00Z':c.time; const ws=c.wind_speed_10m!=null?Math.round(c.wind_speed_10m):null, wg=c.wind_gusts_10m!=null?Math.round(c.wind_gusts_10m):null;
         const om={tempF:Math.round(c.temperature_2m), cond:wmoText(c.weather_code), icon:iconFor(wmoText(c.weather_code), c.is_day!==0), time:new Date(t).toISOString(),
           wind: ws==null?null:(ws===0?'Calm':(c.wind_direction_10m!=null?WX_DIRS[Math.round(c.wind_direction_10m/22.5)%16]+' ':'')+ws+' mph'+(wg&&wg>ws+2?', gusts '+wg:'')), src:'Open-Meteo',
-          dir:c.wind_direction_10m!=null?WX_DIRS[Math.round(c.wind_direction_10m/22.5)%16]:'', ws, wg};
+          dir:c.wind_direction_10m!=null?WX_DIRS[Math.round(c.wind_direction_10m/22.5)%16]:'', ws, wg, feels:wxFeels(Math.round(c.temperature_2m),ws)};
         if(best && best.cond && age(best)<=180) { om.cond=best.cond; om.icon=iconFor(best.cond, c.is_day!==0); }   // keep NWS wording for the sky
         if(!best || age(om)<age(best)) return om; } } }catch(_){}
-  return best && age(best)<=180 ? best : null; }
+  return null; }
+// the one current temp every spot on the page uses: a real airport reading, or an estimate, or nothing
+function wxNow(){
+  const o=liveWx.obs;
+  if(o && wxObsAge(o)<=WX_OBS_MAX) return o.src==='KTVC' ? {temp:o.tempF+'°', obs:o} : {temp:'~'+o.tempF+'°', obs:o, est:true};
+  const hs=hourlyLive(), x=hs&&hs[0];
+  if(x && x.temp!=null && new Date(x.time)<=Date.now()) return {temp:'~'+x.temp+'°', est:true, cond:x.short||''};
+  return null;
+}
 async function fetchLiveWx(){
   if(!navigator.onLine) return;
   if(wxPanelShown()) fetchWxGrid();
@@ -4076,8 +4090,11 @@ async function fetchWxGrid(){
 function effectiveWeather(){
   const base = (state.sheet && state.sheet.weather) ? Object.assign({}, state.sheet.weather) : {};
   const w=base; w.live={};
-  const o=liveWx.obs, obsFresh = o && liveWx.at && (Date.now()-liveWx.at < 90*60000) && (Date.now()-new Date(o.time) < 3*3600e3);
-  if(obsFresh){ w.temp=o.tempF+'°'; w.cond=o.cond||w.cond; w.icon=o.icon; w.updated=o.time; w.live.obs=o.time; }
+  const now=wxNow(), o=now&&now.obs, obsFresh=!!o;
+  if(obsFresh){ w.temp=now.temp; w.cond=o.cond||w.cond; w.icon=o.icon; w.updated=o.time; w.live.obs=o.time; }
+  else if(now){ w.temp=now.temp; w.cond=now.cond||w.cond; delete w.icon; }
+  else if(!(wxObsAge({time:w.updated})<=WX_OBS_MAX)){ delete w.temp; delete w.cond; delete w.icon; }   // too old to call current
+  w.live.est=!!(now&&now.est);
   if(obsFresh && o.wind){ w.wind=o.wind; w.live.wind='obs'; }
   else { const hs=hourlyLive(); if(hs && hs.length && hs[0].wind && !/^\s*0 mph/.test(hs[0].wind.replace(/^[A-Z]+ /,''))){ w.wind=hs[0].wind; w.live.wind='hourly'; } }
   const lw = liveWeek && (Date.now()-liveWeek.at < 6*3600e3) ? liveWeek.week : null;
@@ -4097,6 +4114,8 @@ function effectiveWeather(){
   if(w.advisory && /^no (active )?advisor/i.test(w.advisory)) delete w.advisory;
   return w;
 }
+// a reading ages out by itself, even with the internet down
+setInterval(()=>{ if(!document.hidden && (effectiveWeather().temp||'--')!==$('#wxTemp').textContent){ renderWeather(); renderTicker(); } },60000);
 let liveWeek=null; // {week, at, updated}
 try{ liveWeek=JSON.parse(LS.getItem('hs:liveWeek')||'null'); }catch(e){}
 async function fetchLiveWeek(){
@@ -4230,7 +4249,8 @@ $('#radarModal').addEventListener('click',e=>{ if(e.target.id==='radarModal') cl
 addEventListener('keydown',e=>{ if(e.key==='Escape') closeRadar(); });
 setInterval(setRadarLabel,60000);
 setInterval(()=>{ if(!document.hidden){ loadRadar(); } },300000);
-setInterval(()=>{ if(!document.hidden){ fetchLiveWeek(); fetchLiveWx(); } },600000);   // every 10 min
+setInterval(()=>{ if(!document.hidden){ fetchLiveWx(); } },300000);   // current temp: every 5 min
+setInterval(()=>{ if(!document.hidden) fetchLiveWeek(); },600000);   // forecast: every 10 min
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ loadRadar(); if(!liveWeek || Date.now()-liveWeek.at>600000) fetchLiveWeek(); if(!liveWx.at || Date.now()-liveWx.at>120000) fetchLiveWx(); } });
 addEventListener('focus',()=>{ if(!liveWx.at || Date.now()-liveWx.at>120000) fetchLiveWx(); });
 addEventListener('online',()=>{ loadRadar(); fetchLiveWeek(); fetchLiveWx(); });
@@ -4444,7 +4464,7 @@ function wxGridFresh(){ return liveGrid && Date.now()-liveGrid.at < 6*3600e3 ? l
 function hourlySeries(){
   const live=hourlyLive(), g=wxGridFresh();
   if(live && live.length>1) return {src:'live', pts:live.slice(0,36).map(x=>{ const ms=new Date(x.time).getTime(), k=wxHourKey(ms), gr=(g&&g.hours[k])||{}, night=wxIsNight(ms+1800e3);
-    return {ms, temp:x.temp, feels:gr.f, gust:gr.g, pop:x.pop, short:x.short||'', icon:x.short?iconFor(x.short,!night):null, dir:x.dir||'', ws:x.ws, rh:x.rh}; })};
+    return {ms, temp:x.temp, feels:gr.f, gust:gr.g, pop:x.pop, short:x.short||'', icon:x.short?iconFor(x.short,!night):null, dir:x.dir||'', ws:x.ws, rh:x.rh}; }).map((p,i)=>{ const n=i?null:wxNow(), o=n&&!n.est&&n.obs; return o&&p.ms<=Date.now() ? Object.assign(p,{now:true, temp:o.tempF, feels:o.feels!=null?o.feels:p.feels}) : p; })};   // this hour shows the real reading, so it matches the big number
   const sw=state.sheet&&state.sheet.weather, sh=sw&&sw.hourly, t0=Date.parse((sw&&sw.updated)||'');
   if(Array.isArray(sh) && !isNaN(t0)){
     const hourOf=s=>{ const m=String(s||'').match(/(\d{1,2})(?::\d\d)?\s*([AP])\.?M/i); return m?(+m[1]%12)+(/p/i.test(m[2])?12:0):null; };
@@ -4474,7 +4494,7 @@ function renderHourPick(pts){
   if(p.ws!=null) bits.push(['Wind',(p.ws?((p.dir?p.dir+' ':'')+p.ws):'Calm')]);
   if(p.gust!=null) bits.push(['Gusts',p.gust]);
   if(p.rh!=null) bits.push(['Humidity',p.rh+'%']);
-  box.innerHTML=`<div class="hpTop">${p.icon?`<span class="i">${svgIcon(p.icon,p.short)}</span>`:''}<span class="hpT">${p.temp}°</span><span class="hpW"><b>${first&&p.ms<=Date.now()?'This hour':wxDow(p.ms)+' '+wxHr(p.ms)}</b><span>${wxEsc(p.short)}</span></span></div>`
+  box.innerHTML=`<div class="hpTop">${p.icon?`<span class="i">${svgIcon(p.icon,p.short)}</span>`:''}<span class="hpT">${p.temp}°</span><span class="hpW"><b>${p.now?'Now':first&&p.ms<=Date.now()?'This hour':wxDow(p.ms)+' '+wxHr(p.ms)}</b><span>${wxEsc(p.short)}</span></span></div>`
     +(bits.length?'<div class="hpBits">'+bits.map(b=>`<span><i>${b[0]}</i>${wxEsc(b[1])}</span>`).join('')+'</div>':'');
   $('#hourlyGraph').querySelectorAll('.hrb').forEach(b=>{ const on=+b.dataset.ms===p.ms; b.setAttribute('aria-pressed',String(on)); b.tabIndex=on?0:-1; });
 }
@@ -4692,10 +4712,13 @@ function renderWeather(){
   $('#wxNext').textContent=wxHeadline()||(w.tonight?'Tonight: '+w.tonight:'');
   const pa=$('#wxPanelAlert'); pa.hidden=adv.className!=='on'; pa.textContent=pa.hidden?'':adv.textContent+' ›';
   renderHourly(); renderWxTiles(w);
-  const lv=$('#wxLive'), sw=state.sheet&&state.sheet.weather;
-  if(w.live.obs){ const src=(liveWx.obs&&liveWx.obs.src)||'KTVC'; lv.className='wxlive on'; lv.textContent='as of '+hm(new Date(w.live.obs))+(src==='KTVC'?'':' · '+src); lv.title=(src==='KTVC'?'NWS KTVC (Cherry Capital) observation':'Open-Meteo current conditions')+' at '+hm(new Date(w.live.obs))+' ET · checked '+hm(new Date(liveWx.at))+' · refreshes every 10 min'; }
-  else if(sw && sw.updated){ lv.className='wxlive'; lv.textContent='from sheet · '+new Date(sw.updated).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit',timeZone:TZ}); lv.title='Live NWS weather unavailable; showing the sheet'; }
-  else { lv.className='wxlive'; lv.textContent=''; }
+  const lv=$('#wxLive');
+  const lvKey=[w.live.est,w.live.obs,w.temp,liveWx.at].join('|');
+  if(lv.dataset.k!==lvKey){ lv.dataset.k=lvKey; const link=t=>h('a',{href:WX_CHECK, target:'_blank', rel:'noopener noreferrer'}, t);
+    if(w.live.est){ lv.className='wxlive'; lv.title='The airport has not sent a reading in over an hour, so this is an estimate'; lv.replaceChildren('Estimate, airport reading is late · ', link('Check it')); }
+    else if(w.live.obs){ lv.className='wxlive on'; lv.title='Cherry Capital Airport (KTVC) thermometer, from the National Weather Service. Looked for a newer one at '+hm(new Date(liveWx.at)); lv.replaceChildren('Airport reading, '+hm(new Date(w.live.obs))+' · ', link('Check it')); }
+    else if(w.temp){ lv.className='wxlive'; lv.title='Live weather unavailable; showing the sheet'; lv.replaceChildren('From the sheet, '+hm(new Date(w.updated))+' · ', link('Check it')); }
+    else { lv.className='wxlive'; lv.title=''; lv.replaceChildren('No current reading · ', link('Check it')); } }
   try{
     const host=$('#wx'); if(host){ host.querySelectorAll('.flagbtn').forEach(el=>el.remove());
       if(typeof flagBtn==='function'){ const fid='fl:weather:'+((typeof flagDay==='function'?flagDay():'')||'today');
