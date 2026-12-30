@@ -157,7 +157,7 @@ function start(A){
     const sub=s.opener?(oc?oc.title:'No opener clip on this sheet'):!s.ok?'Nothing on the sheet today':l.length>1?(left===l.length?l.length+' stories':left?left+' of '+l.length+' left':'All done'):l.length?l[0].title:s.note||'';
     const inner=[E('span','nlwhen',hmShort(s.at)), E('span','nlwhat', E('b','',s.title), sub?E('small','',sub):null)];
     const can=(s.sec&&s.ok)||s.trigger;
-    const reads=!can&&/sponsor reads?/i.test(s.title), row=E('div','nlseg'+(s.aired?' done':'')); row.dataset.sec=s.sec; row.dataset.c=s.sec||(reads?'reads':'');
+    const reads=!can&&/sponsor reads?/i.test(s.title), row=E('div','nlseg'+(s.aired?' done':'')); row.dataset.sec=s.sec; row.dataset.c=s.sec||(s.opener?'vibe':reads?'reads':'');
     const flip=()=>{ const set=on=>{ if(s.trigger&&A.r1Trigger(s.trigger)&&A.spById(A.r1Trigger(s.trigger).sponsor)) A.setRead(A.r1Trigger(s.trigger).sponsor,on); else A.airSet(s.key,on,s.title,s.sec||'clock',true); changed(); }, on=!s.aired; set(on); if(on) A.toast('Done: '+s.title,()=>set(false),s.key); else dropUndo(s.key); };
     row.append(btn('nlsegb',s.opener?openOpener:can?()=>openSeg(s.sec,s):reads?openReads:()=>A.toast(s.title+(s.sec?': nothing on the sheet today':s.note?': '+s.note:': nothing to open. Tap the circle when it is done.')),...inner));
     const ck=btn('nltick'+(s.aired?' on':''),flip, s.aired?svg(IC.check,18):null);
