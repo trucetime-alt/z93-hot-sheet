@@ -167,6 +167,16 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 - `tools/concert_watch.py` tags matching shows, and `tools/tour_tracker.py` adds `stations.gv1075` to `tours.json`. It reads for at most 90 seconds a day, so the tour list fills in over several days.
 - `tools/curate_ticker.py` adds `stations.gv1075.music` to `ticker.json`. If the ticker routine runs its own copy in `/workspace/hot-sheet/tools`, copy `curate_ticker.py` and `station_artists.py` there and `stations/gv1075-artists.json` to `/workspace/hot-sheet/stations/`. Until then the app picks matching stories out of the shared headlines itself.
 
+### Which stories fit a station's listeners
+
+`tools/audience.py` scores headlines with the rules in `stations/<id>-audience.json`, plus `stations/common-audience.json`, which every station shares. `tools/curate_ticker.py` uses Z93's file for the top-level `local`, `national`, `music` and "Get more" lists in `ticker.json`.
+
+- **Edit the JSON to change what gets picked.** Each rule is one line: a pattern, points up or down, and an optional `drop` (`picks`: listed under More headlines, never a Show pick unless many outlets run it; `always`: never a Show pick; `all`: off the sheet). The fields are explained at the top of `tools/audience.py`. Then run `python3 tools/test_audience.py`.
+- Detroit and Michigan scores skip the rules. A fresh local emergency still reaches the breaking banner even when its story is held out of the picks.
+- Music ranks by how often Z93 played the artist in the last 60 days. `played.json` isn't in the repo, so without it the counts come from `played-summary.json`. Artists in a current ticket giveaway (`giveaways.json`) move up, and one artist gets at most 2 Show picks.
+- `pack(clusters, scope, now, n, audience.load("<id>"))` picks from the same stories for another station without touching Z93's lists.
+- With the rule files or `audience.py` missing, the lists come out unfiltered.
+
 ### Hot Topics (both stations)
 
 When something is hot, the app adds a button for it at the top of the extras row and gathers every clip about it from the last 14 days. The button stays 2 more show days after the story cools. Recent interviews that aren't in a topic get their own **Interviews** button, grouped by person.
@@ -186,6 +196,7 @@ The publisher pulls `main` itself, so the app and the builders it runs from `_si
 |---|---|---|
 | PR 6 and the faster publish | `tools/publish_pages.sh` -> `/workspace/hot-sheet/tools/` | The safety stop, the one-at-a-time lock and copying only what changed. An older copy is slow, can overlap another publish, and can delete published sheets and clips when a source folder is empty. |
 | PR 12 | `tools/curate_ticker.py`, `tools/station_artists.py` -> `/workspace/hot-sheet/tools/`; `stations/gv1075-artists.json` -> `/workspace/hot-sheet/stations/` | Good Vibes' own music headlines. Done when `ticker.json` has a `stations` section. |
+| Z93 audience filter | `tools/curate_ticker.py`, `tools/audience.py` -> `/workspace/hot-sheet/tools/`; `stations/z93-audience.json`, `stations/common-audience.json` -> `/workspace/hot-sheet/stations/` | Only if the ticker routine runs its own copy. Done when its log says `audience: 33 rules`. |
 | PR 13 | The "HOT TOPICS AND INTERVIEW AUDIO" entry -> the end of `/workspace/morning-rush/routine-addenda.md`; the two "HOT TOPICS" lines in `prep/routine-prompt.md` -> the live prep prompt | Interview audio and clip labels. Add these lines; don't overwrite the live files. |
 | Station liner sheet, Dec 29 2026 | `station-reads.json` -> `/workspace/hot-sheet/` | The publisher copies its own `station-reads.json` over GitHub's, so an old copy there takes the New Year's Eve reads back off. |
 
