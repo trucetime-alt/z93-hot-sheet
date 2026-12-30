@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from threading import Semaphore
 
-WORDS = 120          # about four to six lines on the studio PC
+WORDS = 85           # about five or six lines on the studio PC, a dozen on a phone
 ENOUGH = 45          # fewer words than this: look for more
 BUDGET_S = 70
 MAX_AGE_DAYS = 14    # the same headline, but older than this: a different story

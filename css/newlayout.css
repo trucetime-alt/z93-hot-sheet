@@ -114,7 +114,7 @@ html.nl #readStrip .rn{color:var(--text)}
 #nl .nlstory .studio{background:none;border:0;padding:0;color:inherit;font-weight:700;white-space:nowrap}
 #nl .nlstory .spinline{min-height:34px;padding:2px 9px;margin:0 4px;font-size:14px;border:0;border-radius:8px;background:var(--panel2);vertical-align:middle}
 #nlMain.withacts{padding-bottom:0}
-#nl .nlacts{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0;margin-top:20px;max-width:720px;background:linear-gradient(transparent,var(--bg) 12px)}
+#nl .nlacts{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;padding:12px 0;margin-top:20px;max-width:720px;background:linear-gradient(transparent,var(--bg) 12px)}
 #nl .nlbtn.big{min-height:52px;font-size:17px;padding:0 20px;font-weight:700}
 #nl .nlbtn.big.main{flex:1;background:var(--text);color:var(--ink)}
 

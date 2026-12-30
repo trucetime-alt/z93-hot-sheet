@@ -169,7 +169,7 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 
 ### Article Text (both stations)
 
-`tools/article_text.py` runs last in `tools/curate_ticker.py`. For each headline in `ticker.json` it puts the article's own first paragraphs, word for word and up to about 120 words, in `desc`. Google News links can't be read by a script, so it looks those headlines up on Bing News and uses the outlet's own link instead. Stories it can't find keep an empty `desc`, go to the end of their list, and the app says only the headline came through. The machine that runs it must be able to open the news sites and `www.bing.com`; one that can't still works, with shorter text. The `story text:` line it prints lists the sites it couldn't open. Checks: `python3 tools/test_article_text.py`.
+`tools/article_text.py` runs last in `tools/curate_ticker.py`. For each headline in `ticker.json` it puts the article's own first paragraphs, word for word and up to about 85 words, in `desc`. Google News links can't be read by a script, so it looks those headlines up on Bing News and uses the outlet's own link instead. Stories it can't find keep an empty `desc`, go to the end of their list, and the app says only the headline came through. The machine that runs it must be able to open the news sites and `www.bing.com`; one that can't still works, with shorter text. The `story text:` line it prints lists the sites it couldn't open. Checks: `python3 tools/test_article_text.py`.
 
 ### Hot Topics (both stations)
 
