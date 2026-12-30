@@ -5,8 +5,11 @@ station.json + thisday.json (from --next). Writes tomorrow-preview.json for the 
 The app shows it from 5 PM ET. Run it in the publish step (cheap) or at 5 PM.
   build_preview.py [--date 2026-11-19] [--src /workspace/hot-sheet] [--next /workspace/hot-sheet/next] --out tomorrow-preview.json"""
 from __future__ import annotations
-import argparse, json, os
+import argparse, json, os, re
 from datetime import date, datetime, timedelta
+
+# Same list as CLOCK_OFF in js/app.js: segments Truce took off the show clock.
+CLOCK_OFF = re.compile(r"^(?:verse reverse|old vs\.? new)$|\(on hold\)", re.I)
 
 def jl(p, d=None):
     try: return json.load(open(p))
@@ -33,6 +36,7 @@ def main():
     for host, clock in (st.get("clocks") or {}).items():
         for c in clock:
             if c.get("days") and dow not in c["days"]: continue
+            if CLOCK_OFF.search(str(c.get("title", "")).strip()): continue
             add("clock", c["title"], c.get("at", ""), host, src="station.json")
     for g in (jl(os.path.join(a.src, "guests.json"), {}) or {}).get("guests", []):
         if g.get("date") == ds and g.get("active", True):

@@ -168,18 +168,30 @@
   const SHORT=new Set('JT GMA SNL NFL NBA MLB NHL NBC CBS ABC TV GTA VI ESPN FBI CEO DJ UK US USA II III MSU UM TC DNR TCAPS'.split(' '));
   const LITTLE=new Set('a an and as at but by for from he her his how i in is it me my of off on or our she so that the their they to up us was we were what when why with you your'.split(' '));
   const PLACES=new Set('atlanta minnesota tennessee dallas chicago denver houston seattle philadelphia pittsburgh washington california florida texas georgia ohio indiana wisconsin canada michigan detroit cleveland buffalo miami boston hollywood christmas'.split(' '));
+  const DATES=new Set('monday tuesday wednesday thursday friday saturday sunday january february april june july august september october november december'.split(' '));   // not "march" and "may": they are ordinary words too
+  /* Words that sit inside somebody's name in the copy ("Ball Drop", "Congregational Church") and are ordinary in a headline. They keep a capital only next to the rest of that name. */
+  const ORDINARY=new Set('ball drop church school street road bridge park mall library house home town party game team cup first notes card'.split(' '));
+  const TEAMS=/\b(lions|pistons|red wings|packers|vikings|steelers|yankees|dodgers|celtics|lakers|knicks|seahawks|broncos|bengals|wolverines|spartans|chippewas|49ers)\b/gi;
+  const TEAMS_IN_PLAY=/\b(rangers|giants|bears|tigers|eagles|cowboys|chiefs|patriots|saints|falcons|panthers|rams|bills|dolphins|jets|ravens|browns|titans|colts|jaguars|texans|raiders|chargers|commanders|cardinals|buccaneers|kings|bulls|bucks|pacers|cavaliers|hawks|hornets|magic|heat|warriors|clippers|suns|nets|sabres|bruins|penguins|devils|islanders|flyers|blackhawks|predators|guardians|twins|royals|orioles|braves|cubs|mets)(?=(?:'s?)? (?:game|games|loss|losses|win|wins|fans|defense|offense|locker room|quarterback|coach|postgame)\b)/gi;   // "the Giants game", but "the giants of jazz"
+  const PHRASES=["New York","New Jersey","New Orleans","New Hampshire","New Mexico","Las Vegas","Los Angeles","San Francisco","San Diego","St. Louis","Traverse City","Grand Rapids","Ann Arbor","Upper Peninsula","New Year's Rockin' Eve","New Year's Eve","New Year's Day","New Year's","Thank You Notes","White House","Super Bowl","CherryT"];
+  /* Names every headline shares, put right whatever the copy under it says. */
+  const fixNames=s=>{ s=s.replace(TEAMS,m=>m.replace(/(^| )([a-z])/g,(x,a,b)=>a+b.toUpperCase())).replace(TEAMS_IN_PLAY,m=>m[0].toUpperCase()+m.slice(1));
+    for(const p of PHRASES) s=s.replace(new RegExp('(?<![\\w])'+esc(p)+'(?![\\w])','gi'),p); return s; };
   function plainTitle(c){
     const t=fold(c.title).replace(/\s*\((?:TIGHT\s+)?\d+:\d{2}\)\s*$/i,''), letters=t.replace(/[^A-Za-z]/g,'');
     if(!letters || letters.replace(/[^A-Z]/g,'').length/letters.length<.7) return t;
     const known=new Map(); for(const m of [c.describer,c.setup||c.set_up,c.leadIn,c.recap].map(fold).join(' ').matchAll(/(^|[.!?:"]\s*|\s|\W)([A-Za-z][A-Za-z']*)/g)){ const w=m[2], k=w.toLowerCase(); if(/[a-z]/.test(w)||SHORT.has(w)){ const e=known.get(k)||{up:0,lo:0,w}; if(/^[A-Z]/.test(w)){ if(!/[.!?:"]/.test(m[1])&&m[1]!=='') { e.up++; e.w=w; } } else e.lo++; known.set(k,e); } }
-    const names=new Map(); for(const x of [c.describer,c.setup||c.set_up,c.leadIn]) for(const n of namesIn(x)) for(const w of n.split(' ')) if(/^[A-Z]/.test(w)) names.set(w.toLowerCase().replace(/'s$/,''),w.replace(/'s$/,''));
+    const bare=w=>w.toLowerCase().replace(/'s$/,''), flat=' '+(t.toLowerCase().match(/[a-z][a-z']*/g)||[]).map(bare).join(' ')+' ';
+    const names=new Map(); for(const x of [c.describer,c.setup||c.set_up,c.leadIn]) for(const n of namesIn(x)){ const ws=n.split(' '); ws.forEach((w,i)=>{ if(!/^[A-Z]/.test(w)) return; const k=bare(w);
+      if(ORDINARY.has(k) && !(ws[i-1]&&flat.includes(' '+bare(ws[i-1])+' '+k+' ')) && !(ws[i+1]&&flat.includes(' '+k+' '+bare(ws[i+1])+' '))) return;
+      names.set(k,w.replace(/'s$/,'')); }); }
     let out=t.replace(/[A-Za-z][A-Za-z']*/g,(w,i)=>{ const k=w.toLowerCase(), b=k.replace(/'s$/,''), tail=k.slice(b.length), e=known.get(k); const start=i===0 || /(?<!\bJR)[:.!?]\s*["']?$/i.test(t.slice(0,i)) || /["]$/.test(t.slice(0,i));
       if(SHORT.has(b.toUpperCase()) && b!=='us') return b.toUpperCase()+tail;
       if(k==='i' || /^i'/.test(k)) return 'I'+k.slice(1);
-      const v=LITTLE.has(k)?k:names.has(b)?names.get(b)+tail:PLACES.has(b)?k[0].toUpperCase()+k.slice(1):(e&&e.up>e.lo?e.w:k); return start?v[0].toUpperCase()+v.slice(1):v; });
+      const v=LITTLE.has(k)?k:names.has(b)?names.get(b)+tail:PLACES.has(b)||DATES.has(b)?k[0].toUpperCase()+k.slice(1):(e&&e.up>e.lo&&!ORDINARY.has(b)?e.w:k); return start?v[0].toUpperCase()+v.slice(1):v; });
     // song and show names keep their little words: "Cry Me a River"
     for(const m of [c.describer,c.setup||c.set_up,c.leadIn].map(fold).join(' ').matchAll(/[A-Z][a-z]+(?: (?:[A-Z][a-z]+|a|of|the|in|on|and|to))+ [A-Z][a-z]+/g)) if(m[0].split(' ').length>3) out=out.replace(new RegExp('\\b'+esc(m[0])+'\\b','i'), m[0]);
-    return out;
+    return fixNames(out);
   }
 
   const api={find, plainTitle, remember, collectClips, showDaysBack, LOOKBACK, KEEP_DAYS};
