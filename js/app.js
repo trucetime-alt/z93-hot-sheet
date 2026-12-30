@@ -61,7 +61,7 @@ function hsArtistsBuild(j){
     const free=(r.also||[]).map(hsFold).concat(strict?[]:[name]), rx=[], show=[];
     if(free.length) rx.push(new RegExp("(?<![\\w'])(?:"+free.map(esc).join('|')+')(?!\\w)','i'));
     if(strict){ const n=the?'(?:[Tt]he '+b+'|THE '+b.toUpperCase()+')':'(?:'+b+'|'+b.toUpperCase()+')';
-      rx.push(new RegExp("(?<![\\w'])"+n+"(?:'[sS]|')? "+ci(strict===2?roles:'(?:'+roles+'|'+music+')')+'\\b|\\b'+ci('(?:'+roles+'|tribute)')+' '+ci('(?:(?:of|to|for) )?(?:the )?')+b+'(?!\\w)'));
+      rx.push(new RegExp("(?<![\\w'])"+n+"(?:'[sS]|')? "+ci(strict===2?roles:'(?:'+roles+'|'+music+')')+'\\b|\\b'+ci('(?:'+roles+'|tribute)')+' '+ci('(?:(?:of|to|for) )?'+(the?'the ':'(?:the )?'))+b+'(?!\\w)'));
       show.push(new RegExp('^(?:the )?'+b+'(?:$|\\s*[:(,\u2013\u2014-]| (?:'+music+'|live|with)\\b)|\\b(?:tribute(?: night)?|salute|music|songs|best|members?|'+roles+') (?:(?:of|to|from) )?(?:the )?'+b+'(?!\\w)','i')); }
     return {name:r.name, rx, show}; }); }
 function hsArtistHits(text, show){ const t=hsFold(text), out=[];
@@ -176,6 +176,7 @@ function cleanText(t){
   if(t==null) return '';
   t=String(t);
   if(hsHides('studioLine')) t=t.replace(/\(?231\)?[-. ]?929[-. ]?4487/g,'[Good Vibes listener line 231-946-1075]');   /* v59r-goodvibes: Z93's studio line never shows in another station's view */
+  if(hsHides('hosts')) t=t.replace(/\b(cross\s*talk)\s+with\s+(?:courtney|cali)(?:\s+rehmer)?\b/gi,'$1');   /* Z93's hosts are not on this station */
   t=t.replace(/<audio[\s\S]*?(<\/audio>|\/?>)/gi,'');      // embedded players handled separately
   t=t.replace(/<br\s*\/?>/gi,'\n');                         // -br variant
   t=t.replace(/<\/?[a-z][^>]*>/gi,'');                      // any other stray tags
