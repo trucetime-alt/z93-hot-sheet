@@ -12,6 +12,7 @@ const HS_STATIONS={
     colors:{accent:'#22bfd0', accent2:'#ffc233'}, ns:true,
     hideSections:['fb','mental','mood'] /* AJ 12/2: hide only Z93-sponsored/branded (Mental Health Minute, FB drafts); keep all other content, relabel by purpose. Dec 22: no Mood Boost either */,
     hideEmpty:['verse'], artistsFile:'stations/gv1075-artists.json' /* the older artists they play: drives music news, concerts and tours */,
+    audienceFiles:['stations/common-audience.json','stations/gv1075-audience.json'] /* who listens (45 to 60): order of the show stories, clips and celebrity news */,
     relabel:{buzz:{title:'🔥 Local Buzz', category:'Top local stories'}, vibe:{title:'🧭 Show Opener', category:'Show starters'}},
     lineupNote:'Weekdays on air: Charlie D 6a-10a · Dave Gauthier 10a-2p · Rich Nadeau 2p-6p (wccw.fm/onair). Listener line 231-946-1075.',
     hide:{billboard:1, otc:1, promos:1, stationReads:1, sponsors:1, studioLine:1, giveaways:1, guests:1, weekCal:1, z93Events:1, hosts:1, showClock:1, countdowns:1, saveForShow:1, flags:1, showWrap:1, who:1, sync:1, stationEditors:1}}
@@ -61,18 +62,33 @@ function hsArtistsBuild(j){
     const free=(r.also||[]).map(hsFold).concat(strict?[]:[name]), rx=[], show=[];
     if(free.length) rx.push(new RegExp("(?<![\\w'])(?:"+free.map(esc).join('|')+')(?!\\w)','i'));
     if(strict){ const n=the?'(?:[Tt]he '+b+'|THE '+b.toUpperCase()+')':'(?:'+b+'|'+b.toUpperCase()+')';
-      rx.push(new RegExp("(?<![\\w'])"+n+"(?:'[sS]|')? "+ci(strict===2?roles:'(?:'+roles+'|'+music+')')+'\\b|\\b'+ci('(?:'+roles+'|tribute)')+' '+ci('(?:(?:of|to|for) )?(?:the )?')+b+'(?!\\w)'));
+      rx.push(new RegExp("(?<![\\w'])"+n+"(?:'[sS]|')? "+ci(strict===2?roles:'(?:'+roles+'|'+music+')')+'\\b|\\b'+ci('(?:'+roles+'|tribute)')+' '+ci('(?:(?:of|to|for) )?'+(the?'the ':'(?:the )?'))+b+'(?!\\w)'));
       show.push(new RegExp('^(?:the )?'+b+'(?:$|\\s*[:(,\u2013\u2014-]| (?:'+music+'|live|with)\\b)|\\b(?:tribute(?: night)?|salute|music|songs|best|members?|'+roles+') (?:(?:of|to|from) )?(?:the )?'+b+'(?!\\w)','i')); }
     return {name:r.name, rx, show}; }); }
 function hsArtistHits(text, show){ const t=hsFold(text), out=[];
   for(const a of hsArtists||[]){ let at=-1; for(const rx of show?a.rx.concat(a.show):a.rx){ const m=rx.exec(t); if(m && (at<0||m.index<at)) at=m.index; } if(at>=0) out.push([at,a.name]); }
   return out.sort((x,y)=>x[0]-y[0] || (x[1]<y[1]?-1:1)).map(x=>x[1]); }
 if(HS_OWN_MUSIC){ try{ const c=JSON.parse(LS.getItem('hs:artists')||'null'); if(c) hsArtists=hsArtistsBuild(c); }catch(e){} }
+/* Who listens to this station. Same rules and arithmetic as fit() in tools/audience.py (tools/station_audience_cases.json checks both).
+   A rule this browser can't compile is skipped, never fatal. */
+var hsAudience=null, hsAudienceVer=0;
+function hsAudienceBuild(docs){ const out=[]; (docs||[]).forEach(d=>((d&&d.rules)||[]).forEach(r=>{ try{ out.push({pts:+r.points||0, drop:r.drop||'', scope:r.scope||null, all:r.where==='all', rx:new RegExp(r.match,'i'), un:r.unless?new RegExp(r.unless,'i'):null}); }catch(e){} })); return out; }
+const HS_DROPS=['','picks','always','all'];
+function hsFit(title, scope, desc){ let up=0, down=0, drop=0; const f=s=>String(s||'').replace(/[\u2018\u2019]/g,"'"), t=f(title), both=t+' '+f(desc);
+  for(const r of hsAudience||[]){ if(scope && r.scope && !r.scope.includes(scope)) continue; const x=r.all?both:t; if(!r.rx.test(x) || (r.un && r.un.test(x))) continue; if(r.pts>0) up+=r.pts; else down+=r.pts; drop=Math.max(drop,HS_DROPS.indexOf(r.drop)); }
+  return {pts:Math.min(up,45)+down, drop:HS_DROPS[drop]}; }
+/* what fits first, what doesn't last, everything else where the sheet put it. Other stations: the list as it came */
+function hsFitOrder(list, scope, titleOf){ if(!hsAudience) return list; const band=x=>{ const t=titleOf(x), p=t===null?99:hsFit(t,scope).pts; return p>=10?0:p<0?2:1; }; return list.map((x,i)=>[x,i,band(x)]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(a=>a[0]); }
+function hsFitGossip(list){ return hsAudience ? hsFitOrder(list.filter(x=>!['always','all'].includes(hsFit(x.title,'gossip').drop)),'gossip',x=>x.title) : list; }
+if(HS_ST.audienceFiles){ try{ const c=JSON.parse(LS.getItem('hs:audience')||'null'); if(c) hsAudience=hsAudienceBuild(c); }catch(e){}
+  Promise.all(HS_ST.audienceFiles.map(f=>fetch(f,{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }))).then(d=>{ const j=JSON.stringify(d); if(hsAudience && LS.getItem('hs:audience')===j) return; hsAudience=hsAudienceBuild(d); hsAudienceVer++; try{ LS.setItem('hs:audience',j); }catch(e){} if(window.__nl) __nl.changed(); }).catch(()=>{}); }
 /* the lists below wait for this, so a first visit never paints Z93's pop artists */
 const hsArtistsReady=!HS_OWN_MUSIC ? Promise.resolve() : Promise.race([new Promise(r=>setTimeout(r,6000)), fetch(HS_ST.artistsFile,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j && Array.isArray(j.artists)){ hsArtists=hsArtistsBuild(j); try{ LS.setItem('hs:artists', JSON.stringify(j)); }catch(e){} } }).catch(()=>{})]);
 /* ticker.json -> the station's own music list: built by curate_ticker.py when it is there, else picked out of the shared headlines */
 function hsStationTicker(j){ if(!HS_OWN_MUSIC || !j || typeof j!=='object') return j;
-  const own=((j.stations||{})[HS_ST.id]||{}).music; if(own && Array.isArray(own.picks)) return Object.assign({}, j, {music:own});
+  const st=(j.stations||{})[HS_ST.id]||{}, own=st.music;   /* its own local, national and gossip lists too, once curate_ticker.py has built them */
+  ['local','national'].forEach(k=>{ if(st[k] && Array.isArray(st[k].picks)) j=Object.assign({}, j, {[k]:st[k]}); }); if(st.gossip && Array.isArray(st.gossip.alt)) j=Object.assign({}, j, {gossip:st.gossip});
+  if(own && Array.isArray(own.picks)) return Object.assign({}, j, {music:own});
   topicOtherLive=new Set(['picks','more','pool'].flatMap(k=>((j.music||{})[k]||[]).flatMap(x=>(x&&x.artists)||[])).map(n=>String(n).toLowerCase()));
   const seen=new Set(), rows=[]; const add=(sec,nat)=>['picks','more','pool'].forEach(k=>((sec||{})[k]||[]).forEach(x=>{ const names=x&&hsArtistHits(x.title); if(!names || !names.length || seen.has(x.title)) return; seen.add(x.title);
     rows.push(Object.assign({}, x, {artists:names.slice(0,4), tag:'ARTIST', tags:['music','artist'], why:'you play '+names.slice(0,3).join(', '), top:!!(nat?/\b(dies|dead at|death|hospitali[sz]ed)\b/i.test(x.title):x.top)})); }));
@@ -172,10 +188,12 @@ function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0
 function parseYmd(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
 function nice(s){ if(!s) return 'Latest'; const d=parseYmd(s); return DAYS[d.getDay()]+' '+MONS[d.getMonth()]+' '+d.getDate(); }
 function shiftWeekday(s, dir){ const d=parseYmd(s); do{ d.setDate(d.getDate()+dir); }while(d.getDay()===0||d.getDay()===6); return ymd(d); }
+function hsNoHost(t){ return hsHides('hosts') ? String(t||'').replace(/\b(cross\s*talk)\s+with\s+(?:courtney|cali)(?:\s+rehmer)?\b/gi,'$1') : t; }   /* Z93's hosts are not on this station */
 function cleanText(t){
   if(t==null) return '';
   t=String(t);
   if(hsHides('studioLine')) t=t.replace(/\(?231\)?[-. ]?929[-. ]?4487/g,'[Good Vibes listener line 231-946-1075]');   /* v59r-goodvibes: Z93's studio line never shows in another station's view */
+  t=hsNoHost(t);
   t=t.replace(/<audio[\s\S]*?(<\/audio>|\/?>)/gi,'');      // embedded players handled separately
   t=t.replace(/<br\s*\/?>/gi,'\n');                         // -br variant
   t=t.replace(/<\/?[a-z][^>]*>/gi,'');                      // any other stray tags
@@ -1675,7 +1693,7 @@ function newsItemsWithKeep(colId, groups){
   for(const it of raw){
     const k=keyOf(it); if(k && seen.has(k)) continue; if(k) seen.add(k);
     if(b59IsGot(it,date)) got.push(it);
-    else if(markClip(it)) clip.push(it);
+    else if(markClip(it) && !(hsAudience && hsFit(it.title,'sheet').pts<0)) clip.push(it);   // a clip doesn't lift a story this station's listeners don't care for
     else mid.push(it);
   }
   // v59m: clip-matched stories sort to the top (after user pins/saves). Hot-but-clipless items no longer bury them.
@@ -4988,7 +5006,7 @@ async function fetchGossip(force){
   gossipBusy=true;
   try{
     const res=await Promise.allSettled(GOSSIP_FEEDS.map(fetchFeed));
-    const lists=res.map(r=>r.status==='fulfilled'?r.value.filter(i=>Date.now()-i.at<48*3600e3):[]);
+    const lists=res.map(r=>r.status==='fulfilled'?hsFitGossip(r.value.filter(i=>Date.now()-i.at<48*3600e3)):[]);
     if(res.some(r=>r.status==='fulfilled')){ const out=[], seen=new Set(), idx=lists.map(()=>0);
       while(out.length<12 && lists.some((l,i)=>idx[i]<l.length)){
         lists.forEach((l,i)=>{ while(idx[i]<l.length && out.length<12){ const it=l[idx[i]++]; const k=newsKey(it.title); if(seen.has(k)) continue; seen.add(k); out.push(it); break; } }); }
@@ -5315,7 +5333,7 @@ function newsData(){
     const live=(news&&news.items||[]).filter(it=>{ const w=[...words(it.title)]; return !sheetW.some(S=>w.filter(x=>S.has(x)).length>=3); });
     national.push({head:'Live headlines', items:live.map(it=>({...it, live:true}))});
   }
-  const gos=[{head:'Live entertainment', items:(gossip&&gossip.items||[]).map(it=>({...it, live:true}))}];
+  const gos=[{head:'Live entertainment', items:hsFitGossip(gossip&&gossip.items||[]).map(it=>({...it, live:true}))}];
   const bits=asSheet(P.BITS||P.BIT,'Bits');
   if(bits.length) gos.push({head:'Sheet bits', items:bits});
   const musCur=curNews('music'); const music=[]; const tourNews={};
@@ -10577,7 +10595,7 @@ if(typeof renderJonasQual==='function') renderJonasQual=hsGuardRender(renderJona
 setTimeout(hsDraftScan, 1800); setTimeout(hsDraftScan, 6000);
 
 window.__hsTest = { live:{check:hsLiveCheck, apply:hsLiveApply, busy:hsLiveBusy, seen:hsSeen, waiting:()=>[...hsLiveNew.keys()], touched:t=>{ hsTouchAt=t; }, appNew:hsAppNew, appTry:hsAppTry, appQuiet:hsAppQuiet}, spSettings:()=>((typeof spOv!=='undefined'&&spOv&&spOv.settings)||{}), setSpSetting:(k,v)=>{ spOv=spOv||{items:{},settings:{}}; spOv.settings=spOv.settings||{}; if(v==null) delete spOv.settings[k]; else spOv.settings[k]=v; try{ LS.setItem('hs:spLocal', JSON.stringify(spOv)); }catch(e){} }, wxKindLabel, wxAdvisoryName, wxShortenHeadline, wxUnwrap, openWxAlert, closeWxAlert, toggleWxAlert, wxAlertRecords, storyKey, storyCanonUrl, storyNormTitle, storyKeepIdLegacy, storyHash, b59Same, b59IsGot, b59GotIt, b59IsBrick, b59Undo, openNews, openScores, openSave, openSync, openSpEditor, openCdEditor, openStEditor, openGvEditor, openGuEditor, openWeekCalEditor, openWeekCalDetail, openCdNews, openDay, openRead, openDrawer, closeDrawer, closeNews, closeRadar, toast, r1Modal, hsOpenWho, hsRememberWho, hsMaybeWho, liveGiveawayIds:()=>liveGiveawayTicks().map(s=>s.id), winList:id=>gvWinList(id), gvWinAdd, syncKeys:()=>Object.keys(syncSnap()), shiftOk:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvShiftOk(g):false; }, dailyDue:(id)=>{ const g=allGiveaways().find(x=>x.id===id); return g?gvDailyDue(g):false; }, guests:()=>allGuests(), guestMins:(id)=>{ const g=allGuests().find(x=>x.id===id); return g?guestMinsLeft(g):null; }, guestMentioned, markGuestMentioned, mentionBucket, guMentions:()=>guMentions, renderGuests, weekCalCollect, renderWeekCal, weekCalAll, weekCalDates, weekCalFitsShift, openWeekCalDetail, openWeekCalEditor, weekCal:()=>weekCal, wikiSongStory, fbPickStory, fbBlankStory, songById:(id)=>songById(id), songDaySeed, songShuffle, songRotateList, songWeighted, songWantOut, songInSeason, songLibBadge, songCaliRec, songMarkShown, songSeenToday, songRecent:()=>songRecent, songPick, songAirId, songAirTitle, typo1, matchTyped, songSetCustom, songLock, songRemix, songRemixPair, songBack, songBackPair, songSnapshot, songPicks:()=>songPicks, pinStory, saveStory, storyPinned, storySavedRec, storyKeepId, storyKeep:()=>storyKeep, tabPrefRead, tabPrefSave, savedList, newsItemsWithKeep, hsEnsure, hsPlay, hsToggle, hsStopIf, hsPlayer, hsIsPlaying, hsTodayUrls, hsAudioMap, hsAudioCur:()=>hsAudioCur, hsPlayGen:()=>hsPlayGen, rerender, clipAudioUrl, clipLookupDates, clipAltUrls, clipPicks, clipIsCarryover, clipIsSavedHold, clipFirstDate, clipArchiveDate, holdSet, isHeld, heldIncoming, holdBucket, findHoldOrigin, holds:()=>holds, load, showSheet, auditSheetLinks, parseBits, storyArticle, articleRow, linkifyCardTitle, appendArticleAndJokes, renderBitSec, isBitSec, currentShift, currentShiftBucket, profileId, profileBucket, onAirProfile, viewProfile, setViewProfile, autoProfile, morningEnded, morningKeys, nextAutoChange, renderShowTabs, renderMorningFold, renderBuildLabel, bindShowTabScrollFade, expireViewOv, viewedShift, itemFitsNow, activeSponsors:()=>activeSponsors().map(s=>s.id), liveStationReads:()=>liveStationReads().map(r=>r.id), shiftSegments, skDay, bzDay, sxDay, songPool, renderTabs, renderView, renderShiftLabel, openTab:(key)=>{ state.tab=key; if(typeof tabPrefSave==='function') tabPrefSave(key); else try{ localStorage.setItem('hs:tab',key); }catch(e){} renderTabs(); renderView(); }, shiftLabel, readKey, readFreq, isRead, setRead, lnUsedAt, setLiner, airDay, airSet, wrapEntries, wrapText, migrateShiftBuckets, normalizeShiftKey, syncApply, etParts, refreshSponsorUI:(v)=>refreshSponsorUI(v), sectionList:()=>sectionList().map(x=>({key:x.key,title:(x.v&&x.v.title)||x.key,category:(x.v&&x.v.category)||''})), isSliderStripOnly, wrapIsDailyAd, wrapIsGiveawayRead, wrapSponsorNames, wrapSponsoredBy, wrapSponsorName, getStoryKeep:()=>storyKeep, allCountdowns, cdStillLive, cdUntilOf, renderCountdowns, wrapEntryIds, wrapSameItem, wrapDedupe, storyClipFor, storyClips, storyTok, clipPrefixStrip, clipSetupOf, clipIntroOf, storyExplicitClipId, storyClipById, storyKeepIdsOf, storyPinRec, storyPinStale, storyPruneStalePins, pinStory, b59SinkGot, openJonasQual, closeJonasQual, jqPool, jqOpenPicker, closeJonasPicker, renderJonasQual, jqLoad, jqSave, jqLock, jqUnlock, jqCsvText, jqInSeason, jqGiveaway, jqSyncSnap, jqPickSlot, jqPickItem, jqSlotEmpty, jqLockTime, syncBusy:()=>syncBusy, syncStringify, saveOwnerDefault, parseShare, migratePersonSaves, deviceRole, savedMap:()=>savedMap, b59Sents, b59Preview, flagList, flagToggle, flagIs, flagJump, flagPrune, flagBtn, flagShouldShowVibe, renderWorkOn, ajNoteAdd, ajNotesToday, ajNoteText, renderAjNotes, ajNotePaint, ajNoteIsAj, hsAjNotes:()=>hsAjNotes, b59Lock, b59Unlock, fmtTime, hsFlags:()=>hsFlags, hsDevId, hsSyncWriter, hsAjUpdatedShow, hsAjUpdatedHide, hsAjNoteFromPulled, hsOnSwControllerChange, hsOnSwOffer, hsAjReload, hsAjSeen, syncMark, syncLocalDoc, syncNow, syncCfgNow:()=>syncCfg, setSyncCfg:(c)=>{ syncCfg=c; }, setSyncReqHook:(fn)=>{ __hsSyncReqHook=fn; }, setNow:(iso)=>{ window.__hsNow=iso; try{ if(typeof flagPrune==='function') flagPrune(); }catch(e){} if(typeof migrateShiftBuckets==='function') migrateShiftBuckets(); if(typeof renderShiftLabel==='function') renderShiftLabel(); if(typeof tick==='function') tick(); if(typeof refreshSponsorUI==='function') refreshSponsorUI(true); if(typeof renderTabs==='function') renderTabs(); if(typeof renderView==='function') renderView(); } };
-if(window.__hsTest) Object.assign(window.__hsTest, {hsArtistHits, hsArtistsReady, hsSections:sectionList, evItems, HS_ST, HS_STATIONS, hsHides, syncReq, syncNow, hsNsLS, hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn, GV_FEATURES, gvFeatToday, gvFeatState, renderGvClock, renderGvClockView});
+if(window.__hsTest) Object.assign(window.__hsTest, {hsFit, hsArtistHits, hsArtistsReady, hsSections:sectionList, evItems, HS_ST, HS_STATIONS, hsHides, syncReq, syncNow, hsNsLS, hsOneOnAir, hsStoryAirFor, audioDone, airEntryFor, audioPinKey, audioPinList, audioPinned, audioPinSet, audioPinProf, audioPinSort, syncSnap, setViewProfile, viewProfile, clipAirBtn, GV_FEATURES, gvFeatToday, gvFeatState, renderGvClock, renderGvClockView});
 
 /* ================= +xmas: seasonal theme, Dec 1–Jan 1 ET. Snow all through it; Christmas lights Dec 1–25; the New Year's look (js/newyear.js) Dec 26–Jan 1.
    Canvas snow is pointer-events none, behind modals, paused when hidden, off under reduced motion. Pref in hs:xmas; default on in season. ================= */
@@ -10710,7 +10728,7 @@ if(window.__hsTest) Object.assign(window.__hsTest, {topicRefresh, topicState:()=
 if(window.__hsTest) Object.assign(window.__hsTest, {openEasyGives, closeEasyGives, egLoad, egSave, egPool, egLockWinner, egUnlockWinner, egUpsert, egMine, egIsArchived, hsOpenPicker, jqWins, jqLockWinner, jqUnlockWinner, jqOpenPicker, jqWinnerPool, jqNextWinSlot, gdOpenPicker, gdLockWinner, gdUnlockWinner, gdEligible, gdLoad, openGavin, renderGavin, sugLoad, sugEligible, sugLockWinner, sugOpenPicker, openSugar, renderSugar, renderEasyGives, renderJonasQual, allGiveaways, gvLive, gvDailyDue, openGvEditor, xmasPref, xmasApply, xmasSeason, xmasSetPref, xmasMotionOff});
 /* ================= new layout (js/newlayout.js): what every device opens to; ?layout=classic picks the old one for a device and ?layout=new goes back =================
    It draws its own screens but calls the functions below for everything it reads or changes, so both layouts share one set of marks. */
-if(document.documentElement.classList.contains('nl') && window.HSNewLayout){ try{ HSNewLayout.start({h,$,state,LS,HT:window.HotTopics,HS_ST,hsHides,SHOW_TABS,showTabLabel,viewProfile,setViewProfile,viewedShift,etParts,hmMin,fmt12,fmtTime,isShowDay,nice,fnv,normT,cleanText,richText,toast,tapHaptic,load,
+if(document.documentElement.classList.contains('nl') && window.HSNewLayout){ try{ HSNewLayout.start({hsFitOrder,hsNoHost,hsAudienceVer:()=>hsAudienceVer,h,$,state,LS,HT:window.HotTopics,HS_ST,hsHides,SHOW_TABS,showTabLabel,viewProfile,setViewProfile,viewedShift,etParts,hmMin,fmt12,fmtTime,isShowDay,nice,fnv,normT,cleanText,richText,toast,tapHaptic,load,
   sectionList,sheetItems,isBitSec,parseBits,buzzParse,buzzOrigLocals,buzzResolve,buzzAirKey,buzzAirBody,isSongSec,songPick,songAirId,remixView,remixSig:()=>[bzDay(),sxDay(),(remixSt||{})[profileBucket()],((poolData||{}).pools?Object.keys(poolData.pools).length:0),[...SONG_SECS,'guilty'].map(songPick).map(p=>p&&[p.title,p.artist,p.from,!!(p.story||p.about),p.year])],
   songSwap,b59CaliAdd,b59InLibrary,b59LogPlayOpen,songBack:k=>{ if(r1LockGet(k)) r1Unlock(k,true); songBack(k); },songFind,songAirTitle,r1LoadSongDb,poolFor,remixNext,remixBack,buzzSwapNext,buzzRemixBack,storyNext,storyRemixTo,storyResolve,storyBack:slot=>{ sxDay()[slot]={id:null, seen:(sxDay()[slot]||{}).seen||[]}; sxSave(); rerender(); },stripJokeLines,collectJokes,jokeSecsSkip,storyArticle,WEATHER_RE,sponsorsFor,activeSponsors,isRead,setRead,openRead,spById,
   r1Clock,r1SlotKey,r1Aired,r1IsToday,r1Issues,r1Trigger,r1OpenTrigger,r1IsSkipped,r1SetSkip,r1Modal,r1OpenArchive,r1ClipKind,gvFeatState,airEntryFor,airSet,airSave,openerDraftRead,openerDraftWrite,

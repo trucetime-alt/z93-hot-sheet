@@ -162,6 +162,13 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 | **Shared Across Both** | News/local buzz, audio clips, weather, movies, concerts/tours, events timeline, national days/birthdays, ticker | Same data; music news, artist watch, tours and concerts are filtered to Good Vibes' own artists (below) |
 | **Billboard chart** | In the ☰ Sections menu | Hidden (`hide.billboard`) |
 
+**Good Vibes listeners:** ages 45 to 60, 40 to 65 at the edges, per the owner's page (midwesternbroadcasting.com/wccwfm). `stations/gv1075-audience.json` turns that into rules, in the format explained at the top of `tools/audience.py`.
+
+- `tools/curate_ticker.py` ranks the stories it already fetched a second time for Good Vibes: `stations.gv1075.local`, `.national` and `.gossip` in `ticker.json`. Until a publish has built them, the app shows the shared lists.
+- In the app the same rules (scope `sheet`) set the order of the show stories and clips on Good Vibes. Nothing is removed, and Z93's order never changes.
+- The app compares its own copy of the matching rules with Python's through `tools/station_audience_cases.json`. Check an edit with `python3 tools/test_station_audience.py`.
+- Good Vibes' own contests (Tune Master 7:40, Morning Trivia 8:30, Joke of the Week on Fridays) are in `GV_FEATURES` in `js/app.js`; compare them with wccw.fm/contests now and then.
+
 **Good Vibes artist list:** `stations/gv1075-artists.json` holds the older artists the station plays, taken from its play log for Dec 16-22 2026 (onlineradiobox.com/us/wccwfm/playlist/). Edit that file by hand to add or drop an artist: `strict` is for names that are also ordinary words (1 needs a music word beside it, 2 needs a band-member word), and `tours: true` puts the artist on the tour-date lookup. `tools/station_artists.py` and `js/app.js` match headlines with the same rules; check both after a change with `python3 tools/test_station_artists.py`.
 
 - `tools/concert_watch.py` tags matching shows, and `tools/tour_tracker.py` adds `stations.gv1075` to `tours.json`. It reads for at most 90 seconds a day, so the tour list fills in over several days.
