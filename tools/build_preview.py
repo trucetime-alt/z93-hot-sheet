@@ -38,6 +38,11 @@ def main():
             if c.get("days") and dow not in c["days"]: continue
             if CLOCK_OFF.search(str(c.get("title", "")).strip()): continue
             add("clock", c["title"], c.get("at", ""), host, src="station.json")
+    # Bits with their own question files (same rules as hsCarpoolShow and hsLostShow in js/app.js)
+    bits = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stations")
+    cp, lf = jl(os.path.join(bits, "carpool.json"), {}) or {}, jl(os.path.join(bits, "lostfound.json"), {}) or {}
+    if str(cp.get("prize", "")).strip() and ds >= cp.get("start", "9999") and 1 <= dow <= 5: add("clock", "Carpool Showdown", cp.get("at", ""), "truce", src="carpool.json")
+    if lf.get("on") and ds >= lf.get("start", "9999") and dow == lf.get("day"): add("clock", "Northern Michigan Lost and Found", lf.get("at", ""), "truce", src="lostfound.json")
     for g in (jl(os.path.join(a.src, "guests.json"), {}) or {}).get("guests", []):
         if g.get("date") == ds and g.get("active", True):
             add("guest", f"In-studio guest: {g.get('name')}", g.get("time", ""), "truce", g.get("role", ""), "guests.json")
