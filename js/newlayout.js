@@ -125,9 +125,10 @@ function start(A){
     const p=A.etParts(), now=A.hmMin(p.hm), live=A.isShowDay(p) && A.r1IsToday() && !A.hsHides('showClock');
     if(isGv) return {live:false, segs:[], feats:A.gvFeatState(p)};
     const sh=A.viewedShift(p), over=!sh || sh.ended;
-    const segs=A.r1Clock(A.viewProfile()).map(x=>({key:A.r1SlotKey(x), at:x.at, m:A.hmMin(x.at), title:x.title, sec:x.sec||(/guilty pleasure/i.test(x.title)?'guilty':''), trigger:x.trigger||'', note:x.note||'', x, aired:A.r1Aired(x), ok:!x.sec||hasBody(x.sec)}));
+    const segs=A.r1Clock(A.viewProfile()).map(x=>({key:A.r1SlotKey(x), at:x.at, m:A.hmMin(x.at), title:x.title, sec:x.sec||(/guilty pleasure/i.test(x.title)?'guilty':''), trigger:x.trigger||'', opener:/\bopener\b/i.test(x.title), note:x.note||'', x, aired:A.r1Aired(x), ok:!x.sec||hasBody(x.sec)}));
     const past=segs.filter(s=>s.m<=now); let cur=null;
     if(live && !over && past.length){ const m=past[past.length-1].m, same=past.filter(s=>s.m===m); cur=same.find(s=>s.sec&&s.ok)||past.slice().reverse().find(s=>s.sec&&s.ok)||null; }
+    segs.forEach(s=>{ if(s.opener&&s!==cur) s.sec=''; });   // the opener is a clip, so its row goes to the audio, not to the section it shares
     return {live, over, segs, cur, now}; }
   const aired=s=>!!A.airEntryFor(s.key), skipped=s=>!!(s.item&&A.r1IsSkipped(s.item.id));
   const todo=l=>l.filter(s=>!aired(s)&&!skipped(s));
@@ -136,6 +137,8 @@ function start(A){
   let openSec=null, runSig='', held=null, shownAt=0, readAt=performance.now();
   ['pointerdown','keydown','wheel','touchmove'].forEach(e=>D.addEventListener(e,()=>{ readAt=performance.now(); },{capture:true,passive:true}));
   const hmShort=m=>{ const t=A.fmt12(m).replace(/ (AM|PM)$/,''); return /:/.test(t)?t:t+':00'; };
+  function openOpener(){ const c=openerClip(); topic=null; if(c) pick=c.url; audSig=''; if(!isWide()) place('audio'); else paint(); const el=c&&aud.querySelector(padMode()&&isWide()?'#nlPanel':'[data-u="'+CSS.escape(A.hsAbs(c.url))+'"]'); if(el) el.scrollIntoView({block:'nearest'}); if(!c) A.toast('No opener clip on this sheet'); }
+  const openerClip=()=>clips().find(c=>c.kind==='opener'&&c.url)||null;
   function openSeg(sec, seg){ if(seg&&seg.trigger&&A.r1Trigger(seg.trigger)&&!sec){ A.r1OpenTrigger(seg.trigger); return; }
     const l=stories(sec);
     if(!l.length){ go({t:'view',tab:sec,seg:seg&&seg.key}); return; }
@@ -151,12 +154,13 @@ function start(A){
     const b=btn('nlrow'+(on?' done':sk?' skip':'')+(sel?' sel':''),()=>openStory(s), E('span','nlno', on?svg(IC.check,18):String(s.i+1)), E('span','nlrt', s.title), sk?E('span','nltag','Skipped'):null, s.clip?label(E('span',{className:'nlclipic',role:'img'}, svg(IC.audio,18)),'Has a clip'):null);
     if(sel) b.setAttribute('aria-current','true'); return b; }));
   function segRow(s,open){ const l=s.sec&&s.ok?stories(s.sec):[], left=todo(l).length;
-    const sub=!s.ok?'Nothing on the sheet today':l.length>1?(left===l.length?l.length+' stories':left?left+' of '+l.length+' left':'All done'):l.length?l[0].title:s.note||'';
+    const oc=s.opener&&(()=>{ const t=topic; topic=null; try{ return openerClip(); }finally{ topic=t; } })();
+    const sub=s.opener?(oc?oc.title:'No opener clip on this sheet'):!s.ok?'Nothing on the sheet today':l.length>1?(left===l.length?l.length+' stories':left?left+' of '+l.length+' left':'All done'):l.length?l[0].title:s.note||'';
     const inner=[E('span','nlwhen',hmShort(s.at)), E('span','nlwhat', E('b','',s.title), sub?E('small','',sub):null)];
     const can=(s.sec&&s.ok)||s.trigger;
-    const reads=!can&&/sponsor reads?/i.test(s.title), row=E('div','nlseg'+(s.aired?' done':'')); row.dataset.sec=s.sec; row.dataset.c=s.sec||(reads?'reads':'');
+    const reads=!can&&/sponsor reads?/i.test(s.title), row=E('div','nlseg'+(s.aired?' done':'')); row.dataset.sec=s.sec; row.dataset.c=s.sec||(s.opener?'vibe':reads?'reads':'');
     const flip=()=>{ const set=on=>{ if(s.trigger&&A.r1Trigger(s.trigger)&&A.spById(A.r1Trigger(s.trigger).sponsor)) A.setRead(A.r1Trigger(s.trigger).sponsor,on); else A.airSet(s.key,on,s.title,s.sec||'clock',true); changed(); }, on=!s.aired; set(on); if(on) A.toast('Done: '+s.title,()=>set(false),s.key); else dropUndo(s.key); };
-    row.append(btn('nlsegb',can?()=>openSeg(s.sec,s):reads?openReads:flip,...inner));
+    row.append(btn('nlsegb',s.opener?openOpener:can?()=>openSeg(s.sec,s):reads?openReads:()=>A.toast(s.title+(s.sec?': nothing on the sheet today':s.note?': '+s.note:': nothing to open. Tap the circle when it is done.')),...inner));
     const ck=btn('nltick'+(s.aired?' on':''),flip, s.aired?svg(IC.check,18):null);
     label(ck,(s.aired?'Done, tap to undo: ':'Mark done: ')+s.title); ck.setAttribute('aria-pressed',String(!!s.aired)); row.append(ck);
     if(open&&l.length>1) return [row, storyRows(l,'in')]; return [row]; }
@@ -180,14 +184,15 @@ function start(A){
     const inClock=new Set(S.segs.map(s=>s.sec)), any=sections().filter(s=>!inClock.has(s.key)&&s.key!==lead&&!NOT_ANY.has(s.key)&&hasBody(s.key));
     const today=A.etParts().date, old=state.date&&state.date!==today&&state.sheet;
     const iss=state.sheet&&A.r1IsToday()&&!isGv?A.r1Issues():[], bad=iss.length;
-    const upcoming=S.segs.filter(s=>S.live&&!S.over?s.m>S.now:true), earlier=S.segs.filter(s=>S.live&&!S.over&&s.m<=S.now&&s!==S.cur&&s.sec!==lead);
-    const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,s.m>S.now,s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,!!A.airEntryFor('sec:'+s.key),stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile(),undos.length,undos[0]&&undos[0].at]);
+    const soon=s=>s.m>S.now||s.sec==='carpool'&&s!==S.cur&&!s.aired&&S.now<s.m+30,   // shares 7:00 with the Daily Buzz, so it stays in view until it is done
+      upcoming=S.segs.filter(s=>S.live&&!S.over?soon(s):true), earlier=S.segs.filter(s=>S.live&&!S.over&&!soon(s)&&s!==S.cur&&s.sec!==lead);
+    const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,soon(s),s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,!!A.airEntryFor('sec:'+s.key),stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile(),undos.length,undos[0]&&undos[0].at]);
     const op=!!state.sheet&&canMark()&&!A.hsHides('showWrap'); if(op) paintOpener();   // Good Vibes already has a Show Opener section
     if(sig===runSig) return; runSig=sig; const y=run.scrollTop, out=[undoBar()];
     if(!state.sheet) out.push(E('p','nlempty','No sheet loaded yet. If this stays here, open More, then Settings and tools, then Refresh.'));
     else if(old) out.push(E('div','nlnote', E('span','', state.mode==='date'?'You are looking at '+A.nice(state.date)+'.':'This is '+A.nice(state.date)+"'s sheet. Today's is not out yet."), state.mode==='date'?btn('nlbtn',()=>A.load(null),'Go to the latest'):null));
     if(op) out.push(openerBox);
-    if(lead){ const oneScreen=!l.length, nextAt=S.cur&&upcoming[0];
+    if(lead){ const oneScreen=!l.length, nextAt=S.cur&&upcoming.find(s=>s.m>S.now);
       out.push(E('section',{className:'nllead', 'data-c':lead}, E('div','nlleadh', S.cur?E('span','nlnow','On now'):null, E('h1','',secTitle(lead)), l.length?E('span','nlleft', (left?left+' left':'All done')+(nextAt?', until '+hmShort(nextAt.at):'')):null),
         oneScreen?btn('nlrow',()=>go({t:'view',tab:lead,seg:S.cur&&S.cur.key}),E('span','nlrt','Open '+secTitle(lead))):storyRows(l))); }
     out.push(teaseBox, readsBox, guestBox);

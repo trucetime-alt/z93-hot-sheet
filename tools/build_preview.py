@@ -5,8 +5,11 @@ station.json + thisday.json (from --next). Writes tomorrow-preview.json for the 
 The app shows it from 5 PM ET. Run it in the publish step (cheap) or at 5 PM.
   build_preview.py [--date 2026-11-19] [--src /workspace/hot-sheet] [--next /workspace/hot-sheet/next] --out tomorrow-preview.json"""
 from __future__ import annotations
-import argparse, json, os
+import argparse, json, os, re
 from datetime import date, datetime, timedelta
+
+# Same list as CLOCK_OFF in js/app.js: segments Truce took off the show clock.
+CLOCK_OFF = re.compile(r"^(?:verse reverse|old vs\.? new)$|\(on hold\)", re.I)
 
 def jl(p, d=None):
     try: return json.load(open(p))
@@ -33,7 +36,13 @@ def main():
     for host, clock in (st.get("clocks") or {}).items():
         for c in clock:
             if c.get("days") and dow not in c["days"]: continue
+            if CLOCK_OFF.search(str(c.get("title", "")).strip()): continue
             add("clock", c["title"], c.get("at", ""), host, src="station.json")
+    # Bits with their own question files (same rules as hsCarpoolShow and hsLostShow in js/app.js)
+    bits = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stations")
+    cp, lf = jl(os.path.join(bits, "carpool.json"), {}) or {}, jl(os.path.join(bits, "lostfound.json"), {}) or {}
+    if str(cp.get("prize", "")).strip() and ds >= cp.get("start", "9999") and 1 <= dow <= 5: add("clock", "Carpool Showdown", cp.get("at", ""), "truce", src="carpool.json")
+    if lf.get("on") and ds >= lf.get("start", "9999") and dow == lf.get("day"): add("clock", "Northern Michigan Lost and Found", lf.get("at", ""), "truce", src="lostfound.json")
     for g in (jl(os.path.join(a.src, "guests.json"), {}) or {}).get("guests", []):
         if g.get("date") == ds and g.get("active", True):
             add("guest", f"In-studio guest: {g.get('name')}", g.get("time", ""), "truce", g.get("role", ""), "guests.json")

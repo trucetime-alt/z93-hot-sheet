@@ -253,7 +253,7 @@ html.nl #nlMain .nlcrumb:has(.ghost){top:-4px}@media (min-width:1080px){html.nl 
 #nl [data-c]{--s:#A6AAB3}
 #nl [data-c=vibe]{--s:#FFD24A}#nl [data-c=buzz]{--s:#FF9F55}#nl [data-c=mood]{--s:#FF93C4}#nl [data-c=flash]{--s:#BBA2FF}#nl [data-c=cross]{--s:#4FD9C5}
 #nl [data-c=lifestyle]{--s:#BCE56F}#nl [data-c=officeschool]{--s:#85B8FF}#nl [data-c="ajs-bits"]{--s:#FFA193}#nl [data-c=gta6]{--s:#EE9BFF}#nl [data-c=mental]{--s:#84E3A6}
-#nl [data-c=verse]{--s:#68D3FF}#nl [data-c=offcharts]{--s:#E6BE6A}#nl [data-c=guilty]{--s:#FF9AA8}#nl [data-c=events]{--s:#A8D8F0}#nl [data-c=reads]{--s:#D9D6CF}
+#nl [data-c=verse],#nl [data-c=carpool]{--s:#68D3FF}#nl [data-c=offcharts],#nl [data-c=lostfound]{--s:#E6BE6A}#nl [data-c=guilty]{--s:#FF9AA8}#nl [data-c=events]{--s:#A8D8F0}#nl [data-c=reads]{--s:#D9D6CF}
 #nl .nlseg[data-c]{position:relative}
 #nl .nlseg[data-c]::before{content:"";flex:none;width:5px;height:34px;border-radius:3px;background:var(--s);margin-right:10px}
 #nl .nlseg[data-c] .nlwhat b,#nl .nllead[data-c] .nlleadh h1,#nl .nlin[data-c]{color:var(--s)}

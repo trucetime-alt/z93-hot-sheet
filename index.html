@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="hs-build" content="sugarcontest+gavinmain+gavinemail+gavinsignups+v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox+snowpile+hottopics+newlayout+liveupdate">
+<meta name="hs-build" content="sugarcontest+gavinmain+gavinemail+gavinsignups+v59t-gavin+v59p-chunk2+audiocard+soundbar+studioq+audiocards+events+jonassync+ajname+calidedupe+syncfix+bin413+jqphone+jqcopy+fullaudio+weekcal+audiobadge+santaprizes+caliview+nocali5am+audiodate+audiomatch+oneonair+remix+goodvibes+logout+remixlib+daysbar+jonaspicker+reads1204+giveaways+xmas+virals+snlwu+gavinsounder+cfsync+gvclock+promoinbox+snowpile+hottopics+newlayout+liveupdate+checkup">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
@@ -108,21 +108,21 @@
     </div>
     <div class="dgroup"><div class="dlab">Station</div>
       <button class="drow act z93only" id="sugOpenBtn" type="button"><span class="ic" aria-hidden="true">🎸</span><span class="tx">Sugar Ray winners<small>Names, signups</small></span></button>
-      <button class="drow act z93only" id="gdOpenBtn" type="button"><span class="ic" aria-hidden="true">🎤</span><span class="tx">Gavin DeGraw contest<small>Show info · Tue–Fri 8/11/4 signups · Monday draw, winners 2–5</small></span></button>
       <button class="drow act" id="logoutBtn" type="button"><span class="ic" aria-hidden="true">🚪</span><span class="tx">Log out / switch user<small>Take this computer off AJ's sheet</small></span></button>
       <button class="drow act" id="stSwitchBtn" type="button" style="display:none"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go back to the Z93 Hot Sheet</small></span></button>
       <button class="drow act z93only" id="stSwitchGv" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Switch station<small>Go to the Good Vibes 107.5 Hot Sheet</small></span></button>   <!-- +promoinbox -->
-      <button class="drow act" id="promoBtn" type="button"><span class="ic" aria-hidden="true">📎</span><span class="tx">Send a promo<small>Upload a JPG, PNG, PDF or TXT for us to review</small></span></button>   <!-- +promoinbox -->
+      <button class="drow act" id="promoBtn" type="button" style="display:none"><span class="ic" aria-hidden="true">📎</span><span class="tx">Send a promo<small>Upload a JPG, PNG, PDF or TXT for us to review</small></span></button>   <!-- +promoinbox -->
       <button class="drow act" id="spEditBtn" type="button"><span class="ic" aria-hidden="true">⚙</span><span class="tx">Sponsors<small>Reads, triggers, deadline</small></span></button>
       <button class="drow act" id="cdEditBtn" type="button"><span class="ic" aria-hidden="true">⏱</span><span class="tx">Countdowns<small>GTA 6 and more</small></span></button>
       <button class="drow act" id="stEditBtn" type="button"><span class="ic" aria-hidden="true">📻</span><span class="tx">Station reads<small>Once-per-shift reads, liners, kill dates</small></span></button>
-      <button class="drow act" id="gvEditBtn" type="button"><span class="ic" aria-hidden="true">🎟</span><span class="tx">Giveaways<small>Keywords, listening appointments, winners</small></span></button>
-      <button class="drow act" id="egOpenBtn" type="button"><span class="ic" aria-hidden="true">🎁</span><span class="tx">Giveaways<small>Random contests — log, pick, and lock in a winner</small></span></button>
+      <button class="drow act" id="gvEditBtn" type="button"><span class="ic" aria-hidden="true">🎟</span><span class="tx">Ticket giveaways<small>Keywords, listening appointments, winners</small></span></button>
+      <button class="drow act" id="egOpenBtn" type="button"><span class="ic" aria-hidden="true">🎁</span><span class="tx">Random contests<small>Quick giveaways — log, pick, and lock in a winner</small></span></button>
       <button class="drow act" id="guEditBtn" type="button"><span class="ic" aria-hidden="true">🎙</span><span class="tx">In-studio guests<small>Name, day, time — shows in the top bar</small></span></button>
       <button class="drow act" id="wcEditBtn" type="button"><span class="ic" aria-hidden="true">📅</span><span class="tx">This Week at Z93<small>Giveaways, contests, remotes, guests</small></span></button>
       <button class="drow act" id="syncBtn" type="button"><span class="ic" aria-hidden="true">🔄</span><span class="tx">Sync devices<small id="syncRowNote">Off · this device only</small></span></button>
     </div>
     <div class="dgroup z93only"><div class="dlab pastlab">Past contests</div>
+      <button class="drow act z93only" id="gdOpenBtn" type="button"><span class="ic" aria-hidden="true">🎤</span><span class="tx">Gavin DeGraw contest<small>Finished, last winners drawn Mon 12/14</small></span></button>
       <button class="drow act z93only" id="jqPastBtn" type="button"><span class="ic" aria-hidden="true">🎟</span><span class="tx">Jonas Brothers qualifiers<small>Archived · finished, winners drawn Mon 12/7</small></span></button>
     </div>
     <div class="dnote" id="buildNote" style="padding:10px 16px 16px"></div>
@@ -138,7 +138,7 @@
 <div id="readModal" class="modal" role="dialog" aria-label="Sponsor read"><div class="box"><h3 id="readTitle"></h3><div class="readcopy" id="readCopy"></div><div id="readTick"></div><button id="readClose" class="botclose" hidden>Close</button></div></div>
 <div id="cdNewsModal" class="modal" role="dialog" aria-label="Countdown news"><div class="box"><h3 id="cdNewsTitle">News</h3><div id="cdFacts"></div><div class="nmeta" id="cdNewsMeta"></div><ol class="cdnlist" id="cdNewsList"></ol><div class="rowb"><button type="button" id="cdNewsRefresh">↻ Refresh</button><button type="button" id="cdNewsEdit">✎ Edit countdowns</button></div></div></div>
 <div id="stModal" class="modal" role="dialog" aria-label="Station reads editor"><div class="box"><h3>Station reads</h3><div id="stEditor"></div></div></div>
-<div id="gvModal" class="modal" role="dialog" aria-label="Giveaways editor"><div class="box"><h3>Giveaways</h3><div id="gvEditor"></div></div></div>
+<div id="gvModal" class="modal" role="dialog" aria-label="Giveaways editor"><div class="box"><h3>Ticket giveaways</h3><div id="gvEditor"></div></div></div>
 <div id="gdScrim" hidden></div>
 <aside id="gdModal" role="dialog" aria-modal="true" aria-labelledby="gdTitle" aria-hidden="true" inert data-no-draft>
   <div class="jqhead">
@@ -161,7 +161,7 @@
   </div>
   <div class="jqbody" id="sugBody"></div>
 </aside>
-<div id="egModal" class="modal" role="dialog" aria-label="Giveaways"><div class="box"><button type="button" class="xclose" id="egClose" aria-label="Close">✕</button><h3>🎁 Giveaways</h3><div id="egBody"></div></div></div>
+<div id="egModal" class="modal" role="dialog" aria-label="Giveaways"><div class="box"><button type="button" class="xclose" id="egClose" aria-label="Close">✕</button><h3>🎁 Random contests</h3><div id="egBody"></div></div></div>
 <div id="jqScrim" hidden></div>
 <aside id="jqPanel" role="dialog" aria-modal="true" aria-labelledby="jqTitle" aria-hidden="true" inert>
   <div class="jqhead">

@@ -6,7 +6,7 @@ const $ = s => document.querySelector(s);
    Add a station = add one entry to HS_STATIONS. Pick one with ?station=<id> (remembered under hs:stationId so a home-screen icon keeps it).
    hide.<flag> turns off one Z93-only feature. ns:true keeps that station's marks/pins/notes in their own localStorage namespace. */
 const HS_STATIONS={
-  z93:{id:'z93', name:'Z93', short:'Z93', title:'Z93 Hot Sheet', appTitle:'Hot Sheet', logo:'z93-logo.png', ns:false, hide:{}},
+  z93:{id:'z93', name:'Z93', short:'Z93', title:'Z93 Hot Sheet', appTitle:'Hot Sheet', logo:'z93-logo.png', ns:false, hideEmpty:['verse'], hide:{}},
   gv1075:{id:'gv1075', alias:['gv','goodvibes','good-vibes','gv107.5'], name:'Good Vibes 107.5', short:'Good Vibes', mark:['GOOD VIBES','107.5'],
     title:'Good Vibes 107.5 Hot Sheet', appTitle:'GV Hot Sheet', logo:'stations/gv1075-logo.png' /* official logo from wccw.fm; '' = text placeholder */, iconBase:'stations/gv1075-icon-',
     colors:{accent:'#22bfd0', accent2:'#ffc233'}, ns:true,
@@ -537,7 +537,7 @@ function renderBitSec(c, sec, txt){
   if(!bits.length){ if(txt) richLines(c, txt); return; }
   bits.forEach((b,i)=> c.append(bitCard({sec, index:i, total:bits.length, title:b.title, lines:b.lines, item:b.item})));
 }
-function isBitSec(sec){ return /^(buzz|vibe|mood|lifestyle|officeschool|events|gta6|mental|cross|offcharts|verse|fb)$/.test(sec||''); }
+function isBitSec(sec){ return /^(buzz|vibe|mood|lifestyle|officeschool|events|gta6|mental|cross|offcharts|verse|carpool|lostfound|fb)$/.test(sec||''); }
 function auditSheetLinks(){
   const secs=['vibe','mood','buzz','gta6','lifestyle','officeschool','mental','flash','cross','events'];
   const out={total:0, missing:0, cards:[]};
@@ -812,8 +812,38 @@ async function load(date, opts={}){
   else setStatus('');
 }
 
+/* Carpool Showdown, AJ's 7:00 bit: a kid and a grown-up on the way to school, same three questions. The questions live in stations/carpool.json, one set per weekday.
+   It needs a prize to give away, so with "prize" empty it shows nowhere: no clock row, no section. */
+let hsCarpool=null;
+function hsCarpoolShow(date){ const c=hsCarpool, d=String(date||''); if(!c || HS_ST.id!=='z93' || !String(c.prize||'').trim() || !(c.shows||[]).length || !/^\d{4}-\d\d-\d\d$/.test(d) || d<c.start) return null;
+  const day=x=>Math.round(Date.parse(x+'T00:00:00Z')/864e5), dow=x=>(day(x)+4)%7, w=dow(d); if(w<1||w>5) return null;
+  const a=day(c.start)-dow(c.start), n=(day(d)-w-a)/7*5+w-dow(c.start); return c.shows[n%c.shows.length]; }
+function hsCarpoolInto(sheet, date){ if(!sheet || typeof sheet!=='object') return; delete sheet.carpool; const s=hsCarpoolShow(date); if(!s) return;
+  const ask=(l,q)=>'➜ '+l+': '+q.q+' Answer: '+q.a;
+  sheet.carpool={id:'carpool', on:date, title:'Carpool Showdown', category:'7AM', type:'text', owner:'truce', custom:true, items:[{id:'carpool-'+date, title:'Kid against grown-up'}], content:['Kid against grown-up',
+    'It\'s the Carpool Showdown. One kid, one grown-up, both on the way to school. Three questions, five seconds each, first right answer gets the point. Winner takes '+String(hsCarpool.prize).trim().replace(/[.!]$/,'')+'.',
+    ask('ONE FOR THE KID',s.kid), ask('ONE FOR THE GROWN-UP',s.grown), '➜ ABOUT EACH OTHER: Ask the grown-up: '+s.each.grownup+' Ask the kid: '+s.each.kid+' The other one says if it\'s right. A point each.',
+    ask('TIEBREAKER',s.tie), '➜ NOBODY CALLS: Ask the questions anyway and have people text in their answers. Save the prize for the next show.'].join('<br>')}; }
+/* The bit goes by today's date, not the sheet's, so it is right even before the new sheet is out. */
+const hsCarpoolDate=()=>state.mode==='latest'||!state.date?r1Today():state.date;
+setInterval(()=>{ const s=state.sheet; const d=hsCarpoolDate(); if(s && (((s.carpool||{}).on||'')!==(hsCarpoolShow(d)?d:'') || ((s.lostfound||{}).on||'')!==(hsLostShow(d)?d:''))){ hsBitsInto(s, d); renderTabs(); if(window.__nl) __nl.changed(); } }, 60000);
+/* Northern Michigan Lost and Found, AJ's Wednesday 8:30 bit: listeners text in what they have seen for sale. The asks live in stations/lostfound.json, one a week. */
+let hsLost=null;
+function hsLostShow(date){ const c=hsLost, d=String(date||''); if(!c || !c.on || HS_ST.id!=='z93' || !(c.asks||[]).length || !/^\d{4}-\d\d-\d\d$/.test(d) || d<c.start) return null;
+  const n=Math.round((Date.parse(d+'T00:00:00Z')-Date.parse(c.start+'T00:00:00Z'))/864e5); return n%7?null:c.asks[(n/7)%c.asks.length]; }
+function hsLostInto(sheet, date){ if(!sheet || typeof sheet!=='object') return; delete sheet.lostfound; const a=hsLostShow(date); if(!a) return; const t='Northern Michigan Lost and Found';
+  sheet.lostfound={id:'lostfound', on:date, title:t, category:'Wed 8:30', type:'text', owner:'truce', custom:true, items:[{id:'lostfound-'+date, title:a.ask}], content:[a.ask,
+    'It\'s Northern Michigan Lost and Found. '+a.ask+' Text it to 231-929-4487, and we\'ll read the best ones.',
+    '➜ IF TEXTS ARE SLOW: Make one up to get them going. "I\'m picturing '+a.like.replace(/"/g,"'").replace(/[.]'$/,"'")+'."',
+    '➜ BEFORE YOU READ ONE: Leave out names, phone numbers, addresses and links.'].join('<br>')}; }
+const hsBitsInto=(sheet,date)=>{ hsCarpoolInto(sheet,date); hsLostInto(sheet,date); };
+async function hsLoadLost(){ if(HS_ST.id!=='z93') return; if(isHttp){ try{ const j=await fetchJson('stations/lostfound.json'); if(j && Array.isArray(j.asks)){ hsLost=j; lsSet('hs:lostfound', j); } }catch(e){} }
+  if(state.sheet){ hsLostInto(state.sheet, hsCarpoolDate()); renderTabs(); if(window.__nl) __nl.changed(); } }
+async function hsLoadCarpool(){ if(HS_ST.id!=='z93') return; if(isHttp){ try{ const j=await fetchJson('stations/carpool.json'); if(j && Array.isArray(j.shows)){ hsCarpool=j; lsSet('hs:carpool', j); } }catch(e){} }
+  if(state.sheet){ hsCarpoolInto(state.sheet, hsCarpoolDate()); renderTabs(); if(window.__nl) __nl.changed(); } }
+
 async function showSheet(sheet, date){
-  hsDropPrivate(sheet);
+  hsDropPrivate(sheet); hsBitsInto(sheet, state.mode==='latest'?r1Today():date);
   blobUrls.forEach(u=>URL.revokeObjectURL(u)); blobUrls=[];
   state.sheet=sheet; state.date=date||null; state.clips=[]; state.clipsLoaded=false; state.clipsText=null;
   renderSheetTag();
@@ -968,7 +998,7 @@ function etPartsAt(date, hm){
 }
 const SHOW_TABS=[{id:'truce',label:'AJ',cls:'tab-aj'},{id:'courtney',label:'Courtney',cls:'tab-courtney'},{id:'callie',label:'Cali',cls:'tab-cali'}];
 function showTabLabel(id){ const t=SHOW_TABS.find(x=>x.id===id); return (t&&t.label)||id; }
-function morningKeys(){ return ['vibe','mood','verse','cross','mental','flash']; }   // AJ-only: Mental Health Minute + Flashback leave Courtney's and Cali's slider   // AJ-only show cards (Daily Buzz becomes Trending Local Buzz off AJ's tab)
+function morningKeys(){ return ['vibe','mood','verse','carpool','lostfound','cross','mental','flash']; }   // AJ-only: Mental Health Minute + Flashback leave Courtney's and Cali's slider   // AJ-only show cards (Daily Buzz becomes Trending Local Buzz off AJ's tab)
 function morningEnded(p=etParts()){   // true when the viewed profile tab isn't AJ's: hide AJ-only cards from the slider
   const id=typeof viewProfile==='function'?viewProfile(p):'truce';
   return id!=='truce';
@@ -2642,7 +2672,7 @@ const HS_LIVE={   // file: what reads it and redraws
   'station.json':()=>r1LoadStation(), 'sponsors.json':()=>loadSponsorDefaults(), 'countdowns.json':()=>loadCountdownDefaults(), 'station-reads.json':()=>loadStationReads(),
   'giveaways.json':()=>loadGiveaways(), 'guests.json':()=>loadGuests(), 'schedules.json':()=>loadSchedules(), 'movies.json':()=>loadMovies(), 'days.json':()=>loadDays(),
   'ticker.json':()=>loadTicker(true), 'curation.json':()=>b59LoadCuration(), 'scores-context.json':()=>fetchScoresCtx(), 'events.json':()=>b59LoadEvents(), 'concerts.json':()=>b59LoadConcerts(),
-  'tours.json':()=>hsLoadTours(), 'events-feed.json':()=>evLoad(), 'pools.json':()=>loadPools(), 'songs.json':()=>loadSongs(), 'onair.json':()=>b59LoadOnair(), 'studioline.json':()=>studioqLoad(),
+  'tours.json':()=>hsLoadTours(), 'events-feed.json':()=>evLoad(), 'pools.json':()=>loadPools(), 'songs.json':()=>loadSongs(), 'onair.json':()=>b59LoadOnair(), 'studioline.json':()=>studioqLoad(), 'stations/carpool.json':()=>hsLoadCarpool(), 'stations/lostfound.json':()=>hsLoadLost(),
   'song-db.json':()=>{ r1SongDb=null; }, 'archive-index.json':()=>{ r1Arch=null; }, 'played-summary.json':()=>{ b59PlayedSum=null; } };
 async function hsLiveStampNow(){ const r=await fetch('sheets.json?t='+Date.now(),{method:'HEAD', cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); return r.headers.get('last-modified')||r.headers.get('etag')||''; }
 async function hsLiveCheck(){
@@ -2675,7 +2705,7 @@ async function hsSwapSheet(sheet){
   const latest=state.mode==='latest', d=latest?sheetDate(sheet):state.date, old=state.sheet;
   if(!d || !old || d!==state.date){ if(latest && (!old || !state.date || (d && d>state.date))) await load(null); return; }
   cacheSheet(d, sheet); if(latest) cacheSheet(null, sheet);
-  hsDropPrivate(sheet);
+  hsDropPrivate(sheet); hsBitsInto(sheet, latest?r1Today():d);
   const clips=clipsFromSheet(sheet).length ? await storeClips(d, sheet) : null;
   if(state.sheet!==old) return;   // the host picked another day meanwhile
   state.sheet=sheet; state.source='live'; if(clips){ state.clips=clips; state.clipsLoaded=true; }
@@ -4411,6 +4441,8 @@ function advisoryLive(w){
   if(det.until){ const u=new Date(det.until); if(!isNaN(u)&&u<new Date()) return false; } return true;
 }
 const liveAlertsKnown=()=>!!(liveWx.alerts && Date.now()-liveWx.alertsAt < 30*60000);
+/* One line of the sheet can hold several labels ("SCHOOLS: … ROADS: …"). Each keeps only its own words. */
+const ownLabel=t=>t.split(/\s*\p{Extended_Pictographic}[\uFE0F\u200D]*\s*(?=[A-Z][A-Z &]{2,}:)|\s+(?=(?:SCHOOLS?|ROADS?|TRAFFIC|WEATHER|WIND & WAVES)\s*:)/u)[0].trim();
 function buildTicker(sheet){
   if(!sheet) return [];
   if(Array.isArray(sheet.ticker) && sheet.ticker.length){   // curated by Hot Sheet: overrides auto items
@@ -4427,10 +4459,10 @@ function buildTicker(sheet){
   if(w.temp||w.cond){ const ws=(typeof sponsorsFor==='function'?sponsorsFor('weather'):[]).filter(x=>!isRead(x.id)).map(x=>(x.icon||'')+' '+(x.short||x.name));
     out.push({tag:'WEATHER', text:[w.temp,w.cond].filter(Boolean).join(' ')+(w.high?' · High '+w.high:'')+(w.low?' · Low '+w.low:'')+(w.wind?' · Wind '+w.wind:'')+(ws.length?' · '+ws.join(' · '):''), section:'vibe'}); }
   for(const l of vl){
-    const m=l.match(/SCHOOLS?\s*:\s*(.+)/i); if(m && m[1].trim()) out.push({tag:'SCHOOLS', text:m[1].trim(), section:'vibe'});
-    const r=l.match(/(?:ROADS?|TRAFFIC)\s*:\s*(.+)/i); if(r && r[1].trim()) out.push({tag:'ROADS', text:r[1].trim(), section:'vibe'});
+    const m=l.match(/SCHOOLS?\s*:\s*(.+)/i), mt=m?ownLabel(m[1]):''; if(mt) out.push({tag:'SCHOOLS', text:mt, section:'vibe'});
+    const r=l.match(/(?:ROADS?|TRAFFIC)\s*:\s*(.+)/i), rt=r?ownLabel(r[1]):''; if(rt) out.push({tag:'ROADS', text:rt, section:'vibe'});
   }
-  if(w.traffic && !out.some(o=>o.text===w.traffic)) out.push({tag:'TRAFFIC', text:w.traffic, section:'vibe'});
+  if(w.traffic && !out.some(o=>o.text===w.traffic || o.tag==='ROADS' && /\b(?:nothing|none|no)\b/i.test(o.text) && /\bnothing listed\b|\bno (?:crashes|closures|delays|incidents)\b/i.test(w.traffic))) out.push({tag:'TRAFFIC', text:w.traffic, section:'vibe'});
   // Daily Buzz: numbered story headlines, tagged by the ━━ LOCAL / NATIONAL ━━ divider they sit under
   let group='', sports=[];
   for(const l of linesOf(sheet.buzz)){
@@ -8647,7 +8679,7 @@ function remixBar(key, rx){ const pool=poolFor(key); const st=(remixSt[typeof pr
   return h('div',{className:'rxbar'}, h('button',{className:'rxbtn', type:'button', title:'Swap in a fresh one from the pool', on:{click:()=>{ tapHaptic(); remixNext(key); }}}, '🔀 Remix'),
     rx ? h('button',{className:'rxback', type:'button', on:{click:()=>{ tapHaptic(); remixBack(key); }}}, '↩ Today\'s original') : null,
     h('span',{className:'rxinfo'}, rx ? 'Remix '+(i+1)+' of '+pool.length : pool.length+' in the pool')); }
-loadPools();
+loadPools(); hsCarpool=lsGet('hs:carpool',null); hsLoadCarpool(); hsLost=lsGet('hs:lostfound',null); hsLoadLost();
 
 /* --- Show Wrap recaps: Hot Sheet "items"/"recap" fields first, else the first 1–2 sentences (≤180 chars) --- */
 function normT(t){ return String(t||'').toLowerCase().replace(/^\s*\d+\)\s*/,'').replace(/&amp;/g,'&').replace(/[^a-z0-9]+/g,' ').trim(); }   // hoisted, not a const: the calendar paints from saved data before this line runs
@@ -9419,7 +9451,9 @@ const r1Truthy=v=>typeof v==='string' ? /^(true|1|yes)$/i.test(v.trim()) : !!v;
 function r1Today(){ return etParts().date; }
 function r1IsToday(){ return !state.date || state.mode==='latest' || state.date===r1Today(); }
 function r1Mins(hm){ return hmMin(hm); }
-function r1Clock(id){ const dow=etParts().dow; return (((r1Station().clocks)||{})[id]||[]).filter(x=>x && x.at && (!x.days || x.days.includes(dow))).map(x=>Object.assign({},x,{at:normHm(x.at)})).sort((a,b)=>hmMin(a.at)-hmMin(b.at)); }
+/* Off the show clock: Truce stopped Verse Reverse and Old vs New on Dec 30, 2026, and nothing marked "(on hold)" is announced. To bring one back, take its name out here and in tools/build_preview.py. */
+const CLOCK_OFF=/^(?:verse reverse|old vs\.? new)$|\(on hold\)/i;
+function r1Clock(id){ const dow=etParts().dow; return (((r1Station().clocks)||{})[id]||[]).concat(id==='truce'&&hsCarpoolShow(r1Today())?[{at:hsCarpool.at||'07:00', title:'Carpool Showdown', sec:'carpool'}]:[]).concat(id==='truce'&&hsLostShow(r1Today())?[{at:hsLost.at||'08:30', title:'Northern Michigan Lost and Found', sec:'lostfound'}]:[]).filter(x=>x && x.at && !CLOCK_OFF.test(String(x.title||'').trim()) && (!x.days || x.days.includes(dow))).map(x=>Object.assign({},x,{at:normHm(x.at)})).sort((a,b)=>hmMin(a.at)-hmMin(b.at)); }
 function r1SlotKey(x){ return 'ck:'+x.at+':'+fnv(String(x.title||'')); }
 function r1Aired(x){ const day=airDay(); if(day[r1SlotKey(x)]) return day[r1SlotKey(x)];
   if(x.trigger){ const tr=r1Trigger(x.trigger); if(tr && tr.sponsor && isRead(tr.sponsor)) return {t:readAt(tr.sponsor)}; }

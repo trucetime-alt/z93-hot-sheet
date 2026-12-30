@@ -156,7 +156,7 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 |---|---|---|
 | **Branding & Theme** | Z93 logo (`z93-logo.png`), default theme | Good Vibes logo (`stations/gv1075-logo.png`), `stations/gv1075-icon-*`, cyan/gold accents (`#22bfd0` / `#ffc233`), title `Good Vibes 107.5 Hot Sheet` |
 | **Local Storage** | Root `localStorage` (`ns: false`) | Namespaced under `gv1075|` (`ns: true`) so check-offs, pins, and notes stay isolated from Z93 |
-| **Hidden Sections** | None | `fb` (Z93 Facebook drafts), `mental` (Mental Health Minute), `mood` (Mood Boost), AJ's Own Bits; Verse Reverse hides on days it is empty (`hideEmpty`) |
+| **Hidden Sections** | None | `fb` (Z93 Facebook drafts), `mental` (Mental Health Minute), `mood` (Mood Boost), AJ's Own Bits; Verse Reverse hides on days it is empty (`hideEmpty`, both stations) |
 | **Relabeled Sections** | Morning Rush hour-based labels | `buzz` -> `🔥 Local Buzz` ("Top local stories"), `vibe` -> `🧭 Show Opener` ("Show starters"); Z93 hour tags (`6 AM`, etc.) stripped |
 | **Hidden Z93-Only Features** | All enabled | Hidden via `hide` flags + CSS: Off the Charts (`otc`), promos, station reads, sponsors, studio line, giveaways & contest sounders (Gavin/Sugar Ray), guests, week calendar, Z93 events, host switcher, show clock, countdowns, save-for-show, flags, Show Wrap, device role modal (`who`), device sync (`sync`), station editors |
 | **Shared Across Both** | News/local buzz, audio clips, weather, movies, concerts/tours, events timeline, national days/birthdays, ticker | Same data; music news, artist watch, tours and concerts are filtered to Good Vibes' own artists (below) |
@@ -264,3 +264,10 @@ The publisher pulls `main` itself, so the app and the builders it runs from `_si
 - **Teases (Up Next line):** put a `tease` on a section, or on any story in it (`items[]`, or `courtney.hollywood`, `songBattle` and `studioLine`). Up Next reads the section's own tease, else the first story that has one, else the section title and first line as before. Write one or two sentences AJ can read out loud: true, about the story that leads the segment, with the best part left out ("an historic snub for one of the greatest of all time", not "Belichick is not going to the Hall of Fame"). Good Vibes has no Up Next line, so it ignores them.
 - **Legacy Redirect:** Never edit `z93-hot-sheet.html` directly; edit `index.html`, `css/`, and `js/app.js`.
 - **Git Hygiene:** Always pull/rebase from `main` before pushing; never force-push `main`.
+
+## Show clock and Carpool Showdown (Dec 30, 2026)
+
+- **Off the clock:** Verse Reverse and Old vs New, at Truce's word. `CLOCK_OFF` in `js/app.js` and `tools/build_preview.py` hides them (and anything titled "(on hold)") whatever `station.json` says. To bring one back, take its name out of both. The daily sheet no longer needs a Verse Reverse section.
+- **Carpool Showdown (7:00):** questions are in `stations/carpool.json`, one set per weekday from `start`. While `prize` is empty the bit shows nowhere. Put the prize in, in words that finish "Winner takes ...", and it goes on the clock.
+- **Northern Michigan Lost and Found (Wednesday 8:30, from Jan 6, 2027):** listeners text in what they've seen for sale. 26 weekly asks in `stations/lostfound.json`; `"on": false` takes it off. Don't pull posts from Craigslist or Facebook, their terms ban it.
+- **Send a promo** is hidden (`#promoBtn` in `index.html`) because the live Worker has no `/inbox`. Show it again once that is deployed.

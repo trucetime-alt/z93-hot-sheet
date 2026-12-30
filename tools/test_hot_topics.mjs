@@ -71,6 +71,15 @@ const tests = {
   'capital-letter titles read normally'() {
     assert.equal(HT.plainTitle(jt), 'JT on Keke Palmer\'s podcast: "Absolutely not"'); assert.equal(HT.plainTitle({ title: 'Already Fine' }), 'Already Fine');
   },
+  'days, cities and teams keep their capitals, and ordinary words do not borrow one'() {
+    const t = (title, describer) => HT.plainTitle({ title, describer });
+    assert.equal(t('AMON-RA ST. BROWN ON SUNDAY IN CHICAGO', 'Lions receiver Amon-Ra St. Brown on going to Chicago.'), 'Amon-Ra St. Brown on Sunday in Chicago');
+    assert.equal(t('RED WINGS COME UP ONE SHORT IN NEW YORK'), 'Red Wings come up one short in New York');
+    assert.equal(t('JAHMYR GIBBS AFTER THE GIANTS GAME', 'Jahmyr Gibbs at his locker.'), 'Jahmyr Gibbs after the Giants game');
+    assert.equal(t('WHAT DOES YOUR TOWN DROP AT MIDNIGHT?', 'Charlevoix does its Bridge Drop just before midnight.'), 'What does your town drop at midnight?');
+    assert.equal(t("CADILLAC'S OLD CHURCH GETS A BOOST", 'The First Congregational Church got a grant.'), "Cadillac's old church gets a boost");
+    assert.equal(t('THE CHERRY DROPS TOMORROW NIGHT', 'The CherryT Ball Drop is back.'), 'The cherry drops tomorrow night');
+  },
   'a holiday, or a title in capitals, does not make a topic'() {
     const x = n => clip('x' + n, 'Inside Edition: Family Tracks Down Singing Amazon Driver For Michigan Christmas', { describer: 'A Michigan Christmas story about a delivery driver.' });
     assert.deepEqual(labels(run([18, 21, 22].map(n => day('2026-12-' + n, x(n))), [head('Storm threatens Christmas travel, Amazon Driver says', 50, [])])), []);
