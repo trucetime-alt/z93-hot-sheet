@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "note": "Rules both stations share. How a rule works is at the top of tools/audience.py.",
+ "rules": [
+  {"id": "other-cadillac", "label": "not our Cadillac / Kingsley / Gaylord", "scope": ["national"], "match": "\\b(cadillac|kingsley|gaylord|charlevoix)\\b", "unless": "\\b(michigan|mich\\.|mayor|wexford|recalls?|restaurant|up north)\\b", "points": -100, "drop": "all"},
+  {"id": "nmu-games", "label": "NMU is in Marquette", "match": "\\bNMU\\b|\\bGLIAC\\b|\\bnorthern michigan\\b.{0,60}\\b(badgers|wisconsin|wildcats|hockey|deering|face-off)\\b|\\b(badgers|wildcats|wisconsin)\\b.{0,90}\\bnorthern michigan\\b|\\bpreview: (?:men's|women's|wildcats)", "points": -60, "drop": "always"},
+  {"id": "game-listing", "label": "game listing page", "scope": ["local", "national"], "match": "\\b(?:girls|boys)(?: (?:varsity|jv|freshman))? (?:basketball|hockey|football|volleyball|soccer|wrestling) (?:@|videos?\\b|- )|\\b(?:jv|freshman) (?:basketball|football|volleyball)|\\bon demand\\b|\\b\\d{3} lbs\\b|\\bvs\\.? .{3,50} - (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w* \\d", "points": -80, "drop": "all"},
+  {"id": "obituary", "label": "obituary page", "match": "\\bobituar(?:y|ies)\\b|\\bfuneral (?:home|service)s?\\b", "points": -80, "drop": "all"},
+  {"id": "name-only", "label": "probably an obituary (just a name)", "scope": ["local"], "match": "^(?-i:[A-Z][a-z]+ (?:\\\"?[A-Z][\\w'.]*\\\"? )[A-Z][a-z]+(?:,? (?:Jr|Sr|II|III)\\.?)?)$", "unless": "\\b(?:winter|storm|warning|watch|advisory|snow|ice|closings?|delays?|report|county|city|school|high|news|roads?|fire|forecast|weather)\\b", "points": -60, "drop": "always"},
+  {"id": "job-ad", "label": "help-wanted ad", "scope": ["local"], "match": "\\bis (?:seeking|hiring) a\\b|\\bfull-time\\b.{0,40}\\b(?:clerk|deputy|position)\\b", "points": -60, "drop": "all"},
+  {"id": "sex-crime", "label": "sex crime or child abuse", "where": "title", "match": "\\bCSC\\b|\\bcriminal sexual\\b|\\bchild (?:sexual )?abus\\w+|\\bsex(?:ual)? (?:assault|abuse|offender|crime|traffick)\\w*|\\bmolest\\w*|\\brap(?:e|ed|ist)\\b", "points": -120, "drop": "always"},
+  {"id": "crime", "label": "crime / court", "scope": ["local", "national"], "match": "\\b(?:arrest(?:s|ed)?|charged|charges|arraign\\w*|sentenced|convicted|pleads?|pleaded|indicted|search warrant|meth|fentanyl|cocaine|stabb\\w+|shot|shooting|shootings|gunman|homicide|murder\\w*|manslaughter|suspicious death|blotter|assault\\w*|robbery|inmates?|prison|trafficking|drunk driving|manhunt)\\b", "unless": "\\b(?:amber alert|missing child|shelter in place|lockdown|school threat|charges? (?:per|for) (?:bags?|parking)|big shot|snapshot|slap shot|free of charge)\\b", "points": -45, "drop": "picks"},
+  {"id": "body-found", "label": "death", "scope": ["local"], "match": "\\b(?:found dead|bod(?:y|ies) (?:found|recovered)|dies (?:after|in|from)|killed|fatal\\w*|critical condition|drown\\w*)\\b", "points": -30, "drop": "picks"},
+  {"id": "press-release", "label": "business press release", "scope": ["local", "national"], "match": "\\bopens new .{0,30}\\b(?:office|branch)\\b|\\bacquires\\b|\\bappoints\\b|\\bnames .{0,40}\\b(?:ceo|cfo|president|vice president)\\b|\\bquarterly (?:results|earnings)\\b", "points": -70, "drop": "picks"},
+  {"id": "store-ad", "label": "shopping ad", "scope": ["national", "gossip"], "match": "\\b\\d{1,2}% off\\b|\\bbest .{0,30}deals\\b|\\bon sale (?:for|now)\\b", "points": -60, "drop": "picks"}
+ ]
+}

@@ -16,6 +16,13 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import audience            # which stories fit a station's listeners (stations/<id>-audience.json)
+except Exception as _e:        # an older copy of the tools without it still builds the ticker
+    print(f"  ! audience: {type(_e).__name__}: {_e}", file=sys.stderr)
+    audience = None
+
 SRC = Path(os.environ.get("HS_SRC") or "/workspace/hot-sheet")  # round 1: fixed root so the staged copy writes the live files once promoted
 FEED_DIR = SRC / "feed"   # shared news feed for Hot Sheet: feed/YYYY-MM-DD.json
 OUT = SRC / "ticker.json"
@@ -67,6 +74,10 @@ LOCAL_PLACES = re.compile(
 AMBIGUOUS_PLACE = re.compile(r"\b(cadillac|gaylord|kingsley|acme|blair|empire|honor|alden|boyne)\b", re.I)
 MI_CONTEXT = re.compile(r"\b(michigan|mich\.|northern michigan|up north|grand traverse|n\.\s*mich)\b", re.I)
 MICHIGAN = re.compile(r"\b(michigan|lions|wolverines|spartans|\bmsu\b|\bum\b|mhsaa)\b", re.I)
+
+# newsrooms here, whose headlines often leave the town out
+LOCAL_OUTLETS = {"9and10News.com", "9 & 10 News", "Cadillac News", "The Ticker", "Traverse City Ticker", "Leelanau Ticker",
+                 "Traverse City Record-Eagle", "MyNorth.com", "Petoskey News-Review"}
 
 def is_local_place(blob: str) -> bool:
     if LOCAL_PLACES.search(blob):
@@ -525,7 +536,7 @@ def apply_freshness(doc: dict, now: datetime) -> dict:
                     stats["demoted"].append({"scope": scope, "title": o.get("title"), "pub": o.get("pub"), "undated": bool(o.get("undated"))})
                 n = len(picks)
                 picks = [o for o in picks if o not in bad]
-                fresh = [o for o in more if not o.get("old") and not o.get("undated")]
+                fresh = [o for o in more if not o.get("old") and not o.get("undated") and not o.get("offpick")]
                 while len(picks) < n and fresh:
                     f = fresh.pop(0)
                     more.remove(f)
@@ -1035,13 +1046,25 @@ def sid(prefix: str, title: str) -> str:
     return f"{prefix}-{h}"
 
 
-def pack(clusters: list[dict], scope: str, now: datetime, n_picks: int = 12) -> tuple[list[dict], list[dict], list[dict]]:
+def audience_fit(aud: dict | None, title: str, desc: str, scope: str) -> tuple[float, list[str], str]:
+    return audience.fit(aud, title, desc, scope) if audience and aud else (0.0, [], "")
+
+
+def pack(clusters: list[dict], scope: str, now: datetime, n_picks: int = 12, aud: dict | None = None) -> tuple[list[dict], list[dict], list[dict]]:
+    """aud: a station's rules from audience.load(). clusters is left untouched, so each station can pack the same stories."""
     scored = []
     for cl in clusters:
         blob0 = cl["title"] + " " + (cl.get("desc") or "")
         if topic_match(blob0, "suppressTopics"):
             continue          # curation.json suppressTopics: don't rehash (e.g. Truce's own Ironman story)
+        fit_pts, fit_why, drop = audience_fit(aud, cl["title"], cl.get("desc") or "", scope)
+        if any(x.get("force_hot") for x in cl.get("raw") or []):
+            fit_pts, fit_why, drop = 0.0, [], ""      # Detroit / Michigan scores always run
+        if drop == "all":
+            continue
         pts, why, tag = score_item(cl, scope, now)
+        pts += fit_pts
+        why = " · ".join([why] + fit_why)
         cl = dict(cl)
         pin = topic_match(blob0, "pinTopics")
         if pin:
@@ -1050,7 +1073,9 @@ def pack(clusters: list[dict], scope: str, now: datetime, n_picks: int = 12) -> 
             if any(x.get("force_hot") for x in cl.get("raw") or []): pass
         hot, hwhy = trend_flags(cl, scope, now)
         crap = any(x in why for x in ("graphic crime", "markets", "political fight"))
-        if hot and not crap:
+        if drop == "always" or (drop == "picks" and not hot):
+            cl["offpick"] = True
+        if hot and not crap and not cl.get("offpick"):
             cl["hot"] = True; pts += 400; why += (" · " if why else "") + "🔥 " + hwhy
         if any(r.get("force_hot") for r in cl.get("raw") or []):
             cl["tag"] = "SPORTS"
@@ -1062,7 +1087,7 @@ def pack(clusters: list[dict], scope: str, now: datetime, n_picks: int = 12) -> 
     # picks: top 8–12 that aren't heavily downranked
     picks, rest = [], []
     for cl in scored:
-        if len(picks) < n_picks and (cl.get("hot") or cl.get("pin") or cl["score"] >= 8) and not any(x in cl["why"] for x in ("graphic crime", "markets", "political fight", "fatality")) and "promo" not in cl["why"]:
+        if len(picks) < n_picks and not cl.get("offpick") and (cl.get("hot") or cl.get("pin") or cl["score"] >= 8) and not any(x in cl["why"] for x in ("graphic crime", "markets", "political fight", "fatality")) and "promo" not in cl["why"]:
             picks.append(cl)
         else:
             rest.append(cl)
@@ -1070,10 +1095,11 @@ def pack(clusters: list[dict], scope: str, now: datetime, n_picks: int = 12) -> 
         for cl in list(rest):
             if len(picks) >= 8:
                 break
-            if any(x in cl["why"] for x in ("graphic crime", "markets", "political fight", "fatality", "promo")):
+            if cl.get("offpick") or any(x in cl["why"] for x in ("graphic crime", "markets", "political fight", "fatality", "promo")):
                 continue
             picks.append(cl)
             rest.remove(cl)
+    rest.sort(key=lambda c: bool(c.get("offpick")))      # stable: off-target stories go below the rest
     # cap more list so the JSON stays lean, but keep a lot of local breadth
     cap = 40 if scope == "local" else 48
     # full ranked pool for the app's 'Get more' (offline-fast): everything below the cutoff, soft-rejected items included,
@@ -1089,7 +1115,7 @@ POOL_MAX = 120
 def pool_out(cl: dict, prefix: str) -> dict:
     o = item_out(cl, prefix)
     o["desc"] = trim_words(cl.get("desc") or "", 60)
-    o["soft"] = any(x in (cl.get("why") or "") for x in ("markets", "political fight", "fatality", "promo"))
+    o["soft"] = bool(cl.get("offpick")) or any(x in (cl.get("why") or "") for x in ("markets", "political fight", "fatality", "promo"))
     return o
 
 
@@ -1119,7 +1145,7 @@ ALT_FEEDS = {
 }
 
 
-def build_alt(doc: dict, now: datetime, budget_s: float = 50.0) -> dict:
+def build_alt(doc: dict, now: datetime, budget_s: float = 50.0, aud: dict | None = None) -> dict:
     t0 = time.time()
     have = {}
     for scope in ("local", "national", "music"):
@@ -1128,7 +1154,7 @@ def build_alt(doc: dict, now: datetime, budget_s: float = 50.0) -> dict:
     allhave = set().union(*have.values())
     stats = {}
     for scope, feeds in ALT_FEEDS.items():
-        out, seen = [], set()
+        out, seen, fits = [], set(), {}
         for f in feeds:
             if time.time() - t0 > budget_s:
                 stats[f["name"]] = "skipped: time budget"
@@ -1141,13 +1167,18 @@ def build_alt(doc: dict, now: datetime, budget_s: float = 50.0) -> dict:
                     continue
                 if topic_match(it["title"] + " " + (it.get("desc") or ""), "suppressTopics"):
                     continue
+                fit_pts, _why, drop = audience_fit(aud, it["title"], it.get("desc") or "", scope)
+                if drop in ("always", "all"):
+                    continue
                 seen.add(k)
+                fits[k] = fit_pts
                 at = it.get("at")
                 out.append({"id": sid("alt", it["title"]), "title": it["title"], "source": it.get("src") or f["name"], "link": it.get("link") or "",
                             "at": et_iso(at) if at else None, "atMs": int(at.timestamp() * 1000) if at else None,
                             "desc": trim_words(it.get("desc") or "", 60), "alt": True})
             time.sleep(0.5)
-        out.sort(key=lambda x: -(x.get("atMs") or 0))
+        # best fit first, then newest: ten points of fit are worth about four hours
+        out.sort(key=lambda x: -((x.get("atMs") or 0) / 3600e3 + fits.get(title_key(x["title"]), 0) * 0.4))
         if scope == "gossip":
             doc["gossip"] = {"alt": out[:30]}
         else:
@@ -1166,7 +1197,9 @@ def build_breaking(doc: dict, now: datetime) -> dict:
     out = []
     for scope in ("local", "national"):
         sec = doc.get(scope) or {}
-        for it in (sec.get("picks") or []) + (sec.get("more") or [])[:15]:
+        more = sec.get("more") or []
+        # crime and deaths stay out of the picks, but a fresh local emergency must still reach the banner
+        for it in (sec.get("picks") or []) + [x for x in more[:15] if scope == "local" or not x.get("offpick")] + [x for x in more[15:] + (sec.get("pool") or []) if x.get("offpick") and scope == "local"]:
             title = it.get("title") or ""
             age = age_hours(parse_time(it.get("at")), now) if it.get("at") else 99
             if CRIME_GORE.search(title) or it.get("old") or it.get("undated"):
@@ -1213,6 +1246,7 @@ def item_out(cl: dict, prefix: str) -> dict:
         "pin": cl.get("pin") or "",
         "pinIcon": cl.get("pinIcon") or "",
         "dateSrc": "feed" if at else "",
+        **({"offpick": True} if cl.get("offpick") else {}),
         **({"collapsed": cl["collapsed"]} if cl.get("collapsed") else {}),
     }
 
@@ -1412,6 +1446,7 @@ def load_rotation_artists(now: datetime) -> dict[str, dict]:
     Sources: played.json (what actually aired, last 60 days, recent plays count most) +
     song-db.json / songs.json (the app's song pools, newer songs weigh more)."""
     arts: dict[str, dict] = {}
+    aliases = ((audience.load("z93") if audience else {}).get("music") or {}).get("aliases") or {}      # names the play log garbles
 
     def bump(name: str, w: float, year=None, plays=0):
         for a in split_artists(name):
@@ -1423,7 +1458,14 @@ def load_rotation_artists(now: datetime) -> dict[str, dict]:
                 d["year"] = int(year)
 
     try:
-        pl = json.loads((SRC / "played.json").read_text()).get("songs", {})
+        if not (SRC / "played.json").exists():      # not in the public repo: the published 60-day summary has the counts
+            for r in json.loads((SRC / "played-summary.json").read_text()).get("songs") or []:
+                n, last = int(r.get("n") or 0), parse_time(r.get("last"))
+                if n and last and last >= now - timedelta(days=60):
+                    bump(aliases.get(r.get("a") or "", r.get("a") or ""), n * (1.0 if last >= now - timedelta(days=14) else 0.7), plays=n)
+            pl = {}
+        else:
+            pl = json.loads((SRC / "played.json").read_text()).get("songs", {})
         cut14, cut60 = now - timedelta(days=14), now - timedelta(days=60)
         for s in pl.values():
             recent = old = 0
@@ -1436,7 +1478,7 @@ def load_rotation_artists(now: datetime) -> dict[str, dict]:
                 else:
                     old += 1
             if recent or old:
-                bump(s.get("artist") or "", 2.0 * recent + 0.7 * old, plays=recent + old)
+                bump(aliases.get(s.get("artist") or "", s.get("artist") or ""), 2.0 * recent + 0.7 * old, plays=recent + old)
     except Exception as e:
         print(f"  ! music: played.json: {e}", file=sys.stderr)
     try:  # v59: songs played off-system (Spotify etc.) logged in the app's "Log a play" -> manual-plays.json (menu: Export manual plays)
@@ -1536,12 +1578,24 @@ def music_cache_save(items: list[dict], now: datetime) -> None:
     MUSIC_CACHE.write_text(json.dumps({"updated": et_iso(now), "items": slim}, indent=1, ensure_ascii=False))
 
 
-def curate_music(now: datetime) -> dict:
+def curate_music(now: datetime, aud: dict | None = None) -> dict:
     """Returns the "music" scope for ticker.json: {picks, more, sources, fetched, errors, artists}."""
     t0 = time.time()
     fetched: dict[str, int] = {}
     errors: dict[str, str] = {}
     arts = load_rotation_artists(now)
+    mcfg = (aud or {}).get("music") or {}
+    for name in (mcfg.get("christmasOnly") or []) + (mcfg.get("notArtists") or []):
+        arts.pop(name.lower(), None)
+    contest: list[str] = []
+    try:
+        if aud:
+            contest = [n.lower() for n in audience.contest_acts(json.loads((SRC / "giveaways.json").read_text()), now.astimezone(TZ).date())]
+    except Exception as e:
+        print(f"  ! music: giveaways.json: {type(e).__name__}: {e}", file=sys.stderr)
+    for name in contest:            # acts we're giving tickets to are always looked up
+        arts.setdefault(name, {"name": name.title(), "w": 0.0, "year": 0, "plays": 0})["w"] += 30
+    throwback = re.compile(mcfg["throwback"], re.I) if mcfg.get("throwback") else None
     match = build_artist_matcher(arts)
     collected = music_cache_load()
     feeds = MUSIC_FEEDS + music_queries(arts)
@@ -1598,7 +1652,12 @@ def curate_music(now: datetime) -> dict:
             nost = nost or bool(r.get("_nost"))
         if not hits and not nost:
             continue
+        if not hits and throwback and not throwback.search(cl["title"]):
+            continue          # nostalgia, but not for the years this station plays
         if music_avoid(blob):
+            continue
+        fit_pts, fit_why, drop = audience_fit(aud, cl["title"], cl.get("desc") or "", "music")
+        if drop == "all":
             continue
         age = age_hours(cl.get("at"), now)
         pts = 0.0
@@ -1634,6 +1693,16 @@ def curate_music(now: datetime) -> dict:
             pts += 4
         if PROMO.search(blob) or CRIME_GORE.search(blob):
             pts -= 30
+        pts += fit_pts
+        why += fit_why
+        if aud and hits:
+            named = [k for k in hits if re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", cl["title"], re.I)]
+            if not named:
+                pts -= 30     # our artist is only somewhere in the summary
+            pts += min(20.0, 0.6 * max([arts[k]["plays"] for k in named], default=0))      # the more we play them, the higher
+            if any(k in contest for k in named):
+                pts += 40
+                why.append("Z93 ticket giveaway")
         # a single tag drives the pill; the full list rides along for filtering/learning
         tag = "ARTIST" if "artist" in tags else "NOSTALGIA"
         cl = dict(cl)
@@ -1644,6 +1713,9 @@ def curate_music(now: datetime) -> dict:
         cl["artists"] = [arts[k]["name"] for k in hits[:4]]
         cl["top"] = bool(hits and age <= 12 and ((MUSIC_TOP_RX.search(blob) and arts[hits[0]]["w"] >= 2) or votes >= 4))
         cl["hot"], _hw = trend_flags(cl, "music", now)
+        cl["offpick"] = drop == "always" or (drop == "picks" and not cl["hot"])
+        if cl["offpick"]:
+            cl["hot"] = cl["top"] = False
         if cl["hot"]:
             cl["top"] = True
             cl["why"] += " · 🔥 " + _hw
@@ -1660,9 +1732,16 @@ def curate_music(now: datetime) -> dict:
             if _n > 6:
                 c["top"] = False
                 c["hot"] = False
-    picks = [c for c in out if c["score"] >= 25][:12]
+    cap, seen_art, picks = int(mcfg.get("picksPerArtist") or 0), {}, []
+    for c in out:
+        lead = (c.get("artists") or [""])[0].lower()
+        if len(picks) >= 12 or c["score"] < 25 or c.get("offpick") or (cap and lead and seen_art.get(lead, 0) >= cap):
+            continue          # one act can't fill the list; the rest of its stories sit under More
+        seen_art[lead] = seen_art.get(lead, 0) + 1
+        picks.append(c)
     pid = {id(c) for c in picks}
     more = [c for c in out if id(c) not in pid][:40]
+    more.sort(key=lambda c: bool(c.get("offpick")))
     mid = {id(c) for c in more}
     mpool = [c for c in out if id(c) not in pid and id(c) not in mid][:POOL_MAX]
 
@@ -1992,7 +2071,7 @@ def main() -> int:
                 local_items.append(it)
         elif src == "Hot Sheet" and group == "NATIONAL":
             nat_items.append(it)
-        elif is_local_place(it.get("title") or "") and src not in {"ABC News", "NYT", "Fox News", "NPR", "CBS", "NBC", "BBC", "Google News US"}:
+        elif src in LOCAL_OUTLETS or is_local_place(it.get("title") or "") and src not in {"ABC News", "NYT", "Fox News", "NPR", "CBS", "NBC", "BBC", "Google News US"}:
             local_items.append(it)
         else:
             nat_items.append(it)
@@ -2008,8 +2087,10 @@ def main() -> int:
 
     local_cl = cluster_items(local_items, now, WINDOW_H, SOFT_LOCAL_H)
     nat_cl = cluster_items(nat_items, now, WINDOW_H, WINDOW_H)
-    loc_picks, loc_more, loc_pool = pack(local_cl, "local", now, 12)
-    nat_picks, nat_more, nat_pool = pack(nat_cl, "national", now, 12)
+    aud = audience.load("z93") if audience else {}       # the shared lists follow Z93's listeners; local_cl / nat_cl stay unfiltered
+    print(f"  audience: {len(aud.get('rules') or [])} rules" if aud else "  ! audience: no rules, lists are not filtered")
+    loc_picks, loc_more, loc_pool = pack(local_cl, "local", now, 12, aud)
+    nat_picks, nat_more, nat_pool = pack(nat_cl, "national", now, 12, aud)
 
     doc = {
         "version": 1,
@@ -2035,7 +2116,7 @@ def main() -> int:
     }
     print("Fetching music feeds…")
     try:
-        doc["music"] = curate_music(now)
+        doc["music"] = curate_music(now, aud)
         mu = doc["music"]
         print(f"  music: {len(mu['picks'])} picks, {len(mu['more'])} more  sources={mu['sources']}  errors={mu['errors'] or 'none'}")
     except Exception as e:  # music must never break the ticker: local/national are already built
@@ -2054,7 +2135,7 @@ def main() -> int:
     except Exception as e:
         print(f"  ! played-summary: {type(e).__name__}: {e}", file=sys.stderr)
     try:
-        ast = build_alt(doc, now)
+        ast = build_alt(doc, now, aud=aud)
         print(f"  alt sources: {ast}")
     except Exception as e:
         print(f"  ! alt sources: {type(e).__name__}: {e}", file=sys.stderr)
