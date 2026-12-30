@@ -76,14 +76,15 @@ function start(A){
       .replace(/\b(jan|feb|aug|sept?|oct|nov|dec|january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g,cap); }
   function storyOf(sec, title, lines, item, i, n, key){
     const text=lines.join('\n'), near=[item&&item.recap, A.stripJokeLines(text)].filter(Boolean).join('. ');
-    return {sheet:state.sheet, sec, i, n, key, item, raw:title, title:say(title,near)||cap(title), lines, text, body:A.stripJokeLines(text).replace(/\s*\((?:clip )?c\d{1,3}\)/gi,''), clip:A.storyClipFor([title, ...lines, (item&&item.article_url)||''], item)||null}; }
+    return {sheet:state.sheet, sec, i, n, key, item, raw:title, title:A.hsNoHost(say(title,near)||cap(title)), lines, text, body:A.stripJokeLines(text).replace(/\s*\((?:clip )?c\d{1,3}\)/gi,''), clip:A.storyClipFor([title, ...lines, (item&&item.article_url)||''], item)||null}; }
   let memoSig='', memo={}, cyc=null;   // cyc: answers that cannot change during one repaint, worked out once
   const once=(k,f)=>cyc?(k in cyc?cyc[k]:cyc[k]=f()):f();
+  const FITTED=new Set(['buzz','lifestyle','officeschool']);   // a station with its own audience file leads with what fits its listeners
   function stories(sec){ // [] when the section needs its own screen
-    const sig=once('sig',()=>[state.date, A.viewProfile(), JSON.stringify(A.remixSig()), Object.keys(state.sheet||{}).length].join('|'));
+    const sig=once('sig',()=>[state.date, A.viewProfile(), JSON.stringify(A.remixSig()), Object.keys(state.sheet||{}).length, A.hsAudienceVer()].join('|'));
     if(memo.sheet!==state.sheet || memo.idx!==A.sheetIndex() || memoSig!==sig){ memo={sheet:state.sheet, idx:A.sheetIndex()}; memoSig=sig; }
     if(memo[sec]) return memo[sec];
-    let out=[]; try{ out=readStories(sec); }catch(e){ console.warn('nl stories', sec, e); }
+    let out=[]; try{ out=readStories(sec); if(FITTED.has(sec)) out=A.hsFitOrder(out,'sheet',s=>s.sheetTitle||s.raw).map((s,i)=>Object.assign(s,{si:s.i,i})); }catch(e){ console.warn('nl stories', sec, e); }
     return memo[sec]=out; }
   // A song the host remixed or typed in, told as a story: what it is, its story, its chart facts.
   function songStory(sec, p, i, n){ const lines=[], has=p&&(p.title||p.artist);
@@ -92,7 +93,7 @@ function start(A){
   const NEWSY={lifestyle:'lifestyle', officeschool:'news:national', buzz:'news:national'};   // where a fresh story comes from when a section has no backups of its own
   function swapStory(sec, s, slot){ const kind=NEWSY[sec], o={slot, title:s.raw, lines:s.lines, item:s.item}, st=A.storyResolve(slot,o);
     const out=st.remixed?storyOf(sec, st.title, [String(st.body||st.recap||st.desc||'').trim(), st.source?'➜ SOURCE: '+st.source:'', st.take?'➜ TAKE: '+st.take:'', st.bait?'➜ BAIT: '+st.bait:''].filter(Boolean), null, s.i, s.n, 'sx:'+kind+':'+slot+':'+(st.id||A.normT(st.title))):s;
-    if(st.remixed) out.link=st.link; out.swapped=!!st.remixed; out.remix=()=>{ const p=A.storyNext(kind,slot,o); if(p) A.storyRemixTo(kind,slot,p); else A.toast('No other stories loaded right now'); }; out.unswap=()=>A.storyBack(slot); return out; }
+    if(st.remixed) out.link=st.link; out.sheetTitle=s.raw; out.swapped=!!st.remixed; out.remix=()=>{ const p=A.storyNext(kind,slot,o); if(p) A.storyRemixTo(kind,slot,p); else A.toast('No other stories loaded right now'); }; out.unswap=()=>A.storyBack(slot); return out; }
   function readStories(sec){
     if(sec==='guilty') return [songStory(sec, A.songPick(sec), 0, 1)];
     let v=(state.sheet||{})[sec]; if(!v || !A.isBitSec(sec) && sec!=='ajs-bits' && sec!=='flash') return [];
@@ -103,7 +104,7 @@ function start(A){
       A.buzzParse(text).forEach(p=>p.stories.forEach(s=>all.push(s)));
       return all.map((s,i)=>{ const o=locals.get(A.normT(s.title));
         if(o){ const shown=A.buzzResolve(o.slot,o), swapped=shown.kind!=='sheet'; const key=A.buzzAirKey(swapped?shown:{id:o.item&&o.item.id, title:o.title});
-          return Object.assign(storyOf(sec, swapped?shown.title:s.title, swapped?A.cleanText(shown.kind==='ticker'?[shown.desc||shown.recap||'',shown.source?'➜ SOURCE: '+shown.source:''].join('\n'):String(A.buzzAirBody(shown))).split('\n').filter(l=>A.normT(l)!==A.normT(shown.title)&&!/^https?:\S+$/.test(l.trim())):s.lines, swapped?shown:o.item, i, all.length, key), {swapped, remix:()=>A.buzzSwapNext(o.slot,o), unswap:()=>A.buzzRemixBack(o.slot)}); }
+          return Object.assign(storyOf(sec, swapped?shown.title:s.title, swapped?A.cleanText(shown.kind==='ticker'?[shown.desc||shown.recap||'',shown.source?'➜ SOURCE: '+shown.source:''].join('\n'):String(A.buzzAirBody(shown))).split('\n').filter(l=>A.normT(l)!==A.normT(shown.title)&&!/^https?:\S+$/.test(l.trim())):s.lines, swapped?shown:o.item, i, all.length, key), {swapped, sheetTitle:s.title, remix:()=>A.buzzSwapNext(o.slot,o), unswap:()=>A.buzzRemixBack(o.slot)}); }
         const it=A.sheetItems(sec).find(x=>A.normT(x.title)===A.normT(s.title))||null;
         return swapStory(sec, storyOf(sec, s.title, s.lines, it, i, all.length, it?'it:'+it.id:'h:buzz:'+A.fnv(s.title)), 'buzz:'+(i+1)); }); }
     const pk=A.isSongSec(sec)?A.songPick(sec):null, mine=pk&&pk.from&&pk.from!=='sheet';
@@ -226,8 +227,8 @@ function start(A){
     const p=s.empty?null:A.songPick(s.sec), song=p&&{title:p.title, artist:p.artist||'', year:p.year||'', album:p.album||''};
     return E('div','nlswap', E('div','nlsongrow',row,inp,go2), list, song?E('div','nltools', A.b59InLibrary(p.title,p.artist)?null:btn('nlbtn',()=>A.b59CaliAdd(song,'song card'),"Add to Cali's library"), btn('nlbtn',()=>A.b59LogPlayOpen(song),'Log a play')):null); }
   function paintStory(s, phone){
-    const seg=stories(s.sec), P=storyParts(s), jokes=A.jokeSecsSkip()[s.sec]?[]:A.collectJokes(s.item, (state.sheet||{})[s.sec], s.i, s.text), on=A.airEntryFor(s.key), sk=skipped(s), sp=sponsorRows(s);
-    const words=P.read.join(' ').split(/\s+/).filter(Boolean).length, link=s.link?{url:s.link}:s.song&&s.swapped||s.empty?{}:A.storyArticle({item:s.item, sec:s.sec, title:s.raw, lines:s.lines, text:s.text, index:s.i, total:s.n, card:(state.sheet||{})[s.sec]});
+    const seg=stories(s.sec), P=storyParts(s), jokes=A.jokeSecsSkip()[s.sec]?[]:A.collectJokes(s.item, (state.sheet||{})[s.sec], s.si??s.i, s.text), on=A.airEntryFor(s.key), sk=skipped(s), sp=sponsorRows(s);
+    const words=P.read.join(' ').split(/\s+/).filter(Boolean).length, link=s.link?{url:s.link}:s.song&&s.swapped||s.empty?{}:A.storyArticle({item:s.item, sec:s.sec, title:s.raw, lines:s.lines, text:s.text, index:s.si??s.i, total:s.n, card:(state.sheet||{})[s.sec]});
     const clip=s.clip?clipModel(s.clip):null;
     const sig=JSON.stringify(['story',phone,s.key,s.title,s.text,!!on,sk,seg.length,sp.map(x=>x.id),clip&&clip.url,link.url,!!s.swapped]); if(sig===mainSig) return; mainSig=sig;
     const prev=seg[s.i-1], next=seg[s.i+1];
@@ -284,7 +285,7 @@ function start(A){
     const seen=new Set(), out=[], all=A.clipPicks('clips').concat((A.hsAllTrendingClips()||[]).map(c=>Object.assign({},c,{id:String(c.id||c.file||'')})), A.clipPicks('newsclips'));
     try{ all.push(...A.heldIncoming(A.clipPicks('clips').concat(A.clipPicks('newsclips')))); }catch(e){}
     for(const p of all){ const k=A.audioKey(p)||'id:'+p.id; if(seen.has(k)||seen.has('id:'+p.id)) continue; seen.add(k); seen.add('id:'+p.id); if(A.clipIsCarryover(p)) continue; const m=clipModel(p); if(p.heldFrom) m.held=p.heldFrom; out.push(m); }
-    return out.map((c,i)=>[c,i,A.audioPinned(c.pick)?0:1]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]); }   // pads never move when a clip has aired: a pad that jumps under your finger is worse than one out of order
+    return A.hsFitOrder(out,'sheet',c=>c.kind==='opener'?null:c.title+' '+c.who).map((c,i)=>[c,i,A.audioPinned(c.pick)?0:1]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]); }   // pads never move when a clip has aired: a pad that jumps under your finger is worse than one out of order
   const isOn=u=>{ const c=A.audioCur(); return !!(c&&u&&c.url===A.hsAbs(u)&&(c.pending||A.hsIsPlaying())); };
   function hit(c){ if(!c.url){ A.toast('No audio online for this clip yet'); return; } if(isOn(c.url)){ stop(); return; } pick=c.url; played.add(c.url); unfade(); A.hsPlay(c.url,{title:c.title,id:c.pick.id}); paintPlay(); if(isWide()&&padMode()) paintAud(); }
   function stop(){ const c=A.audioCur(); clearInterval(fading); fading=0; if(c) A.hsStopIf(c.url); unfade(); paintPlay(); }

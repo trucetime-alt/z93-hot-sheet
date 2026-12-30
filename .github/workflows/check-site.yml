@@ -39,6 +39,9 @@ jobs:
       - name: Check the Good Vibes artist matching
         run: python3 tools/test_station_artists.py
 
+      - name: Check the Good Vibes audience rules
+        run: python3 tools/test_station_audience.py
+
       - name: Audience rules
         run: python3 tools/test_audience.py
 

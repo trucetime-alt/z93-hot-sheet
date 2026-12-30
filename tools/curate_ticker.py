@@ -1145,7 +1145,8 @@ ALT_FEEDS = {
 }
 
 
-def build_alt(doc: dict, now: datetime, budget_s: float = 50.0, aud: dict | None = None) -> dict:
+def build_alt(doc: dict, now: datetime, budget_s: float = 50.0, aud: dict | None = None, raw: dict | None = None) -> dict:
+    """raw: filled with {scope: [items]} before any audience rule, for the sister stations' own lists (station_alt)."""
     t0 = time.time()
     have = {}
     for scope in ("local", "national", "music"):
@@ -1167,6 +1168,8 @@ def build_alt(doc: dict, now: datetime, budget_s: float = 50.0, aud: dict | None
                     continue
                 if topic_match(it["title"] + " " + (it.get("desc") or ""), "suppressTopics"):
                     continue
+                if raw is not None:
+                    raw.setdefault(scope, []).append(dict(it, src=it.get("src") or f["name"]))
                 fit_pts, _why, drop = audience_fit(aud, it["title"], it.get("desc") or "", scope)
                 if drop in ("always", "all"):
                     continue
@@ -1189,6 +1192,25 @@ def build_alt(doc: dict, now: datetime, budget_s: float = 50.0, aud: dict | None
 BREAKING_KW = re.compile(r"\b(breaking|shooting|shooter|gunman|explosion|evacuat\w+|tornado|tornado warning|earthquake|hurricane|wildfire|"
                          r"power outage|blackout|lockdown|amber alert|plane crash|collapse[sd]?|dies|dead at|killed|hostage|manhunt|"
                          r"state of emergency|school closing|closures?|severe weather|blizzard|ice storm|white house|resigns?|indicted)\b", re.I)
+
+
+def station_alt(sdoc: dict, raw: dict, aud: dict, now: datetime) -> None:
+    """The "Get more" and gossip lists for a sister station, from what build_alt() already fetched."""
+    have = {title_key(i.get("title") or "") for s in ("local", "national", "music") for k in ("picks", "more", "pool") for i in (sdoc.get(s) or {}).get(k) or []}
+    for scope, items in raw.items():
+        rows, seen = [], set()
+        for it in items:
+            k, at = title_key(it["title"]), it.get("at")
+            pts, _why, drop = audience_fit(aud, it["title"], it.get("desc") or "", scope)
+            if k in seen or k in have or drop in ("always", "all"):
+                continue
+            seen.add(k)
+            rows.append((-((at.timestamp() if at else 0) / 3600 + pts * 0.4),
+                         {"id": sid("alt", it["title"]), "title": it["title"], "source": it["src"], "link": it.get("link") or "",
+                          "at": et_iso(at) if at else None, "atMs": int(at.timestamp() * 1000) if at else None,
+                          "desc": trim_words(it.get("desc") or "", 60), "alt": True}))
+        rows.sort(key=lambda r: r[0])
+        sdoc.setdefault(scope, {})["alt"] = [r[1] for r in rows[:30]]
 
 
 def build_breaking(doc: dict, now: datetime) -> dict:
@@ -1793,6 +1815,16 @@ def curate_station_music(now: datetime, station: str, items: list[dict]) -> dict
     return {"picks": rows[:12], "more": rows[12:52], "artistsTracked": len(arts)}
 
 
+def curate_station_news(now: datetime, aud: dict, local_cl: list[dict], nat_cl: list[dict]) -> dict:
+    """{local, national} for a sister station: the same stories main() fetched, ranked for that station's listeners."""
+    out = {}
+    for scope, clusters, prefix in (("local", local_cl, "loc"), ("national", nat_cl, "nat")):
+        picks, more, pool = pack(clusters, scope, now, 12, aud)
+        out[scope] = {"picks": [item_out(c, prefix) for c in picks], "more": [item_out(c, prefix) for c in more],
+                      "pool": [pool_out(c, prefix) for c in pool]}
+    return out
+
+
 # ---------------- curation config: pin / suppress / trending (v59) ----------------
 CURATION: dict = {}
 
@@ -2126,16 +2158,27 @@ def main() -> int:
     for st in STATIONS:
         try:
             sm = curate_station_music(now, st, music_cache_load() + nat_items)
-            doc["stations"][st] = {"music": sm}
+            doc["stations"].setdefault(st, {})["music"] = sm
             print(f"  music {st}: {len(sm['picks'])} picks, {len(sm['more'])} more")
         except Exception as e:  # the app filters the main music list itself when this is missing
             print(f"  ! music {st}: {type(e).__name__}: {e}", file=sys.stderr)
+        try:
+            st_aud = audience.load(st) if audience else {}
+            if st_aud:
+                doc["stations"].setdefault(st, {}).update(curate_station_news(now, st_aud, local_cl, nat_cl))
+                print(f"  news {st}: {len(doc['stations'][st]['local']['picks'])} local, {len(doc['stations'][st]['national']['picks'])} national picks")
+        except Exception as e:  # without its own lists the station reads the shared ones
+            print(f"  ! news {st}: {type(e).__name__}: {e}", file=sys.stderr)
     try:
         print(f"  played-summary.json: {write_played_summary(now)} songs")
     except Exception as e:
         print(f"  ! played-summary: {type(e).__name__}: {e}", file=sys.stderr)
     try:
-        ast = build_alt(doc, now, aud=aud)
+        raw_alt: dict = {}
+        ast = build_alt(doc, now, aud=aud, raw=raw_alt)
+        for st, sdoc in doc["stations"].items():
+            if audience and "local" in sdoc:
+                station_alt(sdoc, raw_alt, audience.load(st), now)
         print(f"  alt sources: {ast}")
     except Exception as e:
         print(f"  ! alt sources: {type(e).__name__}: {e}", file=sys.stderr)
@@ -2149,6 +2192,13 @@ def main() -> int:
         print(f"  page dates: {vd}")
     except Exception as e:
         print(f"  ! page dates: {type(e).__name__}: {e}", file=sys.stderr)
+    try:
+        for sdoc in doc["stations"].values():        # mostly the same links, so nearly all of them come from the cache
+            verify_dates(sdoc, now)
+    except Exception as e:
+        print(f"  ! page dates, stations: {type(e).__name__}: {e}", file=sys.stderr)
+    for sdoc in doc["stations"].values():
+        apply_freshness(sdoc, now)
     fr = apply_freshness(doc, now)
     doc["freshness"] = {"oldDays": OLD_DAYS, "maxAgeDays": MAX_AGE_DAYS, "dropped": len(fr["dropped"]), "demoted": len(fr["demoted"]),
                         "old": fr["old"], "undated": fr["undated"], "droppedItems": fr["dropped"][:30], "demotedItems": fr["demoted"][:30]}
