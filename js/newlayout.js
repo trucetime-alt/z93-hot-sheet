@@ -76,14 +76,15 @@ function start(A){
       .replace(/\b(jan|feb|aug|sept?|oct|nov|dec|january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g,cap); }
   function storyOf(sec, title, lines, item, i, n, key){
     const text=lines.join('\n'), near=[item&&item.recap, A.stripJokeLines(text)].filter(Boolean).join('. ');
-    return {sheet:state.sheet, sec, i, n, key, item, raw:title, title:say(title,near)||cap(title), lines, text, body:A.stripJokeLines(text).replace(/\s*\((?:clip )?c\d{1,3}\)/gi,''), clip:A.storyClipFor([title, ...lines, (item&&item.article_url)||''], item)||null}; }
+    return {sheet:state.sheet, sec, i, n, key, item, raw:title, title:A.hsNoHost(say(title,near)||cap(title)), lines, text, body:A.stripJokeLines(text).replace(/\s*\((?:clip )?c\d{1,3}\)/gi,''), clip:A.storyClipFor([title, ...lines, (item&&item.article_url)||''], item)||null}; }
   let memoSig='', memo={}, cyc=null;   // cyc: answers that cannot change during one repaint, worked out once
   const once=(k,f)=>cyc?(k in cyc?cyc[k]:cyc[k]=f()):f();
+  const FITTED=new Set(['buzz','lifestyle','officeschool']);   // a station with its own audience file leads with what fits its listeners
   function stories(sec){ // [] when the section needs its own screen
-    const sig=once('sig',()=>[state.date, A.viewProfile(), JSON.stringify(A.remixSig()), Object.keys(state.sheet||{}).length].join('|'));
+    const sig=once('sig',()=>[state.date, A.viewProfile(), JSON.stringify(A.remixSig()), Object.keys(state.sheet||{}).length, A.hsAudienceVer()].join('|'));
     if(memo.sheet!==state.sheet || memo.idx!==A.sheetIndex() || memoSig!==sig){ memo={sheet:state.sheet, idx:A.sheetIndex()}; memoSig=sig; }
     if(memo[sec]) return memo[sec];
-    let out=[]; try{ out=readStories(sec); }catch(e){ console.warn('nl stories', sec, e); }
+    let out=[]; try{ out=readStories(sec); if(FITTED.has(sec)) out=A.hsFitOrder(out,'sheet',s=>s.sheetTitle||s.raw).map((s,i)=>Object.assign(s,{si:s.i,i})); }catch(e){ console.warn('nl stories', sec, e); }
     return memo[sec]=out; }
   // A song the host remixed or typed in, told as a story: what it is, its story, its chart facts.
   function songStory(sec, p, i, n){ const lines=[], has=p&&(p.title||p.artist);
@@ -92,7 +93,7 @@ function start(A){
   const NEWSY={lifestyle:'lifestyle', officeschool:'news:national', buzz:'news:national'};   // where a fresh story comes from when a section has no backups of its own
   function swapStory(sec, s, slot){ const kind=NEWSY[sec], o={slot, title:s.raw, lines:s.lines, item:s.item}, st=A.storyResolve(slot,o);
     const out=st.remixed?storyOf(sec, st.title, [String(st.body||st.recap||st.desc||'').trim(), st.source?'➜ SOURCE: '+st.source:'', st.take?'➜ TAKE: '+st.take:'', st.bait?'➜ BAIT: '+st.bait:''].filter(Boolean), null, s.i, s.n, 'sx:'+kind+':'+slot+':'+(st.id||A.normT(st.title))):s;
-    if(st.remixed) out.link=st.link; out.swapped=!!st.remixed; out.remix=()=>{ const p=A.storyNext(kind,slot,o); if(p) A.storyRemixTo(kind,slot,p); else A.toast('No other stories loaded right now'); }; out.unswap=()=>A.storyBack(slot); return out; }
+    if(st.remixed) out.link=st.link; out.sheetTitle=s.raw; out.swapped=!!st.remixed; out.remix=()=>{ const p=A.storyNext(kind,slot,o); if(p) A.storyRemixTo(kind,slot,p); else A.toast('No other stories loaded right now'); }; out.unswap=()=>A.storyBack(slot); return out; }
   function readStories(sec){
     if(sec==='guilty') return [songStory(sec, A.songPick(sec), 0, 1)];
     let v=(state.sheet||{})[sec]; if(!v || !A.isBitSec(sec) && sec!=='ajs-bits' && sec!=='flash') return [];
@@ -103,7 +104,7 @@ function start(A){
       A.buzzParse(text).forEach(p=>p.stories.forEach(s=>all.push(s)));
       return all.map((s,i)=>{ const o=locals.get(A.normT(s.title));
         if(o){ const shown=A.buzzResolve(o.slot,o), swapped=shown.kind!=='sheet'; const key=A.buzzAirKey(swapped?shown:{id:o.item&&o.item.id, title:o.title});
-          return Object.assign(storyOf(sec, swapped?shown.title:s.title, swapped?A.cleanText(shown.kind==='ticker'?[shown.desc||shown.recap||'',shown.source?'➜ SOURCE: '+shown.source:''].join('\n'):String(A.buzzAirBody(shown))).split('\n').filter(l=>A.normT(l)!==A.normT(shown.title)&&!/^https?:\S+$/.test(l.trim())):s.lines, swapped?shown:o.item, i, all.length, key), {swapped, remix:()=>A.buzzSwapNext(o.slot,o), unswap:()=>A.buzzRemixBack(o.slot)}); }
+          return Object.assign(storyOf(sec, swapped?shown.title:s.title, swapped?A.cleanText(shown.kind==='ticker'?[shown.desc||shown.recap||'',shown.source?'➜ SOURCE: '+shown.source:''].join('\n'):String(A.buzzAirBody(shown))).split('\n').filter(l=>A.normT(l)!==A.normT(shown.title)&&!/^https?:\S+$/.test(l.trim())):s.lines, swapped?shown:o.item, i, all.length, key), {swapped, sheetTitle:s.title, remix:()=>A.buzzSwapNext(o.slot,o), unswap:()=>A.buzzRemixBack(o.slot)}); }
         const it=A.sheetItems(sec).find(x=>A.normT(x.title)===A.normT(s.title))||null;
         return swapStory(sec, storyOf(sec, s.title, s.lines, it, i, all.length, it?'it:'+it.id:'h:buzz:'+A.fnv(s.title)), 'buzz:'+(i+1)); }); }
     const pk=A.isSongSec(sec)?A.songPick(sec):null, mine=pk&&pk.from&&pk.from!=='sheet';
@@ -124,9 +125,10 @@ function start(A){
     const p=A.etParts(), now=A.hmMin(p.hm), live=A.isShowDay(p) && A.r1IsToday() && !A.hsHides('showClock');
     if(isGv) return {live:false, segs:[], feats:A.gvFeatState(p)};
     const sh=A.viewedShift(p), over=!sh || sh.ended;
-    const segs=A.r1Clock(A.viewProfile()).map(x=>({key:A.r1SlotKey(x), at:x.at, m:A.hmMin(x.at), title:x.title, sec:x.sec||(/guilty pleasure/i.test(x.title)?'guilty':''), trigger:x.trigger||'', note:x.note||'', x, aired:A.r1Aired(x), ok:!x.sec||hasBody(x.sec)}));
+    const segs=A.r1Clock(A.viewProfile()).map(x=>({key:A.r1SlotKey(x), at:x.at, m:A.hmMin(x.at), title:x.title, sec:x.sec||(/guilty pleasure/i.test(x.title)?'guilty':''), trigger:x.trigger||'', opener:/\bopener\b/i.test(x.title), note:x.note||'', x, aired:A.r1Aired(x), ok:!x.sec||hasBody(x.sec)}));
     const past=segs.filter(s=>s.m<=now); let cur=null;
     if(live && !over && past.length){ const m=past[past.length-1].m, same=past.filter(s=>s.m===m); cur=same.find(s=>s.sec&&s.ok)||past.slice().reverse().find(s=>s.sec&&s.ok)||null; }
+    segs.forEach(s=>{ if(s.opener&&s!==cur) s.sec=''; });   // the opener is a clip, so its row goes to the audio, not to the section it shares
     return {live, over, segs, cur, now}; }
   const aired=s=>!!A.airEntryFor(s.key), skipped=s=>!!(s.item&&A.r1IsSkipped(s.item.id));
   const todo=l=>l.filter(s=>!aired(s)&&!skipped(s));
@@ -135,6 +137,8 @@ function start(A){
   let openSec=null, runSig='', held=null, shownAt=0, readAt=performance.now();
   ['pointerdown','keydown','wheel','touchmove'].forEach(e=>D.addEventListener(e,()=>{ readAt=performance.now(); },{capture:true,passive:true}));
   const hmShort=m=>{ const t=A.fmt12(m).replace(/ (AM|PM)$/,''); return /:/.test(t)?t:t+':00'; };
+  function openOpener(){ const c=openerClip(); topic=null; if(c) pick=c.url; audSig=''; if(!isWide()) place('audio'); else paint(); const el=c&&aud.querySelector(padMode()&&isWide()?'#nlPanel':'[data-u="'+CSS.escape(A.hsAbs(c.url))+'"]'); if(el) el.scrollIntoView({block:'nearest'}); if(!c) A.toast('No opener clip on this sheet'); }
+  const openerClip=()=>clips().find(c=>c.kind==='opener'&&c.url)||null;
   function openSeg(sec, seg){ if(seg&&seg.trigger&&A.r1Trigger(seg.trigger)&&!sec){ A.r1OpenTrigger(seg.trigger); return; }
     const l=stories(sec);
     if(!l.length){ go({t:'view',tab:sec,seg:seg&&seg.key}); return; }
@@ -150,12 +154,13 @@ function start(A){
     const b=btn('nlrow'+(on?' done':sk?' skip':'')+(sel?' sel':''),()=>openStory(s), E('span','nlno', on?svg(IC.check,18):String(s.i+1)), E('span','nlrt', s.title), sk?E('span','nltag','Skipped'):null, s.clip?label(E('span',{className:'nlclipic',role:'img'}, svg(IC.audio,18)),'Has a clip'):null);
     if(sel) b.setAttribute('aria-current','true'); return b; }));
   function segRow(s,open){ const l=s.sec&&s.ok?stories(s.sec):[], left=todo(l).length;
-    const sub=!s.ok?'Nothing on the sheet today':l.length>1?(left===l.length?l.length+' stories':left?left+' of '+l.length+' left':'All done'):l.length?l[0].title:s.note||'';
+    const oc=s.opener&&(()=>{ const t=topic; topic=null; try{ return openerClip(); }finally{ topic=t; } })();
+    const sub=s.opener?(oc?oc.title:'No opener clip on this sheet'):!s.ok?'Nothing on the sheet today':l.length>1?(left===l.length?l.length+' stories':left?left+' of '+l.length+' left':'All done'):l.length?l[0].title:s.note||'';
     const inner=[E('span','nlwhen',hmShort(s.at)), E('span','nlwhat', E('b','',s.title), sub?E('small','',sub):null)];
     const can=(s.sec&&s.ok)||s.trigger;
-    const reads=!can&&/sponsor reads?/i.test(s.title), row=E('div','nlseg'+(s.aired?' done':'')); row.dataset.sec=s.sec; row.dataset.c=s.sec||(reads?'reads':'');
+    const reads=!can&&/sponsor reads?/i.test(s.title), row=E('div','nlseg'+(s.aired?' done':'')); row.dataset.sec=s.sec; row.dataset.c=s.sec||(s.opener?'vibe':reads?'reads':'');
     const flip=()=>{ const set=on=>{ if(s.trigger&&A.r1Trigger(s.trigger)&&A.spById(A.r1Trigger(s.trigger).sponsor)) A.setRead(A.r1Trigger(s.trigger).sponsor,on); else A.airSet(s.key,on,s.title,s.sec||'clock',true); changed(); }, on=!s.aired; set(on); if(on) A.toast('Done: '+s.title,()=>set(false),s.key); else dropUndo(s.key); };
-    row.append(btn('nlsegb',can?()=>openSeg(s.sec,s):reads?openReads:flip,...inner));
+    row.append(btn('nlsegb',s.opener?openOpener:can?()=>openSeg(s.sec,s):reads?openReads:()=>A.toast(s.title+(s.sec?': nothing on the sheet today':s.note?': '+s.note:': nothing to open. Tap the circle when it is done.')),...inner));
     const ck=btn('nltick'+(s.aired?' on':''),flip, s.aired?svg(IC.check,18):null);
     label(ck,(s.aired?'Done, tap to undo: ':'Mark done: ')+s.title); ck.setAttribute('aria-pressed',String(!!s.aired)); row.append(ck);
     if(open&&l.length>1) return [row, storyRows(l,'in')]; return [row]; }
@@ -179,14 +184,15 @@ function start(A){
     const inClock=new Set(S.segs.map(s=>s.sec)), any=sections().filter(s=>!inClock.has(s.key)&&s.key!==lead&&!NOT_ANY.has(s.key)&&hasBody(s.key));
     const today=A.etParts().date, old=state.date&&state.date!==today&&state.sheet;
     const iss=state.sheet&&A.r1IsToday()&&!isGv?A.r1Issues():[], bad=iss.length;
-    const upcoming=S.segs.filter(s=>S.live&&!S.over?s.m>S.now:true), earlier=S.segs.filter(s=>S.live&&!S.over&&s.m<=S.now&&s!==S.cur&&s.sec!==lead);
-    const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,s.m>S.now,s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,!!A.airEntryFor('sec:'+s.key),stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile(),undos.length,undos[0]&&undos[0].at]);
+    const soon=s=>s.m>S.now||s.sec==='carpool'&&s!==S.cur&&!s.aired&&S.now<s.m+30,   // shares 7:00 with the Daily Buzz, so it stays in view until it is done
+      upcoming=S.segs.filter(s=>S.live&&!S.over?soon(s):true), earlier=S.segs.filter(s=>S.live&&!S.over&&!soon(s)&&s!==S.cur&&s.sec!==lead);
+    const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,soon(s),s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,!!A.airEntryFor('sec:'+s.key),stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile(),undos.length,undos[0]&&undos[0].at]);
     const op=!!state.sheet&&canMark()&&!A.hsHides('showWrap'); if(op) paintOpener();   // Good Vibes already has a Show Opener section
     if(sig===runSig) return; runSig=sig; const y=run.scrollTop, out=[undoBar()];
     if(!state.sheet) out.push(E('p','nlempty','No sheet loaded yet. If this stays here, open More, then Settings and tools, then Refresh.'));
     else if(old) out.push(E('div','nlnote', E('span','', state.mode==='date'?'You are looking at '+A.nice(state.date)+'.':'This is '+A.nice(state.date)+"'s sheet. Today's is not out yet."), state.mode==='date'?btn('nlbtn',()=>A.load(null),'Go to the latest'):null));
     if(op) out.push(openerBox);
-    if(lead){ const oneScreen=!l.length, nextAt=S.cur&&upcoming[0];
+    if(lead){ const oneScreen=!l.length, nextAt=S.cur&&upcoming.find(s=>s.m>S.now);
       out.push(E('section',{className:'nllead', 'data-c':lead}, E('div','nlleadh', S.cur?E('span','nlnow','On now'):null, E('h1','',secTitle(lead)), l.length?E('span','nlleft', (left?left+' left':'All done')+(nextAt?', until '+hmShort(nextAt.at):'')):null),
         oneScreen?btn('nlrow',()=>go({t:'view',tab:lead,seg:S.cur&&S.cur.key}),E('span','nlrt','Open '+secTitle(lead))):storyRows(l))); }
     out.push(teaseBox, readsBox, guestBox);
@@ -226,8 +232,8 @@ function start(A){
     const p=s.empty?null:A.songPick(s.sec), song=p&&{title:p.title, artist:p.artist||'', year:p.year||'', album:p.album||''};
     return E('div','nlswap', E('div','nlsongrow',row,inp,go2), list, song?E('div','nltools', A.b59InLibrary(p.title,p.artist)?null:btn('nlbtn',()=>A.b59CaliAdd(song,'song card'),"Add to Cali's library"), btn('nlbtn',()=>A.b59LogPlayOpen(song),'Log a play')):null); }
   function paintStory(s, phone){
-    const seg=stories(s.sec), P=storyParts(s), jokes=A.jokeSecsSkip()[s.sec]?[]:A.collectJokes(s.item, (state.sheet||{})[s.sec], s.i, s.text), on=A.airEntryFor(s.key), sk=skipped(s), sp=sponsorRows(s);
-    const words=P.read.join(' ').split(/\s+/).filter(Boolean).length, link=s.link?{url:s.link}:s.song&&s.swapped||s.empty?{}:A.storyArticle({item:s.item, sec:s.sec, title:s.raw, lines:s.lines, text:s.text, index:s.i, total:s.n, card:(state.sheet||{})[s.sec]});
+    const seg=stories(s.sec), P=storyParts(s), jokes=A.jokeSecsSkip()[s.sec]?[]:A.collectJokes(s.item, (state.sheet||{})[s.sec], s.si??s.i, s.text), on=A.airEntryFor(s.key), sk=skipped(s), sp=sponsorRows(s);
+    const words=P.read.join(' ').split(/\s+/).filter(Boolean).length, link=s.link?{url:s.link}:s.song&&s.swapped||s.empty?{}:A.storyArticle({item:s.item, sec:s.sec, title:s.raw, lines:s.lines, text:s.text, index:s.si??s.i, total:s.n, card:(state.sheet||{})[s.sec]});
     const clip=s.clip?clipModel(s.clip):null;
     const sig=JSON.stringify(['story',phone,s.key,s.title,s.text,!!on,sk,seg.length,sp.map(x=>x.id),clip&&clip.url,link.url,!!s.swapped]); if(sig===mainSig) return; mainSig=sig;
     const prev=seg[s.i-1], next=seg[s.i+1];
@@ -284,7 +290,7 @@ function start(A){
     const seen=new Set(), out=[], all=A.clipPicks('clips').concat((A.hsAllTrendingClips()||[]).map(c=>Object.assign({},c,{id:String(c.id||c.file||'')})), A.clipPicks('newsclips'));
     try{ all.push(...A.heldIncoming(A.clipPicks('clips').concat(A.clipPicks('newsclips')))); }catch(e){}
     for(const p of all){ const k=A.audioKey(p)||'id:'+p.id; if(seen.has(k)||seen.has('id:'+p.id)) continue; seen.add(k); seen.add('id:'+p.id); if(A.clipIsCarryover(p)) continue; const m=clipModel(p); if(p.heldFrom) m.held=p.heldFrom; out.push(m); }
-    return out.map((c,i)=>[c,i,A.audioPinned(c.pick)?0:1]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]); }   // pads never move when a clip has aired: a pad that jumps under your finger is worse than one out of order
+    return A.hsFitOrder(out,'sheet',c=>c.kind==='opener'?null:c.title+' '+c.who).map((c,i)=>[c,i,A.audioPinned(c.pick)?0:1]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]); }   // pads never move when a clip has aired: a pad that jumps under your finger is worse than one out of order
   const isOn=u=>{ const c=A.audioCur(); return !!(c&&u&&c.url===A.hsAbs(u)&&(c.pending||A.hsIsPlaying())); };
   function hit(c){ if(!c.url){ A.toast('No audio online for this clip yet'); return; } if(isOn(c.url)){ stop(); return; } pick=c.url; played.add(c.url); unfade(); A.hsPlay(c.url,{title:c.title,id:c.pick.id}); paintPlay(); if(isWide()&&padMode()) paintAud(); }
   function stop(){ const c=A.audioCur(); clearInterval(fading); fading=0; if(c) A.hsStopIf(c.url); unfade(); paintPlay(); }
@@ -368,7 +374,7 @@ function start(A){
       E('div','nltools', btn('nlbtn',()=>{ A.loadTicker(true); A.fetchNews(true); A.fetchGossip(true); A.toast('Checking for new headlines'); },'Refresh'), btn('nlbtn',()=>{ A.setNewsCol(col); go({t:'view',tab:'news'}); }, col==='music'?'Tours and concerts':'All news tools')))); main.scrollTop=keep; }
   let moreNews=false;
   function paintItem(pg){ const sig='item|'+pg.it.title+'|'+!!A.b59IsGot(pg.it)+'|'+!!pg.it.pinned+'|'+!!(pg.air&&A.airEntryFor(pg.air)); if(sig===mainSig) return;
-    const c=A.newsCard(pg.it,pg.col), air=canMark()&&c.querySelector('.nclip .airbtn[data-air]'), hd=c.querySelector('.nhd'), b=c.querySelector('.nbody'); pg.air=air?air.dataset.air:''; const on=!!(pg.air&&A.airEntryFor(pg.air)); mainSig=['item',pg.it.title,!!A.b59IsGot(pg.it),!!pg.it.pinned,on].join('|'); main.classList.toggle('withacts',!!air); if(b) b.hidden=false; c.classList.add('open'); if(hd){ hd.onclick=null; hd.removeAttribute('role'); hd.tabIndex=-1; }
+    const c=A.newsCard(pg.it,pg.col,true), air=canMark()&&c.querySelector('.nclip .airbtn[data-air]'), hd=c.querySelector('.nhd'), b=c.querySelector('.nbody'); pg.air=air?air.dataset.air:''; const on=!!(pg.air&&A.airEntryFor(pg.air)); mainSig=['item',pg.it.title,!!A.b59IsGot(pg.it),!!pg.it.pinned,on].join('|'); main.classList.toggle('withacts',!!air); if(b) b.hidden=false; c.classList.add('open'); if(hd){ hd.onclick=null; hd.removeAttribute('role'); hd.tabIndex=-1; }
     put(main, E('div','nlpage', crumb((COLS.find(x=>x[0]===pg.col)||[])[1]||'News'), E('div','nlold',c), http(pg.it.link)?h('a',{className:'nlbtn', href:pg.it.link, target:'_blank', rel:'noopener'},'Open the article'):null), air?E('div','nlacts', btn('nlbtn big main',()=>{ air.click(); if(!on&&!isWide()) back(); else changed(); }, on?'Undo done':'Done')):null); }
   const crumb=t=>E('div','nlcrumb', !pages.length?null:label(btn('nlround ghost',back,svg(IC.back,24),E('span','','Back')),'Back'), h('h1',{tabIndex:-1,className:'small'},t));
 

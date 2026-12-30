@@ -41,7 +41,8 @@ def load(station: str = "gv1075") -> list[dict]:
             after = ROLES if strict == 2 else f"(?:{ROLES}|{MUSIC})"
             # the name keeps its capitals (or the headline is all caps); the words around it can be any case
             n = f"(?:{b}|{b.upper()})" if not b.startswith("The") else f"(?:[Tt]he {re.escape(_bare(name))}|{b.upper()})"
-            e["near"] = re.compile(rf"(?<![\w']){n}(?:'s|')? (?i:{after})\b|\b(?i:{ROLES}|tribute) (?i:(?:of|to|for) )?(?i:the )?{re.escape(_bare(name))}(?!\w)")
+            the = "(?i:the )" if b.startswith("The") else "(?i:the )?"      # "Singer Who Toured" is not The Who
+            e["near"] = re.compile(rf"(?<![\w']){n}(?:'s|')? (?i:{after})\b|\b(?i:{ROLES}|tribute) (?i:(?:of|to|for) )?{the}{re.escape(_bare(name))}(?!\w)")
             e["show"] = re.compile(rf"^(?:the )?{re.escape(_bare(name))}(?:$|\s*[:(,|\u2013\u2014-]| (?:{MUSIC}|live|with)\b)"
                                    rf"|\b{TRIBUTE} (?:(?:of|to|from) )?(?:the )?{re.escape(_bare(name))}(?!\w)", re.I)
         out.append(e)

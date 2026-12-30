@@ -156,16 +156,37 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 |---|---|---|
 | **Branding & Theme** | Z93 logo (`z93-logo.png`), default theme | Good Vibes logo (`stations/gv1075-logo.png`), `stations/gv1075-icon-*`, cyan/gold accents (`#22bfd0` / `#ffc233`), title `Good Vibes 107.5 Hot Sheet` |
 | **Local Storage** | Root `localStorage` (`ns: false`) | Namespaced under `gv1075|` (`ns: true`) so check-offs, pins, and notes stay isolated from Z93 |
-| **Hidden Sections** | None | `fb` (Z93 Facebook drafts), `mental` (Mental Health Minute), `mood` (Mood Boost), AJ's Own Bits; Verse Reverse hides on days it is empty (`hideEmpty`) |
+| **Hidden Sections** | None | `fb` (Z93 Facebook drafts), `mental` (Mental Health Minute), `mood` (Mood Boost), AJ's Own Bits; Verse Reverse hides on days it is empty (`hideEmpty`, both stations) |
 | **Relabeled Sections** | Morning Rush hour-based labels | `buzz` -> `🔥 Local Buzz` ("Top local stories"), `vibe` -> `🧭 Show Opener` ("Show starters"); Z93 hour tags (`6 AM`, etc.) stripped |
 | **Hidden Z93-Only Features** | All enabled | Hidden via `hide` flags + CSS: Off the Charts (`otc`), promos, station reads, sponsors, studio line, giveaways & contest sounders (Gavin/Sugar Ray), guests, week calendar, Z93 events, host switcher, show clock, countdowns, save-for-show, flags, Show Wrap, device role modal (`who`), device sync (`sync`), station editors |
 | **Shared Across Both** | News/local buzz, audio clips, weather, movies, concerts/tours, events timeline, national days/birthdays, ticker | Same data; music news, artist watch, tours and concerts are filtered to Good Vibes' own artists (below) |
 | **Billboard chart** | In the ☰ Sections menu | Hidden (`hide.billboard`) |
 
+**Good Vibes listeners:** ages 45 to 60, 40 to 65 at the edges, per the owner's page (midwesternbroadcasting.com/wccwfm). `stations/gv1075-audience.json` turns that into rules, in the format explained at the top of `tools/audience.py`.
+
+- `tools/curate_ticker.py` ranks the stories it already fetched a second time for Good Vibes: `stations.gv1075.local`, `.national` and `.gossip` in `ticker.json`. Until a publish has built them, the app shows the shared lists.
+- In the app the same rules (scope `sheet`) set the order of the show stories and clips on Good Vibes. Nothing is removed, and Z93's order never changes.
+- The app compares its own copy of the matching rules with Python's through `tools/station_audience_cases.json`. Check an edit with `python3 tools/test_station_audience.py`.
+- Good Vibes' own contests (Tune Master 7:40, Morning Trivia 8:30, Joke of the Week on Fridays) are in `GV_FEATURES` in `js/app.js`; compare them with wccw.fm/contests now and then.
+
 **Good Vibes artist list:** `stations/gv1075-artists.json` holds the older artists the station plays, taken from its play log for Dec 16-22 2026 (onlineradiobox.com/us/wccwfm/playlist/). Edit that file by hand to add or drop an artist: `strict` is for names that are also ordinary words (1 needs a music word beside it, 2 needs a band-member word), and `tours: true` puts the artist on the tour-date lookup. `tools/station_artists.py` and `js/app.js` match headlines with the same rules; check both after a change with `python3 tools/test_station_artists.py`.
 
 - `tools/concert_watch.py` tags matching shows, and `tools/tour_tracker.py` adds `stations.gv1075` to `tours.json`. It reads for at most 90 seconds a day, so the tour list fills in over several days.
 - `tools/curate_ticker.py` adds `stations.gv1075.music` to `ticker.json`. If the ticker routine runs its own copy in `/workspace/hot-sheet/tools`, copy `curate_ticker.py` and `station_artists.py` there and `stations/gv1075-artists.json` to `/workspace/hot-sheet/stations/`. Until then the app picks matching stories out of the shared headlines itself.
+
+### Which stories fit a station's listeners
+
+`tools/audience.py` scores headlines with the rules in `stations/<id>-audience.json`, plus `stations/common-audience.json`, which every station shares. `tools/curate_ticker.py` uses Z93's file for the top-level `local`, `national`, `music` and "Get more" lists in `ticker.json`.
+
+- **Edit the JSON to change what gets picked.** Each rule is one line: a pattern, points up or down, and an optional `drop` (`picks`: listed under More headlines, never a Show pick unless many outlets run it; `always`: never a Show pick; `all`: off the sheet). The fields are explained at the top of `tools/audience.py`. Then run `python3 tools/test_audience.py`.
+- Detroit and Michigan scores skip the rules. A fresh local emergency still reaches the breaking banner even when its story is held out of the picks.
+- Music ranks by how often Z93 played the artist in the last 60 days. `played.json` isn't in the repo, so without it the counts come from `played-summary.json`. Artists in a current ticket giveaway (`giveaways.json`) move up, and one artist gets at most 2 Show picks.
+- `pack(clusters, scope, now, n, audience.load("<id>"))` picks from the same stories for another station without touching Z93's lists.
+- With the rule files or `audience.py` missing, the lists come out unfiltered.
+
+### Article Text (both stations)
+
+`tools/article_text.py` runs last in `tools/curate_ticker.py`. For each headline in `ticker.json` it puts the article's own first paragraphs, word for word and up to about 85 words, in `desc`. Google News links can't be read by a script, so it looks those headlines up on Bing News and uses the outlet's own link instead. Stories it can't find keep an empty `desc`, go to the end of their list, and the app says only the headline came through. The machine that runs it must be able to open the news sites and `www.bing.com`; one that can't still works, with shorter text. The `story text:` line it prints lists the sites it couldn't open. Checks: `python3 tools/test_article_text.py`.
 
 ### Hot Topics (both stations)
 
@@ -186,6 +207,8 @@ The publisher pulls `main` itself, so the app and the builders it runs from `_si
 |---|---|---|
 | PR 6 and the faster publish | `tools/publish_pages.sh` -> `/workspace/hot-sheet/tools/` | The safety stop, the one-at-a-time lock and copying only what changed. An older copy is slow, can overlap another publish, and can delete published sheets and clips when a source folder is empty. |
 | PR 12 | `tools/curate_ticker.py`, `tools/station_artists.py` -> `/workspace/hot-sheet/tools/`; `stations/gv1075-artists.json` -> `/workspace/hot-sheet/stations/` | Good Vibes' own music headlines. Done when `ticker.json` has a `stations` section. |
+| Z93 audience filter | `tools/curate_ticker.py`, `tools/audience.py` -> `/workspace/hot-sheet/tools/`; `stations/z93-audience.json`, `stations/common-audience.json` -> `/workspace/hot-sheet/stations/` | Only if the ticker routine runs its own copy. Done when its log says `audience: 33 rules`. |
+| Article text, Dec 30 2026 | `tools/curate_ticker.py`, `tools/article_text.py` -> `/workspace/hot-sheet/tools/` | The opening lines of each article. Copy both: the first one needs the second. |
 | PR 13 | The "HOT TOPICS AND INTERVIEW AUDIO" entry -> the end of `/workspace/morning-rush/routine-addenda.md`; the two "HOT TOPICS" lines in `prep/routine-prompt.md` -> the live prep prompt | Interview audio and clip labels. Add these lines; don't overwrite the live files. |
 | Station liner sheet, Dec 29 2026 | `station-reads.json` -> `/workspace/hot-sheet/` | The publisher copies its own `station-reads.json` over GitHub's, so an old copy there takes the New Year's Eve reads back off. |
 
@@ -241,3 +264,10 @@ The publisher pulls `main` itself, so the app and the builders it runs from `_si
 - **Teases (Up Next line):** put a `tease` on a section, or on any story in it (`items[]`, or `courtney.hollywood`, `songBattle` and `studioLine`). Up Next reads the section's own tease, else the first story that has one, else the section title and first line as before. Write one or two sentences AJ can read out loud: true, about the story that leads the segment, with the best part left out ("an historic snub for one of the greatest of all time", not "Belichick is not going to the Hall of Fame"). Good Vibes has no Up Next line, so it ignores them.
 - **Legacy Redirect:** Never edit `z93-hot-sheet.html` directly; edit `index.html`, `css/`, and `js/app.js`.
 - **Git Hygiene:** Always pull/rebase from `main` before pushing; never force-push `main`.
+
+## Show clock and Carpool Showdown (Dec 30, 2026)
+
+- **Off the clock:** Verse Reverse and Old vs New, at Truce's word. `CLOCK_OFF` in `js/app.js` and `tools/build_preview.py` hides them (and anything titled "(on hold)") whatever `station.json` says. To bring one back, take its name out of both. The daily sheet no longer needs a Verse Reverse section.
+- **Carpool Showdown (7:00):** questions are in `stations/carpool.json`, one set per weekday from `start`. While `prize` is empty the bit shows nowhere. Put the prize in, in words that finish "Winner takes ...", and it goes on the clock.
+- **Northern Michigan Lost and Found (Wednesday 8:30, from Jan 6, 2027):** listeners text in what they've seen for sale. 26 weekly asks in `stations/lostfound.json`; `"on": false` takes it off. Don't pull posts from Craigslist or Facebook, their terms ban it.
+- **Send a promo** is hidden (`#promoBtn` in `index.html`) because the live Worker has no `/inbox`. Show it again once that is deployed.
