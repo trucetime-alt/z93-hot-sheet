@@ -2904,9 +2904,10 @@ async function loadDays(){
 }
 function daysFor(date){
   // a sheet may carry its own "days" list (strings or {name, what, why, angle, source, icon, kind}); it wins for that sheet's date
-  const sd = state.sheet && Array.isArray(state.sheet.days) ? state.sheet.days : null;
+  const sd = state.sheet && Array.isArray(state.sheet.days) && (!state.date || !date || state.date===date) ? state.sheet.days : null;   // on a day with no sheet of its own, an older sheet's days don't stand in
   if(sd && sd.length) return sd.map(x=> typeof x==='string' ? {name:x} : x).filter(x=>x && x.name);
   const base=(daysData && daysData.dates && date) ? (daysData.dates[date]||[]).map(e=>Object.assign({}, e, (daysData.info||{})[e.key]||{})) : [];
+  dbYearDays(date).forEach(y=>{ if(!y.more && !base.some(b=>dbNorm(b.name)===dbNorm(y.name))) base.push(y); });   // the year-long list, when the sheet has none
   return base.concat(sheetNationalDays(date).filter(n=>!base.some(b=>String(b.name).toLowerCase()===n.name.toLowerCase())));
 }
 // "NATIONAL DAYS: A, B and C" line from today's sheet (prep's daily list), shown as chips too
@@ -3038,11 +3039,12 @@ function dbLookAhead(date){
   return '';
 }
 // a sheet's row for the Days page, from its "days" list (today) or "daysNext" list (tomorrow)
-function dbRow(x){ return {name:String(x.name), kind:x.kind||'', icon:x.icon||'', what:x.what||'', why:x.why||'', how:x.how||'', src:x.source||'', links:x.source_url?[[x.source_url,x.source_name||'Source']]:[], angle:x.angle||x.what||'', clipIds:[].concat(x.clip||x.clips||x.clipId||[]).map(c=>String(c).toLowerCase()), quiet:!!x.quiet, talkOnly:!!x.talkOnly, j:x}; }
+function dbRow(x){ return {name:String(x.name), kind:x.kind||'', icon:x.icon||'', what:x.what||'', why:x.why||'', how:x.how||'', src:x.source||'', links:(x.source_url?[[x.source_url,x.source_name||'Source']]:[]).concat(Array.isArray(x.links)?x.links:[]), more:!!x.more, angle:x.angle||x.what||'', clipIds:[].concat(x.clip||x.clips||x.clipId||[]).map(c=>String(c).toLowerCase()), quiet:!!x.quiet, talkOnly:!!x.talkOnly, j:x}; }
 function dbNextDays(date){ const s=state.sheet; return s && Array.isArray(s.daysNext) && (!state.date || state.date===todayET()) && date===ymdAdd(todayET(),1) ? s.daysNext.filter(x=>x && x.name).map(dbRow) : []; }
 function dbList(date){
   const sheetOwn = state.sheet && Array.isArray(state.sheet.days) && state.sheet.days.length && (!state.date || state.date===date) && date===todayET()
     ? state.sheet.days.map(x=> typeof x==='string' ? {name:x} : x).filter(x=>x && x.name) : null;
+  const listed = sheetOwn || dbNextDays(date).length;   // the sheet's own full list wins; otherwise the year-long list fills in
   const base=(daysData && daysData.dates && daysData.dates[date]) ? daysData.dates[date].map(e=>Object.assign({}, e, (daysData.info||{})[e.key]||{})) : [];
   const out=[];
   const sheetRows = sheetOwn ? sheetOwn.map(dbRow)
@@ -3054,6 +3056,13 @@ function dbList(date){
     if(hit){ hit.kind=hit.kind||e.kind||''; hit.icon=hit.icon||e.icon||''; hit.links=(hit.links||[]).concat(links); if(!hit.angle) hit.angle=e.angle||e.what||''; hit.why=hit.why||e.why||''; hit.what=hit.what||e.what||''; }
     else out.push({name:e.name, src:'', angle:e.angle||'', what:e.what||'', why:e.why||'', clipIds:[], quiet:false, talkOnly:false, kind:e.kind||'', icon:e.icon||'', links});
   }
+  if(!listed) dbYearDays(date).map(dbRow).forEach(y=>{
+    const hit=out.find(o=>dbNorm(o.name)===dbNorm(y.name));
+    if(!hit){ out.push(y); return; }
+    ['kind','icon','what','why','how'].forEach(k=>{ if(!hit[k]) hit[k]=y[k]; });
+    if(!hit.angle || hit.angle===hit.what) hit.angle=y.angle;
+    hit.links=(hit.links||[]).concat(y.links||[]); hit.talkOnly=true;
+  });
   const quietLast=out.filter(o=>!o.quiet).concat(out.filter(o=>o.quiet));
   return quietLast;
 }
@@ -3083,8 +3092,9 @@ function dbDayCard(day, date){
   if(day.quiet) hd.append(h('span',{className:'dbk quiet'}, 'Acknowledge only'));
   card.append(hd);
   const angle=dbTxt(day.angle||day.what||'');
-  [['What it is',day.what],['Why',day.why],['How to celebrate',day.how]].forEach(([k,t])=>{ t=dbTxt(t); if(t && t!==angle) card.append(h('div',{className:'dbangle'}, h('b',{}, k+' '), t)); });
-  if(angle) card.append(h('div',{className:'dbangle'}, h('b',{}, day.quiet?'Note ':'Bit '), angle));
+  [['What it is',day.more?'':day.what],['Why',day.why],['How to celebrate',day.how]].forEach(([k,t])=>{ t=dbTxt(t); if(t && t!==angle) card.append(h('div',{className:'dbangle'}, h('b',{}, k+' '), t)); });
+  if(day.more) card.append(h('div',{className:'dbangle'}, dbTxt(day.what)));
+  else if(angle) card.append(h('div',{className:'dbangle'}, h('b',{}, day.quiet?'Note ':'Bit '), angle));
   else if(!day.quiet) card.append(h('div',{className:'dbangle dim'}, 'On the calendar. No bit written yet.'));
   const clips=day.quiet?[]:dbClipsFor(day,date);
   if(clips.length){
@@ -3092,13 +3102,13 @@ function dbDayCard(day, date){
     clips.forEach(c=>{ const row=h('div',{className:'dbclip'}); row.append(h('span',{className:'dbct'}, '🔊 '+String(c.title||'Clip').replace(/\s*\(READY\)/i,'')));
       try{ row.append(inlineClipBtn(c)); }catch(e){ row.append(h('span',{className:'dim'},'clip unavailable')); } box.append(row); });
     card.append(box);
-  } else if(!day.quiet && date===todayET()){
+  } else if(!day.quiet && !day.more && date===todayET()){
     card.append(h('div',{className:'dbnoclip'}, day.talkOnly ? '🗣 Talk only, no audio for this one' : '🔇 No clip yet'));
   }
   if(day.src) card.append(h('div',{className:'dbsrc'}, 'Source: '+day.src));
   if(day.links && day.links.length){ const s=h('div',{className:'dbsrc'}, day.src?'':'Source: '); day.links.forEach(([u,t],j)=>{ if(j) s.append(' · '); s.append(h('a',{href:u,target:'_blank',rel:'noopener'},t)); }); card.append(s); }
   const foot=h('div',{className:'dbfoot'});
-  if(!day.quiet && date===todayET() && typeof airBtn==='function' && !(typeof hsHides==='function' && hsHides('showWrap'))){
+  if(!day.quiet && !day.more && date===todayET() && typeof airBtn==='function' && !(typeof hsHides==='function' && hsHides('showWrap'))){
     try{ foot.append(airBtn('d:'+fnv(day.name), icon+' '+day.name, 'days', false, day.angle||day.what||'')); }catch(e){} }
   if(foot.children.length) card.append(foot);
   return card;
@@ -3126,12 +3136,33 @@ function dbSheetHistory(date){
 const dbMon=date=>date.slice(5,7);
 // the sheet's own onThisDay record (same shape as a library day) wins for its date
 function dbHistRec(date){ const own=state.sheet && state.sheet.onThisDay; if(own && date===todayET() && (!state.date || state.date===date)) return own; const j=dbHistM[dbMon(date)]; return (j && j.days && j.days[date.slice(5)]) || null; }
+// keep only this month's and next month's year file on the device, so it never crowds out saved sheets
+function dbYearKeep(mm,j){ try{
+  const a=dbMon(todayET()), b=dbMon(ymdAdd(todayET(),1)); if(mm!==a && mm!==b) return;
+  for(let i=1;i<=12;i++){ const k=String(i).padStart(2,'0'); if(k!==a && k!==b){ LS.removeItem('hs:year:'+k); } LS.removeItem('hs:hist:'+k); }
+  LS.setItem('hs:year:'+mm, JSON.stringify(j));
+}catch(e){} }
+// national days for one date from the year-long list ([] until that month's file is in)
+function dbYearDays(date){ const j=date && dbHistM[dbMon(date)]; const l=j && j.national && j.national[date]; return Array.isArray(l) ? l.filter(x=>x && x.name) : []; }
 async function dbLoadHist(date){   /* one small file per month (history-days-MM.json), fetched when first needed, then kept on the device */
   if(!isHttp) return; const mm=dbMon(date);
-  if(!dbHistM[mm]){ try{ const c=JSON.parse(LS.getItem('hs:hist:'+mm)||'null'); if(c && c.days){ dbHistM[mm]=c; } }catch(e){} }
+  if(!dbHistM[mm]){ try{ const c=JSON.parse(LS.getItem('hs:year:'+mm)||LS.getItem('hs:hist:'+mm)||'null'); if(c && c.days){ dbHistM[mm]=c; } }catch(e){} }
   if(dbHistTried[mm]) return; dbHistTried[mm]=1; dbHistBusy++;
-  try{ const j=await fetchJson('history-days-'+mm+'.json'); if(j && j.days){ dbHistM[mm]=j; try{ LS.setItem('hs:hist:'+mm, JSON.stringify(j)); }catch(e){} } }catch(e){}
-  dbHistBusy--; dbRefresh();
+  /* the year-long list first (year/MM.json: picked history, birthdays, a photo and the national days); the older Wikipedia/Wikidata library only if that file can't be read */
+  let got=false;
+  try{ const j=await fetchJson('year/'+mm+'.json'); if(j && j.days){ got=true; dbHistM[mm]=j; dbYearKeep(mm,j); } }catch(e){}
+  if(!got && !(dbHistM[mm] && dbHistM[mm].national)){ try{ const j=await fetchJson('history-days-'+mm+'.json'); if(j && j.days){ dbHistM[mm]=j; try{ LS.setItem('hs:hist:'+mm, JSON.stringify(j)); }catch(e){} } }catch(e){} }
+  dbHistBusy--;
+  if(got && mm===dbMon(todayET())){ try{ renderDays(); }catch(e){} }
+  dbRefresh();
+}
+// the one photo picked for the date (year-long list): picture, what it shows, and the credit its license asks for
+function dbPhoto(date){
+  const j=dbHistM[dbMon(date)], p=j && j.days && j.days[date.slice(5)] && j.days[date.slice(5)].photo; if(!p || !p.src) return null;
+  const f=h('figure',{className:'dbphoto'}); const img=h('img',{src:p.src, alt:p.alt||'', loading:'lazy', referrerpolicy:'no-referrer'});
+  img.onerror=()=>f.remove(); f.append(img);
+  f.append(h('figcaption',{}, h('span',{}, p.caption||''), ' ', h('a',{href:p.page,target:'_blank',rel:'noopener',className:'dim'}, 'Photo: '+(p.credit||'Wikimedia Commons')+(p.license?' · '+p.license:''))));
+  return f;
 }
 function dbHistoryBlock(date){
   const wrap=h('div',{className:'dbhist'});
@@ -3142,6 +3173,7 @@ function dbHistoryBlock(date){
     if(cur.link) c.append(h('a',{href:cur.link,target:'_blank',rel:'noopener',className:'dbln'}, 'Source ↗')); wrap.append(c); }
   const rec=dbHistRec(date);
   if(!rec){ wrap.append(h('div',{className:'dim dbnote'}, dbHistBusy?'Loading the history library…':(isHttp?'History library not available right now.':'History library needs the web version.'))); return wrap; }
+  const ph=dbPhoto(date); if(ph) wrap.append(ph);
   if(rec.mi && rec.mi.length){ wrap.append(h('div',{className:'dbsub'}, '🌲 Michigan')); rec.mi.forEach(x=>wrap.append(dbHistRow(x,date,x.kind==='born'?'born':'event'))); }
   else wrap.append(h('div',{className:'dbsub dim'}, '🌲 Michigan: nothing on file for this date'));
   const ev=rec.events||[], bi=rec.births||[], top=rec.checked?99:3;
@@ -3149,7 +3181,7 @@ function dbHistoryBlock(date){
     if(ev.length>top){ const dt=h('details',{className:'dbmore'}, h('summary',{}, 'More ('+(ev.length-top)+')')); ev.slice(top).forEach(x=>dt.append(dbHistRow(x,date,'event'))); wrap.append(dt); } }
   if(bi.length){ wrap.append(h('div',{className:'dbsub'}, '🎂 Born today')); bi.slice(0,top).forEach(x=>wrap.append(dbHistRow(x,date,'born')));
     if(bi.length>top){ const dt=h('details',{className:'dbmore'}, h('summary',{}, 'More ('+(bi.length-top)+')')); bi.slice(top).forEach(x=>dt.append(dbHistRow(x,date,'born'))); wrap.append(dt); } }
-  wrap.append(h('div',{className:'dim dbnote'}, rec.checked ? 'Picked for today\'s sheet. Tap the arrow for the source.' : 'Wikipedia/Wikidata, not checked by Hot Sheet. Confirm before air.'));
+  wrap.append(h('div',{className:'dim dbnote'}, rec.year ? 'From the year-long list. Tap the arrow for the source.' : rec.checked ? 'Picked for today\'s sheet. Tap the arrow for the source.' : 'Wikipedia/Wikidata, not checked by Hot Sheet. Confirm before air.'));
   return wrap;
 }
 function dbRender(){
@@ -3157,8 +3189,8 @@ function dbRender(){
   $('#daysTitle').textContent='📅 Days · '+FULLDAYS[d.getDay()]+', '+MONS[d.getMonth()]+' '+d.getDate();
   $('#daysTabToday').setAttribute('aria-selected', String(dbWhich==='today')); $('#daysTabToday').classList.toggle('on', dbWhich==='today');
   $('#daysTabTomorrow').setAttribute('aria-selected', String(dbWhich==='tomorrow')); $('#daysTabTomorrow').classList.toggle('on', dbWhich==='tomorrow');
-  const list=dbList(date); const L=$('#daysList'); L.innerHTML='';
-  $('#daysMeta').textContent = (dbWhich==='today' ? list.length+(list.length===1?' day':' days')+' being celebrated today' : list.length+(list.length===1?' day':' days')+' on the calendar for tomorrow')
+  const list=dbList(date), nDays=list.filter(x=>!x.more).length; const L=$('#daysList'); L.innerHTML='';
+  $('#daysMeta').textContent = (dbWhich==='today' ? nDays+(nDays===1?' day':' days')+' being celebrated today' : nDays+(nDays===1?' day':' days')+' on the calendar for tomorrow')
     + (dbWhich==='today' && !state.sheet ? ' · sheet not loaded' : '');
   list.forEach(x=>L.append(dbDayCard(x,date)));
   if(dbWhich==='tomorrow'){ const la=dbLookAhead(date); if(la) L.append(h('div',{className:'dbcard dblook'}, h('div',{className:'dbhd'}, h('span',{className:'dbic','aria-hidden':'true'},'👀'), h('span',{className:'dbnm'}, 'Sheet look-ahead')), h('div',{className:'dbangle'}, dbTxt(la)))); }
@@ -3172,7 +3204,7 @@ function dbRefresh(){
 }
 function daybarUpdate(){
   const chip=$('#daysChip'); if(!chip) return;
-  let n=0; try{ n=dbList(todayET()).length; }catch(e){}
+  let n=0; try{ n=dbList(todayET()).filter(x=>!x.more).length; }catch(e){}
   $('#daysChipT').textContent = n ? ' · '+n : '';
   chip.setAttribute('aria-label','Days being celebrated today'+(n?', '+n:''));
   dbRefresh();
@@ -3328,7 +3360,7 @@ function bdRender(){
   live.forEach(p=>L.append(bdCard(p,date)));
   if(late.length){ const dt=h('details',{className:'dbmore bdlate'}, h('summary',{}, '🕯️ Born this day, since passed ('+late.length+')')); late.forEach(p=>dt.append(bdCard(p,date))); L.append(dt); }
   if(!r.list.length) L.append(h('div',{className:'dim dbnote'}, r.loaded ? 'No birthdays on file for '+nice(date)+'.' : (dbHistBusy?'Loading birthdays…':(isHttp?'Birthdays not available right now.':'Birthdays need the web version.'))));
-  else L.append(h('div',{className:'dim dbnote'}, 'History library: Wikipedia/Wikidata, not checked by Hot Sheet. Confirm before air.'));
+  else L.append(h('div',{className:'dim dbnote'}, (dbHistRec(date)||{}).year ? 'From the year-long list. Birth dates come from Wikipedia; tap Source to check one.' : 'History library: Wikipedia/Wikidata, not checked by Hot Sheet. Confirm before air.'));
 }
 function bdRefresh(){
   const m=$('#bdaysModal'); if(!m || !m.classList.contains('on')) return;
