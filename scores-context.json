@@ -1,135 +1,135 @@
 {
  "version": 1,
- "updated": "2026-12-30T11:50:51-05:00",
- "updatedMs": 1798649451059,
+ "updated": "2026-12-31T04:47:43-05:00",
+ "updatedMs": 1798710463731,
  "games": [
   {
-   "id": "401921190",
-   "league": "mens-college-basketball",
+   "id": "401910220",
+   "league": "nba",
    "sport": "basketball",
-   "atMs": 1798592400000,
+   "atMs": 1798675200000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "127",
-    "abbr": "MSU",
-    "name": "Michigan St",
-    "score": "110",
+    "id": "8",
+    "abbr": "DET",
+    "name": "Pistons",
+    "score": "115",
     "winner": true,
-    "rank": 5,
-    "record": "13-1"
+    "rank": null,
+    "record": "20-13"
    },
    "away": {
-    "id": "219",
-    "abbr": "PENN",
-    "name": "Penn",
-    "score": "65",
+    "id": "3",
+    "abbr": "NO",
+    "name": "Pelicans",
+    "score": "97",
     "winner": false,
     "rank": null,
-    "record": "10-5"
+    "record": "8-27"
    },
    "detroit": true,
    "postseason": false,
    "note": "",
-   "link": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921190/penn-michigan-st",
-   "weight": 50,
-   "line": "Jeremy Fears matches career-high with 17 assists to help No. 5 Michigan State rout Penn 110-65"
+   "link": "https://www.espn.com/nba/game/_/gameId/401910220/pelicans-pistons",
+   "weight": 40,
+   "line": "Pistons hand the Pelicans their 9th straight loss, 115-97"
   },
   {
-   "id": "401893022",
-   "league": "nhl",
-   "sport": "hockey",
-   "atMs": 1798588800000,
+   "id": "401874299",
+   "league": "college-football",
+   "sport": "football",
+   "atMs": 1798677000000,
    "state": "post",
    "detail": "Final",
    "home": {
-    "id": "13",
-    "abbr": "NYR",
-    "name": "Rangers",
-    "score": "5",
+    "id": "254",
+    "abbr": "UTAH",
+    "name": "Utah",
+    "score": "35",
     "winner": true,
-    "rank": null,
-    "record": ""
+    "rank": 2,
+    "record": "14-0"
    },
    "away": {
-    "id": "5",
-    "abbr": "DET",
-    "name": "Red Wings",
-    "score": "4",
+    "id": "2390",
+    "abbr": "MIA",
+    "name": "Miami",
+    "score": "18",
     "winner": false,
-    "rank": null,
-    "record": ""
+    "rank": 7,
+    "record": "12-3"
    },
-   "detroit": true,
-   "postseason": false,
-   "note": "",
-   "link": "https://www.espn.com/nhl/game/_/gameId/401893022/red-wings-rangers",
-   "weight": 40,
-   "line": "Tarasenko, Cuylle and McLeod 3-point games help Rangers past Red Wings 5-4"
+   "detroit": false,
+   "postseason": true,
+   "note": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
+   "link": "https://www.espn.com/college-football/game/_/gameId/401874299/miami-utah",
+   "weight": 35,
+   "line": "Dampier accounts for 3 TDs, No. 2 Utah beats No. 6 Miami 35-18 to reach CFP semifinals"
+  },
+  {
+   "id": "401874428",
+   "league": "college-football",
+   "sport": "football",
+   "atMs": 1798660800000,
+   "state": "post",
+   "detail": "Final",
+   "home": {
+    "id": "96",
+    "abbr": "UK",
+    "name": "Kentucky",
+    "score": "20",
+    "winner": false,
+    "rank": 24,
+    "record": "8-5"
+   },
+   "away": {
+    "id": "213",
+    "abbr": "PSU",
+    "name": "Penn State",
+    "score": "27",
+    "winner": true,
+    "rank": null,
+    "record": "8-5"
+   },
+   "detroit": false,
+   "postseason": true,
+   "note": "Liberty Mutual Music City Bowl",
+   "link": "https://www.espn.com/college-football/game/_/gameId/401874428/penn-state-kentucky",
+   "weight": 25,
+   "line": "Backup QB, 3 second-half takeaways fuel Penn State's comeback win over Kentucky in Music City Bowl"
   },
   {
    "id": "401874427",
    "league": "college-football",
    "sport": "football",
    "atMs": 1798648200000,
-   "state": "in",
-   "detail": "5:43 - 1st",
+   "state": "post",
+   "detail": "Final",
    "home": {
     "id": "2",
     "abbr": "AUB",
     "name": "Auburn",
-    "score": "3",
-    "winner": false,
+    "score": "61",
+    "winner": true,
     "rank": 23,
-    "record": "8-4"
+    "record": "9-4"
    },
    "away": {
     "id": "97",
     "abbr": "LOU",
     "name": "Louisville",
-    "score": "6",
+    "score": "17",
     "winner": false,
     "rank": null,
-    "record": "8-4"
+    "record": "8-5"
    },
    "detroit": false,
    "postseason": true,
    "note": "TaxSlayer Gator Bowl",
-   "link": "",
+   "link": "https://www.espn.com/college-football/game/_/gameId/401874427/louisville-auburn",
    "weight": 25,
-   "line": ""
-  },
-  {
-   "id": "401874426",
-   "league": "college-football",
-   "sport": "football",
-   "atMs": 1798596000000,
-   "state": "post",
-   "detail": "Final",
-   "home": {
-    "id": "2483",
-    "abbr": "ORE",
-    "name": "Oregon",
-    "score": "38",
-    "winner": true,
-    "rank": 17,
-    "record": "9-4"
-   },
-   "away": {
-    "id": "248",
-    "abbr": "HOU",
-    "name": "Houston",
-    "score": "16",
-    "winner": false,
-    "rank": 18,
-    "record": "9-4"
-   },
-   "detroit": false,
-   "postseason": true,
-   "note": "Valero Alamo Bowl",
-   "link": "https://www.espn.com/college-football/game/_/gameId/401874426/houston-oregon",
-   "weight": 25,
-   "line": "No. 20 Oregon rolls past No. 16 Houston 38-16 in Alamo Bowl"
+   "line": "Byrum Brown accounts for 383 yards and 5 TDs as No. 23 Auburn pummels Louisville in Gator Bowl"
   }
  ],
  "local": [

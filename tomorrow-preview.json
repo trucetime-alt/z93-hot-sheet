@@ -1,7 +1,7 @@
 {
  "version": 1,
- "for": "2026-12-31",
- "built_from": "2026-12-30",
+ "for": "2027-01-04",
+ "built_from": "2026-12-31",
  "note": "Built from schedules and data files only; no research.",
  "items": [
   {
@@ -34,20 +34,6 @@
   },
   {
    "kind": "clock",
-   "time": "07:00",
-   "host": "truce",
-   "title": "Verse Reverse",
-   "src": "station.json"
-  },
-  {
-   "kind": "clock",
-   "time": "07:30",
-   "host": "truce",
-   "title": "Personal (on hold)",
-   "src": "station.json"
-  },
-  {
-   "kind": "clock",
    "time": "08:00",
    "host": "truce",
    "title": "Mental Health",
@@ -57,7 +43,7 @@
    "kind": "clock",
    "time": "08:30",
    "host": "truce",
-   "title": "AJ's Mini Mix",
+   "title": "Main Character",
    "src": "station.json"
   },
   {
@@ -167,9 +153,24 @@
   {
    "kind": "sponsor",
    "host": "courtney",
+   "title": "🎬 Devette & Ford Insurance Agency read",
+   "note": "Weekend movie recap and must-see movies, presented by Devette & Ford Insurance Agency. From the website, confirm with the hourly log.",
+   "src": "sponsors.json"
+  },
+  {
+   "kind": "sponsor",
+   "host": "courtney",
    "title": "🥪 Jimmy John's read",
    "note": "Courtney's Lunchbox, the all-request hour from noon to 1 PM, with a chance to win Jimmy John's subs. From the website, confirm with the hourly log.",
    "src": "sponsors.json"
+  },
+  {
+   "kind": "segment",
+   "time": "Monday recap",
+   "host": "courtney",
+   "title": "Weekend movies / must-see",
+   "note": "Devette & Ford Insurance Agency",
+   "src": "schedules.json"
   },
   {
    "kind": "segment",
@@ -216,11 +217,6 @@
    "title": "93 Minutes commercial-free",
    "note": "Kurtz Car Stereo",
    "src": "schedules.json"
-  },
-  {
-   "kind": "day",
-   "title": "New Year's Eve",
-   "src": "days.json"
   },
   {
    "kind": "flashback",
