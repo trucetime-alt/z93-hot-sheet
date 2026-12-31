@@ -162,6 +162,8 @@ Both stations run from the exact same `index.html` / `css/` / `js/app.js` bundle
 | **Shared Across Both** | News/local buzz, audio clips, weather, movies, concerts/tours, events timeline, national days/birthdays, ticker | Same data; music news, artist watch, tours and concerts are filtered to Good Vibes' own artists (below) |
 | **Billboard chart** | In the ☰ Sections menu | Hidden (`hide.billboard`) |
 
+**Good Vibes artist watch:** at most two stories per lead artist (`storiesPerArtist` in `HS_STATIONS`, `js/app.js`). The app applies it when it reads `ticker.json`, so the file still holds every story.
+
 **Good Vibes listeners:** ages 45 to 60, 40 to 65 at the edges, per the owner's page (midwesternbroadcasting.com/wccwfm). `stations/gv1075-audience.json` turns that into rules, in the format explained at the top of `tools/audience.py`.
 
 - `tools/curate_ticker.py` ranks the stories it already fetched a second time for Good Vibes: `stations.gv1075.local`, `.national` and `.gossip` in `ticker.json`. Until a publish has built them, the app shows the shared lists.
