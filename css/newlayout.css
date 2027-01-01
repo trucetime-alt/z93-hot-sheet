@@ -37,7 +37,7 @@ html.nl body #xmasSnow{z-index:0;opacity:.75}html.nl body #xmasPile,html.nl body
 #nlRun,#nlAud{display:none;flex-direction:column;gap:18px}#nlMain{display:none}
 #nlRun>*,#nlAud>*{flex:none}
 html[data-nl-place=show][data-nl-page=""] #nlRun,html[data-nl-place=audio][data-nl-page=""] #nlAud{display:flex}
-html[data-nl-place=news] #nlMain,html[data-nl-place=more] #nlMain,html.nl:not([data-nl-page=""]) #nlMain{display:block}
+html[data-nl-place=news] #nlMain,html[data-nl-place=wrap] #nlMain,html[data-nl-place=more] #nlMain,html.nl:not([data-nl-page=""]) #nlMain{display:block}
 #nlFoot{flex:none;background:var(--bg)}
 #nlNav{display:flex;border-top:1px solid #2A2D35;padding:4px 4px calc(6px + env(safe-area-inset-bottom))}
 #nl .nlnav{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;justify-content:center;border:0;background:none;color:#A6AAB3;font-size:14px;font-weight:600;padding:0;border-radius:12px}
@@ -276,3 +276,11 @@ html.nl .modal .nlundos{clear:both;padding-top:8px}html.nl .modal .nlundos .nlse
 #nlOpener{display:flex;align-items:center;border-radius:14px;background:var(--panel2);padding:8px 4px 8px 14px}
 #nlOpener .nlopen{flex:1;min-width:0;display:flex;flex-direction:column}#nlOpener b{font:650 16px/1.25 var(--ui)}#nlOpener.done b{color:#9A9EA8}
 #nlOpenerText{width:100%;min-height:44px;border:0;background:none;color:var(--text);font:500 16px/1.2 var(--ui);padding:0}#nlOpenerText::placeholder{color:#A6AAB3}
+
+/* the show wrap has its own button in the main bar, in the pink its page has always used, with how many things have aired today */
+#nl .nlnav[data-place=wrap]{position:relative;flex:1.3;background:#4A1F33;color:#FFC2DA;font-weight:700;white-space:nowrap}
+#nl .nlnav[data-place=wrap][aria-current],#nl #nlNavTop .nlnav[data-place=wrap][aria-current]{background:#FFB3D1;color:var(--ink)}
+#nl .nlcount{position:absolute;top:4px;left:calc(50% + 9px);min-width:20px;padding:0 5px;border-radius:10px;background:#FFB3D1;color:var(--ink);font:750 13px/20px var(--ui);font-variant-numeric:tabular-nums;text-align:center}
+#nl .nlnav[aria-current] .nlcount{background:var(--ink);color:#FFB3D1}
+@media (max-width:360px){#nlNav .nlnav{font-size:13px}}
+@media (min-width:1080px){#nl #nlNavTop .nlnav[data-place=wrap]{flex-direction:row;gap:8px;background:#4A1F33;color:#FFC2DA}#nl #nlNavTop .nlcount{position:static}}
