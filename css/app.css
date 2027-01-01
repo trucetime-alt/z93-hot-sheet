@@ -141,6 +141,7 @@ body.drawer-open #drawer{transform:translateX(0)}
 .dbcurt{font-weight:900;font-size:.9em}.dbcurb{font-size:.84em;margin-top:4px;line-height:1.4}
 .dbmore summary{font-size:.8em;font-weight:900;color:var(--accent2);padding:8px 0;cursor:pointer}
 .dbnote{font-size:.75em;margin-top:8px}
+.dbphoto{margin:8px 0 10px}.dbphoto img{display:block;width:100%;max-width:420px;max-height:340px;object-fit:contain;object-position:left;border-radius:10px}.dbphoto figcaption{font-size:.8em;line-height:1.4;margin-top:5px}.dbphoto figcaption a{font-size:.9em}
 @media (max-width:520px){ .dayschip .nt{display:inline} }
 #clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.05em}
 #whoShift{font-weight:800;font-size:.95em;margin:6px 0 2px;color:var(--accent);letter-spacing:.01em}
