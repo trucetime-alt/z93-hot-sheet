@@ -2,16 +2,19 @@ name: Z93 song log
 
 # Keeps a list of the songs Z93 really played. No AI: it reads the station's player feed and
 # saves new plays on their own branch, song-log. main and the live site are never touched.
-# The feed only holds about the last hour. GitHub starts timed jobs late or skips them, so this
-# asks for six looks an hour to be sure of at least one.
+# The feed only holds about the last hour, and GitHub's own timer never started this on time, so
+# each run waits 25 minutes and starts the next one (the "again" job). The timer below is only a
+# backup, in case that chain ever breaks. To stop it for good: Actions, Z93 song log, Disable.
 on:
   schedule:
-    - cron: '3-59/10 * * * *'
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
+# One run at a time, so there is only ever one chain.
 concurrency:
   group: song-log
 
@@ -44,3 +47,23 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "New plays"
           git push -q origin HEAD:song-log
+
+  again:
+    needs: pull
+    if: ${{ !cancelled() }}   # one bad read must not end the chain
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The 25 minutes are set in Settings, Environments, song-log-wait. Waiting uses no machine.
+    environment:
+      name: song-log-wait
+      deployment: false   # nothing is deployed, so keep it off the deployments list
+    steps:
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wait in 20 60 120 0; do
+            gh workflow run song-log.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep "$wait"
+          done
+          exit 1
