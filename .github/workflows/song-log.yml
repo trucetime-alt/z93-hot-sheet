@@ -1,0 +1,45 @@
+name: Z93 song log
+
+# Keeps a list of the songs Z93 really played. No AI: it reads the station's player feed and
+# saves new plays on their own branch, song-log. main and the live site are never touched.
+# The feed only holds about the last hour, so this looks three times an hour.
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: song-log
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Only the one script: the whole repo is about 2 GB.
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/songlog.py
+
+      - uses: actions/checkout@v4
+        with:
+          ref: song-log
+          path: log
+
+      - name: Read the station feed
+        run: python3 tools/songlog.py log
+
+      - name: Save new plays
+        working-directory: log
+        run: |
+          git add songs.json songs.csv
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "Z93 song log"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "New plays"
+          git push -q origin HEAD:song-log
