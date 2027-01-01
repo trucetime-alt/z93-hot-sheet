@@ -840,7 +840,27 @@ function hsLostInto(sheet, date){ if(!sheet || typeof sheet!=='object') return; 
     'It\'s Northern Michigan Lost and Found. '+a.ask+' Text it to 231-929-4487, and we\'ll read the best ones.',
     '➜ IF TEXTS ARE SLOW: Make one up to get them going. "I\'m picturing '+a.like.replace(/"/g,"'").replace(/[.]'$/,"'")+'."',
     '➜ BEFORE YOU READ ONE: Leave out names, phone numbers, addresses and links.'].join('<br>')}; }
-const hsBitsInto=(sheet,date)=>{ hsCarpoolInto(sheet,date); hsLostInto(sheet,date); };
+/* More Office and School bits, added under the sheet's own every weekday. They live in stations/officeschool.json, one set a day, used once each and then done.
+   On a weekend, and the few days before the first set, today's page shows the next show's set so it can be read ahead. */
+let hsOffice=null;
+function hsOfficeShow(date){ const c=hsOffice, D=String(date||''); if(!c || !c.on || HS_ST.id!=='z93' || !(c.sets||[]).length || !/^\d{4}-\d\d-\d\d$/.test(D)) return null;
+  const day=x=>Math.round(Date.parse(x+'T00:00:00Z')/864e5), wd=n=>(n+4)%7, s=day(c.start); let d=day(D); const ahead=D===r1Today();
+  if(d<s && ahead && s-d<=3) d=s; if(wd(d)===0||wd(d)===6){ if(!ahead) return null; d+=wd(d)===6?2:1; } if(d<s) return null;
+  let n=0; for(let i=s;i<d;i++) if(wd(i)>0&&wd(i)<6) n++; return c.sets[n]||null; }
+function hsOfficeInto(sheet, date){ if(!sheet || typeof sheet!=='object') return; let o=sheet.officeschool;
+  if(o && o.hsMore){ o.content=o.hsMore.content; o.items=o.hsMore.items; delete o.hsMore; if(!o.content && !(o.items||[]).length){ delete sheet.officeschool; o=null; } }   // back to the sheet's own words first, so nothing is ever added twice
+  const set=hsOfficeShow(date); if(!set || (o && typeof o!=='object')) return;
+  const own=(String((o||{}).content||'')+' '+JSON.stringify((o||{}).items||[])).toLowerCase().replace(/\u2019/g,"'");
+  const add=set.filter(b=>b && b.title && !(b.url && own.includes(b.url.toLowerCase())) && !(b.skip||[]).some(w=>own.includes(String(w).toLowerCase()))); if(!add.length) return;
+  if(!o) o=sheet.officeschool={id:'officeschool', title:'Office & School Bits', category:'Bit', type:'text', custom:true, content:'', items:[]};
+  o.hsMore={content:o.content||'', items:o.items||[]};
+  const bits=add.map(b=>{ const title=(b.kind==='school'?'SCHOOL':'OFFICE')+': '+b.title, say=(b.say||[]).join(' ');
+    return {id:'officemore-'+b.id, title, body:['<b>'+title+'</b>', ...(b.say||[]).map(l=>'• '+l), '➜ BAIT: Text 231-929-4487: '+b.ask, '😂 JOKES: '+b.jokes.join(' / ')].join('<br>'),
+      description:say, summary:say, recap:b.recap||'', article_url:b.url||'', article_title:b.url?b.source||'':'', jokes:b.jokes, verify:b.url?'Reported':''}; });
+  o.content=[o.content, ...bits.map(b=>b.body)].filter(Boolean).join('<br><br>'); o.items=(o.items||[]).concat(bits); }
+async function hsLoadOffice(){ if(HS_ST.id!=='z93') return; if(isHttp){ try{ const j=await fetchJson('stations/officeschool.json'); if(j && Array.isArray(j.sets)){ hsOffice=j; lsSet('hs:officemore', j); } }catch(e){} }
+  if(state.sheet){ const was=JSON.stringify(state.sheet.officeschool||0); hsOfficeInto(state.sheet, hsCarpoolDate()); if(JSON.stringify(state.sheet.officeschool||0)!==was){ renderTabs(); if(state.tab==='officeschool') rerender(); if(window.__nl) __nl.changed(); } } }
+const hsBitsInto=(sheet,date)=>{ hsCarpoolInto(sheet,date); hsLostInto(sheet,date); hsOfficeInto(sheet,date); };
 async function hsLoadLost(){ if(HS_ST.id!=='z93') return; if(isHttp){ try{ const j=await fetchJson('stations/lostfound.json'); if(j && Array.isArray(j.asks)){ hsLost=j; lsSet('hs:lostfound', j); } }catch(e){} }
   if(state.sheet){ hsLostInto(state.sheet, hsCarpoolDate()); renderTabs(); if(window.__nl) __nl.changed(); } }
 async function hsLoadCarpool(){ if(HS_ST.id!=='z93') return; if(isHttp){ try{ const j=await fetchJson('stations/carpool.json'); if(j && Array.isArray(j.shows)){ hsCarpool=j; lsSet('hs:carpool', j); } }catch(e){} }
@@ -2676,7 +2696,7 @@ const HS_LIVE={   // file: what reads it and redraws
   'station.json':()=>r1LoadStation(), 'sponsors.json':()=>loadSponsorDefaults(), 'countdowns.json':()=>loadCountdownDefaults(), 'station-reads.json':()=>loadStationReads(),
   'giveaways.json':()=>loadGiveaways(), 'guests.json':()=>loadGuests(), 'schedules.json':()=>loadSchedules(), 'movies.json':()=>loadMovies(), 'days.json':()=>loadDays(),
   'ticker.json':()=>loadTicker(true), 'curation.json':()=>b59LoadCuration(), 'scores-context.json':()=>fetchScoresCtx(), 'events.json':()=>b59LoadEvents(), 'concerts.json':()=>b59LoadConcerts(),
-  'tours.json':()=>hsLoadTours(), 'events-feed.json':()=>evLoad(), 'pools.json':()=>loadPools(), 'songs.json':()=>loadSongs(), 'onair.json':()=>b59LoadOnair(), 'studioline.json':()=>studioqLoad(), 'stations/carpool.json':()=>hsLoadCarpool(), 'stations/lostfound.json':()=>hsLoadLost(),
+  'tours.json':()=>hsLoadTours(), 'events-feed.json':()=>evLoad(), 'pools.json':()=>loadPools(), 'songs.json':()=>loadSongs(), 'onair.json':()=>b59LoadOnair(), 'studioline.json':()=>studioqLoad(), 'stations/carpool.json':()=>hsLoadCarpool(), 'stations/lostfound.json':()=>hsLoadLost(), 'stations/officeschool.json':()=>hsLoadOffice(),
   'song-db.json':()=>{ r1SongDb=null; }, 'archive-index.json':()=>{ r1Arch=null; }, 'played-summary.json':()=>{ b59PlayedSum=null; } };
 async function hsLiveStampNow(){ const r=await fetch('sheets.json?t='+Date.now(),{method:'HEAD', cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); return r.headers.get('last-modified')||r.headers.get('etag')||''; }
 async function hsLiveCheck(){
@@ -8717,7 +8737,7 @@ function remixBar(key, rx){ const pool=poolFor(key); const st=(remixSt[typeof pr
   return h('div',{className:'rxbar'}, h('button',{className:'rxbtn', type:'button', title:'Swap in a fresh one from the pool', on:{click:()=>{ tapHaptic(); remixNext(key); }}}, '🔀 Remix'),
     rx ? h('button',{className:'rxback', type:'button', on:{click:()=>{ tapHaptic(); remixBack(key); }}}, '↩ Today\'s original') : null,
     h('span',{className:'rxinfo'}, rx ? 'Remix '+(i+1)+' of '+pool.length : pool.length+' in the pool')); }
-loadPools(); hsCarpool=lsGet('hs:carpool',null); hsLoadCarpool(); hsLost=lsGet('hs:lostfound',null); hsLoadLost();
+loadPools(); hsCarpool=lsGet('hs:carpool',null); hsLoadCarpool(); hsLost=lsGet('hs:lostfound',null); hsLoadLost(); hsOffice=lsGet('hs:officemore',null); hsLoadOffice();
 
 /* --- Show Wrap recaps: Hot Sheet "items"/"recap" fields first, else the first 1–2 sentences (≤180 chars) --- */
 function normT(t){ return String(t||'').toLowerCase().replace(/^\s*\d+\)\s*/,'').replace(/&amp;/g,'&').replace(/[^a-z0-9]+/g,' ').trim(); }   // hoisted, not a const: the calendar paints from saved data before this line runs
