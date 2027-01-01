@@ -1,0 +1,676 @@
+{
+ "version": 1,
+ "about": "Extra Office and School bits, added under the sheet's own every weekday. One set a day in order from start, each used once, then they stop until more sets are added at the end. 'skip' holds words that mean the sheet already has that story, so the bit stays off that day. Surveys must be real: name who asked, and say the year when it isn't recent. on:false takes them all off.",
+ "on": true,
+ "start": "2027-01-04",
+ "sets": [
+  [
+   {
+    "id": "o01",
+    "kind": "office",
+    "title": "57 PERCENT GET THE SUNDAY SCARIES",
+    "say": [
+     "FlexJobs asked 2,142 workers, and 57 percent get that Sunday night dread about Monday.",
+     "One in four, 24 percent, get it every single week."
+    ],
+    "ask": "what time on Sunday does it hit you?",
+    "jokes": [
+     "Mine starts around the second Sunday nap.",
+     "It's Monday. The scary part's here, and it brought email."
+    ],
+    "recap": "FlexJobs says 57 percent of workers get the Sunday scaries, and 24 percent get them every week.",
+    "url": "https://www.flexjobs.com/blog/post/workplace-frustrations-report",
+    "source": "FlexJobs",
+    "skip": [
+     "sunday scar"
+    ]
+   },
+   {
+    "id": "o02",
+    "kind": "office",
+    "title": "WHAT'S YOUR JOB IN TWO WORDS?",
+    "say": [
+     "Listener game, no survey. Describe your job in exactly two words, and everybody else guesses what you do.",
+     "A plumber might be 'wet socks.' A kindergarten teacher is 'zipper help.'"
+    ],
+    "ask": "your job, two words. Go.",
+    "jokes": [
+     "Radio is 'awake already.'",
+     "Two words for a dentist: 'don't talk.'"
+    ],
+    "recap": "We played the two-word job game with listeners.",
+    "source": "Listener game",
+    "skip": [
+     "two words"
+    ]
+   },
+   {
+    "id": "s01",
+    "kind": "school",
+    "title": "YOU'VE GOT 33 MINUTES TO GET THEM OUT THE DOOR",
+    "say": [
+     "Talker Research asked 2,000 parents in 2024, for Cabot cheese. From the time you wake the kids up until you leave, it's about 33 minutes.",
+     "Forty percent said it's the most stressful part of their day."
+    ],
+    "ask": "how many minutes does it take at your house, and who's always last?",
+    "jokes": [
+     "Thirty of the 33 is one sock.",
+     "First day back. If everybody's wearing pants, that's a win."
+    ],
+    "recap": "A 2024 survey says parents get about 33 minutes between waking the kids and leaving for school.",
+    "url": "https://talkerresearch.com/when-do-kids-get-after-school-hangry/",
+    "source": "Talker Research",
+    "skip": [
+     "33 minutes"
+    ]
+   },
+   {
+    "id": "s02",
+    "kind": "school",
+    "title": "3 IN 4 PARENTS CAN'T GET THE KID TO EAT BREAKFAST",
+    "say": [
+     "This one's from the University of Michigan. They asked 1,037 parents of kids 6 to 12, and about three out of four have trouble getting breakfast into them before school.",
+     "Forty-four percent blame picky eating, and 33 percent say the kid's just slow or grumpy."
+    ],
+    "ask": "what's the only breakfast your kid will eat?",
+    "jokes": [
+     "Slow and grumpy before school. That's not a kid thing. That's a people thing.",
+     "A granola bar in the car is breakfast. I'll defend that one."
+    ],
+    "recap": "A University of Michigan poll says about three in four parents have trouble getting kids to eat breakfast before school.",
+    "url": "https://www.powershealth.org/about-us/newsroom/health-library/2026/08/26/most-parents-struggle-with-one-back-to-school-routine",
+    "source": "HealthDay, on the U-M Mott poll",
+    "skip": [
+     "mott poll",
+     "breakfast before school"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "o03",
+    "kind": "office",
+    "title": "88 PERCENT HAVE DODGED SOMEBODY AT WORK",
+    "say": [
+     "Kickresume asked 813 people around the world, and 88 percent have gone out of their way to avoid somebody at work.",
+     "The number one move, at 42 percent: pretending to be busy."
+    ],
+    "ask": "how do you get out of a conversation at work?",
+    "jokes": [
+     "Carry one piece of paper and walk fast. Nobody's ever stopped that guy.",
+     "The other 12 percent are who we're dodging."
+    ],
+    "recap": "A Kickresume survey says 88 percent of people have dodged somebody at work, mostly by pretending to be busy.",
+    "url": "https://www.kickresume.com/en/press/low-social-battery-survey/",
+    "source": "Kickresume",
+    "skip": [
+     "dodged some"
+    ]
+   },
+   {
+    "id": "o04",
+    "kind": "office",
+    "title": "THE SICK DAY EXCUSE HALL OF FAME",
+    "say": [
+     "These are real ones bosses told CareerBuilder about in a 2016 Harris Poll.",
+     "One worker got bitten by a duck. One said she wasn't sick, but her llama was. And one couldn't come in because he was bowling the game of his life.",
+     "In that same poll, 35 percent said they'd called in sick when they felt fine."
+    ],
+    "ask": "what's the best excuse you've ever heard for missing work?",
+    "jokes": [
+     "You can't make up the duck. That's how you know it's true.",
+     "If he's got nine strikes in a row, I'd let him finish too."
+    ],
+    "recap": "We read real sick day excuses from a 2016 CareerBuilder poll, including a duck bite and a sick llama.",
+    "url": "https://www.cbsnews.com/news/worst-sick-day-excuses-spider-trauma-too-much-cake",
+    "source": "CBS News",
+    "skip": [
+     "llama",
+     "bitten by a duck"
+    ]
+   },
+   {
+    "id": "s03",
+    "kind": "school",
+    "title": "9 OUT OF 10 LUNCHES COME BACK HOME",
+    "say": [
+     "Talker Research asked 2,000 parents in 2025, for Chobani. Nine in 10 kids who take a lunch bring some of it back.",
+     "Thirty-nine percent of parents say it's because they're picky, and 19 percent say the kid would rather have the school food."
+    ],
+    "ask": "what comes home in the lunchbox every single day?",
+    "jokes": [
+     "That apple's been to school more days than the kid has.",
+     "You pack it with love, and at four o'clock you throw it out with love."
+    ],
+    "recap": "A 2025 survey says nine in 10 kids who take a packed lunch bring some of it home.",
+    "url": "https://talkerresearch.com/crab-legs-unique-things-kids-want-for-lunch/",
+    "source": "Talker Research",
+    "skip": [
+     "chobani"
+    ]
+   },
+   {
+    "id": "s04",
+    "kind": "school",
+    "title": "SNOW DAY OR LAPTOP DAY?",
+    "say": [
+     "YouGov asked more than 4,000 adults in 2021 if snow days should turn into online school days. Fifty-two percent said yes, go online.",
+     "Thirty-one percent said no, cancel school like you're supposed to."
+    ],
+    "ask": "snow day, or online school?",
+    "jokes": [
+     "Fifty-two percent forgot what it's like to be nine.",
+     "Nobody ever wore their pajamas inside out for a login."
+    ],
+    "recap": "A 2021 YouGov poll had 52 percent for online school on snow days and 31 percent for canceling.",
+    "url": "https://yougov.com/en-us/daily-results/20210210-36948-1",
+    "source": "YouGov",
+    "skip": [
+     "online school on snow",
+     "e-learning"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "o05",
+    "kind": "office",
+    "title": "ONE IN THREE ADMIT THEY TOOK A COWORKER'S FOOD",
+    "say": [
+     "Zippia asked 1,322 American workers back in 2023, and 33 percent admit they've eaten somebody else's food at work.",
+     "Sixteen percent say a slice of pizza doesn't need permission.",
+     "And 6 percent went right into the lunchbox."
+    ],
+    "ask": "what got stolen out of your work fridge?",
+    "jokes": [
+     "Writing your name on it just tells them who to thank.",
+     "Six percent went into the lunchbox. That's not hungry. That's a heist."
+    ],
+    "recap": "A 2023 Zippia survey says one in three workers admit to taking a coworker's food.",
+    "url": "https://www.zippia.com/advice/survey-workplace-food-theft/",
+    "source": "Zippia",
+    "skip": [
+     "zippia",
+     "coworker's food",
+     "coworker's lunch"
+    ]
+   },
+   {
+    "id": "o06",
+    "kind": "office",
+    "title": "WHAT'S THE SHORTEST YOU EVER LASTED AT A JOB?",
+    "say": [
+     "Listener question, no survey. Everybody's got one job they don't put on the resume.",
+     "A week, a day, or you went to lunch and kept driving."
+    ],
+    "ask": "how long did you last, and what happened?",
+    "jokes": [
+     "I know a guy who quit during the training video.",
+     "If you never picked up the check, it was a hobby."
+    ],
+    "recap": "We asked listeners for the shortest time they ever lasted at a job.",
+    "source": "Listener question",
+    "skip": [
+     "shortest you ever"
+    ]
+   },
+   {
+    "id": "s05",
+    "kind": "school",
+    "title": "56 PERCENT CAN'T DO THE HOMEWORK WITHOUT GOOGLE",
+    "say": [
+     "Photomath, the homework app, asked American parents in 2021. Fifty-six percent said they'd be stumped on the kids' homework without Google.",
+     "And 85 percent said picking who has to help turns into an argument."
+    ],
+    "ask": "what grade was it when you couldn't help with the homework anymore?",
+    "jokes": [
+     "I tapped out at the second grade. They changed subtraction.",
+     "'Go ask your mother' is a math strategy."
+    ],
+    "recap": "A 2021 Photomath survey says 56 percent of parents would be stumped on homework without Google.",
+    "url": "https://1003thepeak.iheart.com/content/2021-01-27-survey-parents-cant-help-their-kids-with-homework-without-google",
+    "source": "100.3 The Peak, on the Photomath survey",
+    "skip": [
+     "photomath"
+    ]
+   },
+   {
+    "id": "s06",
+    "kind": "school",
+    "title": "YOU DRIVE THE KIDS 38 MINUTES A DAY",
+    "say": [
+     "Talker Research asked 2,000 millennial parents in 2026, for Bob Evans. They spend about 38 minutes a day driving kids to and from school stuff.",
+     "Over a school year, that's almost 15 eight-hour workdays."
+    ],
+    "ask": "where did you drive the kids this week?",
+    "jokes": [
+     "Fifteen workdays, and not one tip.",
+     "You're a taxi where the passenger picks the music and leaves crackers."
+    ],
+    "recap": "A 2026 survey says parents drive kids about 38 minutes a day, almost 15 workdays a school year.",
+    "url": "https://www.scrippsnews.com/us-news/education/parents-lose-nearly-7-000-minutes-a-year-driving-kids-to-school-activities-survey-finds",
+    "source": "Scripps News",
+    "skip": [
+     "38 minutes"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "o07",
+    "kind": "office",
+    "title": "19 PERCENT SECRETLY CHANGED THE THERMOSTAT",
+    "say": [
+     "This one's from CareerBuilder in 2018, and nothing's changed. Nineteen percent of workers have secretly changed the temperature at work.",
+     "Fifteen percent have argued with a coworker about it, and it's 22 percent of women and 7 percent of men."
+    ],
+    "ask": "who controls the thermostat where you work?",
+    "jokes": [
+     "Up here it's simple. Whoever's in the hoodie loses.",
+     "Half those office thermostats look like they aren't hooked up to anything."
+    ],
+    "recap": "A 2018 CareerBuilder survey says 19 percent of workers have secretly changed the office temperature.",
+    "url": "https://www.careerbuilder.com/advice/blog/thermostat-wars-too-hot-or-too-cold-where-do-you-stand",
+    "source": "CareerBuilder",
+    "skip": [
+     "changed the thermostat",
+     "changed the temperature"
+    ]
+   },
+   {
+    "id": "o08",
+    "kind": "office",
+    "title": "19 PERCENT EMAILED THE WHOLE DEPARTMENT BY ACCIDENT",
+    "say": [
+     "EmailTooltester asked 1,043 office workers in 2023, and 19 percent had emailed their whole department by accident in the last year.",
+     "It gets worse. Sixteen percent sent an email chain to somebody the chain was talking about."
+    ],
+    "ask": "what did you send to the wrong person?",
+    "jokes": [
+     "There's no feeling like watching the word 'sent' show up.",
+     "Then you send 'please ignore my last email,' and that's the one everybody opens."
+    ],
+    "recap": "A 2023 survey says 19 percent of office workers emailed their whole department by accident in the past year.",
+    "url": "https://www.emailtooltester.com/en/blog/survey-us-office-communication-fails/",
+    "source": "EmailTooltester",
+    "skip": [
+     "emailtooltester",
+     "whole department by accident"
+    ]
+   },
+   {
+    "id": "s07",
+    "kind": "school",
+    "title": "MORE THAN HALF HAD A TEACHER WHO CHANGED THEIR LIFE",
+    "say": [
+     "YouGov asked 1,000 Americans in 2022, and 53 percent said a teacher changed their life for the better.",
+     "The most common time for it was high school."
+    ],
+    "ask": "who was your teacher, and what did they do?",
+    "jokes": [
+     "Mine told me I talked too much. So here we are.",
+     "If you remember their handwriting, that's the one."
+    ],
+    "recap": "A 2022 YouGov poll says 53 percent of Americans had a teacher who changed their life for the better.",
+    "url": "https://yougov.com/en-us/articles/43501-how-teachers-changing-their-students-lives-poll",
+    "source": "YouGov",
+    "skip": [
+     "changed their li"
+    ]
+   },
+   {
+    "id": "s08",
+    "kind": "school",
+    "title": "62 PERCENT MISSED SOMETHING IN THEIR EMAIL",
+    "say": [
+     "Yahoo asked more than 2,000 parents in 2024. They get about four emails a day about school and the kids, and 62 percent have missed something important in their inbox.",
+     "The average parent had more than 2,000 unread messages."
+    ],
+    "ask": "what's the biggest school thing you ever missed or forgot?",
+    "jokes": [
+     "You find out it's pajama day when you pull up and your kid's the only one in jeans.",
+     "Two thousand unread. At that point it's a collection."
+    ],
+    "recap": "A 2024 Yahoo survey says 62 percent of parents have missed something important in their email.",
+    "url": "https://mother.ly/news/parents-school-email-survey/",
+    "source": "Motherly",
+    "skip": [
+     "unread messages"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "o09",
+    "kind": "office",
+    "title": "THE BIGGEST COWORKER ICK IS STEALING CREDIT",
+    "say": [
+     "FlexJobs asked more than 2,100 workers what gives them the ick at work.",
+     "Taking credit for somebody else's work won with 65 percent. Micromanaging got 57 and gossip got 54."
+    ],
+    "ask": "what does a coworker do that gives you the ick?",
+    "jokes": [
+     "I came up with this whole survey, by the way.",
+     "Fifty-four percent hate gossip, and they told me who doesn't."
+    ],
+    "recap": "FlexJobs says the biggest coworker ick is taking credit for somebody else's work, at 65 percent.",
+    "url": "https://www.flexjobs.com/blog/post/workplace-culture-report",
+    "source": "FlexJobs",
+    "skip": [
+     "workplace-culture-report",
+     "taking credit"
+    ]
+   },
+   {
+    "id": "o10",
+    "kind": "office",
+    "title": "ONE IN FOUR HAVE HIDDEN FROM PEOPLE AT WORK",
+    "say": [
+     "In a Kickresume survey, 24 percent of the U.S. workers said they've hidden in a bathroom, a break room or a storage room to get away from everybody.",
+     "In Asia it was 6 percent."
+    ],
+    "ask": "where do you go at work when you need five minutes alone?",
+    "jokes": [
+     "If the supply closet's locked, somebody's having a day.",
+     "Parents have been doing this in the bathroom at home for years."
+    ],
+    "recap": "A Kickresume survey says 24 percent of U.S. workers have hidden in a bathroom, break room or storage room at work.",
+    "url": "https://www.kickresume.com/en/press/low-social-battery-survey/",
+    "source": "Kickresume",
+    "skip": [
+     "storage room"
+    ]
+   },
+   {
+    "id": "s09",
+    "kind": "school",
+    "title": "HANGRY TIME IS 3:36 IN THE AFTERNOON",
+    "say": [
+     "Talker Research asked 2,000 parents in 2024, for Cabot cheese, when the kids get hangry after school. The answer was 3:36.",
+     "For 53 percent of kids, the first thing they do after school is get a snack."
+    ],
+    "ask": "what's the first thing your kid eats when they get home?",
+    "jokes": [
+     "They won't say one word about their day until there's cheese.",
+     "Mine's 10:15 in the morning, and nobody did a study."
+    ],
+    "recap": "A 2024 survey says kids hit peak hangry at 3:36 in the afternoon.",
+    "url": "https://talkerresearch.com/when-do-kids-get-after-school-hangry/",
+    "source": "Talker Research",
+    "skip": [
+     "hangry"
+    ]
+   },
+   {
+    "id": "s10",
+    "kind": "school",
+    "title": "HALF THE SCHOOL DROP-OFF LINE IS FRUSTRATED",
+    "say": [
+     "ValuePenguin asked parents in late 2024, and 52 percent of the ones who drive their kids to or from school say it's frustrating.",
+     "Number one reason was the traffic, and then it's the other drivers not paying attention."
+    ],
+    "ask": "what's the one thing nobody should do in the drop-off line?",
+    "jokes": [
+     "If you get out to fix the backpack, you've made 40 enemies.",
+     "Kiss, coat, go. That's the whole system."
+    ],
+    "recap": "A 2024 ValuePenguin survey says 52 percent of parents who drive kids to school find it frustrating.",
+    "url": "https://www.valuepenguin.com/school-dropoff-pickup-survey",
+    "source": "ValuePenguin",
+    "skip": [
+     "valuepenguin"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "o11",
+    "kind": "office",
+    "title": "TEAM BUILDING IS THE ONE THEY'D GET RID OF",
+    "say": [
+     "FlexJobs asked workers which office traditions they wish would disappear. Team building came in first at 26 percent.",
+     "Having to keep your camera on got 25 percent, and icebreakers got 21."
+    ],
+    "ask": "what's the worst team building thing you ever had to do?",
+    "jokes": [
+     "Nothing builds a team like everybody hating the same activity.",
+     "Two truths and a lie. My lie is that I'm having fun."
+    ],
+    "recap": "FlexJobs says 26 percent of workers wish team building would disappear.",
+    "url": "https://www.flexjobs.com/blog/post/workplace-frustrations-report",
+    "source": "FlexJobs",
+    "skip": [
+     "team building",
+     "team-building"
+    ]
+   },
+   {
+    "id": "o12",
+    "kind": "office",
+    "title": "24 PERCENT SCHEDULE EMAILS TO LOOK BUSY",
+    "say": [
+     "EmailTooltester asked office workers in 2023, and 24 percent had set an email to go out at a certain time so it looked like they were working earlier or later than they really were."
+    ],
+    "ask": "what's your best trick for looking busy?",
+    "jokes": [
+     "If you get an email at 5:58 in the morning, that person's asleep.",
+     "My trick is sighing at a screen. Works every time."
+    ],
+    "recap": "A 2023 survey says 24 percent of office workers schedule emails so it looks like they're working.",
+    "url": "https://www.emailtooltester.com/en/blog/survey-us-office-communication-fails/",
+    "source": "EmailTooltester",
+    "skip": [
+     "schedule emails",
+     "scheduled emails"
+    ]
+   },
+   {
+    "id": "s11",
+    "kind": "school",
+    "title": "TEACHERS SPEND $895 OF THEIR OWN MONEY",
+    "say": [
+     "AdoptAClassroom says the average teacher spent $895 out of their own pocket in the 2024-25 school year.",
+     "In 2015 it was $600."
+    ],
+    "ask": "what did a teacher buy for you or your kid that you never forgot?",
+    "jokes": [
+     "If your kid brings home a pencil, a teacher bought it.",
+     "Name another job where you bring your own tissues for everybody."
+    ],
+    "recap": "AdoptAClassroom says teachers spent an average of $895 of their own money in the 2024-25 school year.",
+    "url": "https://www.edweek.org/leadership/see-the-school-supplies-teachers-buy-for-students/2026/08",
+    "source": "Education Week",
+    "skip": [
+     "$895",
+     "adoptaclassroom"
+    ]
+   },
+   {
+    "id": "s12",
+    "kind": "school",
+    "title": "WHICH CLASS DO YOU WISH YOU'D PAID ATTENTION IN?",
+    "say": [
+     "YouGov asked that in 2018, and math won with 31 percent. A foreign language was next with 26.",
+     "The favorite subject was history, with 19 percent."
+    ],
+    "ask": "what class do you wish you could take over again?",
+    "jokes": [
+     "I took two years of Spanish and I can find a library.",
+     "They said we wouldn't always have a calculator on us. Well."
+    ],
+    "recap": "A 2018 YouGov poll says math is the class most people wish they'd paid attention in, at 31 percent.",
+    "url": "https://yougov.com/en-us/articles/21242-americans-school-subjects-favorite-useful",
+    "source": "YouGov",
+    "skip": [
+     "paid more attention in",
+     "paid attention in"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "o13",
+    "kind": "office",
+    "title": "ONE IN THREE: THAT MEETING COULD'VE BEEN AN EMAIL",
+    "say": [
+     "In a FlexJobs survey of more than 2,100 workers, 34 percent said meetings that could've been emails give them the ick.",
+     "Forty-one percent said it's people talking over each other in them."
+    ],
+    "ask": "what was the most pointless meeting you ever sat through?",
+    "jokes": [
+     "The meeting could've been an email. The email could've been nothing.",
+     "Somebody always says 'I'll be quick.' Nobody's ever been quick."
+    ],
+    "recap": "FlexJobs says 34 percent of workers are sick of meetings that could've been emails.",
+    "url": "https://www.flexjobs.com/blog/post/workplace-culture-report",
+    "source": "FlexJobs",
+    "skip": [
+     "could've been an email",
+     "could have been an email"
+    ]
+   },
+   {
+    "id": "o14",
+    "kind": "office",
+    "title": "WHERE PEOPLE NAP AT WORK",
+    "say": [
+     "This comes from Amerisleep, which sells mattresses, so they've got a side. They asked workers who nap about the strangest place they've done it.",
+     "The car won with 38 percent. The desk got 29, and 7 percent said the bathroom.",
+     "Fifteen percent have been caught by the boss."
+    ],
+    "ask": "where's the strangest place you ever fell asleep at work?",
+    "jokes": [
+     "Seven percent in the bathroom. You've got to be really tired.",
+     "If you get caught, open your eyes and say 'so that's my plan.'"
+    ],
+    "recap": "An Amerisleep survey says the car is the top strange place people nap at work, at 38 percent.",
+    "url": "https://allwork.space/2026/09/9-in-10-workers-nap-during-the-workweek-secretly-embracing-a-powerful-productivity-hack/",
+    "source": "Allwork.Space",
+    "skip": [
+     "amerisleep"
+    ]
+   },
+   {
+    "id": "s13",
+    "kind": "school",
+    "title": "17 PERCENT PASSED OFF A KNOCKOFF",
+    "say": [
+     "K12, the online school company, asked 1,007 parents in 2026. Seventeen percent have bought the knockoff and told the kid it was the real thing.",
+     "And 36 percent said their kid has cried over something on the back-to-school list."
+    ],
+    "ask": "what knockoff did you have as a kid?",
+    "jokes": [
+     "My shoes had four stripes. That's one extra. I told everybody it was an upgrade.",
+     "Kids can't do fractions, but they'll spot a fake logo from the bus."
+    ],
+    "recap": "A 2026 K12 survey says 17 percent of parents have passed off a knockoff as the real thing.",
+    "url": "https://www.k12.com/tips-support-for-parents/back-to-school-trends-2026/",
+    "source": "K12",
+    "skip": [
+     "knockoff"
+    ]
+   },
+   {
+    "id": "s14",
+    "kind": "school",
+    "title": "4 IN 10 TEACHERS GIVE LESS HOMEWORK NOW",
+    "say": [
+     "Education Week asked 279 teachers last winter, and 41 percent said they'd cut back on homework over the last two years.",
+     "Three percent give more."
+    ],
+    "ask": "more homework, less homework, or none?",
+    "jokes": [
+     "The dog's going to have to find something else to eat.",
+     "Three percent give more, and every kid knows exactly who that is."
+    ],
+    "recap": "Education Week says 41 percent of teachers gave less homework over the last two years.",
+    "url": "https://www.edweek.org/leadership/are-schools-assigning-less-homework-a-new-survey-offers-answers/2026/02",
+    "source": "Education Week",
+    "skip": [
+     "less homework"
+    ]
+   }
+  ],
+  [
+   {
+    "id": "o15",
+    "kind": "office",
+    "title": "59 PERCENT SAY THE OFFICE NEEDS MANNERS LESSONS",
+    "say": [
+     "Resume.io asked 1,000 office workers in 2025, and 59 percent said their workplace could use etiquette lessons.",
+     "Loud personal calls bother 96 percent of them at least a little."
+    ],
+    "ask": "what would you teach in the manners class at your job?",
+    "jokes": [
+     "Lesson one: speakerphone. Lesson two: still speakerphone.",
+     "Everybody thinks the class is for somebody else."
+    ],
+    "recap": "Resume.io says 59 percent of office workers think their workplace could use etiquette lessons.",
+    "url": "https://azbigmedia.com/business/new-survey-reveals-the-biggest-office-pet-peeves-in-corporate-america",
+    "source": "AZ Big Media",
+    "skip": [
+     "etiquette lessons"
+    ]
+   },
+   {
+    "id": "o16",
+    "kind": "office",
+    "title": "WOULD YOU SWITCH JOBS FOR YOUR DOG?",
+    "say": [
+     "Mars, the company that makes pet food, surveyed more than 16,000 workers in Europe. Fifty-five percent would think about switching jobs for a place that's good about pets."
+    ],
+    "ask": "would your pet be a good employee, or get fired by lunch?",
+    "jokes": [
+     "My dog would be great in sales. He's never met a stranger.",
+     "A cat's already management."
+    ],
+    "recap": "A Mars survey in Europe says 55 percent of workers would think about switching jobs for a pet-friendly workplace.",
+    "url": "https://workplacejournal.co.uk/2026/06/more-than-half-of-workers-would-switch-jobs-for-a-pet-friendly-workplace-report-finds/",
+    "source": "Workplace Journal",
+    "skip": [
+     "pet-friendly"
+    ]
+   },
+   {
+    "id": "s15",
+    "kind": "school",
+    "title": "9 OUT OF 10 PARENTS ARE STUCK ON DINNER",
+    "say": [
+     "Talker Research asked 2,000 millennial parents in 2026, for Bob Evans. Ninety percent have had a hard time coming up with something new for dinner.",
+     "Thirty percent worry about it more than once a day during the school week."
+    ],
+    "ask": "what are you having for dinner tonight? Help somebody out.",
+    "jokes": [
+     "You ask what they want, and they say 'I don't care.' That's a lie.",
+     "Breakfast for dinner isn't giving up. It's a theme night."
+    ],
+    "recap": "A 2026 survey says 90 percent of parents have had trouble coming up with new dinner ideas.",
+    "url": "https://www.scrippsnews.com/us-news/education/parents-lose-nearly-7-000-minutes-a-year-driving-kids-to-school-activities-survey-finds",
+    "source": "Scripps News",
+    "skip": [
+     "new dinner ideas"
+    ]
+   },
+   {
+    "id": "s16",
+    "kind": "school",
+    "title": "DID YOU EVER USE THE RECORDER AGAIN?",
+    "say": [
+     "YouGov asked 1,000 Americans in 2023 which school skills are useful. More than nine in 10 said spelling, cooking, typing and writing a check.",
+     "The recorder, the rope climb and the pull-up had more people saying they're not."
+    ],
+    "ask": "what did you learn in school that you've never used once?",
+    "jokes": [
+     "Every family's got a recorder in a drawer, and nobody's allowed to touch it.",
+     "I've been ready to climb a rope since the fifth grade. Nobody's asked."
+    ],
+    "recap": "A 2023 YouGov poll says spelling, cooking, typing and check writing beat the recorder for useful school skills.",
+    "url": "https://yougov.com/en-us/articles/46027-which-school-subjects-are-most-relevant-today",
+    "source": "YouGov",
+    "skip": [
+     "the recorder"
+    ]
+   }
+  ]
+ ]
+}
