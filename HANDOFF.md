@@ -6,7 +6,7 @@ This repository (`trucetime-alt/z93-hot-sheet`) is the **single master** for the
 - **Live Good Vibes 107.5 app:** https://trucetime-alt.github.io/z93-hot-sheet/?station=gv1075
 - **Live Worker API:** https://hot-sheet-api.aaronjguertin.workers.dev
 
-> **Cutover Status (Important):** The existing automated publisher continues running on schedule until Claude completes a successful test run and AJ picks a cutover date. Do **not** enable a second scheduled publisher before turning the existing one off, so two publishers never race on `main`.
+> **Who publishes (Dec 31, 2026):** The Grok bots were out from Dec 28, so Claude kept the site going: the data feeds from this repo's project, and the daily sheet and clips from AJ's other project. AJ is handing it back to Hot Sheet, the Grok bot. **Before her first publish, run `python3 tools/catch_up.py` from a fresh pull of `main`** (below), and only one publisher runs at a time.
 
 ---
 
@@ -85,6 +85,18 @@ Only one publish runs at a time. A second one waits up to 15 minutes for `/works
 ---
 
 ## 3. Manual Publish & Safe Rollback
+
+### Taking Over After Someone Else Has Been Publishing
+`publish_pages.sh` treats the working folders (`/workspace/hot-sheet`, `/workspace/morning-rush/clips`) as the source. If GitHub has newer sheets, clips or data than they do, a publish stops at the safety stop, or puts old files back. Pull `main` in `_site`, then:
+```bash
+cd /workspace/hot-sheet/_site
+python3 tools/catch_up.py --dry-run     # lists what it would add and replace
+python3 tools/catch_up.py               # adds what is missing, replaces only older files, keeps backups
+```
+Never get past the safety stop with `ALLOW_SHRINK=1` here: that deletes the sheets and clips made while you were away. It does not touch the live prep files in `/workspace/morning-rush/`; see "Maintainer Steps After a Merge" for those.
+
+### Refresh the Billboard Chart
+No publish step does this. After new charts come out on Tuesday, run `python3 tools/billboard.py /workspace/hot-sheet`, then publish. It keeps the old chart if a page can't be read.
 
 ### Run a Full Publish by Hand
 1. **Check no publish is already running** (never double-publish):
