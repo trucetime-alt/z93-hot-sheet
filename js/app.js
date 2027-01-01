@@ -4140,14 +4140,15 @@ const NWS_POINT='https://api.weather.gov/points/44.7417,-85.5824';
 const RADAR='https://radar.weather.gov/ridge/standard/KAPX_loop.gif';
 function weekFromPeriods(periods){
   const out=[]; let i=0;
-  const dayName=(p)=>{ const n=p.name.toLowerCase(); if(/^(today|this afternoon|this morning)$/.test(n)) return 'Today';
+  const todayET=etParts().date;
+  const dayName=(p)=>{ const n=p.name.toLowerCase(); if(/^(today|this afternoon|this morning)$/.test(n) || (p.isDaytime && p.startTime.slice(0,10)===todayET)) return 'Today';
     if(/^(tonight|overnight|this evening)$/.test(n)) return 'Tonight'; return DAYS[new Date(p.startTime).getDay()]; };
   while(i<periods.length && out.length<7){
     const p=periods[i]; const pop=(p.probabilityOfPrecipitation||{}).value;
     if(p.isDaytime){ const n=periods[i+1] && !periods[i+1].isDaytime ? periods[i+1] : null;
-      out.push({day:dayName(p), date:p.startTime.slice(0,10), high:p.temperature, low:n?n.temperature:null, short:p.shortForecast, nshort:n?n.shortForecast:null, detail:p.detailedForecast||'', ndetail:n?n.detailedForecast||'':'', icon:iconFor(p.shortForecast,true), pop});
+      out.push({day:dayName(p), date:p.startTime.slice(0,10), high:p.temperature, low:n?n.temperature:null, short:p.shortForecast, nshort:n?n.shortForecast:null, detail:p.detailedForecast||'', ndetail:n?n.detailedForecast||'':'', icon:iconFor(p.shortForecast,true), pop, end:(n||p).endTime});
       i+= n?2:1; }
-    else { out.push({day:dayName(p), date:p.startTime.slice(0,10), high:null, low:p.temperature, short:p.shortForecast, detail:p.detailedForecast||'', icon:iconFor(p.shortForecast,false), pop}); i++; }
+    else { out.push({day:dayName(p), date:p.startTime.slice(0,10), high:null, low:p.temperature, short:p.shortForecast, detail:p.detailedForecast||'', icon:iconFor(p.shortForecast,false), pop, end:p.endTime}); i++; }
   }
   return out;
 }
@@ -4252,7 +4253,7 @@ function effectiveWeather(){
   w.live.est=!!(now&&now.est);
   if(obsFresh && o.wind){ w.wind=o.wind; w.live.wind='obs'; }
   else { const hs=hourlyLive(); if(hs && hs.length && hs[0].wind && !/^\s*0 mph/.test(hs[0].wind.replace(/^[A-Z]+ /,''))){ w.wind=hs[0].wind; w.live.wind='hourly'; } }
-  const lw = liveWeek && (Date.now()-liveWeek.at < 6*3600e3) ? liveWeek.week : null;
+  const lw = liveWeek && (Date.now()-liveWeek.at < 6*3600e3) ? wkCurrent(liveWeek.week) : null;
   if(lw && lw.length){ const t=etParts().date; const today=lw.find(d=>d.date===t)||lw[0];
     if(today.high!=null) w.high=today.high+'°'; else delete w.high;
     const nightLow = today.low!=null ? today.low : null; if(nightLow!=null) w.low=nightLow+'°';
@@ -4272,12 +4273,13 @@ function effectiveWeather(){
 // a reading ages out by itself, even with the internet down
 setInterval(()=>{ if(!document.hidden && (effectiveWeather().temp||'--')!==$('#wxTemp').textContent){ renderWeather(); renderTicker(); } },60000);
 let liveWeek=null; // {week, at, updated}
+const wkCurrent=w=>{ if(!w) return w; const now=Date.now(); const f=w.filter(d=>!d.end || new Date(d.end).getTime()>now); return f.length?f:w; };
 try{ liveWeek=JSON.parse(LS.getItem('hs:liveWeek')||'null'); }catch(e){}
 async function fetchLiveWeek(){
   if(!navigator.onLine && liveWeek) return;
   try{
-    let r=await fetch(NWS_FORECAST,{headers:{'Accept':'application/geo+json'}});
-    if(!r.ok){ const pt=await (await fetch(NWS_POINT)).json(); r=await fetch(pt.properties.forecast); }
+    let r=await fetch(NWS_FORECAST,{headers:{'Accept':'application/geo+json'},cache:'no-store'});
+    if(!r.ok){ const pt=await (await fetch(NWS_POINT,{cache:'no-store'})).json(); r=await fetch(pt.properties.forecast,{cache:'no-store'}); }
     const j=await r.json(); const per=j.properties && j.properties.periods; if(!per||!per.length) return;
     liveWeek={week:weekFromPeriods(per), at:Date.now(), updated:j.properties.updateTime||j.properties.generatedAt||null};
     LS.setItem('hs:liveWeek', JSON.stringify(liveWeek));
@@ -4292,7 +4294,7 @@ function renderWeek(){
   const sw=state.sheet && state.sheet.weather, sheetWeek = sw && Array.isArray(sw.week) ? sw.week : null;
   let week=null, label='';
   const t=at=>new Date(at).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit',timeZone:TZ})+' ET';
-  if(fresh){ week=liveWeek.week; label='Live NWS forecast for Traverse City, checked '+t(liveWeek.at); }
+  if(fresh){ week=wkCurrent(liveWeek.week); label='Live NWS forecast for Traverse City, checked '+t(liveWeek.at); }
   else if(sheetWeek && sheetWeek.length){ week=sheetWeek; label='NWS forecast from the sheet'+(sw.updated?', '+t(sw.updated):''); }
   else if(liveWeek){ week=liveWeek.week; label='Saved NWS forecast from '+t(liveWeek.at)+' (offline)'; }
   src.textContent=label;
