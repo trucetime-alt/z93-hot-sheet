@@ -232,10 +232,11 @@ function start(A){
     const p=s.empty?null:A.songPick(s.sec), song=p&&{title:p.title, artist:p.artist||'', year:p.year||'', album:p.album||''};
     return E('div','nlswap', E('div','nlsongrow',row,inp,go2), list, song?E('div','nltools', A.b59InLibrary(p.title,p.artist)?null:btn('nlbtn',()=>A.b59CaliAdd(song,'song card'),"Add to Cali's library"), btn('nlbtn',()=>A.b59LogPlayOpen(song),'Log a play')):null); }
   function paintStory(s, phone){
-    const seg=stories(s.sec), P=storyParts(s), jokes=A.jokeSecsSkip()[s.sec]?[]:A.collectJokes(s.item, (state.sheet||{})[s.sec], s.si??s.i, s.text), on=A.airEntryFor(s.key), sk=skipped(s), sp=sponsorRows(s);
+    const flashSwap=s.sec==='flash'&&s.song&&s.swapped;
+    const seg=stories(s.sec), P=storyParts(s), jokes=A.jokeSecsSkip()[s.sec]?[]:flashSwap?A.flashJokes(A.songPick('flash')):A.collectJokes(s.item, (state.sheet||{})[s.sec], s.si??s.i, s.text), on=A.airEntryFor(s.key), sk=skipped(s), sp=sponsorRows(s);
     const words=P.read.join(' ').split(/\s+/).filter(Boolean).length, link=s.link?{url:s.link}:s.song&&s.swapped||s.empty?{}:A.storyArticle({item:s.item, sec:s.sec, title:s.raw, lines:s.lines, text:s.text, index:s.si??s.i, total:s.n, card:(state.sheet||{})[s.sec]});
     const clip=s.clip?clipModel(s.clip):null;
-    const sig=JSON.stringify(['story',phone,s.key,s.title,s.text,!!on,sk,seg.length,sp.map(x=>x.id),clip&&clip.url,link.url,!!s.swapped]); if(sig===mainSig) return; mainSig=sig;
+    const sig=JSON.stringify(['story',phone,s.key,s.title,s.text,!!on,sk,seg.length,sp.map(x=>x.id),clip&&clip.url,link.url,!!s.swapped,s.sec==='flash'?jokes:null]); if(sig===mainSig) return; mainSig=sig;
     const prev=seg[s.i-1], next=seg[s.i+1];
     const step=(x,ic,t)=>{ const b=label(btn('nlround',()=>openStory(x),svg(ic,20)),t); b.disabled=!x; return b; };
     const left=todo(seg).filter(x=>x!==s), nextUp=left.find(x=>x.i>s.i)||left[0];
@@ -246,7 +247,7 @@ function start(A){
       swapBar(s), P.read.map(t=>rich('p','nlread',t)), clip?clipCard(clip):null,
       P.blocks.map(b=>E('section','nlblk', E('h2','nlh',b.k), rich('p',b.ask?'ask':'',b.t))),
       sp.map(x=>btn('nlline',()=>A.openRead(x.id), E('span','','Sponsor read: '+(x.short||x.name)), svg(IC.next,18))),
-      jokes.length?E('section','nlblk', E('h2','nlh',jokes.length>1?'Jokes':'Joke'), jokes.map(j=>E('p','joke',j.replace(/^\s*\d+[.)]\s*/,'')))):null,
+      jokes.length?E('section','nlblk', E('h2','nlh',jokes.length>1?'Jokes':'Joke'), jokes.map(j=>E('p','joke',j.replace(/^\s*\d+[.)]\s*/,'')))):(flashSwap?E('section','nlblk', E('p','joke','No jokes for this pick.')):null),
       E('div','nltools', http(link.url)?h('a',{className:'nlbtn', href:link.url, target:'_blank', rel:'noopener'},'Open the article'):null, s.song&&s.sec!=='vibe'?null:btn('nlbtn',()=>go({t:'view',tab:s.sec,find:s}),'Pin, save, more'), label(btn('nlbtn',()=>size(-1),'A−'),'Smaller text'), label(btn('nlbtn',()=>size(1),'A+'),'Bigger text')));
     const foot=on?[btn('nlbtn big',()=>{ undoAir(s); }, 'Undo, not read'), btn('nlbtn big main',()=>advance(s), nextUp?'Next story':'Back to the show')]
       :[btn('nlbtn big',()=>skip(s,!sk), sk?'Un-skip':'Skip'), btn('nlbtn big main',()=>done(s), nextUp?'Done, next story':'Done')];

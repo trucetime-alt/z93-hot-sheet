@@ -8816,6 +8816,10 @@ function songSnapshot(pick){
 }
 function songPick(key){
   const st=(skDay()[key])||{};
+  if(key==='flash' && st.id && !st.locked && !st.custom && !((typeof r1LockGet==='function')&&r1LockGet(key))){
+    const old=(st.snap||{});
+    if(['youre-a-mean-one-mr-grinch-thurl-ravenscroft','snoopys-christmas-the-royal-guardsmen','grandma-got-run-over-by-a-reindeer-elmo','cry-out-to-jesus-third-day'].includes(st.id) || (+old.year>0 && +old.year<1980)) return sheetSong(key);
+  }
   { const L=(typeof r1LockGet==='function')?r1LockGet(key):null; if(L && (L.title||L.artist||L.id)){ const base=L.id?(songById(L.id)||{}):{}; return Object.assign({}, base, L.snap||{}, {title:L.title||(L.snap||{}).title||base.title||'', artist:L.artist||(L.snap||{}).artist||base.artist||'', from:'lock', locked:true}, L.id?{id:L.id}:{}); } }
   const locked=!!st.locked;
   if(st.custom && String(st.custom).trim()){
@@ -8961,7 +8965,7 @@ function songApplyRemix(key, nx, opts){
   skDay()[key]=st; if(typeof songMarkShown==='function') songMarkShown(nx.id); if(!(opts&&opts.quiet)){ skSave(); rerender(); }
 }
 function songRemix(key, opts){
-  const pool=(opts&&opts.pool&&opts.pool.length)?opts.pool:songPool(key); if(!pool.length) return null;
+  const pool=key==='flash'?flashRemixPool():(opts&&opts.pool&&opts.pool.length)?opts.pool:songPool(key); if(!pool.length) return null;
   const cur=songPick(key); const curId=cur&&cur.id, curT=normT(cur&&cur.title);
   const sh=sheetSong(key); const skip=new Set([curId, sh&&sh.id].filter(Boolean));
   const skipT=new Set([curT, normT(sh&&sh.title)].filter(Boolean));
@@ -9141,6 +9145,10 @@ function renderSongFacts(card, pick){
   if(srcs.length){ const p=h('div',{className:'ssrc'}, 'Source: ');
     srcs.forEach((s,i)=>{ if(i) p.append(document.createTextNode(' · ')); p.append(h('a',{href:s.url, target:'_blank', rel:'noopener'}, s.name||'Link')); });
     card.append(p); }
+  if(card.id==='songcard-flash' && pick.from && pick.from!=='sheet'){
+    const j=flashJokes(pick);
+    card.append(j.length?jokesRow(j):h('div',{className:'jokeline', 'data-jokes':'1'},'No jokes for this pick.'));
+  }
 }
 function songAirId(key, pick){
   const st=(skDay()[key])||{};
@@ -9169,6 +9177,35 @@ function songAirRefresh(key, pick){
   const host=document.getElementById('songair-'+key);
   if(!host) return;
   host.replaceChildren(songAirBtn(key, pick||songPick(key)));
+}
+
+// Flashback jokes belong to the song on the card. Never borrow another song's jokes.
+function flashJokeList(v){ return (Array.isArray(v)?v:typeof v==='string'?[v]:[]).filter(x=>typeof x==='string').map(x=>x.trim()).filter(Boolean); }
+function flashOriginalJokes(){
+  const S=state.sheet&&state.sheet.flash; if(!S) return [];
+  const it=(typeof sheetItems==='function'&&sheetItems('flash')[0])||S;
+  return collectJokes(it,S,0,[S.origin||S.song_story||'',cleanText(S.notes||'')].join('\n'));
+}
+function flashPoolJokes(p){
+  if(!p || !p.title) return [];
+  const pools=(typeof songsData!=='undefined'&&songsData&&songsData.pools)||{};
+  const all=[...(pools.flash||[]),...(pools.vibe||[]),...(pools.mood||[])];
+  const t=normT(p.title), a=normT(p.artist||'');
+  let matches=all.filter(x=>x && normT(x.title)===t && (a?normT(x.artist)===a:((p.id&&x.id===p.id)||!p.id)));
+  if(!a && !p.id && new Set(matches.map(x=>normT(x.artist))).size>1) matches=[];
+  for(const x of matches){ const j=flashJokeList(x.jokes); if(j.length) return j; }
+  return [];
+}
+function flashJokes(p){
+  if(!p) return [];
+  if(!p.from || p.from==='sheet') return flashOriginalJokes();
+  const S=state.sheet&&state.sheet.flash;
+  if(S && p.title && normT(p.title)===normT(S.song) && (!p.artist || normT(p.artist)===normT(S.artist))) return flashOriginalJokes();
+  return flashPoolJokes(p);   // read the current pool, so a pick saved before this update gets its own jokes too
+}
+function flashRemixPool(){
+  const removed=new Set(['youre-a-mean-one-mr-grinch-thurl-ravenscroft','snoopys-christmas-the-royal-guardsmen','grandma-got-run-over-by-a-reindeer-elmo','cry-out-to-jesus-third-day']);
+  return ((((songsData||{}).pools||{}).flash)||[]).filter(x=>x && !removed.has(x.id) && !(+x.year>0 && +x.year<1980) && songInSeason(x));
 }
 
 function fillSongCard(card, pick, key){
@@ -9230,7 +9267,7 @@ function songPanel(key){
   const r1L=typeof r1LockGet==='function'?r1LockGet(key):null;
   if(r1L){ wrap.append(h('div',{className:'songrow r1locked'}, h('span',{className:'r1lk'}, '🔒 Locked for the show: ', h('b',{}, (pick&&pick.title)||r1L.title||'song'), (pick&&pick.artist)?' — '+pick.artist:''), h('button',{type:'button', className:'r1unlock', 'aria-label':'Unlock and change the song', on:{click:()=>{ tapHaptic(); r1Unlock(key); }}}, '✎ Change'))); }
   else { row.append(inp, go); wrap.append(row); if(typeof r1LoadSongDb==='function') r1LoadSongDb(); }
-  const pool=songPool(key);
+  const pool=key==='flash'?flashRemixPool():songPool(key);
   if(pool.length && !isBattle && !r1L){
     const fromRemix=pick && (pick.from==='remix'||pick.from==='lock');
     wrap.append(h('div',{className:'rxbar'},
@@ -10803,7 +10840,7 @@ if(window.__hsTest) Object.assign(window.__hsTest, {openEasyGives, closeEasyGive
    It draws its own screens but calls the functions below for everything it reads or changes, so both layouts share one set of marks. */
 if(document.documentElement.classList.contains('nl') && window.HSNewLayout){ try{ HSNewLayout.start({hsFitOrder,hsNoHost,hsAudienceVer:()=>hsAudienceVer,h,$,state,LS,HT:window.HotTopics,HS_ST,hsHides,SHOW_TABS,showTabLabel,viewProfile,setViewProfile,viewedShift,etParts,hmMin,fmt12,fmtTime,isShowDay,nice,fnv,normT,cleanText,richText,toast,tapHaptic,load,
   sectionList,sheetItems,isBitSec,parseBits,buzzParse,buzzOrigLocals,buzzResolve,buzzAirKey,buzzAirBody,isSongSec,songPick,songAirId,remixView,remixSig:()=>[bzDay(),sxDay(),(remixSt||{})[profileBucket()],((poolData||{}).pools?Object.keys(poolData.pools).length:0),[...SONG_SECS,'guilty'].map(songPick).map(p=>p&&[p.title,p.artist,p.from,!!(p.story||p.about),p.year])],
-  songSwap,b59CaliAdd,b59InLibrary,b59LogPlayOpen,songBack:k=>{ if(r1LockGet(k)) r1Unlock(k,true); songBack(k); },songFind,songAirTitle,r1LoadSongDb,poolFor,remixNext,remixBack,buzzSwapNext,buzzRemixBack,storyNext,storyRemixTo,storyResolve,storyBack:slot=>{ sxDay()[slot]={id:null, seen:(sxDay()[slot]||{}).seen||[]}; sxSave(); rerender(); },stripJokeLines,collectJokes,jokeSecsSkip,storyArticle,WEATHER_RE,sponsorsFor,activeSponsors,isRead,setRead,openRead,spById,
+  songSwap,b59CaliAdd,b59InLibrary,b59LogPlayOpen,songBack:k=>{ if(r1LockGet(k)) r1Unlock(k,true); songBack(k); },songFind,songAirTitle,r1LoadSongDb,poolFor,remixNext,remixBack,buzzSwapNext,buzzRemixBack,storyNext,storyRemixTo,storyResolve,storyBack:slot=>{ sxDay()[slot]={id:null, seen:(sxDay()[slot]||{}).seen||[]}; sxSave(); rerender(); },stripJokeLines,collectJokes,flashJokes,jokeSecsSkip,storyArticle,WEATHER_RE,sponsorsFor,activeSponsors,isRead,setRead,openRead,spById,
   r1Clock,r1SlotKey,r1Aired,r1IsToday,r1Issues,r1Trigger,r1OpenTrigger,r1IsSkipped,r1SetSkip,r1Modal,r1OpenArchive,r1ClipKind,gvFeatState,airEntryFor,airSet,airSave,openerDraftRead,openerDraftWrite,
   clipPicks,hsAllTrendingClips,heldIncoming,heldAudioUrl,clipAudioUrl,clipFirstDate,clipIsCarryover,clipDate,clipLinesOf,clipSetupOf,clipPerformerOf,clipSecsOf,clipOlder,clipRecorded,clipTm,storyClipFor,audioKey,audioFamily,audioDone,audioUse,audioReset,audioPinned,audioPinSet,setClip,hsMediaBase,sheetIndex:()=>sheetIndex,topicNow:()=>topicNow,
   hsAbs,hsPlay,hsStopIf,hsEnsure,hsIsPlaying,audioCur:()=>hsAudioCur,audioEl:()=>hsAudio,playGen:()=>hsPlayGen,
