@@ -152,7 +152,7 @@ html[data-station="gv1075"] .brand .gvlogo{height:52px;width:auto;display:block;
       const nl=document.createElement('link'); nl.rel='manifest'; nl.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})); document.head.append(nl);
     }catch(e){}
     if(HS_ST.hide && HS_ST.hide.studioLine){ const RX=/\(?231\)?[-. ]?929[-. ]?4487/g;   /* Z93's studio line, wherever a card prints it */
-      const scrub=root=>{ try{ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.nodeValue.indexOf('929')>=0 && RX.test(n.nodeValue)){ RX.lastIndex=0; n.nodeValue=n.nodeValue.replace(RX,'[Good Vibes listener line 231-946-1075]'); } RX.lastIndex=0; } }catch(e){} };
+      const scrub=root=>{ try{ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.nodeValue.indexOf('929')>=0 && RX.test(n.nodeValue)){ RX.lastIndex=0; n.nodeValue=n.nodeValue.replace(RX,'231-946-1075'); } RX.lastIndex=0; } }catch(e){} };
       let tm=0; const mo=new MutationObserver(()=>{ if(!tm) tm=setTimeout(()=>{ tm=0; scrub(document.body); },20); }); mo.observe(document.body,{childList:true,subtree:true}); scrub(document.body); }
     const rsm=document.querySelector('#refreshBtn small'); if(rsm) rsm.textContent='Newest sheet, headlines, days';
     const sw=document.getElementById('stSwitchBtn'); if(sw && HS_ST.lineupNote){ const ln=document.createElement('div'); ln.className='dnote'; ln.id='stLineupNote'; ln.style.padding='6px 16px 10px'; ln.textContent=HS_ST.lineupNote; sw.after(ln); }
@@ -196,7 +196,7 @@ function hsNoHost(t){ return hsHides('hosts') ? String(t||'').replace(/\b(cross\
 function cleanText(t){
   if(t==null) return '';
   t=String(t);
-  if(hsHides('studioLine')) t=t.replace(/\(?231\)?[-. ]?929[-. ]?4487/g,'[Good Vibes listener line 231-946-1075]');   /* v59r-goodvibes: Z93's studio line never shows in another station's view */
+  if(hsHides('studioLine')) t=t.replace(/\(?231\)?[-. ]?929[-. ]?4487/g,'231-946-1075');   /* v59r-goodvibes: Z93's studio line never shows in another station's view */
   t=hsNoHost(t);
   t=t.replace(/<audio[\s\S]*?(<\/audio>|\/?>)/gi,'');      // embedded players handled separately
   t=t.replace(/<br\s*\/?>/gi,'\n');                         // -br variant
@@ -2349,6 +2349,13 @@ function shiftPossessive(n){ n=String(n||'Shift'); return /s$/i.test(n)?n+"'":n+
 function parseBucketDate(k){ const m=String(k||'').match(/^(\d{4}-\d{2}-\d{2})(?:#([A-Za-z0-9_-]+))?$/); return m?{date:m[1], shift:m[2]||''}:{date:String(k||''), shift:''}; }
 function shiftBucket(date, shiftId){ return shiftId?String(date)+'#'+shiftId:String(date); }
 function currentShiftBucket(p=etParts()){ const sh=currentShift(p); return shiftBucket(p.date, sh&&sh.id); }
+/* On a day with no show (weekends, holidays) marks live under the plain date. Older copies may have filed some under a shift, so look through every bucket of that date. */
+function dayFind(map, k, id){
+  if((map||{})[k] && map[k][id]) return k;
+  const b=parseBucketDate(k);
+  if(!b.shift) for(const x of Object.keys(map||{})) if(parseBucketDate(x).date===b.date && map[x] && map[x][id]) return x;
+  return k;
+}
 function shiftIdAt(when){
   try{
     const d=when instanceof Date?when:(when?new Date(when):nowDate());
@@ -2395,7 +2402,7 @@ function pruneByDate(obj, n=14){
 function normalizeShiftKey(bucket, when){
   const b=parseBucketDate(bucket);
   if(!b.date) return String(bucket||'');
-  if(b.shift) return bucket;
+  if(b.shift || !weekdayShifts(etPartsAt(b.date)).length) return bucket;   // no show that day: nothing to file it under, and moving it hid the mark after a reload
   const sid=shiftIdAt(when)||((typeof firstShift==='function'&&firstShift())||{}).id||'truce';
   return shiftBucket(b.date, sid);
 }
@@ -2403,7 +2410,7 @@ function migrateShiftMap(obj, timeOf){
   if(!obj||typeof obj!=='object') return obj;
   for(const k of Object.keys(obj)){
     const b=parseBucketDate(k);
-    if(!b.date || b.shift || !/^\d{4}-\d{2}-\d{2}$/.test(b.date)) continue;
+    if(!b.date || b.shift || !/^\d{4}-\d{2}-\d{2}$/.test(b.date) || !weekdayShifts(etPartsAt(b.date)).length) continue;
     const items=obj[k]||{};
     for(const [id,val] of Object.entries(items)){
       const nk=normalizeShiftKey(k, typeof timeOf==='function'?timeOf(val):val);
@@ -2463,11 +2470,11 @@ function readKey(id){
   return p.date;
 }
 function pruneReads(obj){ return pruneByDate(obj, 14); }
-function readAt(id){ const r=reads[readKey(id)]; return r && r[id]; }
+function readAt(id){ const r=reads[dayFind(reads, readKey(id), id)]; return r && r[id]; }
 function isRead(id){ return !!readAt(id); }
 function spById(id){ return allSponsors().find(s=>s.id===id) || (typeof stAsSp==='function' ? stAsSp(id) : null) || (typeof gvAsSp==='function' ? gvAsSp(id) : null); }
 function setRead(id, on, quiet){
-  const k=readKey(id); const sp=spById(id)||{name:id};
+  const k=on?readKey(id):dayFind(reads, readKey(id), id); const sp=spById(id)||{name:id};
   reads[k]=reads[k]||{};
   if(on){ reads[k][id]=new Date().toISOString(); logSp('✅ Read done: '+sp.name+' ('+fmtTime(reads[k][id])+')'); try{ if(typeof ajNoteAdd==='function') ajNoteAdd('read', sp.short||sp.name||id, id, 'reads'); }catch(e){} }
   else { delete reads[k][id]; logSp('↩️ Read un-ticked: '+sp.name); }
@@ -3270,7 +3277,7 @@ function bdParsePiece(p, date){
   }
   if(!year) year=bdYearFrom(note+' '+known, date);
   if(age && (age<1 || age>120)) age=0;
-  if(/died|passed|late\b/i.test(note)) return null;
+  if(/died|passed|late\b/i.test(note) || /\bdied\b|\bpassed away\b/i.test(t)) return null;
   return {name, age, year, known, note, sheet:true};
 }
 function bdStripParens(t, keepNotes){
@@ -6119,11 +6126,13 @@ function clipPickMeta(x){
     performer:x.performer||'', comedian:x.comedian||'', artist:x.artist||'', who:x.who||'', speaker:x.speaker||'', source:x.source||'', credit:x.credit||'',
     setup:x.setup||x.set_up||'', leadIn:x.leadIn||x.leadin||'', describer:x.describer||'', summary:x.summary||'', flag:x.flag||'', skip:!!x.skip, recorded:x.recorded||''};
 }
+/* Prep leaves a card for a clip it looked for and could not use ("Skipped. No official clip was found"). There is nothing to play, so it is not a clip here. */
+function clipNoAudio(x){ return !!x && !x.audio && x.ready===false && /^\W*skipped\b/i.test(String(x.flag||'')); }
 function clipPicks(key){
   const v=state.sheet && state.sheet[key]; if(!isSection(v)) return [];
   const d=clipDate();
-  if(Array.isArray(v.clips)) return v.clips.map((x,i)=>Object.assign({id:String(x.id||(d+'-'+key+'-'+i)), sec:key, slot:x.slot||'', title:x.title||'Clip', body:cleanText(x.body||''), audio:x.audio||'', ready:!!x.ready,
-    file:(String(x.audio||x.file||'').match(/([\w.-]+\.(?:mp3|m4a|wav|aac|ogg))$/i)||[])[1]||'', src:/^https?:/.test(x.audio||'') && !/\.(mp3|m4a|wav|aac|ogg)(\?|$)/i.test(x.audio)?x.audio:''}, clipPickMeta(x)));
+  if(Array.isArray(v.clips)) return v.clips.map((x,i)=>clipNoAudio(x)?null:Object.assign({id:String(x.id||(d+'-'+key+'-'+i)), sec:key, slot:x.slot||'', title:x.title||'Clip', body:cleanText(x.body||''), audio:x.audio||'', ready:!!x.ready,
+    file:(String(x.audio||x.file||'').match(/([\w.-]+\.(?:mp3|m4a|wav|aac|ogg))$/i)||[])[1]||'', src:/^https?:/.test(x.audio||'') && !/\.(mp3|m4a|wav|aac|ogg)(\?|$)/i.test(x.audio)?x.audio:''}, clipPickMeta(x))).filter(Boolean);
   const raw=String(v.content||'').replace(/<audio[\s\S]*?(<\/audio>|\/?>)/gi,'');
   const out=[];
   for(const chunk of raw.split(/(?:<br\s*\/?>\s*){2,}|\n\s*\n/i)){
@@ -7076,7 +7085,7 @@ function readable(t){ t=String(t||''); const L=t.replace(/[^A-Za-z]/g,''); if(!L
   return o; }
 
 /* --- Liners tab --- */
-function lnUsedAt(id){ const r=(linerUsed||{})[currentShiftBucket()]; return r && r[id]; }
+function lnUsedAt(id){ const r=(linerUsed||{})[dayFind(linerUsed, currentShiftBucket(), id)]; return r && r[id]; }
 function setLiner(id, on){ const d=currentShiftBucket(); linerUsed[d]=linerUsed[d]||{};
   if(on) linerUsed[d][id]=new Date().toISOString(); else { const b=linerFindBucket(id); if(b!==d){ if(linerUsed[b]) delete linerUsed[b][id]; } else delete linerUsed[d][id]; }
   { const l=allLiners().find(x=>x.id===id); airSet('ln:'+id, on, l?(l.group+': '+readable(l.text)):'Liner', 'liners', true, l?readable(l.text):''); }
@@ -8504,7 +8513,8 @@ function egRenderDetail(body, id){
 
 /* ================= Show Wrap: "✓ Read on air" ticks per show date (synced) ================= */
 var air=lsGet('hs:air', {});
-function airDay(){ return (air||{})[currentShiftBucket()]||{}; }
+function airDay(){ const k=currentShiftBucket(), b=parseBucketDate(k), own=(air||{})[k]||{}; if(b.shift) return own;
+  const more=Object.keys(air||{}).filter(x=>x!==k && parseBucketDate(x).date===b.date); return more.length?Object.assign({}, ...more.map(x=>air[x]), own):own; }   // no show today: marks filed under any shift of this date still count
 function airSave(){ air=pruneByDate(air, 14); lsSet('hs:air', air); if(window.__nl) __nl.changed(); }
 function airFindBucket(key, p=etParts()){
   const prefer=currentShiftBucket(p);
@@ -9579,7 +9589,7 @@ function r1Issues(){
     if(!(c.songBattle||[]).length) out.push({kind:'missing', sec:'battle', text:'Missing: Song Battle matchups'});
     if(!(c.hollywood||[]).length) out.push({kind:'missing', text:'Missing: Keeping Up With Courtney'});
     if(!(c.studioLine||[]).length) out.push({kind:'missing', text:'Missing: 1:30 studio-line question'}); }
-  const clips=((s.clips||{}).clips)||[];
+  const clips=(((s.clips||{}).clips)||[]).filter(c=>!clipNoAudio(c));
   clips.forEach(c=>{ if(!c.audio && !c.file) out.push({kind:'audio', sec:'clips', text:'No audio: '+String(c.title||c.id).slice(0,48)}); else if(c.ready===false) out.push({kind:'audio', sec:'clips', text:'Not ready: '+String(c.title||c.id).slice(0,48)}); });
   if(isHttp && clips.length && state.sheet && sheetIndex){ const ie=indexEntry(clipDate()); if(ie && Array.isArray(ie.files)){ clips.forEach(c=>{ const f=c.file||String(c.audio||'').split('/').pop(); if(f && !ie.files.includes(f)) out.push({kind:'audio', sec:'clips', text:'Not published: '+f}); }); } }
   r1StaleSecs().forEach(k=>out.push({kind:'stale', sec:k, text:'Stale (12h+): '+(((s[k]||{}).title)||k)}));
@@ -9897,7 +9907,7 @@ function hsDedupeClips(list){ const seen=new Set(), out=[];
   for(const c of (list||[])){ if(!c) continue; const f=hsClipFileOf(c); const id=String(c.id||''); const k=id||f; if(!k || seen.has(k) || (f && seen.has(f))) continue; if(id) seen.add(id); if(f) seen.add(f); out.push(c); }
   return out; }
 /* v59p-fullaudio: every profile / pad tab gets the full daily trending list (shared clips + any court-* still sitting on courtney.clips). No per-host filter. */
-function hsAllTrendingClips(){ const main=(((state.sheet||{}).clips||{}).clips||[]); const court=((typeof r1Court==='function'&&r1Court())||{}).clips||[]; return hsDedupeClips([].concat(main, court)); }
+function hsAllTrendingClips(){ const main=(((state.sheet||{}).clips||{}).clips||[]); const court=((typeof r1Court==='function'&&r1Court())||{}).clips||[]; return hsDedupeClips([].concat(main, court).filter(c=>!clipNoAudio(c))); }
 function hsTomorrowDate(){ const d=(typeof clipDate==='function'&&clipDate())||((typeof etParts==='function'&&etParts().date)||''); return (typeof dateAdd==='function'&&d)?dateAdd(d,1):''; }
 function hsTomorrowLabel(d){ d=d||hsTomorrowDate();
   try{ const [Y,M,D]=String(d).split('-').map(Number); const dt=new Date(Date.UTC(Y,(M||1)-1,D||1));
@@ -9911,7 +9921,7 @@ function hsWantTomorrowClips(){ const d=hsTomorrowDate(); if(!d || typeof fetchJ
   state._tmrDate=d; state._tmrTried=true;
   Promise.resolve(fetchJson(d+'-hot-sheet.json')).then(j=>{
     const main=(((j||{}).clips||{}).clips||[]); const court=(((j||{}).courtney||{}).clips||[]);
-    state._tmrClips=hsDedupeClips([].concat(main, court)); state._tmrDate=d; state._tmrTried=true;
+    state._tmrClips=hsDedupeClips([].concat(main, court).filter(c=>!clipNoAudio(c))); state._tmrDate=d; state._tmrTried=true;
     if(state._tmrClips.length && typeof rerender==='function') try{ rerender(); }catch(e){}
   }).catch(()=>{ state._tmrClips=state._tmrClips||[]; }); }
 function r1ClipPad(view){
@@ -9958,7 +9968,7 @@ async function r1DownloadZip(){
   const d=clipDate()||r1Today(); const name=d+'-z93-audio.zip';
   const save=(blob)=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 4000); };
   if(isHttp){ try{ const r=await fetch('audio/'+name, {cache:'no-store'}); if(r.ok && /zip|octet/.test(r.headers.get('content-type')||'zip')){ save(await r.blob()); return; } }catch(e){} }
-  const list=[...(((state.sheet||{}).clips||{}).clips||[]), ...((r1Court()||{}).clips||[])];
+  const list=[...(((state.sheet||{}).clips||{}).clips||[]), ...((r1Court()||{}).clips||[])].filter(c=>!clipNoAudio(c));
   const urls=[...new Set(list.map(c=>clipAudioUrl(c.audio||c.file)).filter(u=>u && !/^data:/.test(u)))];
   if(!urls.length){ toast('No published audio for '+d); return; }
   toast('Building ZIP of '+urls.length+' clips…'); const files=[];
