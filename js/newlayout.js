@@ -69,15 +69,16 @@ function start(A){
   /* ---------- today's show as data ---------- */
   const LABELS={BAIT:'Ask listeners', TAKE:'Take', WHY:'Why it matters', 'LOCAL ANGLE':'Local angle'};
   // Headlines arrive in capitals. The copy under them shows how each word is really written (TVC, Chick-fil-A, DII).
-  function say(t,near){ return sayIt(t,near).replace(/(?:\b[a-z]\.){2,}/gi,m=>/^[ap]\.m\.$/i.test(m)?m:m.toUpperCase()).replace(/((?:\$|\b)\d[\d,.]*)([mb])\b/g,(m,n,u)=>n+u.toUpperCase()).replace(/\bmi\b/g,'MI').replace(/\b(rudolph|santa|americans?|america|michigan)\b/g,cap); }   // Run-D.M.C., $3M, MI
+  function say(t,near){ return sayIt(t,near).replace(/(?:\b[a-z]\.){2,}/gi,m=>/^[ap]\.m\.$/i.test(m)?m:m.toUpperCase()).replace(/((?:\$|\b)\d[\d,.]*)([mb])\b/g,(m,n,u)=>n+u.toUpperCase()).replace(/\bmi\b/g,'MI').replace(/\b(rudolph|santa|americans?|america|michigan|courtney|rehmer)\b/g,cap); }   // Run-D.M.C., $3M, MI
   function sayIt(t,near){ near=String(near||'').replace(/\s*\n\s*(?:•\s*)?|^\s*•\s*/g,'. '); const was=String(t||''), out=A.HT.plainTitle({title:was, describer:near}); if(out===was||/[a-z].*[a-z]{3}.*[a-z]{3}/.test(was)) return out;   // already written normally: leave it
     if(/^national days?\b/i.test(was)||/ — .+\(\d{4}\)$/.test(was)) return out.replace(/(^|[\s"“(])([a-z])(?!\w*\d)/g,(m,a,b,i)=>/^\s?(and|of|the|a|an|in|on|to|for)\b/.test(out.slice(i))&&!/^\s?(national)/i.test(out.slice(i))?m:a+b.toUpperCase()).replace(/\bu\.s\./gi,'U.S.');
     const seen=new Map(); for(const m of near.matchAll(/[A-Za-z][\w&'’-]*[\w]/g)) if(/[a-z]?.*[A-Z]/.test(m[0].slice(1))) seen.set(m[0].toLowerCase(),m[0]);
     return out.replace(/\bu\.s\./gi,'U.S.').replace(/[A-Za-z][\w&'’-]*[\w]/g,w=>seen.get(w.toLowerCase())||w).replace(/\(([a-z]{2,5})\)/g,(m,w)=>was.includes('('+w.toUpperCase()+')')?'('+w.toUpperCase()+')':m).replace(/-([A-Z])([a-z]+)/g,(m,a,b)=>near.includes(m)?m:'-'+a.toLowerCase()+b)
       .replace(/\b(jan|feb|aug|sept?|oct|nov|dec|january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g,cap); }
+  const noIcon=t=>String(t||'').replace(/^(?:[\p{Extended_Pictographic}\uFE0F\u200D]|\s)+(?=\S)/u,'');   // a picture in front of a headline hid its first word from the capitals fixer
   function storyOf(sec, title, lines, item, i, n, key){
     const text=lines.join('\n'), near=[item&&item.recap, A.stripJokeLines(text)].filter(Boolean).join('. ');
-    return {sheet:state.sheet, sec, i, n, key, item, raw:title, title:A.hsNoHost(say(title,near)||cap(title)), lines, text, body:A.stripJokeLines(text).replace(/\s*\((?:clip )?c\d{1,3}\)/gi,''), clip:A.storyClipFor([title, ...lines, (item&&item.article_url)||''], item)||null}; }
+    return {sheet:state.sheet, sec, i, n, key, item, raw:title, title:A.hsNoHost(say(noIcon(title),near)||cap(noIcon(title))), lines, text, body:A.stripJokeLines(text).replace(/\s*\((?:clip )?c\d{1,3}\)/gi,''), clip:A.storyClipFor([title, ...lines, (item&&item.article_url)||''], item)||null}; }
   let memoSig='', memo={}, cyc=null;   // cyc: answers that cannot change during one repaint, worked out once
   const once=(k,f)=>cyc?(k in cyc?cyc[k]:cyc[k]=f()):f();
   const FITTED=new Set(['buzz','lifestyle','officeschool']);   // a station with its own audience file leads with what fits its listeners
@@ -191,7 +192,7 @@ function start(A){
     const op=!!state.sheet&&canMark()&&!A.hsHides('showWrap'); if(op) paintOpener();   // Good Vibes already has a Show Opener section
     if(sig===runSig) return; runSig=sig; const y=run.scrollTop, out=[undoBar()];
     if(!state.sheet) out.push(E('p','nlempty','No sheet loaded yet. If this stays here, open More, then Settings and tools, then Refresh.'));
-    else if(old) out.push(E('div','nlnote', E('span','', state.mode==='date'?'You are looking at '+A.nice(state.date)+'.':'This is '+A.nice(state.date)+"'s sheet. Today's is not out yet."), state.mode==='date'?btn('nlbtn',()=>A.load(null),'Go to the latest'):null));
+    else if(old) out.push(E('div','nlnote', E('span','', state.mode==='date'?'You are looking at '+A.nice(state.date)+'.':'This is '+A.nice(state.date)+"'s sheet, the latest one. "+(A.isShowDay(A.etParts())?"Today's is not out yet.":"There's no show today.")), state.mode==='date'?btn('nlbtn',()=>A.load(null),'Go to the latest'):null));
     if(op) out.push(openerBox);
     if(lead){ const oneScreen=!l.length, nextAt=S.cur&&upcoming.find(s=>s.m>S.now);
       out.push(E('section',{className:'nllead', 'data-c':lead}, E('div','nlleadh', S.cur?E('span','nlnow','On now'):null, E('h1','',secTitle(lead)), l.length?E('span','nlleft', (left?left+' left':'All done')+(nextAt?', until '+hmShort(nextAt.at):'')):null),
