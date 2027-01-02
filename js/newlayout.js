@@ -3,7 +3,7 @@
    js/app.js calls HSNewLayout.start(api) at the end of its boot, and only when <html> has the class "nl"
    (set in index.html unless this device chose the old layout). Nothing here runs in the classic layout.
 
-   Shape: a phone has five places in one bottom bar (Show, Audio, Show wrap, News, More; Good Vibes has no show wrap). A studio PC (1080px and up) shows the
+   Shape: a phone has four places in one bottom bar (Show, Audio, News, More). The show wrap is the last part of Show; Good Vibes has none. A studio PC (1080px and up) shows the
    rundown, the story and the audio side by side. Colour means audio kind; red means "on now" or Stop;
    a green play button is today's clip, a yellow one is older. In the rundown each section has its own colour (data-c, hues in css/newlayout.css). */
 (function(root){
@@ -14,7 +14,7 @@ function start(A){
   const wide=W.matchMedia('(min-width:1080px)');
   const svg=(d,s)=>{ const x=D.createElementNS('http://www.w3.org/2000/svg','svg'); x.setAttribute('viewBox','0 0 24 24'); x.setAttribute('width',s||22); x.setAttribute('height',s||22); x.setAttribute('aria-hidden','true'); x.classList.add('nlic');
     const p=D.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); x.append(p); return x; };
-  const IC={show:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', audio:'M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4', news:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5', wrap:'M8 4h8v3H8zM8 5H5v15h14V5h-3M8 14l3 3 5-6', more:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  const IC={show:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', audio:'M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4', news:'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5', more:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
     back:'M15 5l-7 7 7 7', remix:'M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3M13 10c1-1.7 2-3 4-3h3M17 4l3 3-3 3M17 14l3 3-3 3', next:'M9 5l7 7-7 7', check:'M5 12l5 5 9-11', search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', flame:'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z', mic:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4', x:'M6 6l12 12M18 6L6 18'};
   const E=(tag,cls,...kids)=>h(tag, typeof cls==='string'?{className:cls}:(cls||{}), ...kids);
   const btn=(cls,fn,...kids)=>h('button',{type:'button', className:cls, on:{click:e=>{ A.tapHaptic(); fn(e); }}}, ...kids);
@@ -36,8 +36,8 @@ function start(A){
   const clock=E('span',{id:'nlClock'}), wx=btn('nlchip',()=>{ if(W.__hsChunk1) W.__hsChunk1.openWx(); }), host=btn('nlhost',openHosts), find=label(btn('nlchip nlfind',()=>go({t:'search'}), svg(IC.search,20), E('span','nlfindt','Search stories, clips, tools')),'Search');
   wx.id='nlWx'; host.id='nlHost'; host.hidden=A.hsHides('hosts');
   const logo=h('img',{id:'nlLogo', src:A.HS_ST.logo||'z93-logo.png', alt:A.HS_ST.name});
-  const PLACES=[['show','Show'],['audio','Audio'],...(A.hsHides('showWrap')?[]:[['wrap','Show wrap']]),['news','News'],['more','More']];
-  const nav=id=>E('nav',{id,'aria-label':'Main'}, PLACES.map(([k,t])=>{ const b=btn('nlnav',()=>place(k), svg(IC[k]), E('span','',t), k==='wrap'?E('span',{className:'nlcount',hidden:true}):null); b.dataset.place=k; return b; }));
+  const PLACES=[['show','Show'],['audio','Audio'],['news','News'],['more','More']];
+  const nav=id=>E('nav',{id,'aria-label':'Main'}, PLACES.map(([k,t])=>{ const b=btn('nlnav',()=>place(k), svg(IC[k]), E('span','',t)); b.dataset.place=k; return b; }));
   const bar=E('div',{id:'nlPlay', role:'region','aria-label':'Now playing', hidden:true}), alerts=E('div',{id:'nlAlerts'});
   const frame=E('div',{id:'nl'}, E('header',{id:'nlTop'}, logo, clock, nav('nlNavTop'), E('span','nlgap'), find, wx, host), alerts,
     E('div',{id:'nlBody'}, run, main, aud), E('div',{id:'nlFoot'}, bar, nav('nlNav')));
@@ -55,12 +55,12 @@ function start(A){
   let at='show', pages=[], lastStory=null;
   const top=()=>pages[pages.length-1]||null;
   const isWide=()=>wide.matches;
-  function place(k){ const same=at===k && !pages.length; at=k; pages=[]; if(k==='wrap') mainSig='';   // built fresh each time, so it always has the latest marks
+  function place(k){ const same=at===k && !pages.length; at=k; pages=[];
     if(k==='news'){ A.fetchNews(false); A.fetchGossip(false); A.loadTicker(false); }
     paint(); const p=k==='show'?run:k==='audio'?aud:main; if(same) p.scrollTo({top:0,behavior:'smooth'}); else if(k!=='show'&&k!=='audio') main.scrollTop=0; }
   function histDepth(){ return (history.state&&history.state.nlDepth)||0; }
   function go(pg, swap){ // open a page on top of the current place; on a phone the Back button closes it
-    if(pg.t==='view'&&pg.tab==='wrap'){ place('wrap'); return; }   // the show wrap is a place of its own
+    if(pg.t==='view'&&pg.tab==='wrap'){ if(at!=='show'||pages.length) place('show'); paint(); wrapBox.scrollIntoView({block:'start'}); return; }   // the show wrap is the last part of the show
     if(swap || (isWide() && pages.length)) pages[Math.max(0,pages.length-1)]=pg; else { pages.push(pg); const st={nlDepth:pages.length}; try{ if(histDepth()>=pages.length) history.replaceState(st,''); else history.pushState(st,''); }catch(e){} }
     paint(); main.scrollTop=0; if(pg.t==='search') setTimeout(()=>{ const i=$('#nlFind'); if(i) i.focus(); },30); else { const t=main.querySelector('h1'); if(t && !isWide()) t.focus({preventScroll:true}); } }
   let ownPop=0; function back(){ if(!pages.length) return; pages.pop(); paint(); if(histDepth()>pages.length){ ownPop++; history.back(); } }   // the screen changes at once, the browser's history follows
@@ -179,6 +179,11 @@ function start(A){
     const ck=label(btn('nltick'+(e?' on':''),openerFlip, e?svg(IC.check,18):null),e?'Done, tap to undo: Show opener':'Mark done: Show opener'); ck.setAttribute('aria-pressed',String(!!e));
     if(!openerBox.firstChild) openerBox.append(E('div','nlopen', E('b','','Show opener'), openerIn), ck); else openerBox.lastChild.replaceWith(ck);
     openerBox.className=e?'done':''; }
+  // The show wrap ends the show: every story aired today, and a box to add what was not on the sheet. The same box sits under the opener, in reach all show.
+  const wrapOn=()=>sections().some(s=>s.key==='wrap'), wrapIn=E('div','nlwrapin'), wrapN=E('span','nlleft'), addTop=A.wrapAddForm(); let wrapSig='';
+  const wrapBox=E('section',{id:'nlWrap',className:'nlsec'}, E('div','nlleadh', E('h2','','Show wrap'), wrapN), A.wrapAddForm(), wrapIn);
+  function paintWrap(){ const L=A.wrapEntries(), sig=JSON.stringify([A.etParts().date,state.date,!!state.sheet,L.map(e=>[e.key,e.t,e.title,e.link])]); if(sig===wrapSig) return; wrapSig=sig;
+    wrapN.textContent=L.length?L.length+' aired':''; wrapIn.replaceChildren(); A.renderWrap(wrapIn,true); }
   const NOT_ANY=new Set(['news','clips','saved','wrap','fb','liners','gvclock','events']);
   function paintRun(){
     const S=show(), lead=S.cur?S.cur.sec:(hasBody('buzz')?'buzz':''), l=lead?stories(lead):[], left=todo(l).length;
@@ -187,12 +192,13 @@ function start(A){
     const iss=state.sheet&&A.r1IsToday()&&!isGv?A.r1Issues():[], bad=iss.length;
     const soon=s=>s.m>S.now||s.sec==='carpool'&&s!==S.cur&&!s.aired&&S.now<s.m+30,   // shares 7:00 with the Daily Buzz, so it stays in view until it is done
       upcoming=S.segs.filter(s=>S.live&&!S.over?soon(s):true), earlier=S.segs.filter(s=>S.live&&!S.over&&!soon(s)&&s!==S.cur&&s.sec!==lead);
-    const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,soon(s),s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,!!A.airEntryFor('sec:'+s.key),stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile(),undos.length,undos[0]&&undos[0].at]);
+    const sig=JSON.stringify([isWide(),at,pages.length,state.date,state.mode,!!state.sheet,S.live,S.over,lead,S.cur&&S.cur.key,openSec,lastStory,l.map(s=>[s.key,s.title,aired(s),skipped(s),!!s.clip]),S.segs.map(s=>[s.key,!!s.aired,s.ok,soon(s),s.sec?stories(s.sec).map(x=>[x.key,aired(x),skipped(x)]):0]),any.map(s=>[s.key,!!A.airEntryFor('sec:'+s.key),stories(s.key).map(x=>[x.key,aired(x),skipped(x)])]),bad,wrapOn(),(S.feats||[]).map(f=>[f.id,f.kind,f.mins]),A.viewProfile(),undos.length,undos[0]&&undos[0].at]);
     const op=!!state.sheet&&canMark()&&!A.hsHides('showWrap'); if(op) paintOpener();   // Good Vibes already has a Show Opener section
+    const wr=wrapOn(); if(wr) paintWrap();
     if(sig===runSig) return; runSig=sig; const y=run.scrollTop, out=[undoBar()];
     if(!state.sheet) out.push(E('p','nlempty','No sheet loaded yet. If this stays here, open More, then Settings and tools, then Refresh.'));
     else if(old) out.push(E('div','nlnote', E('span','', state.mode==='date'?'You are looking at '+A.nice(state.date)+'.':'This is '+A.nice(state.date)+"'s sheet. Today's is not out yet."), state.mode==='date'?btn('nlbtn',()=>A.load(null),'Go to the latest'):null));
-    if(op) out.push(openerBox);
+    if(op) out.push(openerBox); if(wr) out.push(addTop);
     if(lead){ const oneScreen=!l.length, nextAt=S.cur&&upcoming.find(s=>s.m>S.now);
       out.push(E('section',{className:'nllead', 'data-c':lead}, E('div','nlleadh', S.cur?E('span','nlnow','On now'):null, E('h1','',secTitle(lead)), l.length?E('span','nlleft', (left?left+' left':'All done')+(nextAt?', until '+hmShort(nextAt.at):'')):null),
         oneScreen?btn('nlrow',()=>go({t:'view',tab:lead,seg:S.cur&&S.cur.key}),E('span','nlrt','Open '+secTitle(lead))):storyRows(l))); }
@@ -202,6 +208,7 @@ function start(A){
     if(any.length) out.push(box('Use any time', E('div','nlchips', any.map(s=>{ const sl=stories(s.key), done=sl.length?!todo(sl).length:!!A.airEntryFor('sec:'+s.key); const b=btn('nlbtn'+(done?' done':'')+(isOpen(s.key)?' on':''),()=>openSeg(s.key,null), plain(s.v.title)); b.dataset.sec=b.dataset.c=s.key; return b; })), any.filter(s=>isOpen(s.key)&&stories(s.key).length>1).map(s=>storyRows(stories(s.key),'in'))));
     if(earlier.length) out.push(box('Earlier', E('div','nlsegs', earlier.map(s=>segRow(s, isOpen(s.sec)&&!upcoming.some(x=>x.sec===s.sec)&&earlier.filter(x=>x.sec===s.sec).pop()===s)).flat())));
     if(bad) out.push(btn('nlline',()=>{ A.r1Modal('Check before the show', E('div','nlsegs', iss.slice(0,20).map(i=>btn('nlbtn wide',()=>{ $('#r1Modal').classList.remove('on'); if(i.sec) openAny(i.sec); }, i.text)))); }, E('span','', bad+(bad===1?' thing':' things')+' to check on this sheet'), svg(IC.next,18)));
+    if(wr) out.push(wrapBox);
     put(run,out); run.scrollTop=y; }
   function openAny(sec){ if(sec==='clips'||sec==='newsclips'){ if(isWide()) aud.scrollTop=0; else place('audio'); return; } if(sec==='news'){ place('news'); return; }
     const l=/^(events|fb)$/.test(sec)?[]:stories(sec); if(l.length){ openSec=sec; if(at!=='show') place('show'); openStory(todo(l)[0]||l[0]); } else go({t:'view',tab:sec}); }
@@ -384,10 +391,9 @@ function start(A){
   // a section opened outside the clock can be marked done too: its clock slot when it has one, or the section itself
   const NO_DONE=new Set(['news','clips','saved','wrap','fb','liners','gvclock']);
   function pageSeg(pg,title){ if(pg.find||NO_DONE.has(pg.tab)||!canMark()) return null; const key='sec:'+pg.tab; return show().segs.find(s=>s.sec===pg.tab)||{key, title, sec:pg.tab, aired:A.airEntryFor(key)}; }
-  const wrapList=()=>once('wrap',()=>A.hsHides('showWrap')?[]:A.wrapEntries()), wrapSig=()=>JSON.stringify(wrapList().map(e=>[e.key,e.t,e.title]));
   function paintView(pg){ const ttl=pg.tab==='news'?'News':pg.tab==='clips'?'All audio':secTitle(pg.tab), seg=pg.seg?show().segs.find(s=>s.key===pg.seg):pageSeg(pg,ttl);
     const there=sections().some(s=>s.key===pg.tab); if(pg.seen&&!there){ if(pages.length) back(); return; } pg.seen=there;   // the shift changed and this host doesn't have it
-    const aired=pg.tab==='wrap'?wrapSig():'', sigNow=()=>['view',pg.tab,state.tab===pg.tab,pg.find&&pg.find.key,seg&&!!seg.aired,aired].join('|'), sig=sigNow(); if(sig===mainSig) return; const first=!mainSig.startsWith('view|'+pg.tab+'|')||pg.tab==='wrap'; mainSig=sig;
+    const sigNow=()=>['view',pg.tab,state.tab===pg.tab,pg.find&&pg.find.key,seg&&!!seg.aired].join('|'), sig=sigNow(); if(sig===mainSig) return; const first=!mainSig.startsWith('view|'+pg.tab+'|'); mainSig=sig;
     if(first||state.tab!==pg.tab){ state.tab=pg.tab; A.tabPrefSave(pg.tab); W.__hsMorningPeek=true; quiet(()=>{ const c=cyc; cyc=null; try{ A.renderTabs(); A.renderView(); }finally{ cyc=c?{}:null; } }); mainSig=sigNow(); }
     main.classList.toggle('withacts',!!seg);
     put(main, E('div','nlpage', crumb(ttl), E('div','nlold',view)), seg?E('div','nlacts', btn('nlbtn big main',()=>{ const on=!seg.aired; A.airSet(seg.key,on,seg.title,seg.sec,true); if(on) A.toast('Done: '+seg.title,()=>{ A.airSet(seg.key,false); changed(); },seg.key); else dropUndo(seg.key); mainSig=''; if(on&&!isWide()) back(); else changed(); }, seg.aired?'Undo done':'Done')):null);
@@ -439,7 +445,6 @@ function start(A){
     const pg=top(), W3=isWide(), plc=W3&&at==='audio'?'show':at;
     D.documentElement.dataset.nlPlace=plc; D.documentElement.dataset.nlPage=pg?pg.t:'';
     frame.querySelectorAll('[data-place]').forEach(b=>{ const on=b.dataset.place===plc; if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-    { const n=wrapList().length; frame.querySelectorAll('.nlcount').forEach(c=>{ c.hidden=!n; if(c.textContent!==String(n)) c.textContent=n; label(c.parentNode,'Show wrap, '+n+(n===1?' item':' items')+' aired today'); }); }
     try{ paintHead(); }catch(e){ console.warn('nl head',e); }
     if(W3&&plc==='show'&&!lastStory){ const S=show(), sec=(S.cur&&S.cur.sec)||'buzz', l=stories(sec); if(l.length) lastStory={sec, key:(todo(l)[0]||l[0]).key}; }
     for(const [n,f] of [['run',paintRun],['audio',paintAud],['main',paintMain]]) try{ f(pg,plc,W3); }catch(e){ console.warn('nl '+n,e); }
@@ -449,7 +454,7 @@ function start(A){
     st.setProperty('--tb',Math.round((foot.offsetParent===null?0:foot.offsetHeight)+(f&&main.offsetParent?Math.max(f.offsetHeight,Math.min(W.innerHeight*.6,(isWide()?W.innerHeight:foot.getBoundingClientRect().top)-f.getBoundingClientRect().top)):8)+4)+'px'); st.setProperty('--tx',Math.round(m.left+m.width/2)+'px'); st.setProperty('--tw',Math.round(m.width-24)+'px'); }
   function paintMain(pg,plc,W3){
     if(pg){ if(pg.t==='story'){ const s=curStory(); if(s) paintStory(s,true); else { pages.pop(); paint(); } } else if(pg.t==='view') paintView(pg); else if(pg.t==='item') paintItem(pg); else paintSearch(); return; }
-    if(plc==='news') paintNews(); else if(plc==='wrap') paintView({t:'view',tab:'wrap'}); else if(plc==='more') paintMore();
+    if(plc==='news') paintNews(); else if(plc==='more') paintMore();
     else if(W3){ const s=curStory(); const S=s?null:show(), c=S&&S.cur; if(s) paintStory(s,false); else if(c&&!stories(c.sec).length) paintView({t:'view',tab:c.sec,seg:c.key}); else { mainSig='none'; main.classList.remove('withacts'); put(main,E('p','nlempty', state.sheet?'Pick something on the left.':'No sheet loaded yet.')); } } }
   function paintHead(){ const p=A.etParts(), t=A.fmt12(p.hm).replace(/ (AM|PM)$/,''); const ct=/:/.test(t)?t:t+':00'; if(clock.textContent!==ct) clock.textContent=ct;
     const w=A.effectiveWeather(), adv=$('#adv'), warn=adv&&adv.className==='on', wt=(warn?'⚠ ':'')+[w.temp||'--', isWide()?String(w.cond||'').toLowerCase():''].filter(Boolean).join(' '); if(wx.textContent!==wt){ wx.textContent=wt; label(wx,'Weather, '+[w.temp,w.cond,warn?adv.textContent:''].filter(Boolean).join(', ')); }

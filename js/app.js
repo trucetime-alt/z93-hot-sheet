@@ -1861,8 +1861,7 @@ function b59Buttons(bar, it, sec, col){ const brick=b59IsBrick(it, b59Date(sec==
 }
 /* post-render pass: brick look, read taps feed the log, read tags on every story card */
 function b59Post(view){ if(!view) return;
-  try{ if(view.id==='view' && state.tab==='wrap' && !view.querySelector('#b59AW')){ const cp=view.querySelector('.wrapcopy'); const aw=b59AutoWrapCard(); if(cp) cp.before(aw); else view.append(aw); }
-    if(view.id==='view' && state.tab==='buzz' && !view.querySelector('.b59ab') && !/^cal_/.test(state.tab)){ const ab=b59AutoBuzz(); if(ab){ const hh=view.querySelector('h2'); if(hh) hh.after(ab); else view.prepend(ab); } } }catch(e){ console.warn('b59Post x', e); }
+  try{ if(view.id==='view' && state.tab==='buzz' && !view.querySelector('.b59ab') && !/^cal_/.test(state.tab)){ const ab=b59AutoBuzz(); if(ab){ const hh=view.querySelector('h2'); if(hh) hh.after(ab); else view.prepend(ab); } } }catch(e){ console.warn('b59Post x', e); }
   view.querySelectorAll('[data-keep-id]').forEach(el=>{ const bar=el.querySelector('.skbar'); const inf=bar&&bar.__b59; if(!inf) return;
     const date=b59Date(inf.sec==='news'?'news':'sheet');
     el.classList.toggle('b59gotit', !!b59IsGot(inf.it,date));
@@ -8561,7 +8560,7 @@ function openerCard(){ const e=airDay().opener; const dr=openerDraftRead();
   const b=h('button',{className:'airbtn opb'+(e?' on':''), type:'button'}, h('span',{className:'ab'}, e?'✓':''), h('span',{className:'at'}, e?'Opener done · '+fmtTime(e.t):'Opener done'));
   b.onclick=()=>{ tapHaptic(); const on=!airDay().opener; airSet('opener', on, inp.value.trim()||'Opener', 'opener', true); const c=b.closest('.opener'); if(c) c.replaceWith(openerCard()); };
   return h('div',{className:'opener'}, h('div',{className:'oplab'}, '🎤 Opener · starts the Show Wrap'), h('div',{className:'oprow'}, inp, b)); }
-const AIR_SEC={reads:'Read', liners:'Liner', clips:'Clip', news:'News', days:'Day of note', thisday:'This day', opener:'Opener'};
+const AIR_SEC={reads:'Read', liners:'Liner', clips:'Clip', news:'News', days:'Day of note', thisday:'This day', opener:'Opener', added:'Added'};
 function airSecLabel(sec){ if(AIR_SEC[sec]) return AIR_SEC[sec]; if(/^cdf:/.test(sec)) return 'Record'; if(/^cdh:/.test(sec)) return 'Headline'; const it=sectionList().find(x=>x.key===sec); return it?String(it.v.title||sec).replace(/^[^\w]+/,''):sec; }
 function wrapIsGiveawayRead(key){ if(!/^rd:/.test(key||'')) return false; const sp=typeof spById==='function'?spById(String(key).slice(3)):null; return !!(sp && sp.giveaway); }
 function wrapIsDailyAd(key){ return /^rd:/.test(key||'') && !wrapIsGiveawayRead(key); }
@@ -8600,13 +8599,11 @@ function wrapEntries(){ const p=etParts(); const list=[];
     const b=parseBucketDate(bucket); if(b.date!==p.date) continue;
     for(const [key,e] of Object.entries(items||{})){
       if(wrapIsDailyAd(key)) continue;   // v59l: daily ad/sponsor/promo reads stay out of the wrap
+      if(/^clip:/.test(key)) continue;   // the wrap is stories and articles; audio clips stay out
       const sid=e.sh||b.shift||shiftIdAt(e.t);
       list.push({key, ...e, bucket, sh:sid});
     }
   }
-  { const seenA=new Set(); list.sort((a,b)=>String(a.t).localeCompare(String(b.t)));   // linked audio shows once in the wrap, at its first air time
-    for(let i=0;i<list.length;i++){ const e=list[i]; if(!/^clip:/.test(e.key)) continue; const fam=audioFamily(e.key.slice(5)); const k=fam.key||('id:'+e.key);
-      if(seenA.has(k)){ list.splice(i,1); i--; } else seenA.add(k); } }
   // v59m: only On Air adds wrap rows, once, deduped by item id. Got it never does.
   return wrapDedupe(list);
 }
@@ -8623,27 +8620,38 @@ function wrapText(){ const d=etParts().date; const L=wrapEntries();
   for(const e of L){ const lab=e.gotit?'✓ Got it (cleared from the screen)':wrapShiftLabel(e); if(lab && lab!==last){ lines.push(lab); last=lab; }
     const rc=recapFor(e); lines.push(fmtTime(e.t)+' · '+(e.gotit?'Got it · ':'')+airSecLabel(e.sec)+' · '+oneLine(e.title)+(rc?'\n   '+rc:'')); }
   return lines.join('\n'); }
-function renderWrap(view){
+// something talked about that was not on the sheet: typed words, a link, or both
+function wrapLinkTitle(u){ let host='', slug=''; try{ const x=new URL(u); host=x.hostname.replace(/^www\./,''); slug=x.pathname.split('/').filter(Boolean).map(p=>{ try{ return decodeURIComponent(p); }catch(e){ return p; } }).filter(p=>/[a-z]{2,}[-_][a-z0-9]+[-_]/i.test(p)).sort((a,b)=>b.length-a.length)[0]||''; }catch(e){}
+  slug=slug.replace(/\.\w{2,5}$/,'').replace(/[-_]+/g,' ').trim(); return slug?slug[0].toUpperCase()+slug.slice(1)+' ('+host+')':'Link from '+(host||'the web'); }
+function wrapAdd(text){ text=String(text||'').replace(/\s+/g,' ').trim(); if(!text) return null;
+  const m=text.match(/https?:\/\/\S+/i)||text.match(/^(?:[a-z0-9-]+\.)+[a-z]{2,}\/\S*$/i), link=m?(/^http/i.test(m[0])?m[0]:'https://'+m[0]):''; const words=m?text.replace(m[0],'').replace(/^[\s:,-]+|[\s:,-]+$/g,''):text;
+  const key='add:'+Date.now().toString(36)+fnv(text), title=words||wrapLinkTitle(link); airSetRaw(key, true, title, 'added', true);
+  if(link){ const e=airDay()[key]; if(e){ e.link=link; airSave(); } }
+  if(state.tab==='wrap' && !window.__nl) rerender(); return {key,title}; }
+function wrapAddForm(){ const inp=h('input',{type:'text', className:'wrapaddin', placeholder:'Add a topic or paste a link', autocomplete:'off', enterkeyhint:'done', 'aria-label':'Add something you talked about: type it or paste a link'});
+  return h('form',{className:'wrapadd', on:{submit:e=>{ e.preventDefault(); tapHaptic(); const a=wrapAdd(inp.value); if(!a){ inp.focus(); return; } inp.value=''; inp.blur(); toast('Added to the show wrap: '+oneLine(a.title), ()=>{ airSet(a.key,false); }, a.key); }}}, inp, h('button',{type:'submit', className:'wrapaddb'}, 'Add')); }
+function renderWrap(view, inShow){   // inShow: the last part of the new layout's Show page, which has its own heading, opener and add box
   const L=wrapEntries();
   const by=wrapSponsoredBy();
-  view.append(h('div',{className:'catline'}, 'Recap · kept by shift all day'), h('h2',{}, '🎬 Show Wrap'));
-  view.append(h('div',{className:'lnmeta'}, h('b',{}, String(L.length)), ' item'+(L.length===1?'':'s')+' read on air · '+fmtSheetDate(etParts().date)));
+  if(!inShow) view.append(h('div',{className:'catline'}, 'Recap · kept by shift all day'), h('h2',{}, '🎬 Show Wrap'));
+  if(!inShow) view.append(h('div',{className:'lnmeta'}, h('b',{}, String(L.length)), ' item'+(L.length===1?'':'s')+' read on air · '+fmtSheetDate(etParts().date)));
   const cp=h('button',{className:'wrapcopy', type:'button', on:{click:async()=>{ tapHaptic(); const t=wrapText(); let ok=false;
       try{ await navigator.clipboard.writeText(t); ok=true; }catch(e){ const ta=h('textarea',{value:t}); document.body.append(ta); ta.select(); try{ ok=document.execCommand('copy'); }catch(_){} ta.remove(); }
       toast(ok?'Show wrap copied ('+L.length+' lines)':'Copy failed: long-press the list to copy'); }}}, '📋 Copy wrap');
   if(by) view.append(h('div',{className:'wrapsponsors','data-sponsored':'1'}, by));
-  view.append(cp);
-  if(!airDay().opener) view.append(openerCard());
-  if(!L.length){ view.append(h('p',{className:'hint'}, 'Nothing yet. Tick "✓ Read on air" on any story, read, liner or clip, or play a clip, and it lands here in the order you aired it.')); return; }
+  if(L.length || !inShow) view.append(cp);
+  if(!inShow){ view.append(wrapAddForm()); if(!airDay().opener) view.append(openerCard()); }
+  if(!L.length){ view.append(h('p',{className:'hint'}, inShow?'Nothing yet. Mark a story done and it lands here in the order you aired it.':'Nothing yet. Tick "✓ Read on air" on any story, read or liner and it lands here in the order you aired it.')); return; }
   const ol=h('ol',{className:'wraplist'});
   let lastSh='';
   for(const e of L){ const lab=e.gotit?'✓ Got it · cleared from the screen':wrapShiftLabel(e); if(lab && lab!==lastSh){ ol.append(h('li',{className:'wrapshift'}, lab)); lastSh=lab; }
     const rc=recapFor(e); ol.append(h('li',{}, h('button',{className:'wrapline', type:'button', title:'Open', on:{click:()=>airGo(e)}},
       h('span',{className:'wt'}, fmtTime(e.t)), h('span',{className:'ws'}, (e.gotit?'Got it · ':'')+airSecLabel(e.sec)), h('span',{className:'wl'}, oneLine(e.title)), rc?h('span',{className:'wr'}, rc):null),
-    h('button',{className:'wrapx', type:'button', 'aria-label':'Remove from wrap', on:{click:()=>{ if(e.gotit){ b59Undo(e.gid, e.gdate); return; } const keep=e; airSet(e.key,false,null,null,false); toast('Removed from wrap', ()=>{ const b=keep.bucket||currentShiftBucket(); air[b]=air[b]||{}; air[b][keep.key]={t:keep.t,title:keep.title,sec:keep.sec,sh:keep.sh}; if(keep.body) air[b][keep.key].body=keep.body; airSave(); rerender(); }); }}}, '↩'))); }
+    h('button',{className:'wrapx', type:'button', 'aria-label':'Remove from wrap', on:{click:()=>{ if(e.gotit){ b59Undo(e.gid, e.gdate); return; } const keep=e; airSet(e.key,false,null,null,false); toast('Removed from wrap', ()=>{ const b=keep.bucket||currentShiftBucket(); air[b]=air[b]||{}; air[b][keep.key]={t:keep.t,title:keep.title,sec:keep.sec,sh:keep.sh}; for(const f of ['body','itemId','link']) if(keep[f]) air[b][keep.key][f]=keep[f]; airSave(); rerender(); }); }}}, '↩'))); }
   view.append(ol); }
 function airGo(e){ const k=e.key;
   if(k.indexOf('gi:')===0){ if(e.link) window.open(e.link,'_blank','noopener'); else toast('Got it · cleared from the screen. Tap ↩ to put it back.'); return; }
+  if(k.startsWith('add:')){ if(/^https?:/i.test(e.link||'')) window.open(e.link,'_blank','noopener'); return; }
   if(k==='opener'){ const t=openerTab(); if(t){ state.tab=t; renderTabs(); renderView(); if(window.__nl) __nl.asked(t); scrollTo({top:0,behavior:'smooth'}); } return; }
   if(k.startsWith('rd:')){ openRead(k.slice(3)); return; }
   if(/^c[fh]:/.test(k)){ const cid=k.split(':')[1]; const c=allCountdowns().find(x=>x.id===cid); if(!c) return; openCdNews(c);
@@ -8664,7 +8672,7 @@ function wrapAutoCheck(){ const p=etParts(); if(!isShowDay(p) || p.hm<'09:30' ||
   if(document.querySelector('.modal.on')) return;   // try again next tick
   if(typeof hsIsPlaying==='function' && hsIsPlaying()) return;  // don't yank the tab mid-clip; retry next tick
   LS.setItem('hs:wrapAuto', p.date);
-  if(window.__nl){ toast('Last half hour. Tap Show wrap to see everything you aired.'); return; }   // the new layout never changes the page while someone may be reading from it
+  if(window.__nl){ toast('Last half hour. Your show wrap is at the end of the show.'); return; }   // the new layout never changes the page while someone may be reading from it
   state.tab='wrap'; renderTabs(); renderView(); toast('🎬 Last half hour: Show Wrap is up'); }
 setInterval(wrapAutoCheck, 30000); setTimeout(wrapAutoCheck, 6000);
 
@@ -10133,12 +10141,6 @@ function b59PaintTease(){ if(hsHides('showClock')) return; const bar=document.ge
   const edit=h('button',{type:'button', className:'b59ted', 'aria-label':'Edit the tease line', title:'Edit', on:{click:()=>{ const inp=h('input',{type:'text', value:txt, className:'r1search', 'aria-label':'Tease line'}); const ok=h('button',{type:'button', className:'b59ted', on:{click:()=>{ const v=inp.value.trim(); if(v && v!==auto) b59TeaseSt[key]=v; else delete b59TeaseSt[key]; try{ LS.setItem('hs:tease', JSON.stringify(b59TeaseSt)); }catch(e){} el.dataset.k=''; b59PaintTease(); }}}, 'Save'); el.innerHTML=''; el.append(inp, ok); inp.focus(); }}}, '✎');
   const cp=h('button',{type:'button', className:'b59ted', 'aria-label':'Copy the tease line', on:{click:()=>b59Copy(txt,'Tease copied')}}, '⧉');
   el.append(h('span',{className:'tx'}, '🎙 ', txt), cp, edit); }
-/* ---------- item 24c: auto show wrap card ---------- */
-function b59AutoWrapCard(){ let L=[]; try{ L=wrapEntries().filter(e=>e.sec==='clips'||e.gotit); }catch(e){} const lines=L.map(e=>fmtTime(e.t)+' · '+(e.gotit?'Got it':'Clip')+' · '+oneLine(e.title));
-  const c=h('section',{className:'b59aw', id:'b59AW'}, h('div',{className:'b59abh'}, '🪄 Auto wrap · '+L.filter(e=>e.sec==='clips').length+' clips aired · '+L.filter(e=>e.gotit).length+' got-it'));
-  if(!lines.length) c.append(h('div',{className:'hint'}, 'Nothing aired or cleared yet. Aired clips and Got-it stories land here in time order.'));
-  else { const ol=h('ol',{}); lines.forEach(l=>ol.append(h('li',{}, l))); c.append(ol); }
-  c.append(h('button',{type:'button', className:'wrapcopy', on:{click:()=>{ tapHaptic(); b59Copy('🎬 Show wrap · '+fmtSheetDate(etParts().date)+'\n'+lines.join('\n'), 'Auto wrap copied ('+lines.length+' lines)'); }}}, '📋 Copy auto wrap')); return c; }
 /* ---------- item 24d: breaking banner ---------- */
 var b59Brk=lsGet('hs:brk',{items:[]}), b59BrkSeen=lsGet('hs:brkSeen',null);
 var BRK_RX=/\b(breaking|shooting|shooter|gunman|explosion|evacuat\w+|tornado|earthquake|hurricane|wildfire|blackout|lockdown|amber alert|plane crash|hostage|manhunt|state of emergency|resigns?|dies|dead at)\b/i;
@@ -10858,7 +10860,7 @@ if(window.__hsTest) Object.assign(window.__hsTest, {topicRefresh, topicState:()=
 if(window.__hsTest) Object.assign(window.__hsTest, {openEasyGives, closeEasyGives, egLoad, egSave, egPool, egLockWinner, egUnlockWinner, egUpsert, egMine, egIsArchived, hsOpenPicker, jqWins, jqLockWinner, jqUnlockWinner, jqOpenPicker, jqWinnerPool, jqNextWinSlot, gdOpenPicker, gdLockWinner, gdUnlockWinner, gdEligible, gdLoad, openGavin, renderGavin, sugLoad, sugEligible, sugLockWinner, sugOpenPicker, openSugar, renderSugar, renderEasyGives, renderJonasQual, allGiveaways, gvLive, gvDailyDue, openGvEditor, xmasPref, xmasApply, xmasSeason, xmasSetPref, xmasMotionOff});
 /* ================= new layout (js/newlayout.js): what every device opens to; ?layout=classic picks the old one for a device and ?layout=new goes back =================
    It draws its own screens but calls the functions below for everything it reads or changes, so both layouts share one set of marks. */
-if(document.documentElement.classList.contains('nl') && window.HSNewLayout){ try{ HSNewLayout.start({wrapEntries,hsFitOrder,hsNoHost,hsAudienceVer:()=>hsAudienceVer,h,$,state,LS,HT:window.HotTopics,HS_ST,hsHides,SHOW_TABS,showTabLabel,viewProfile,setViewProfile,viewedShift,etParts,hmMin,fmt12,fmtTime,isShowDay,nice,fnv,normT,cleanText,richText,toast,tapHaptic,load,
+if(document.documentElement.classList.contains('nl') && window.HSNewLayout){ try{ HSNewLayout.start({wrapEntries,renderWrap,wrapAddForm,hsFitOrder,hsNoHost,hsAudienceVer:()=>hsAudienceVer,h,$,state,LS,HT:window.HotTopics,HS_ST,hsHides,SHOW_TABS,showTabLabel,viewProfile,setViewProfile,viewedShift,etParts,hmMin,fmt12,fmtTime,isShowDay,nice,fnv,normT,cleanText,richText,toast,tapHaptic,load,
   sectionList,sheetItems,isBitSec,parseBits,buzzParse,buzzOrigLocals,buzzResolve,buzzAirKey,buzzAirBody,isSongSec,songPick,songAirId,remixView,remixSig:()=>[bzDay(),sxDay(),(remixSt||{})[profileBucket()],((poolData||{}).pools?Object.keys(poolData.pools).length:0),[...SONG_SECS,'guilty'].map(songPick).map(p=>p&&[p.title,p.artist,p.from,!!(p.story||p.about),p.year])],
   songSwap,b59CaliAdd,b59InLibrary,b59LogPlayOpen,songBack:k=>{ if(r1LockGet(k)) r1Unlock(k,true); songBack(k); },songFind,songAirTitle,r1LoadSongDb,poolFor,remixNext,remixBack,buzzSwapNext,buzzRemixBack,storyNext,storyRemixTo,storyResolve,storyBack:slot=>{ sxDay()[slot]={id:null, seen:(sxDay()[slot]||{}).seen||[]}; sxSave(); rerender(); },stripJokeLines,collectJokes,flashJokes,jokeSecsSkip,storyArticle,WEATHER_RE,sponsorsFor,activeSponsors,isRead,setRead,openRead,spById,
   r1Clock,r1SlotKey,r1Aired,r1IsToday,r1Issues,r1Trigger,r1OpenTrigger,r1IsSkipped,r1SetSkip,r1Modal,r1OpenArchive,r1ClipKind,gvFeatState,airEntryFor,airSet,airSave,openerDraftRead,openerDraftWrite,
